@@ -26,11 +26,15 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
+#include "constants/opponents.h"
 #include "constants/battle_anim.h"
 #include "constants/battle_partner.h"
 #include "data/battle_environment.h"
 
 // .rodata
+static const u32 sSuryaCityTiles[] = INCGFX_U32("graphics/battle_environment/surya_city/tiles.png", ".4bpp.smol");
+static const u32 sSuryaCityTilemap[] = INCGFX_U32("graphics/battle_environment/surya_city/map.bin", ".smolTM");
+static const u16 sSuryaCityPalette[] = INCGFX_U16("graphics/battle_environment/surya_city/palette.pal", ".gbapal");
 
 static const struct OamData sVsLetter_V_OamData =
 {
@@ -873,6 +877,15 @@ static u8 GetBattleEnvironmentByMapScene(u8 mapBattleScene)
 // Loads the initial battle environment.
 static void LoadBattleEnvironmentGfx(u16 environment)
 {
+    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+     && !(gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
+     && TRAINER_BATTLE_PARAM.opponentA == TRAINER_ROXANNE_1)
+    {
+        DecompressDataWithHeaderVram(sSuryaCityTiles, (void *)BG_CHAR_ADDR(2));
+        DecompressDataWithHeaderVram(sSuryaCityTilemap, (void *)BG_SCREEN_ADDR(26));
+        LoadPalette(sSuryaCityPalette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+        return;
+    }
     if (environment >= NELEMS(gBattleEnvironmentInfo))
         environment = BATTLE_ENVIRONMENT_PLAIN;  // If higher than the number of entries in gBattleEnvironmentInfo, use the default.
     // Copy to bg3
@@ -1364,4 +1377,3 @@ void DrawTerrainTypeBattleBackground(void)
     else
         DrawMainBattleBackground();
 }
-

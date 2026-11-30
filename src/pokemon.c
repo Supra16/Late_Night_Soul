@@ -70,6 +70,7 @@
 #include "constants/items.h"
 #include "constants/layouts.h"
 #include "constants/moves.h"
+#include "constants/opponents.h"
 #include "constants/party_menu.h"
 #include "constants/regions.h"
 #include "constants/songs.h"
@@ -5123,6 +5124,10 @@ u16 GetBattleBGM(void)
             trainerClass = TRAINER_CLASS_EXPERT;
         else
             trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
+
+        if (!(gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL))
+         && TRAINER_BATTLE_PARAM.opponentA == TRAINER_ROXANNE_1)
+            return MUS_SURYA_THEME;
 
         switch (trainerClass)
         {

@@ -4791,38 +4791,63 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Crunch
 
 === TRAINER_ROXANNE_1 ===
-Name: ROXANNE
+Name: SURYA
 Class: Leader
 Pic: Leader Roxanne
-Gender: Female
-Music: Female
+Gender: Male
+Music: Male
 Items: Potion / Potion
 Double Battle: No
 AI: Basic Trainer
 
-Geodude
+Matcha (Sinistcha)
 Level: 12
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Tackle
-- Defense Curl
-- Rock Throw
-- Rock Tomb
+- Astonish
+- Mega Drain
+- Withdraw
+- Aromatic Mist
 
-Geodude
+Dodrhea (Dodrio)
 Level: 12
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Tackle
-- Defense Curl
-- Rock Throw
-- Rock Tomb
+- Peck
+- Quick Attack
+- Growl
+- Fury Attack
 
-Nosepass @ Oran Berry
+Riolu
+Level: 12
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Quick Attack
+- Force Palm
+- Endure
+- Foresight
+
+Absol
+Level: 13
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Scratch
+- Quick Attack
+- Bite
+- Leer
+
+Serperior
+Level: 14
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Vine Whip
+- Leaf Tornado
+- Tackle
+- Growth
+
+SPECIES_DARMANITAN_ZEN @ Oran Berry
 Level: 15
+Ability: Sheer Force
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Block
-- Harden
+- Incinerate
 - Tackle
-- Rock Tomb
+- Defense Curl
+- Rollout
 
 === TRAINER_BRAWLY_1 ===
 Name: BRAWLY

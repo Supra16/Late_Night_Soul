@@ -1,4 +1,8 @@
 	.align 2
+DirectSoundWaveData_SuryaTheme::
+	.incbin "sound/direct_sound_samples/surya_theme.bin"
+
+	.align 2
 DirectSoundWaveData_sc88pro_glockenspiel::
 	.incbin "sound/direct_sound_samples/sc88pro_glockenspiel.bin"
 

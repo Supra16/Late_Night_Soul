@@ -1089,6 +1089,20 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
                 return;
             }
 
+            // Fast test build: choosing New Game skips the introductory speech.
+            if (action == ACTION_NEW_GAME)
+            {
+                static const u8 sTestPlayerName[] = _("PLAYER");
+                gSaveBlock2Ptr->playerGender = MALE;
+                StringCopy_PlayerName(gSaveBlock2Ptr->playerName, sTestPlayerName);
+                DestroyTask(taskId);
+                FreeAllWindowBuffers();
+                ResetSpriteData();
+                FreeAllSpritePalettes();
+                SetMainCallback2(CB2_NewGame);
+                return;
+            }
+
             gPlttBufferUnfaded[0] = RGB_BLACK;
             gPlttBufferFaded[0] = RGB_BLACK;
             gTasks[taskId].func = Task_NewGameBirchSpeech_Init;

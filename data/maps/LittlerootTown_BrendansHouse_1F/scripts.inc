@@ -4,6 +4,25 @@ LittlerootTown_BrendansHouse_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, LittlerootTown_BrendansHouse_1F_OnFrame
 	.byte 0
 
+Demo_EventScript_Surya::
+	goto_if_set FLAG_SYS_POKEMON_GET, Demo_EventScript_SuryaBattle
+	msgbox Demo_Text_StarterTeam, MSGBOX_NPC
+	givemon SPECIES_TREECKO, 100, ITEM_NONE
+	givemon SPECIES_TORCHIC, 100, ITEM_NONE
+	givemon SPECIES_MUDKIP, 100, ITEM_NONE
+	setflag FLAG_SYS_POKEMON_GET
+Demo_EventScript_SuryaBattle::
+	trainerbattle_single TRAINER_ROXANNE_1, RustboroCity_Gym_Text_RoxanneIntro, RustboroCity_Gym_Text_RoxanneDefeat, RustboroCity_Gym_EventScript_RoxanneDefeated, NO_MUSIC
+	msgbox Demo_Text_AfterBattle, MSGBOX_NPC
+	end
+
+Demo_Text_StarterTeam:
+	.string "SURYA: Hey! I brought you a team\n"
+	.string "so we can battle right away!$"
+
+Demo_Text_AfterBattle:
+	.string "SURYA: Thanks for testing my team!$"
+
 LittlerootTown_BrendansHouse_1F_OnLoad:
 	call_if_lt VAR_LITTLEROOT_INTRO_STATE, 6, LittlerootTown_BrendansHouse_1F_EventScript_SetMovingBoxes
 	call_if_set FLAG_RECEIVED_RUNNING_SHOES, LittlerootTown_BrendansHouse_1F_EventScript_CheckShowShoesManual
