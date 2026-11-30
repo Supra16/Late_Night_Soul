@@ -1,3 +1,34 @@
+# Late Night Soul
+
+Late Night Soul is a work-in-progress GBA Pokémon ROM hack built on
+pokeemerald-expansion. The current build is an experimental demo, not the
+finished game. Contributors and coding agents should start with the
+[complete setup and collaboration guide](COLLABORATING.md).
+
+## Quick setup: Windows with Ubuntu on WSL
+
+Install Ubuntu on WSL, open its terminal, and run:
+
+```bash
+sudo apt update
+sudo apt install build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi git libpng-dev python3
+cd ~
+git clone https://github.com/Supra16/Late_Night_Soul.git
+cd Late_Night_Soul
+make -j4
+```
+
+Open the resulting `pokeemerald.gba` in a GBA emulator. The first build can
+take a while. For Windows installation, emulator access, troubleshooting,
+project structure, and Git instructions, see [COLLABORATING.md](COLLABORATING.md).
+
+The current demo skips the intro on New Game: go downstairs and talk to Surya
+to receive a test team and battle. Many names and assets in the source still
+use Emerald's original labels; they are placeholders, not instructions to
+change them automatically.
+
+---
+
 # About `pokeemerald-expansion`
 
 ![Gif that shows debugging functionality that is unique to pokeemerald-expansion such as rerolling Trainer ID, Cheat Start, PC from Debug Menu, Debug PC Fill, Pokémon Sprite Visualizer, Debug Warp to Map, and Battle Debug Menu](https://github.com/user-attachments/assets/cf9dfbee-4c6b-4bca-8e0a-07f116ef891c) ![Gif that shows overworld functionality that is unique to pokeemerald-expansion such as indoor running, BW2 style map popups, overworld followers, DNA Splicers, Gen 1 style fishing, OW Item descriptions, Quick Run from Battle, Use Last Ball, Wild Double Battles, and Catch from EXP](https://github.com/user-attachments/assets/383af243-0904-4d41-bced-721492fbc48e) ![Gif that shows off a number of modern Pokémon battle mechanics happening in the pokeemerald-expansion engine: 2 vs 1 battles, modern Pokémon, items, moves, abilities, fully customizable opponents and partners, Trainer Slides, and generational gimmicks](https://github.com/user-attachments/assets/50c576bc-415e-4d66-a38f-ad712f3316be)
