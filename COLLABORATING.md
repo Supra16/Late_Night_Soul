@@ -49,6 +49,10 @@ alternative build setups, see the upstream [INSTALL.md](INSTALL.md).
 - Choose New Game to skip the introduction and start in the bedroom.
 - Talk to Surya downstairs to receive a level-100 test team and battle him.
 - Surya's battle has experimental music and a custom nighttime city background.
+- The GYM TESTER in the bedroom warps you to gym checkpoints (currently gym 2)
+  and gives a test team the first time. Use it on a fresh New Game; its
+  checkpoints survive rebuilds, unlike emulator save states.
+  Script: `data/scripts/gym_tester.inc`.
 
 These shortcuts and temporary team levels are for development and may change.
 

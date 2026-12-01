@@ -100,6 +100,12 @@
 #define FLAG_UNUSED_0x04E    0x4E // Unused Flag
 #define FLAG_UNUSED_0x04F    0x4F // Unused Flag
 
+// Late Night Soul: 0x040-0x04F are reserved for gym 2 (Sid).
+#define FLAG_GYM2_TESTER_TEAM_GIVEN    FLAG_UNUSED_0x040 // Gym Tester NPC handed out the gym-2 test team.
+#define FLAG_GYM2_GATE_1_OPEN          FLAG_UNUSED_0x041 // Xatu quiz gate 1 answered correctly.
+#define FLAG_GYM2_GATE_2_OPEN          FLAG_UNUSED_0x042 // Xatu quiz gate 2 answered correctly.
+#define FLAG_GYM2_GATE_3_OPEN          FLAG_UNUSED_0x043 // Xatu quiz gate 3 answered correctly.
+
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50
 #define FLAG_SET_WALL_CLOCK                      0x51

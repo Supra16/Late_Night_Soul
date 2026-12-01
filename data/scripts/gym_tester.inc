@@ -1,0 +1,74 @@
+@ Gym Tester: a development NPC in the player's bedroom (the New Game start).
+@ Each gym adds checkpoints here so playtesters can jump straight to a section
+@ on any build and any fresh save. Remove the NPC from the bedroom map for release.
+
+GymTester_EventScript_Tester::
+	lock
+	faceplayer
+	msgbox GymTester_Text_Intro, MSGBOX_DEFAULT
+	dynmultipush GymTester_Text_Gym2Entrance, 0
+	dynmultipush GymTester_Text_Gym2BeforeSid, 1
+	dynmultipush GymTester_Text_Cancel, 2
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, NULL
+	switch VAR_RESULT
+	case 0, GymTester_EventScript_Gym2Entrance
+	case 1, GymTester_EventScript_Gym2BeforeSid
+	release
+	end
+
+@ ---------------------------------------------------------------- Gym 2 (Sid)
+
+GymTester_EventScript_Gym2Entrance::
+	call GymTester_EventScript_Gym2Prepare
+	clearflag FLAG_GYM2_GATE_1_OPEN
+	clearflag FLAG_GYM2_GATE_2_OPEN
+	clearflag FLAG_GYM2_GATE_3_OPEN
+	warp MAP_DEWFORD_TOWN_GYM, 5, 26
+	waitstate
+	release
+	end
+
+GymTester_EventScript_Gym2BeforeSid::
+	call GymTester_EventScript_Gym2Prepare
+	setflag FLAG_GYM2_GATE_1_OPEN
+	setflag FLAG_GYM2_GATE_2_OPEN
+	setflag FLAG_GYM2_GATE_3_OPEN
+	@ Placeholder: the tile in front of the current leader until Sid's map exists.
+	warp MAP_DEWFORD_TOWN_GYM, 4, 5
+	waitstate
+	release
+	end
+
+@ Gives the gym-2 test team once, then heals the party before every warp.
+GymTester_EventScript_Gym2Prepare::
+	goto_if_set FLAG_GYM2_TESTER_TEAM_GIVEN, GymTester_EventScript_Gym2Heal
+	@ Lv 20 counters for Sid's team: Fighting for Wonder Guard Slaking,
+	@ Dark/Ghost for Gholdengo, Rock/Electric for the birds.
+	givemon SPECIES_MAKUHITA, 20, move1=MOVE_ARM_THRUST, move2=MOVE_FAKE_OUT, move3=MOVE_KNOCK_OFF, move4=MOVE_BULK_UP
+	givemon SPECIES_GEODUDE, 20, move1=MOVE_ROCK_THROW, move2=MOVE_ROLLOUT, move3=MOVE_MAGNITUDE, move4=MOVE_DEFENSE_CURL
+	givemon SPECIES_ELECTRIKE, 20, move1=MOVE_SPARK, move2=MOVE_QUICK_ATTACK, move3=MOVE_BITE, move4=MOVE_HOWL
+	givemon SPECIES_SHUPPET, 20, move1=MOVE_SHADOW_SNEAK, move2=MOVE_NIGHT_SHADE, move3=MOVE_WILL_O_WISP, move4=MOVE_KNOCK_OFF
+	additem ITEM_SUPER_POTION, 10
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_GYM2_TESTER_TEAM_GIVEN
+	msgbox GymTester_Text_GotTeam, MSGBOX_DEFAULT
+GymTester_EventScript_Gym2Heal::
+	special HealPlayerParty
+	return
+
+GymTester_Text_Intro:
+	.string "GYM TESTER: Where do you want\n"
+	.string "to start testing?$"
+
+GymTester_Text_GotTeam:
+	.string "GYM TESTER: Here's a Lv. 20 test\n"
+	.string "team and 10 SUPER POTIONS.$"
+
+GymTester_Text_Gym2Entrance:
+	.string "GYM 2: ENTRANCE$"
+
+GymTester_Text_Gym2BeforeSid:
+	.string "GYM 2: BEFORE SID$"
+
+GymTester_Text_Cancel:
+	.string "CANCEL$"

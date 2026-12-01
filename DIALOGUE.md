@@ -124,3 +124,16 @@ Other lines in this gym are largely inherited from Emerald.
 
 > {Pokémon}'s ankles hurt!  
 > It's slowing down!
+
+### Gym Tester (development only)
+
+**Location:** Player's bedroom  
+**Script:** `data/scripts/gym_tester.inc`
+
+> GYM TESTER: Where do you want  
+> to start testing?
+
+Menu: GYM 2: ENTRANCE · GYM 2: BEFORE SID · CANCEL
+
+> GYM TESTER: Here's a Lv. 20 test  
+> team and 10 SUPER POTIONS.
