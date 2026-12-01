@@ -33,6 +33,11 @@ reproduced in full here. `{PLAYER}` represents the player's name.
 
 ### Buzzwole and Stoutland appear
 
+Before they appear, Nihaal heals the player's team once:
+
+> NIHAAL: Here, use my potions!<br>
+> I'll get your team back in shape.
+
 > NIHAAL: SAVE ME!
 
 ### If the player doesn't have two healthy Pokémon for the double battle

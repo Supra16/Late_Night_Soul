@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
+#include "battle_setup.h"
 #include "battle_stat_change.h"
 #include "battle_util.h"
 #include "battle_scripts.h"
@@ -10,6 +11,7 @@
 #include "constants/battle.h"
 #include "constants/moves.h"
 #include "constants/map_groups.h"
+#include "constants/opponents.h"
 
 extern const u8 BattleScript_NihaalGymAnkles[];
 
@@ -220,13 +222,24 @@ static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues)
         gBattleStruct->eventState.battlerSwitchIn++;
         if (gBattleStruct->battlerState[battler].switchIn
          && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F)
-         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F)
-         && gBattleMons[battler].statStages[STAT_SPEED] > 0)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F))
         {
-            gBattleMons[battler].statStages[STAT_SPEED]--;
-            gEffectBattler = battler;
-            BattleScriptCall(BattleScript_NihaalGymAnkles);
-            effect = TRUE;
+            if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+             && TRAINER_BATTLE_PARAM.opponentA == TRAINER_NIHAAL
+             && GetBattlerSide(battler) == B_SIDE_OPPONENT
+             && gBattlerPartyIndexes[battler] == 3)
+            {
+                // Nihaal's fourth Spinda has custom Sturdy for this trainer only.
+                gBattleMons[battler].ability = ABILITY_STURDY;
+                calcValues->abilities[battler] = ABILITY_STURDY;
+            }
+            if (GetBattlerSide(battler) == B_SIDE_PLAYER)
+            {
+                gEffectBattler = battler;
+                SetStatChange(battler, STAT_SPEED, -1);
+                BattleScriptCall(BattleScript_NihaalGymAnkles);
+                effect = TRUE;
+            }
         }
         break;
     case FIRST_EVENT_BLOCK_HEALING_WISH:

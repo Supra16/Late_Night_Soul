@@ -2269,7 +2269,7 @@ static void Cmd_getexp(void)
             else
             {
                 // Music change in a wild battle after fainting opposing Pokémon.
-                if (GetCurrentMapMusic() != MUS_NIHAAL_THEME
+                if (GetCurrentMapMusic() != MUS_NIHAAL_BATTLE_THEME
                     && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
                     && (gBattleMons[0].hp || (IsDoubleBattle() && gBattleMons[2].hp))
                     && !IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT))

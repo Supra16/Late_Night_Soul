@@ -1,6 +1,16 @@
 LittlerootTown_MaysHouse_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Demo_NihaalGym_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Demo_NihaalGym_OnFrame
 	.byte 0
+
+Demo_NihaalGym_OnTransition:
+	goto_if_unset FLAG_UNUSED_0x022, Demo_NihaalGym_TransitionDone
+	goto_if_unset FLAG_UNUSED_0x023, Demo_NihaalGym_TransitionDone
+	goto_if_unset FLAG_UNUSED_0x024, Demo_NihaalGym_TransitionDone
+	setobjectxyperm 1, 8, 3
+	setobjectmovementtype 1, MOVEMENT_TYPE_FACE_DOWN
+Demo_NihaalGym_TransitionDone:
+	end
 
 Demo_NihaalGym_OnFrame:
 	map_script_2 VAR_TEMP_0, 0, Demo_EventScript_NihaalGymEntry
@@ -40,7 +50,7 @@ Demo_EventScript_GymLocked::
 Demo_EventScript_GymBeedrill::
 	lock
 	faceplayer
-	setwildbattle SPECIES_BEEDRILL, 12
+	setwildbattle SPECIES_BEEDRILL, 7
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, Demo_EventScript_GymWildNotDefeated
@@ -53,7 +63,7 @@ Demo_EventScript_GymBeedrill::
 Demo_EventScript_GymHerdier::
 	lock
 	faceplayer
-	setwildbattle SPECIES_HERDIER, 12
+	setwildbattle SPECIES_HERDIER, 8
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, Demo_EventScript_GymWildNotDefeated
@@ -66,7 +76,7 @@ Demo_EventScript_GymHerdier::
 Demo_EventScript_GymRockruff::
 	lock
 	faceplayer
-	setwildbattle SPECIES_ROCKRUFF, 12
+	setwildbattle SPECIES_ROCKRUFF, 7
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, Demo_EventScript_GymWildNotDefeated
@@ -80,7 +90,14 @@ Demo_EventScript_StopNihaalIfSafe::
 	goto_if_unset FLAG_UNUSED_0x022, Demo_EventScript_NihaalStillSurrounded
 	goto_if_unset FLAG_UNUSED_0x023, Demo_EventScript_NihaalStillSurrounded
 	goto_if_unset FLAG_UNUSED_0x024, Demo_EventScript_NihaalStillSurrounded
+	lockall
+	fadescreen FADE_TO_BLACK
+	removeobject 1
+	setobjectxyperm 1, 8, 3
 	setobjectmovementtype 1, MOVEMENT_TYPE_FACE_DOWN
+	addobject 1
+	fadescreen FADE_FROM_BLACK
+	releaseall
 Demo_EventScript_NihaalStillSurrounded::
 	return
 
@@ -90,6 +107,7 @@ Demo_EventScript_GymWildNotDefeated::
 
 Demo_EventScript_NihaalAfterBattle::
 	goto_if_set FLAG_UNUSED_0x026, Demo_EventScript_GymFinished
+	call_if_unset FLAG_UNUSED_0x02B, Demo_EventScript_NihaalHealParty
 	special HasEnoughMonsForDoubleBattle
 	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, Demo_EventScript_NeedTwoMons
 	fadescreen FADE_TO_BLACK
@@ -98,8 +116,10 @@ Demo_EventScript_NihaalAfterBattle::
 	addobject 6
 	fadescreen FADE_FROM_BLACK
 	msgbox Demo_Text_NihaalSaveMe, MSGBOX_DEFAULT
-	setwildbattle SPECIES_BUZZWOLE, 15, ITEM_NONE, SPECIES_STOUTLAND, 15, ITEM_NONE
+	setflag FLAG_TEMP_5
+	setwildbattle SPECIES_BUZZWOLE, 7, ITEM_NONE, SPECIES_STOUTLAND, 7, ITEM_NONE
 	dowildbattle
+	clearflag FLAG_TEMP_5
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, Demo_EventScript_FinalNotDefeated
 	setflag FLAG_UNUSED_0x026
@@ -108,6 +128,12 @@ Demo_EventScript_NihaalAfterBattle::
 	removeobject 6
 	release
 	end
+
+Demo_EventScript_NihaalHealParty::
+	msgbox Demo_Text_NihaalHealParty, MSGBOX_DEFAULT
+	special HealPlayerParty
+	setflag FLAG_UNUSED_0x02B
+	return
 
 Demo_EventScript_FinalNotDefeated::
 	release
@@ -141,6 +167,10 @@ Demo_Text_NihaalDefeat:
 
 Demo_Text_NihaalSaveMe:
 	.string "NIHAAL: SAVE ME!$"
+
+Demo_Text_NihaalHealParty:
+	.string "NIHAAL: Here, use my potions!\n"
+	.string "I'll get your team back in shape.$"
 
 Demo_Text_NeedTwoMons:
 	.string "NIHAAL: Something is coming!\n"

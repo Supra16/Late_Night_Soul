@@ -66,9 +66,10 @@ These shortcuts and temporary team levels are for development and may change.
   the filenames are inherited from the base game.
 - `graphics/battle_environment/surya_city/` and `src/battle_bg.c`: Surya's
   experimental nighttime city battle background.
-- `sound/direct_sound_samples/surya_theme.wav`, `sound/surya_theme.inc`,
-  `audio_rules.mk`, and `src/pokemon.c`: experimental battle music.
-  The build regenerates the ignored `surya_theme.bin` from the tracked WAV.
+- `sound/songs/midi/mus_surya_theme.mid`, `mus_nihaal_theme.mid`,
+  `mus_nihaal_battle_theme.mid`, and `src/pokemon.c`: experimental MIDI music.
+  The original recording sources remain available but are not linked into
+  the ROM. MIDI-to-GBA conversion settings are in `sound/songs/midi/midi.cfg`.
 
 The project uses the base game's existing identifiers in several places.
 Avoid changing them just for naming consistency: they can be referenced by
