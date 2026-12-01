@@ -135,7 +135,7 @@ Other lines in this gym are largely inherited from Emerald.
 
 Menu: GYM 2: ENTRANCE · GYM 2: BEFORE SID · CANCEL
 
-> GYM TESTER: Here's a Lv. 20 test  
+> GYM TESTER: Here's a Lv. 100 test  
 > team and 10 SUPER POTIONS.
 
 ## Sid (gym 2)

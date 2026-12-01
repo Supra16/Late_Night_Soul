@@ -492,6 +492,9 @@ DewfordTown_Gym_EventScript_XatuGate1::
 	end
 
 DewfordTown_Gym_EventScript_CarolineBattle::
+	@ The battle setup moves the "last talked" object, which is the XATU that
+	@ just teleported away; point it at the trainer instead.
+	setvar VAR_LAST_TALKED, 5
 	trainerbattle_no_intro TRAINER_JOCELYN, DewfordTown_Gym_Text_CarolineDefeat
 	return
 
@@ -530,6 +533,9 @@ DewfordTown_Gym_EventScript_XatuGate2::
 	end
 
 DewfordTown_Gym_EventScript_ChallengerBattle::
+	@ The battle setup moves the "last talked" object, which is the XATU that
+	@ just teleported away; point it at the trainer instead.
+	setvar VAR_LAST_TALKED, 6
 	trainerbattle_no_intro TRAINER_TAKAO, DewfordTown_Gym_Text_ChallengerDefeat
 	return
 
@@ -566,6 +572,9 @@ DewfordTown_Gym_EventScript_XatuGate3::
 	end
 
 DewfordTown_Gym_EventScript_MikaBattle::
+	@ The battle setup moves the "last talked" object, which is the XATU that
+	@ just teleported away; point it at the trainer instead.
+	setvar VAR_LAST_TALKED, 7
 	trainerbattle_no_intro TRAINER_LAURA, DewfordTown_Gym_Text_MikaDefeat
 	return
 

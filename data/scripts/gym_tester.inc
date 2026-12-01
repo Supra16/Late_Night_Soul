@@ -49,12 +49,12 @@ GymTester_EventScript_Gym2BeforeSid::
 @ Gives the gym-2 test team once, then heals the party before every warp.
 GymTester_EventScript_Gym2Prepare::
 	goto_if_set FLAG_GYM2_TESTER_TEAM_GIVEN, GymTester_EventScript_Gym2Heal
-	@ Lv 20 counters for Sid's team: Fighting for Wonder Guard Slaking,
+	@ Lv 100 so playtesters can breeze through the story. Counters for Sid's team: Fighting for Wonder Guard Slaking,
 	@ Dark/Ghost for Gholdengo, Rock/Electric for the birds.
-	givemon SPECIES_MAKUHITA, 20, move1=MOVE_ARM_THRUST, move2=MOVE_FAKE_OUT, move3=MOVE_KNOCK_OFF, move4=MOVE_BULK_UP
-	givemon SPECIES_GEODUDE, 20, move1=MOVE_ROCK_THROW, move2=MOVE_ROLLOUT, move3=MOVE_MAGNITUDE, move4=MOVE_DEFENSE_CURL
-	givemon SPECIES_ELECTRIKE, 20, move1=MOVE_SPARK, move2=MOVE_QUICK_ATTACK, move3=MOVE_BITE, move4=MOVE_HOWL
-	givemon SPECIES_SHUPPET, 20, move1=MOVE_SHADOW_SNEAK, move2=MOVE_NIGHT_SHADE, move3=MOVE_WILL_O_WISP, move4=MOVE_KNOCK_OFF
+	givemon SPECIES_MAKUHITA, 100, move1=MOVE_ARM_THRUST, move2=MOVE_FAKE_OUT, move3=MOVE_KNOCK_OFF, move4=MOVE_BULK_UP
+	givemon SPECIES_GEODUDE, 100, move1=MOVE_ROCK_THROW, move2=MOVE_ROLLOUT, move3=MOVE_MAGNITUDE, move4=MOVE_DEFENSE_CURL
+	givemon SPECIES_ELECTRIKE, 100, move1=MOVE_SPARK, move2=MOVE_QUICK_ATTACK, move3=MOVE_BITE, move4=MOVE_HOWL
+	givemon SPECIES_SHUPPET, 100, move1=MOVE_SHADOW_SNEAK, move2=MOVE_NIGHT_SHADE, move3=MOVE_WILL_O_WISP, move4=MOVE_KNOCK_OFF
 	additem ITEM_SUPER_POTION, 10
 	setflag FLAG_SYS_POKEMON_GET
 	setflag FLAG_GYM2_TESTER_TEAM_GIVEN
@@ -68,7 +68,7 @@ GymTester_Text_Intro:
 	.string "to start testing?$"
 
 GymTester_Text_GotTeam:
-	.string "GYM TESTER: Here's a Lv. 20 test\n"
+	.string "GYM TESTER: Here's a Lv. 100 test\n"
 	.string "team and 10 SUPER POTIONS.$"
 
 GymTester_Text_Gym2Entrance:
