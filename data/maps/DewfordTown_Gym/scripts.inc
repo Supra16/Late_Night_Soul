@@ -453,7 +453,8 @@ DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
 @ ---------------------------------------------------------------- Late Night Soul: Xatu quiz gates
 @ Questions come from the design doc (Sid section). A right answer sets the gate
 @ flag (hiding that XATU for good), removes it, then plays the gate's event.
-@ A wrong answer warps the player back to the entrance; passed gates stay open.
+@ A wrong answer warps the player back to the entrance and resets the whole gym:
+@ every gate closes and every gate trainer must be fought again.
 @ B closes the menu without penalty.
 @ Object local IDs (map.json order): 1 Sid, 2-4 XATU, 5 Kimono Girl,
 @ 6 Challenger, 7 Mika (Drilbur).
@@ -633,6 +634,16 @@ DewfordTown_Gym_EventScript_XatuCorrect::
 DewfordTown_Gym_EventScript_XatuWrong::
 	msgbox DewfordTown_Gym_Text_XatuWrong, MSGBOX_DEFAULT
 	closemessage
+	@ Full reset: every XATU comes back and every gate trainer must be fought again.
+	clearflag FLAG_GYM2_GATE_1_OPEN
+	clearflag FLAG_GYM2_GATE_2_OPEN
+	clearflag FLAG_GYM2_GATE_3_OPEN
+	setflag FLAG_GYM2_HIDE_KIMONO_GIRL
+	setflag FLAG_GYM2_HIDE_CHALLENGER
+	setflag FLAG_GYM2_HIDE_MIKA
+	cleartrainerflag TRAINER_JOCELYN
+	cleartrainerflag TRAINER_TAKAO
+	cleartrainerflag TRAINER_LAURA
 	playse SE_WARP_IN
 	warp MAP_DEWFORD_TOWN_GYM, 7, 20
 	waitstate
@@ -662,7 +673,8 @@ DewfordTown_Gym_Text_XatuCorrect:
 
 DewfordTown_Gym_Text_XatuWrong:
 	.string "Wrong! The XATU sends you back\n"
-	.string "to the bottom of the clouds!$"
+	.string "to the bottom of the clouds!\p"
+	.string "Every XATU is back in its place…$"
 
 DewfordTown_Gym_Text_KimonoGirl:
 	.string "CAROLINE: I'm SID's\n"

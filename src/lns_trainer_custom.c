@@ -36,6 +36,19 @@ static const struct TrainerMegaKeyItem sTrainerMegaKeyItems[] =
     { TRAINER_BRAWLY_1, COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}'s {B_LAST_ITEM} is reacting to {B_ATK_TRAINER_NAME}'s Binoculars!") },
 };
 
+// Battle intro messages, replacing "You are challenged by <trainer>!".
+struct TrainerIntroMessage
+{
+    u16 trainerId;
+    const u8 *string;
+};
+
+static const struct TrainerIntroMessage sTrainerIntroMessages[] =
+{
+    // Gym 2, gate 1: KIMONO GIRL CAROLINE (Jocelyn's slot).
+    { TRAINER_JOCELYN, COMPOUND_STRING("You are EXcommunicated by\n{B_TRAINER1_NAME_WITH_CLASS}!\p") },
+};
+
 // The opposing trainer who owns this battler, or TRAINER_NONE for the player's side
 // and wild battles.
 static u32 GetOpposingTrainerId(enum BattlerId battler)
@@ -74,6 +87,18 @@ const u8 *LNS_GetMegaReactingString(enum BattlerId battler)
     {
         if (sTrainerMegaKeyItems[i].trainerId == trainerId)
             return sTrainerMegaKeyItems[i].reactingString;
+    }
+    return NULL;
+}
+
+const u8 *LNS_GetTrainerIntroString(u32 trainerId)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sTrainerIntroMessages); i++)
+    {
+        if (sTrainerIntroMessages[i].trainerId == trainerId)
+            return sTrainerIntroMessages[i].string;
     }
     return NULL;
 }

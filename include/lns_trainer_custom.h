@@ -12,4 +12,8 @@ void LNS_TryApplyTrainerAbilityOverride(enum BattlerId battler);
 // (e.g. Sid's Binoculars). Returns NULL to use the default message.
 const u8 *LNS_GetMegaReactingString(enum BattlerId battler);
 
+// Replaces "You are challenged by <trainer>!" for specific trainers. Returns NULL to
+// use the default.
+const u8 *LNS_GetTrainerIntroString(u32 trainerId);
+
 #endif // GUARD_LNS_TRAINER_CUSTOM_H

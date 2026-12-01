@@ -172,10 +172,13 @@ leader scripts. Badge, TM and rematch text is still inherited from Emerald.
 Questions come from the design doc. Each XATU opens with "The XATU's eyes
 glow…". Choices are in menu order; the right answer is in bold. After a right
 answer, that gate's trainer walks in from off-screen, speaks, and battles.
-A wrong answer warps the player to the entrance.
+A wrong answer warps the player to the entrance and resets the gym: every
+XATU returns and every gate trainer must be fought again.
 
 1. Who does SID like the most? BLACK · WHITE · INDIAN · **ASIAN**
-   Trainer: KIMONO GIRL CAROLINE (`TRAINER_JOCELYN` slot).
+   Trainer: KIMONO GIRL CAROLINE (`TRAINER_JOCELYN` slot). Battle intro:
+   > You are EXcommunicated by  
+   > KIMONO GIRL CAROLINE!
    > CAROLINE: I'm SID's  
    > chinese ting hehe
 
@@ -204,3 +207,5 @@ A wrong answer warps the player to the entrance.
 
 > Wrong! The XATU sends you back  
 > to the bottom of the clouds!
+>
+> Every XATU is back in its place…
