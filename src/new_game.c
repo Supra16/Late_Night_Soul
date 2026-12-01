@@ -225,6 +225,9 @@ void NewGameInitData(void)
     FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1);
     FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2);
     FlagSet(FLAG_UNUSED_0x025); // Hide the gym's surprise Pokémon until the cutscene.
+    FlagSet(FLAG_GYM2_HIDE_KIMONO_GIRL); // Gym 2 quiz event NPCs stay hidden until their gate is answered.
+    FlagSet(FLAG_GYM2_HIDE_CHALLENGER);
+    FlagSet(FLAG_GYM2_HIDE_MIKA);
     // Only show Nihaal in the player's house, not the rival's mirrored house.
     if (gSaveBlock2Ptr->playerGender == MALE)
         FlagSet(FLAG_UNUSED_0x021);

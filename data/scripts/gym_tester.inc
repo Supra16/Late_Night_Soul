@@ -23,6 +23,11 @@ GymTester_EventScript_Gym2Entrance::
 	clearflag FLAG_GYM2_GATE_1_OPEN
 	clearflag FLAG_GYM2_GATE_2_OPEN
 	clearflag FLAG_GYM2_GATE_3_OPEN
+	@ Reset the quiz events so a re-test replays them.
+	setflag FLAG_GYM2_HIDE_KIMONO_GIRL
+	setflag FLAG_GYM2_HIDE_CHALLENGER
+	setflag FLAG_GYM2_HIDE_MIKA
+	cleartrainerflag TRAINER_TAKAO
 	warp MAP_DEWFORD_TOWN_GYM, 7, 20
 	waitstate
 	release

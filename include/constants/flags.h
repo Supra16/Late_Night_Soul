@@ -105,6 +105,9 @@
 #define FLAG_GYM2_GATE_1_OPEN          FLAG_UNUSED_0x041 // Xatu quiz gate 1 answered correctly.
 #define FLAG_GYM2_GATE_2_OPEN          FLAG_UNUSED_0x042 // Xatu quiz gate 2 answered correctly.
 #define FLAG_GYM2_GATE_3_OPEN          FLAG_UNUSED_0x043 // Xatu quiz gate 3 answered correctly.
+#define FLAG_GYM2_HIDE_KIMONO_GIRL     FLAG_UNUSED_0x044 // Set at New Game; cleared only during the gate 1 event.
+#define FLAG_GYM2_HIDE_CHALLENGER      FLAG_UNUSED_0x045 // Set at New Game; cleared only during the gate 2 event.
+#define FLAG_GYM2_HIDE_MIKA            FLAG_UNUSED_0x046 // Set at New Game; cleared only during the gate 3 event.
 
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50

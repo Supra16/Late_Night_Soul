@@ -169,12 +169,25 @@ leader scripts. Badge, TM and rematch text is still inherited from Emerald.
 
 ### Xatu quiz gates
 
-Each XATU opens with "The XATU's eyes glow…". Choices in menu order; the
-right answer is in bold.
+Questions come from the design doc. Each XATU opens with "The XATU's eyes
+glow…". Choices are in menu order; the right answer is in bold. A right
+answer plays the gate's event; a wrong one warps the player to the entrance.
 
-1. Which POKéMON is SID's SLEEPY one? SNORLAX · **SLAKING** · SLOWPOKE
-2. Which bird POKéMON is a toucan? PIDGEOT · SWELLOW · **TOUCANNON**
-3. NOSY NOCTOWL is what kind of bird? **OWL** · HAWK · PARROT
+1. Who does SID like the most? BLACK · WHITE · INDIAN · **ASIAN**
+   Event: a KIMONO GIRL appears.
+   > KIMONO GIRL: I'm SID's  
+   > chinese ting hehe
+2. How many guys did she make out with? 0 · **5** · 50
+   Event: a trainer battles you (`TRAINER_TAKAO` slot). Placeholder lines:
+   > CHALLENGER: Five?!  
+   > Battle me!
+
+   > CHALLENGER: Fine…
+3. Who does SID like ruminating with the most?
+   ROHAN ATHREYA · ATHARVA KULKARNI · **MIKA FREITOR**
+   Event: MIKA, a Drilbur, appears and battles you. Placeholder line:
+   > MIKA: Drrrill!  
+   > You picked me!
 
 > Correct! The XATU teleports away.
 

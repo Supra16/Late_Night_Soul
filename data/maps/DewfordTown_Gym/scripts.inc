@@ -451,23 +451,37 @@ DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
 	.string "with at least two POKéMON.$"
 
 @ ---------------------------------------------------------------- Late Night Soul: Xatu quiz gates
-@ A right answer sets the gate flag (which hides that XATU for good) and removes it.
+@ Questions come from the design doc (Sid section). A right answer sets the gate
+@ flag (hiding that XATU for good), removes it, then plays the gate's event.
 @ A wrong answer warps the player back to the entrance; passed gates stay open.
 @ B closes the menu without penalty.
+@ Object local IDs (map.json order): 1 Sid, 2-4 XATU, 5 Kimono Girl,
+@ 6 Challenger, 7 Mika (Drilbur).
 
 DewfordTown_Gym_EventScript_XatuGate1::
 	lock
 	faceplayer
 	msgbox DewfordTown_Gym_Text_XatuQuestion1, MSGBOX_DEFAULT
-	dynmultipush DewfordTown_Gym_Text_AnswerSnorlax, 0
-	dynmultipush DewfordTown_Gym_Text_AnswerSlaking, 1
-	dynmultipush DewfordTown_Gym_Text_AnswerSlowpoke, 2
-	dynmultistack 0, 0, FALSE, 3, FALSE, 0, NULL
+	dynmultipush DewfordTown_Gym_Text_AnswerBlack, 0
+	dynmultipush DewfordTown_Gym_Text_AnswerWhite, 1
+	dynmultipush DewfordTown_Gym_Text_AnswerIndian, 2
+	dynmultipush DewfordTown_Gym_Text_AnswerAsian, 3
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, NULL
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, DewfordTown_Gym_EventScript_XatuCancel
-	goto_if_ne VAR_RESULT, 1, DewfordTown_Gym_EventScript_XatuWrong
+	goto_if_ne VAR_RESULT, 3, DewfordTown_Gym_EventScript_XatuWrong
 	setflag FLAG_GYM2_GATE_1_OPEN
 	call DewfordTown_Gym_EventScript_XatuCorrect
 	removeobject 2
+	@ Event: the Kimono Girl appears.
+	clearflag FLAG_GYM2_HIDE_KIMONO_GIRL
+	addobject 5
+	playse SE_PIN
+	applymovement 5, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox DewfordTown_Gym_Text_KimonoGirl, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_GYM2_HIDE_KIMONO_GIRL
+	removeobject 5
 	release
 	end
 
@@ -475,31 +489,59 @@ DewfordTown_Gym_EventScript_XatuGate2::
 	lock
 	faceplayer
 	msgbox DewfordTown_Gym_Text_XatuQuestion2, MSGBOX_DEFAULT
-	dynmultipush DewfordTown_Gym_Text_AnswerPidgeot, 0
-	dynmultipush DewfordTown_Gym_Text_AnswerSwellow, 1
-	dynmultipush DewfordTown_Gym_Text_AnswerToucannon, 2
+	dynmultipush DewfordTown_Gym_Text_Answer0, 0
+	dynmultipush DewfordTown_Gym_Text_Answer5, 1
+	dynmultipush DewfordTown_Gym_Text_Answer50, 2
 	dynmultistack 0, 0, FALSE, 3, FALSE, 0, NULL
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, DewfordTown_Gym_EventScript_XatuCancel
-	goto_if_ne VAR_RESULT, 2, DewfordTown_Gym_EventScript_XatuWrong
+	goto_if_ne VAR_RESULT, 1, DewfordTown_Gym_EventScript_XatuWrong
 	setflag FLAG_GYM2_GATE_2_OPEN
 	call DewfordTown_Gym_EventScript_XatuCorrect
 	removeobject 3
+	@ Event: a trainer steps in and battles. Hidden again before the battle,
+	@ so a loss doesn't leave him standing on the cloud.
+	clearflag FLAG_GYM2_HIDE_CHALLENGER
+	addobject 6
+	playse SE_PIN
+	applymovement 6, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox DewfordTown_Gym_Text_ChallengerIntro, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_GYM2_HIDE_CHALLENGER
+	call DewfordTown_Gym_EventScript_ChallengerBattle
+	removeobject 6
 	release
 	end
+
+DewfordTown_Gym_EventScript_ChallengerBattle::
+	trainerbattle_no_intro TRAINER_TAKAO, DewfordTown_Gym_Text_ChallengerDefeat
+	return
 
 DewfordTown_Gym_EventScript_XatuGate3::
 	lock
 	faceplayer
 	msgbox DewfordTown_Gym_Text_XatuQuestion3, MSGBOX_DEFAULT
-	dynmultipush DewfordTown_Gym_Text_AnswerOwl, 0
-	dynmultipush DewfordTown_Gym_Text_AnswerHawk, 1
-	dynmultipush DewfordTown_Gym_Text_AnswerParrot, 2
+	dynmultipush DewfordTown_Gym_Text_AnswerRohan, 0
+	dynmultipush DewfordTown_Gym_Text_AnswerAtharva, 1
+	dynmultipush DewfordTown_Gym_Text_AnswerMika, 2
 	dynmultistack 0, 0, FALSE, 3, FALSE, 0, NULL
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, DewfordTown_Gym_EventScript_XatuCancel
-	goto_if_ne VAR_RESULT, 0, DewfordTown_Gym_EventScript_XatuWrong
+	goto_if_ne VAR_RESULT, 2, DewfordTown_Gym_EventScript_XatuWrong
 	setflag FLAG_GYM2_GATE_3_OPEN
 	call DewfordTown_Gym_EventScript_XatuCorrect
 	removeobject 4
+	@ Event: Mika (a Drilbur) pops up, speaks, and battles the player directly.
+	clearflag FLAG_GYM2_HIDE_MIKA
+	addobject 7
+	playse SE_PIN
+	applymovement 7, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox DewfordTown_Gym_Text_Mika, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_GYM2_HIDE_MIKA
+	setwildbattle SPECIES_DRILBUR, 18
+	dowildbattle
+	removeobject 7
 	release
 	end
 
@@ -524,18 +566,17 @@ DewfordTown_Gym_EventScript_XatuCancel::
 
 DewfordTown_Gym_Text_XatuQuestion1:
 	.string "The XATU's eyes glow…\p"
-	.string "Which POKéMON is SID's\n"
-	.string "SLEEPY one?$"
+	.string "Who does SID like the most?$"
 
 DewfordTown_Gym_Text_XatuQuestion2:
 	.string "The XATU's eyes glow…\p"
-	.string "Which bird POKéMON\n"
-	.string "is a toucan?$"
+	.string "How many guys did she\n"
+	.string "make out with?$"
 
 DewfordTown_Gym_Text_XatuQuestion3:
 	.string "The XATU's eyes glow…\p"
-	.string "NOSY NOCTOWL is\n"
-	.string "what kind of bird?$"
+	.string "Who does SID like ruminating\n"
+	.string "with the most?$"
 
 DewfordTown_Gym_Text_XatuCorrect:
 	.string "Correct! The XATU teleports away.$"
@@ -544,21 +585,39 @@ DewfordTown_Gym_Text_XatuWrong:
 	.string "Wrong! The XATU sends you back\n"
 	.string "to the bottom of the clouds!$"
 
-DewfordTown_Gym_Text_AnswerSnorlax:
-	.string "SNORLAX$"
-DewfordTown_Gym_Text_AnswerSlaking:
-	.string "SLAKING$"
-DewfordTown_Gym_Text_AnswerSlowpoke:
-	.string "SLOWPOKE$"
-DewfordTown_Gym_Text_AnswerPidgeot:
-	.string "PIDGEOT$"
-DewfordTown_Gym_Text_AnswerSwellow:
-	.string "SWELLOW$"
-DewfordTown_Gym_Text_AnswerToucannon:
-	.string "TOUCANNON$"
-DewfordTown_Gym_Text_AnswerOwl:
-	.string "OWL$"
-DewfordTown_Gym_Text_AnswerHawk:
-	.string "HAWK$"
-DewfordTown_Gym_Text_AnswerParrot:
-	.string "PARROT$"
+DewfordTown_Gym_Text_KimonoGirl:
+	.string "KIMONO GIRL: I'm SID's\n"
+	.string "chinese ting hehe$"
+
+@ Placeholder lines until the doc specifies them.
+DewfordTown_Gym_Text_ChallengerIntro:
+	.string "CHALLENGER: Five?!\n"
+	.string "Battle me!$"
+
+DewfordTown_Gym_Text_ChallengerDefeat:
+	.string "CHALLENGER: Fine…$"
+
+DewfordTown_Gym_Text_Mika:
+	.string "MIKA: Drrrill!\n"
+	.string "You picked me!$"
+
+DewfordTown_Gym_Text_AnswerBlack:
+	.string "BLACK$"
+DewfordTown_Gym_Text_AnswerWhite:
+	.string "WHITE$"
+DewfordTown_Gym_Text_AnswerIndian:
+	.string "INDIAN$"
+DewfordTown_Gym_Text_AnswerAsian:
+	.string "ASIAN$"
+DewfordTown_Gym_Text_Answer0:
+	.string "0$"
+DewfordTown_Gym_Text_Answer5:
+	.string "5$"
+DewfordTown_Gym_Text_Answer50:
+	.string "50$"
+DewfordTown_Gym_Text_AnswerRohan:
+	.string "ROHAN ATHREYA$"
+DewfordTown_Gym_Text_AnswerAtharva:
+	.string "ATHARVA KULKARNI$"
+DewfordTown_Gym_Text_AnswerMika:
+	.string "MIKA FREITOR$"
