@@ -591,11 +591,11 @@ DewfordTown_Gym_Text_KimonoGirl:
 
 @ Placeholder lines until the doc specifies them.
 DewfordTown_Gym_Text_ChallengerIntro:
-	.string "CHALLENGER: Five?!\n"
+	.string "BADDIE: Five?!\n"
 	.string "Battle me!$"
 
 DewfordTown_Gym_Text_ChallengerDefeat:
-	.string "CHALLENGER: Fine…$"
+	.string "BADDIE: Fine…$"
 
 DewfordTown_Gym_Text_Mika:
 	.string "MIKA: Drrrill!\n"

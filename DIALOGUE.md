@@ -178,11 +178,11 @@ answer plays the gate's event; a wrong one warps the player to the entrance.
    > KIMONO GIRL: I'm SID's  
    > chinese ting hehe
 2. How many guys did she make out with? 0 · **5** · 50
-   Event: a trainer battles you (`TRAINER_TAKAO` slot). Placeholder lines:
-   > CHALLENGER: Five?!  
+   Event: an Indian baddie battles you (`TRAINER_TAKAO` slot). Placeholder name and lines:
+   > BADDIE: Five?!  
    > Battle me!
 
-   > CHALLENGER: Fine…
+   > BADDIE: Fine…
 3. Who does SID like ruminating with the most?
    ROHAN ATHREYA · ATHARVA KULKARNI · **MIKA FREITOR**
    Event: MIKA, a Drilbur, appears and battles you. Placeholder line:

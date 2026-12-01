@@ -3164,14 +3164,15 @@ Sharpedo
 Level: 39
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-/* Late Night Soul: gym 2 quiz, gate 2 event trainer. Reuses Takao's slot
-   (an old Dewford Gym trainer). Placeholder name and team until specified. */
+/* Late Night Soul: gym 2 quiz, gate 2 event trainer (the Indian baddie).
+   Reuses Takao's slot (an old Dewford Gym trainer). Placeholder name, team
+   and Beauty pic until her sprite and details exist. */
 === TRAINER_TAKAO ===
-Name: CHALLENGER
-Class: Black Belt
-Pic: Black Belt
-Gender: Male
-Music: Intense
+Name: BADDIE
+Class: Beauty
+Pic: Beauty
+Gender: Female
+Music: Female
 Double Battle: No
 AI: Check Bad Move
 
