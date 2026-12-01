@@ -1,5 +1,4 @@
 DewfordTown_Gym_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, DewfordTown_Gym_OnTransition
 	.byte 0
 
 DewfordTown_Gym_OnTransition:
@@ -380,18 +379,13 @@ DewfordTown_Gym_Text_CristianPostBattle:
 	.string "Go after that BADGE!$"
 
 DewfordTown_Gym_Text_BrawlyIntro:
-	.string "I'm BRAWLY!\n"
-	.string "DEWFORD's GYM LEADER!\p"
-	.string "I've been churned in the rough waves\n"
-	.string "of these parts, and I've grown tough\l"
-	.string "in the pitch-black cave!\p"
-	.string "So you wanted to challenge me?\n"
-	.string "Let me see what you're made of!$"
+	.string "SID: You made it past my XATU!\p"
+	.string "Up here, every POKéMON has a name\n"
+	.string "that sounds as good as it battles.\p"
+	.string "Let's see if you can keep up!$"
 
 DewfordTown_Gym_Text_BrawlyDefeat:
-	.string "Whoah, wow! You made a much bigger\n"
-	.string "splash than I expected!\p"
-	.string "You swamped me!\p"
+	.string "SID: My whole flock, grounded!\p"
 	.string "Okay, you've got me.\n"
 	.string "Take this GYM BADGE!$"
 
@@ -419,9 +413,7 @@ DewfordTown_Gym_Text_RegisteredBrawly:
 	.string "in the POKéNAV.$"
 
 DewfordTown_Gym_Text_BrawlyPostBattle:
-	.string "I can see your talent becoming a giant\n"
-	.string "wave to cause a storm of astonishment\l"
-	.string "among TRAINERS one day!$"
+	.string "SID: Keep your eyes on the sky.$"
 
 DewfordTown_Gym_Text_GymStatue:
 	.string "DEWFORD TOWN POKéMON GYM$"
@@ -457,3 +449,116 @@ DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
 	.string "that can battle.\p"
 	.string "I'm sorry, but I'd like you to come back\n"
 	.string "with at least two POKéMON.$"
+
+@ ---------------------------------------------------------------- Late Night Soul: Xatu quiz gates
+@ A right answer sets the gate flag (which hides that XATU for good) and removes it.
+@ A wrong answer warps the player back to the entrance; passed gates stay open.
+@ B closes the menu without penalty.
+
+DewfordTown_Gym_EventScript_XatuGate1::
+	lock
+	faceplayer
+	msgbox DewfordTown_Gym_Text_XatuQuestion1, MSGBOX_DEFAULT
+	dynmultipush DewfordTown_Gym_Text_AnswerSnorlax, 0
+	dynmultipush DewfordTown_Gym_Text_AnswerSlaking, 1
+	dynmultipush DewfordTown_Gym_Text_AnswerSlowpoke, 2
+	dynmultistack 0, 0, FALSE, 3, FALSE, 0, NULL
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, DewfordTown_Gym_EventScript_XatuCancel
+	goto_if_ne VAR_RESULT, 1, DewfordTown_Gym_EventScript_XatuWrong
+	setflag FLAG_GYM2_GATE_1_OPEN
+	call DewfordTown_Gym_EventScript_XatuCorrect
+	removeobject 2
+	release
+	end
+
+DewfordTown_Gym_EventScript_XatuGate2::
+	lock
+	faceplayer
+	msgbox DewfordTown_Gym_Text_XatuQuestion2, MSGBOX_DEFAULT
+	dynmultipush DewfordTown_Gym_Text_AnswerPidgeot, 0
+	dynmultipush DewfordTown_Gym_Text_AnswerSwellow, 1
+	dynmultipush DewfordTown_Gym_Text_AnswerToucannon, 2
+	dynmultistack 0, 0, FALSE, 3, FALSE, 0, NULL
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, DewfordTown_Gym_EventScript_XatuCancel
+	goto_if_ne VAR_RESULT, 2, DewfordTown_Gym_EventScript_XatuWrong
+	setflag FLAG_GYM2_GATE_2_OPEN
+	call DewfordTown_Gym_EventScript_XatuCorrect
+	removeobject 3
+	release
+	end
+
+DewfordTown_Gym_EventScript_XatuGate3::
+	lock
+	faceplayer
+	msgbox DewfordTown_Gym_Text_XatuQuestion3, MSGBOX_DEFAULT
+	dynmultipush DewfordTown_Gym_Text_AnswerOwl, 0
+	dynmultipush DewfordTown_Gym_Text_AnswerHawk, 1
+	dynmultipush DewfordTown_Gym_Text_AnswerParrot, 2
+	dynmultistack 0, 0, FALSE, 3, FALSE, 0, NULL
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, DewfordTown_Gym_EventScript_XatuCancel
+	goto_if_ne VAR_RESULT, 0, DewfordTown_Gym_EventScript_XatuWrong
+	setflag FLAG_GYM2_GATE_3_OPEN
+	call DewfordTown_Gym_EventScript_XatuCorrect
+	removeobject 4
+	release
+	end
+
+DewfordTown_Gym_EventScript_XatuCorrect::
+	msgbox DewfordTown_Gym_Text_XatuCorrect, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_TELEPORT
+	return
+
+DewfordTown_Gym_EventScript_XatuWrong::
+	msgbox DewfordTown_Gym_Text_XatuWrong, MSGBOX_DEFAULT
+	closemessage
+	playse SE_WARP_IN
+	warp MAP_DEWFORD_TOWN_GYM, 7, 20
+	waitstate
+	release
+	end
+
+DewfordTown_Gym_EventScript_XatuCancel::
+	release
+	end
+
+DewfordTown_Gym_Text_XatuQuestion1:
+	.string "The XATU's eyes glow…\p"
+	.string "Which POKéMON is SID's\n"
+	.string "SLEEPY one?$"
+
+DewfordTown_Gym_Text_XatuQuestion2:
+	.string "The XATU's eyes glow…\p"
+	.string "Which bird POKéMON\n"
+	.string "is a toucan?$"
+
+DewfordTown_Gym_Text_XatuQuestion3:
+	.string "The XATU's eyes glow…\p"
+	.string "NOSY NOCTOWL is\n"
+	.string "what kind of bird?$"
+
+DewfordTown_Gym_Text_XatuCorrect:
+	.string "Correct! The XATU teleports away.$"
+
+DewfordTown_Gym_Text_XatuWrong:
+	.string "Wrong! The XATU sends you back\n"
+	.string "to the bottom of the clouds!$"
+
+DewfordTown_Gym_Text_AnswerSnorlax:
+	.string "SNORLAX$"
+DewfordTown_Gym_Text_AnswerSlaking:
+	.string "SLAKING$"
+DewfordTown_Gym_Text_AnswerSlowpoke:
+	.string "SLOWPOKE$"
+DewfordTown_Gym_Text_AnswerPidgeot:
+	.string "PIDGEOT$"
+DewfordTown_Gym_Text_AnswerSwellow:
+	.string "SWELLOW$"
+DewfordTown_Gym_Text_AnswerToucannon:
+	.string "TOUCANNON$"
+DewfordTown_Gym_Text_AnswerOwl:
+	.string "OWL$"
+DewfordTown_Gym_Text_AnswerHawk:
+	.string "HAWK$"
+DewfordTown_Gym_Text_AnswerParrot:
+	.string "PARROT$"

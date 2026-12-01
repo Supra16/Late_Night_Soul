@@ -23,7 +23,7 @@ GymTester_EventScript_Gym2Entrance::
 	clearflag FLAG_GYM2_GATE_1_OPEN
 	clearflag FLAG_GYM2_GATE_2_OPEN
 	clearflag FLAG_GYM2_GATE_3_OPEN
-	warp MAP_DEWFORD_TOWN_GYM, 5, 26
+	warp MAP_DEWFORD_TOWN_GYM, 7, 20
 	waitstate
 	release
 	end
@@ -33,8 +33,8 @@ GymTester_EventScript_Gym2BeforeSid::
 	setflag FLAG_GYM2_GATE_1_OPEN
 	setflag FLAG_GYM2_GATE_2_OPEN
 	setflag FLAG_GYM2_GATE_3_OPEN
-	@ Placeholder: the tile in front of the current leader until Sid's map exists.
-	warp MAP_DEWFORD_TOWN_GYM, 4, 5
+	@ Top cloud, two steps below Sid (8,1).
+	warp MAP_DEWFORD_TOWN_GYM, 8, 3
 	waitstate
 	release
 	end

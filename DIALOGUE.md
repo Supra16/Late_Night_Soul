@@ -137,3 +137,46 @@ Menu: GYM 2: ENTRANCE · GYM 2: BEFORE SID · CANCEL
 
 > GYM TESTER: Here's a Lv. 20 test  
 > team and 10 SUPER POTIONS.
+
+## Sid (gym 2)
+
+**Location:** Sky gym (reuses the Dewford Gym map slot)  
+**Script:** `data/maps/DewfordTown_Gym/scripts.inc`  
+**Trainer ID:** `TRAINER_BRAWLY_1`
+
+Some internal labels still say `Brawly` because Sid reuses Emerald's gym-2
+leader scripts. Badge, TM and rematch text is still inherited from Emerald.
+
+### Before battle
+
+> SID: You made it past my XATU!
+>
+> Up here, every POKéMON has a name  
+> that sounds as good as it battles.
+>
+> Let's see if you can keep up!
+
+### When defeated
+
+> SID: My whole flock, grounded!
+>
+> Okay, you've got me.  
+> Take this GYM BADGE!
+
+### After battle
+
+> SID: Keep your eyes on the sky.
+
+### Xatu quiz gates
+
+Each XATU opens with "The XATU's eyes glow…". Choices in menu order; the
+right answer is in bold.
+
+1. Which POKéMON is SID's SLEEPY one? SNORLAX · **SLAKING** · SLOWPOKE
+2. Which bird POKéMON is a toucan? PIDGEOT · SWELLOW · **TOUCANNON**
+3. NOSY NOCTOWL is what kind of bird? **OWL** · HAWK · PARROT
+
+> Correct! The XATU teleports away.
+
+> Wrong! The XATU sends you back  
+> to the bottom of the clouds!
