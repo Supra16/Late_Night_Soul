@@ -15,6 +15,7 @@ Usage:
 Input: PNG (convert JPEG/WEBP first: `sips -s format png in.jpg --out in.png`).
 The background must be a solid colour (magenta is best) or transparent.
 For overworld input, the three poses must sit side by side, left to right.
+If the side pose faces right, add --flip-side (the game wants it facing left).
 """
 import argparse
 import struct
@@ -285,13 +286,15 @@ def pose_columns(mask, w, h, poses=3):
     return [(k * w // poses, (k + 1) * w // poses) for k in range(poses)]
 
 
-def convert_overworld(src, dst, prev):
+def convert_overworld(src, dst, prev, flip_side=False):
     w, h, rows = read_png(src)
     mask = background_mask(w, h, rows)
     # Three poses side by side (down, up, left), all at one shared scale so they match in size.
     boxes = [bbox(mask, a, b) for a, b in pose_columns(mask, w, h)]
     scale = max(max((b[2] - b[0]) / 14, (b[3] - b[1]) / 31) for b in boxes)  # 1 px side margins, like stock NPCs
     frames = [downscale(rows, mask, b, 16, 32, scale) for b in boxes]
+    if flip_side:  # the game expects the side pose facing left; it mirrors it for walking right
+        frames[2] = [list(reversed(r)) for r in frames[2]]
     pix_frames, palette = quantize(frames)
     sheet = [sum((pf[y] for pf in pix_frames), []) for y in range(32)]
     write_indexed4(dst, sheet, palette)
@@ -313,12 +316,16 @@ def main():
     ap.add_argument('dst')
     ap.add_argument('--preview')
     ap.add_argument('--scale', type=int, default=8)
+    ap.add_argument('--flip-side', action='store_true', help='overworld: mirror the third pose (use when it faces right)')
     a = ap.parse_args()
     if a.mode == 'upscale':
         upscale(a.src, a.dst, a.scale)
         print(f'wrote {a.dst}')
         return
-    pix, pal = (convert_front if a.mode == 'front' else convert_overworld)(a.src, a.dst, a.preview)
+    if a.mode == 'front':
+        pix, pal = convert_front(a.src, a.dst, a.preview)
+    else:
+        pix, pal = convert_overworld(a.src, a.dst, a.preview, a.flip_side)
     used = len({i for row in pix for i in row if i})
     print(f'wrote {a.dst}: {len(pix[0])}x{len(pix)}, {used} colours + transparent')
 

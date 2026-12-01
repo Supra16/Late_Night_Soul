@@ -53,6 +53,9 @@ alternative build setups, see the upstream [INSTALL.md](INSTALL.md).
   and gives a test team the first time. Use it on a fresh New Game; its
   checkpoints survive rebuilds, unlike emulator save states.
   Script: `data/scripts/gym_tester.inc`.
+- On macOS, `tools/lns/play.sh` quits mGBA, rebuilds, and reopens the fresh
+  ROM (`--mute` for no sound, `--no-build` to just reopen). mGBA keeps the
+  ROM it loaded in memory, so reopen it after every rebuild.
 
 These shortcuts and temporary team levels are for development and may change.
 
