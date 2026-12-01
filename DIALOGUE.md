@@ -174,15 +174,15 @@ glow…". Choices are in menu order; the right answer is in bold. A right
 answer plays the gate's event; a wrong one warps the player to the entrance.
 
 1. Who does SID like the most? BLACK · WHITE · INDIAN · **ASIAN**
-   Event: a KIMONO GIRL appears.
-   > KIMONO GIRL: I'm SID's  
+   Event: CAROLINE appears in a kimono.
+   > CAROLINE: I'm SID's  
    > chinese ting hehe
 2. How many guys did she make out with? 0 · **5** · 50
-   Event: an Indian baddie battles you (`TRAINER_TAKAO` slot). Placeholder name and lines:
-   > BADDIE: Five?!  
+   Event: 5/10 UPENN INDO HUZZ battles you (`TRAINER_TAKAO` slot, class `TRAINER_CLASS_UPENN_HUZZ`). Placeholder lines:
+   > INDO HUZZ: Five?!  
    > Battle me!
 
-   > BADDIE: Fine…
+   > INDO HUZZ: Fine…
 3. Who does SID like ruminating with the most?
    ROHAN ATHREYA · ATHARVA KULKARNI · **MIKA FREITOR**
    Event: MIKA, a Drilbur, appears and battles you. Placeholder line:

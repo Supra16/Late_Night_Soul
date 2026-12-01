@@ -472,7 +472,7 @@ DewfordTown_Gym_EventScript_XatuGate1::
 	setflag FLAG_GYM2_GATE_1_OPEN
 	call DewfordTown_Gym_EventScript_XatuCorrect
 	removeobject 2
-	@ Event: the Kimono Girl appears.
+	@ Event: Caroline appears in a kimono.
 	clearflag FLAG_GYM2_HIDE_KIMONO_GIRL
 	addobject 5
 	playse SE_PIN
@@ -586,16 +586,16 @@ DewfordTown_Gym_Text_XatuWrong:
 	.string "to the bottom of the clouds!$"
 
 DewfordTown_Gym_Text_KimonoGirl:
-	.string "KIMONO GIRL: I'm SID's\n"
+	.string "CAROLINE: I'm SID's\n"
 	.string "chinese ting hehe$"
 
 @ Placeholder lines until the doc specifies them.
 DewfordTown_Gym_Text_ChallengerIntro:
-	.string "BADDIE: Five?!\n"
+	.string "INDO HUZZ: Five?!\n"
 	.string "Battle me!$"
 
 DewfordTown_Gym_Text_ChallengerDefeat:
-	.string "BADDIE: Fine…$"
+	.string "INDO HUZZ: Fine…$"
 
 DewfordTown_Gym_Text_Mika:
 	.string "MIKA: Drrrill!\n"

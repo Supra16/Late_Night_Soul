@@ -415,6 +415,8 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_RUIN_MANIAC_FRLG] =     { _("RUIN MANIAC"), 12 },
     [TRAINER_CLASS_LADY_FRLG] =            { _("LADY"), 50 },
     [TRAINER_CLASS_PAINTER_FRLG] =         { _("PAINTER"), 4 },
+    // Late Night Soul: shown with her name as "5/10 UPENN INDO HUZZ".
+    [TRAINER_CLASS_UPENN_HUZZ] =           { _("5/10 UPENN"), 20 },
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =

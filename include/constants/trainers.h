@@ -522,6 +522,7 @@ enum TrainerClassID
     TRAINER_CLASS_RUIN_MANIAC_FRLG,
     TRAINER_CLASS_LADY_FRLG,
     TRAINER_CLASS_PAINTER_FRLG,
+    TRAINER_CLASS_UPENN_HUZZ, // Late Night Soul: gym 2, gate 2 event trainer.
 
     TRAINER_CLASS_COUNT,
 };

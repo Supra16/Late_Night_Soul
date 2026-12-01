@@ -3164,12 +3164,12 @@ Sharpedo
 Level: 39
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-/* Late Night Soul: gym 2 quiz, gate 2 event trainer (the Indian baddie).
+/* Late Night Soul: gym 2 quiz, gate 2 event trainer: "5/10 UPENN INDO HUZZ".
    Reuses Takao's slot (an old Dewford Gym trainer). Placeholder name, team
    and Beauty pic until her sprite and details exist. */
 === TRAINER_TAKAO ===
-Name: BADDIE
-Class: Beauty
+Name: INDO HUZZ
+Class: Upenn Huzz
 Pic: Beauty
 Gender: Female
 Music: Female
