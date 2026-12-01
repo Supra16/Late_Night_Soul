@@ -7944,30 +7944,35 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - Tackle
 - Sludge
 
+/* Late Night Soul: gym 2 quiz, gate 1 event trainer: KIMONO GIRL CAROLINE.
+   Reuses Jocelyn's slot (an old Dewford Gym trainer). Placeholder team. */
 === TRAINER_JOCELYN ===
-Name: JOCELYN
-Class: Battle Girl
-Pic: Battle Girl
+Name: CAROLINE
+Class: Kimono Girl
+Pic: Caroline
 Gender: Female
-Music: Intense
+Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Meditite
-Level: 13
+Eevee
+Level: 17
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
+/* Late Night Soul: gym 2 quiz, gate 3 event trainer: MIKA FREITOR, who is a
+   Drilbur. Class "MIKA" + name "FREITOR" shows as "MIKA FREITOR". Reuses
+   Laura's slot (an old Dewford Gym trainer). */
 === TRAINER_LAURA ===
-Name: LAURA
-Class: Battle Girl
-Pic: Battle Girl
+Name: FREITOR
+Class: Mika
+Pic: Mika Freitor
 Gender: Female
-Music: Intense
+Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Meditite
-Level: 13
+MIKA (Drilbur)
+Level: 18
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_CYNDY_1 ===

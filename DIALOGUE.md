@@ -170,24 +170,35 @@ leader scripts. Badge, TM and rematch text is still inherited from Emerald.
 ### Xatu quiz gates
 
 Questions come from the design doc. Each XATU opens with "The XATU's eyes
-glow…". Choices are in menu order; the right answer is in bold. A right
-answer plays the gate's event; a wrong one warps the player to the entrance.
+glow…". Choices are in menu order; the right answer is in bold. After a right
+answer, that gate's trainer walks in from off-screen, speaks, and battles.
+A wrong answer warps the player to the entrance.
 
 1. Who does SID like the most? BLACK · WHITE · INDIAN · **ASIAN**
-   Event: CAROLINE appears in a kimono.
+   Trainer: KIMONO GIRL CAROLINE (`TRAINER_JOCELYN` slot).
    > CAROLINE: I'm SID's  
    > chinese ting hehe
-2. How many guys did she make out with? 0 · **5** · 50
-   Event: 5/10 UPENN INDO HUZZ battles you (`TRAINER_TAKAO` slot, class `TRAINER_CLASS_UPENN_HUZZ`). Placeholder lines:
+
+   Defeat (placeholder):
+   > CAROLINE: Hehe… SID will  
+   > hear about this!
+2. How many guys did 5/10 UPENN INDO HUZZ make out with? 0 · **5** · 50
+   Trainer: 5/10 UPENN INDO HUZZ (`TRAINER_TAKAO` slot). Placeholder lines:
    > INDO HUZZ: Five?!  
    > Battle me!
 
    > INDO HUZZ: Fine…
 3. Who does SID like ruminating with the most?
    ROHAN ATHREYA · ATHARVA KULKARNI · **MIKA FREITOR**
-   Event: MIKA, a Drilbur, appears and battles you. Placeholder line:
-   > MIKA: Drrrill!  
-   > You picked me!
+   Trainer: MIKA FREITOR, who is a Drilbur (`TRAINER_LAURA` slot).
+   > I'm MIKA FREITOR!
+   >
+   > SID likes ruminating with me most,  
+   > and I'll dig right through you!
+
+   Defeat (placeholder):
+   > MIKA FREITOR: Back underground  
+   > I go…
 
 > Correct! The XATU teleports away.
 

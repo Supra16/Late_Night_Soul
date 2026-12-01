@@ -28,6 +28,8 @@ GymTester_EventScript_Gym2Entrance::
 	setflag FLAG_GYM2_HIDE_CHALLENGER
 	setflag FLAG_GYM2_HIDE_MIKA
 	cleartrainerflag TRAINER_TAKAO
+	cleartrainerflag TRAINER_JOCELYN
+	cleartrainerflag TRAINER_LAURA
 	warp MAP_DEWFORD_TOWN_GYM, 7, 20
 	waitstate
 	release

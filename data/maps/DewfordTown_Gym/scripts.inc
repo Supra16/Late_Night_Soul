@@ -472,18 +472,28 @@ DewfordTown_Gym_EventScript_XatuGate1::
 	setflag FLAG_GYM2_GATE_1_OPEN
 	call DewfordTown_Gym_EventScript_XatuCorrect
 	removeobject 2
-	@ Event: Caroline appears in a kimono.
+	@ Event: Kimono Girl Caroline walks in from off-screen and battles.
 	clearflag FLAG_GYM2_HIDE_KIMONO_GIRL
 	addobject 5
+	applymovement 5, DewfordTown_Gym_Movement_WalkRight10
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
 	playse SE_PIN
 	applymovement 5, Common_Movement_ExclamationMark
 	waitmovement 0
 	msgbox DewfordTown_Gym_Text_KimonoGirl, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_GYM2_HIDE_KIMONO_GIRL
+	call DewfordTown_Gym_EventScript_CarolineBattle
+	applymovement 5, DewfordTown_Gym_Movement_WalkLeft10
+	waitmovement 0
 	removeobject 5
 	release
 	end
+
+DewfordTown_Gym_EventScript_CarolineBattle::
+	trainerbattle_no_intro TRAINER_JOCELYN, DewfordTown_Gym_Text_CarolineDefeat
+	return
 
 DewfordTown_Gym_EventScript_XatuGate2::
 	lock
@@ -498,10 +508,14 @@ DewfordTown_Gym_EventScript_XatuGate2::
 	setflag FLAG_GYM2_GATE_2_OPEN
 	call DewfordTown_Gym_EventScript_XatuCorrect
 	removeobject 3
-	@ Event: a trainer steps in and battles. Hidden again before the battle,
-	@ so a loss doesn't leave him standing on the cloud.
+	@ Event: 5/10 UPENN INDO HUZZ walks in from off-screen and battles. Each
+	@ hide flag is set again before the battle, so a loss doesn't leave her
+	@ standing on the cloud.
 	clearflag FLAG_GYM2_HIDE_CHALLENGER
 	addobject 6
+	applymovement 6, DewfordTown_Gym_Movement_WalkLeft10
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
 	playse SE_PIN
 	applymovement 6, Common_Movement_ExclamationMark
 	waitmovement 0
@@ -509,6 +523,8 @@ DewfordTown_Gym_EventScript_XatuGate2::
 	closemessage
 	setflag FLAG_GYM2_HIDE_CHALLENGER
 	call DewfordTown_Gym_EventScript_ChallengerBattle
+	applymovement 6, DewfordTown_Gym_Movement_WalkRight10
+	waitmovement 0
 	removeobject 6
 	release
 	end
@@ -530,20 +546,74 @@ DewfordTown_Gym_EventScript_XatuGate3::
 	setflag FLAG_GYM2_GATE_3_OPEN
 	call DewfordTown_Gym_EventScript_XatuCorrect
 	removeobject 4
-	@ Event: Mika (a Drilbur) pops up, speaks, and battles the player directly.
+	@ Event: MIKA FREITOR (she is the Drilbur) walks in from off-screen and battles.
 	clearflag FLAG_GYM2_HIDE_MIKA
 	addobject 7
+	applymovement 7, DewfordTown_Gym_Movement_WalkRight7
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
 	playse SE_PIN
 	applymovement 7, Common_Movement_ExclamationMark
 	waitmovement 0
 	msgbox DewfordTown_Gym_Text_Mika, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_GYM2_HIDE_MIKA
-	setwildbattle SPECIES_DRILBUR, 18
-	dowildbattle
+	call DewfordTown_Gym_EventScript_MikaBattle
+	applymovement 7, DewfordTown_Gym_Movement_WalkLeft7
+	waitmovement 0
 	removeobject 7
 	release
 	end
+
+DewfordTown_Gym_EventScript_MikaBattle::
+	trainerbattle_no_intro TRAINER_LAURA, DewfordTown_Gym_Text_MikaDefeat
+	return
+
+DewfordTown_Gym_Movement_WalkRight10:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+DewfordTown_Gym_Movement_WalkLeft10:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+DewfordTown_Gym_Movement_WalkRight7:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+DewfordTown_Gym_Movement_WalkLeft7:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
 
 DewfordTown_Gym_EventScript_XatuCorrect::
 	msgbox DewfordTown_Gym_Text_XatuCorrect, MSGBOX_DEFAULT
@@ -570,8 +640,8 @@ DewfordTown_Gym_Text_XatuQuestion1:
 
 DewfordTown_Gym_Text_XatuQuestion2:
 	.string "The XATU's eyes glow…\p"
-	.string "How many guys did she\n"
-	.string "make out with?$"
+	.string "How many guys did 5/10 UPENN\n"
+	.string "INDO HUZZ make out with?$"
 
 DewfordTown_Gym_Text_XatuQuestion3:
 	.string "The XATU's eyes glow…\p"
@@ -598,8 +668,17 @@ DewfordTown_Gym_Text_ChallengerDefeat:
 	.string "INDO HUZZ: Fine…$"
 
 DewfordTown_Gym_Text_Mika:
-	.string "MIKA: Drrrill!\n"
-	.string "You picked me!$"
+	.string "I'm MIKA FREITOR!\p"
+	.string "SID likes ruminating with me most,\n"
+	.string "and I'll dig right through you!$"
+
+DewfordTown_Gym_Text_MikaDefeat:
+	.string "MIKA FREITOR: Back underground\n"
+	.string "I go…$"
+
+DewfordTown_Gym_Text_CarolineDefeat:
+	.string "CAROLINE: Hehe… SID will\n"
+	.string "hear about this!$"
 
 DewfordTown_Gym_Text_AnswerBlack:
 	.string "BLACK$"
