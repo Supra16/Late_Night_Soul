@@ -3487,6 +3487,11 @@ BattleScript_StickyWebOnSwitchIn::
 	setbyte sSTICKY_WEB_STAT_DROP, 0
 	return
 
+BattleScript_NihaalGymAnkles::
+	printstring STRINGID_NIHAAL_GYM_ANKLES
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_PerishSongTakesLife::
 	printstring STRINGID_PKMNPERISHCOUNTFELL
 	waitmessage B_WAIT_TIME_LONG

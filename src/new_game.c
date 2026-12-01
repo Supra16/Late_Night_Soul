@@ -224,6 +224,7 @@ void NewGameInitData(void)
     VarSet(VAR_LITTLEROOT_INTRO_STATE, 8);
     FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1);
     FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2);
+    FlagSet(FLAG_UNUSED_0x025); // Hide the gym's surprise Pokémon until the cutscene.
     // Only show Nihaal in the player's house, not the rival's mirrored house.
     if (gSaveBlock2Ptr->playerGender == MALE)
         FlagSet(FLAG_UNUSED_0x021);

@@ -4849,6 +4849,64 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Defense Curl
 - Rollout
 
+/* Prototype gimmicks; these can be tuned during playtesting. */
+=== TRAINER_NIHAAL ===
+Name: NIHAAL
+Class: Leader
+Pic: Nihaal
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Spinda @ Oran Berry
+Level: 12
+Ability: Own Tempo
+- Teeter Dance
+- Psybeam
+- Tackle
+- Hypnosis
+
+Spinda @ Chesto Berry
+Level: 12
+Ability: Own Tempo
+- Rest
+- Sleep Talk
+- Tackle
+- Feint Attack
+
+Spinda @ Silk Scarf
+Level: 13
+Ability: Own Tempo
+- Fake Out
+- Quick Attack
+- Tackle
+- Feint Attack
+
+Spinda @ Sitrus Berry
+Level: 13
+Ability: Contrary
+- Superpower
+- Tackle
+- Feint Attack
+- Protect
+
+Spinda @ Oran Berry
+Level: 14
+Ability: Tangled Feet
+- Double Team
+- Teeter Dance
+- Psybeam
+- Tackle
+
+Spinda @ Sitrus Berry
+Level: 15
+Ability: Own Tempo
+- Trick Room
+- Psybeam
+- Feint Attack
+- Protect
+
 === TRAINER_BRAWLY_1 ===
 Name: BRAWLY
 Class: Leader

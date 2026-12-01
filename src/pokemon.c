@@ -70,6 +70,7 @@
 #include "constants/items.h"
 #include "constants/layouts.h"
 #include "constants/moves.h"
+#include "constants/map_groups.h"
 #include "constants/opponents.h"
 #include "constants/party_menu.h"
 #include "constants/regions.h"
@@ -5090,6 +5091,11 @@ bool32 IsSpeciesInHoennDex(enum Species species)
 
 u16 GetBattleBGM(void)
 {
+    if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER))
+     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F))
+        return MUS_NIHAAL_THEME;
+
     if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
     {
         switch (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES))
@@ -5189,6 +5195,11 @@ void PlayBattleBGM(void)
 
 void PlayMapChosenOrBattleBGM(u16 songId)
 {
+    // Keep Nihaal's gym theme playing across its battle transition.
+    if (GetCurrentMapMusic() == MUS_NIHAAL_THEME
+     && GetBattleBGM() == MUS_NIHAAL_THEME)
+        return;
+
     ResetMapMusic();
     m4aMPlayAllStop();
     if (songId)

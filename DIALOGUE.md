@@ -1,0 +1,126 @@
+# Custom dialogue tracker
+
+This document tracks the custom dialogue currently written for the demo.
+The game scripts are the source of truth: update this document when changing
+dialogue in the game. Text inherited unchanged from Pokémon Emerald is not
+reproduced in full here. `{PLAYER}` represents the player's name.
+
+## Nihaal
+
+**Location:** The neighboring house / prototype futsal gym  
+**Script:** `data/maps/LittlerootTown_MaysHouse_1F/scripts.inc`  
+**Trainer ID:** `TRAINER_NIHAAL`
+
+### On first entering the gym
+
+> NIHAAL: HELP!
+
+### Talking to him before defeating all three surrounding Pokémon
+
+> NIHAAL: SAVE ME! SAVE ME!
+
+### After rescuing him, before his battle
+
+> NIHAAL: Took you long enough!  
+> That BEEDRILL stung my ass!  
+> That's why it's so big, okay?!  
+> Don't just stand there staring!  
+> Ugh! Let's battle already!
+
+### When defeated
+
+> NIHAAL: My SPINDA are all dizzy!
+
+### Buzzwole and Stoutland appear
+
+> NIHAAL: SAVE ME!
+
+### If the player doesn't have two healthy Pokémon for the double battle
+
+> NIHAAL: Something is coming!  
+> Bring two healthy POKéMON!
+
+### After winning the double battle
+
+> NIHAAL: Thanks for saving me!
+
+## Surya
+
+**Location:** Player's house in the current test demo  
+**Scripts:** `data/maps/LittlerootTown_BrendansHouse_1F/scripts.inc` and
+`data/maps/RustboroCity_Gym/scripts.inc`  
+**Trainer ID:** `TRAINER_ROXANNE_1`
+
+Some internal labels still say `Roxanne` because Surya's test battle reuses
+Emerald's original gym-leader scripts. These are internal names, not
+necessarily the text shown to the player.
+
+### Giving the player a test team
+
+> SURYA: Hey! I brought you a team  
+> so we can battle right away!
+
+### Before battle
+
+> Hey! I'm SURYA, the GYM LEADER.
+>
+> Meet MATCHA, DODRHEA, RIOLU,  
+> ABSOL, SERPERIOR, and DARMANITAN!
+>
+> Ready? Let's battle!
+
+### After the test battle
+
+> SURYA: Thanks for testing my team!
+
+The defeat, badge, TM, and rematch sequences still largely use inherited
+Emerald dialogue. Some rematch and phone-call text may still refer to
+Roxanne and should be rewritten when those features are developed.
+
+## Other custom dialogue
+
+### Mom — giving Treecko
+
+**Script:** `data/maps/LittlerootTown_BrendansHouse_1F/scripts.inc`
+
+> MOM: Here's a TREECKO to help you  
+> take on the GYM!
+
+Afterward:
+
+> MOM: Good luck at the GYM!
+
+### Rustboro gym guide and trainers
+
+**Script:** `data/maps/RustboroCity_Gym/scripts.inc`
+
+Custom portions refer to Surya and his team:
+
+> SURYA, the GYM LEADER, has a team  
+> full of surprises!
+>
+> Bring a variety of moves to handle  
+> his different POKéMON.
+
+> If you can't beat me, you won't stand  
+> a chance against SURYA!
+
+> SURYA is stronger than me by  
+> several times.
+>
+> You'd better be on your guard!
+
+> I have to hand it to our LEADER.
+>
+> SURYA's POKéMON team is full of  
+> surprises!
+
+The gym statue also displays **“SURYA'S CERTIFIED TRAINERS: {PLAYER}”**.
+Other lines in this gym are largely inherited from Emerald.
+
+### Nihaal gym — Speed effect
+
+**String:** `STRINGID_NIHAAL_GYM_ANKLES` in `src/battle_message.c`
+
+> {Pokémon}'s ankles hurt!  
+> It's slowing down!

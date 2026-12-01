@@ -4,6 +4,7 @@ Late Night Soul is a work-in-progress GBA Pokémon ROM hack built on
 pokeemerald-expansion. The current build is an experimental demo, not the
 finished game. Contributors and coding agents should start with the
 [complete setup and collaboration guide](COLLABORATING.md).
+Custom trainer and NPC dialogue is tracked in [DIALOGUE.md](DIALOGUE.md).
 
 ## Quick setup: Windows with Ubuntu on WSL
 

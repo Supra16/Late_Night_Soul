@@ -257,9 +257,12 @@ static void (*const sCameraObjectFuncs[])(struct Sprite *) = {
 
 #include "data/object_events/object_event_graphics.h"
 
+static void MovementType_NihaalGymChase(struct Sprite *sprite);
+
 // movement type callbacks
 static void (*const sMovementTypeCallbacks[])(struct Sprite *) =
 {
+    [MOVEMENT_TYPE_NIHAAL_GYM_CHASE] = MovementType_NihaalGymChase,
     [MOVEMENT_TYPE_NONE] = MovementType_None,
     [MOVEMENT_TYPE_LOOK_AROUND] = MovementType_LookAround,
     [MOVEMENT_TYPE_WANDER_AROUND] = MovementType_WanderAround,
@@ -585,6 +588,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPaletteNeonLight,          OBJ_EVENT_PAL_TAG_NEON_LIGHT},
 #ifdef BUGFIX
     {gObjectEventPal_Surya,                 OBJ_EVENT_PAL_TAG_SURYA},
+    {gObjectEventPal_Nihaal,                OBJ_EVENT_PAL_TAG_NIHAAL},
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else
     {}, // BUG: FindObjectEventPaletteIndexByTag looks for OBJ_EVENT_PAL_TAG_NONE and not 0x0.
@@ -5047,6 +5051,52 @@ bool8 MovementType_WalkBackAndForth_Step3(struct ObjectEvent *objectEvent, struc
         sprite->sTypeFuncId = 1;
     }
     return FALSE;
+}
+
+static u8 NihaalGymChase_Callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    enum Direction direction;
+    s16 x = objectEvent->currentCoords.x - MAP_OFFSET;
+    s16 y = objectEvent->currentCoords.y - MAP_OFFSET;
+
+    switch (sprite->sTypeFuncId)
+    {
+    case 0:
+        ClearObjectEventMovement(objectEvent, sprite);
+        sprite->sTypeFuncId = 1;
+        return TRUE;
+    case 1:
+        // A clockwise loop around the court, shared by Nihaal and the pursuers.
+        if (y <= 3 && x < 11)
+            direction = DIR_EAST;
+        else if (x >= 11 && y < 8)
+            direction = DIR_SOUTH;
+        else if (y >= 8 && x > 5)
+            direction = DIR_WEST;
+        else
+            direction = DIR_NORTH;
+        SetObjectEventDirection(objectEvent, direction);
+        if (GetCollisionInDirection(objectEvent, direction))
+            ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkInPlaceNormalMovementAction(direction));
+        else
+            ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkFasterMovementAction(direction));
+        objectEvent->singleMovementActive = TRUE;
+        sprite->sTypeFuncId = 2;
+        return TRUE;
+    case 2:
+        if (ObjectEventExecSingleMovementAction(objectEvent, sprite))
+        {
+            objectEvent->singleMovementActive = FALSE;
+            sprite->sTypeFuncId = 1;
+        }
+        return FALSE;
+    }
+    return FALSE;
+}
+
+static void MovementType_NihaalGymChase(struct Sprite *sprite)
+{
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, NihaalGymChase_Callback);
 }
 
 bool8 MovementType_WalkSequence_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)

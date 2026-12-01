@@ -1,8 +1,153 @@
 LittlerootTown_MaysHouse_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_LOAD, LittlerootTown_MaysHouse_1F_OnLoad
-	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_MaysHouse_1F_OnTransition
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, LittlerootTown_MaysHouse_1F_OnFrame
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Demo_NihaalGym_OnFrame
 	.byte 0
+
+Demo_NihaalGym_OnFrame:
+	map_script_2 VAR_TEMP_0, 0, Demo_EventScript_NihaalGymEntry
+	.2byte 0
+
+Demo_EventScript_NihaalGymEntry::
+	setvar VAR_TEMP_0, 1
+	goto_if_set FLAG_UNUSED_0x029, Demo_EventScript_NihaalGymEntryDone
+	goto_if_unset FLAG_UNUSED_0x022, Demo_EventScript_NihaalShoutsHelp
+	goto_if_unset FLAG_UNUSED_0x023, Demo_EventScript_NihaalShoutsHelp
+	goto_if_unset FLAG_UNUSED_0x024, Demo_EventScript_NihaalShoutsHelp
+	end
+
+Demo_EventScript_NihaalShoutsHelp::
+	lockall
+	setflag FLAG_UNUSED_0x029
+	msgbox Demo_Text_NihaalHelp, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Demo_EventScript_NihaalGymEntryDone::
+	end
+
+Demo_EventScript_Nihaal::
+	goto_if_unset FLAG_UNUSED_0x022, Demo_EventScript_GymLocked
+	goto_if_unset FLAG_UNUSED_0x023, Demo_EventScript_GymLocked
+	goto_if_unset FLAG_UNUSED_0x024, Demo_EventScript_GymLocked
+	goto_if_defeated TRAINER_NIHAAL, Demo_EventScript_NihaalAfterBattle
+	trainerbattle_single TRAINER_NIHAAL, Demo_Text_NihaalIntro, Demo_Text_NihaalDefeat, Demo_EventScript_NihaalAfterBattle, NO_MUSIC
+	release
+	end
+
+Demo_EventScript_GymLocked::
+	msgbox Demo_Text_GymLocked, MSGBOX_NPC
+	end
+
+Demo_EventScript_GymBeedrill::
+	lock
+	faceplayer
+	setwildbattle SPECIES_BEEDRILL, 12
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, Demo_EventScript_GymWildNotDefeated
+	setflag FLAG_UNUSED_0x022
+	removeobject 2
+	call Demo_EventScript_StopNihaalIfSafe
+	release
+	end
+
+Demo_EventScript_GymHerdier::
+	lock
+	faceplayer
+	setwildbattle SPECIES_HERDIER, 12
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, Demo_EventScript_GymWildNotDefeated
+	setflag FLAG_UNUSED_0x023
+	removeobject 3
+	call Demo_EventScript_StopNihaalIfSafe
+	release
+	end
+
+Demo_EventScript_GymRockruff::
+	lock
+	faceplayer
+	setwildbattle SPECIES_ROCKRUFF, 12
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, Demo_EventScript_GymWildNotDefeated
+	setflag FLAG_UNUSED_0x024
+	removeobject 4
+	call Demo_EventScript_StopNihaalIfSafe
+	release
+	end
+
+Demo_EventScript_StopNihaalIfSafe::
+	goto_if_unset FLAG_UNUSED_0x022, Demo_EventScript_NihaalStillSurrounded
+	goto_if_unset FLAG_UNUSED_0x023, Demo_EventScript_NihaalStillSurrounded
+	goto_if_unset FLAG_UNUSED_0x024, Demo_EventScript_NihaalStillSurrounded
+	setobjectmovementtype 1, MOVEMENT_TYPE_FACE_DOWN
+Demo_EventScript_NihaalStillSurrounded::
+	return
+
+Demo_EventScript_GymWildNotDefeated::
+	release
+	end
+
+Demo_EventScript_NihaalAfterBattle::
+	goto_if_set FLAG_UNUSED_0x026, Demo_EventScript_GymFinished
+	special HasEnoughMonsForDoubleBattle
+	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, Demo_EventScript_NeedTwoMons
+	fadescreen FADE_TO_BLACK
+	clearflag FLAG_UNUSED_0x025
+	addobject 5
+	addobject 6
+	fadescreen FADE_FROM_BLACK
+	msgbox Demo_Text_NihaalSaveMe, MSGBOX_DEFAULT
+	setwildbattle SPECIES_BUZZWOLE, 15, ITEM_NONE, SPECIES_STOUTLAND, 15, ITEM_NONE
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, Demo_EventScript_FinalNotDefeated
+	setflag FLAG_UNUSED_0x026
+	setflag FLAG_UNUSED_0x025
+	removeobject 5
+	removeobject 6
+	release
+	end
+
+Demo_EventScript_FinalNotDefeated::
+	release
+	end
+
+Demo_EventScript_NeedTwoMons::
+	msgbox Demo_Text_NeedTwoMons, MSGBOX_DEFAULT
+	release
+	end
+
+Demo_EventScript_GymFinished::
+	msgbox Demo_Text_GymFinished, MSGBOX_DEFAULT
+	release
+	end
+
+Demo_Text_GymLocked:
+	.string "NIHAAL: SAVE ME! SAVE ME!$"
+
+Demo_Text_NihaalHelp:
+	.string "NIHAAL: HELP!$"
+
+Demo_Text_NihaalIntro:
+	.string "NIHAAL: Took you long enough!\p"
+	.string "That BEEDRILL stung my ass!\p"
+	.string "That's why it's so big, okay?!\p"
+	.string "Don't just stand there staring!\p"
+	.string "Ugh! Let's battle already!$"
+
+Demo_Text_NihaalDefeat:
+	.string "NIHAAL: My SPINDA are all dizzy!$"
+
+Demo_Text_NihaalSaveMe:
+	.string "NIHAAL: SAVE ME!$"
+
+Demo_Text_NeedTwoMons:
+	.string "NIHAAL: Something is coming!\n"
+	.string "Bring two healthy POKéMON!$"
+
+Demo_Text_GymFinished:
+	.string "NIHAAL: Thanks for saving me!$"
 
 LittlerootTown_MaysHouse_1F_OnLoad:
 	call_if_lt VAR_LITTLEROOT_INTRO_STATE, 6, LittlerootTown_MaysHouse_1F_EventScript_SetMovingBoxes

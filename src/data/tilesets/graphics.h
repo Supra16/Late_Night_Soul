@@ -901,6 +901,27 @@ const u16 gTilesetPalettes_LilycoveMuseum[][16] =
 
 const u32 gTilesetTiles_BrendansMaysHouse[] = INCGFX_U32("data/tilesets/secondary/brendans_mays_house/tiles.png", ".4bpp.fastSmol");
 
+const u32 gTilesetTiles_NihaalGym[] = INCGFX_U32("data/tilesets/secondary/nihaal_gym/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_NihaalGym[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/nihaal_gym/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nihaal_gym/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nihaal_gym/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nihaal_gym/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nihaal_gym/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nihaal_gym/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nihaal_gym/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nihaal_gym/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nihaal_gym/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nihaal_gym/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nihaal_gym/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nihaal_gym/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nihaal_gym/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nihaal_gym/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nihaal_gym/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nihaal_gym/palettes/15.pal", ".gbapal"),
+};
+
 const u16 gTilesetPalettes_BrendansMaysHouse[][16] =
 {
     INCGFX_U16("data/tilesets/secondary/brendans_mays_house/palettes/00.pal", ".gbapal"),

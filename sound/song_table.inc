@@ -617,6 +617,7 @@ gSongTable::
 	song ph_nurse_held, MUSIC_PLAYER_SE2, 2
 	song ph_nurse_solo, MUSIC_PLAYER_SE2, 2
 	song mus_surya_theme, MUSIC_PLAYER_BGM, 0
+	song mus_nihaal_theme, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

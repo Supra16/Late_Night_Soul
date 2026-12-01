@@ -5,12 +5,13 @@ LittlerootTown_BrendansHouse_1F_MapScripts::
 	.byte 0
 
 Demo_EventScript_Surya::
-	goto_if_set FLAG_SYS_POKEMON_GET, Demo_EventScript_SuryaBattle
+	goto_if_set FLAG_UNUSED_0x028, Demo_EventScript_SuryaBattle
 	msgbox Demo_Text_StarterTeam, MSGBOX_NPC
 	givemon SPECIES_TREECKO, 100, ITEM_NONE
 	givemon SPECIES_TORCHIC, 100, ITEM_NONE
 	givemon SPECIES_MUDKIP, 100, ITEM_NONE
 	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_UNUSED_0x028
 Demo_EventScript_SuryaBattle::
 	trainerbattle_single TRAINER_ROXANNE_1, RustboroCity_Gym_Text_RoxanneIntro, RustboroCity_Gym_Text_RoxanneDefeat, RustboroCity_Gym_EventScript_RoxanneDefeated, NO_MUSIC
 	msgbox Demo_Text_AfterBattle, MSGBOX_NPC
@@ -22,6 +23,25 @@ Demo_Text_StarterTeam:
 
 Demo_Text_AfterBattle:
 	.string "SURYA: Thanks for testing my team!$"
+
+Demo_EventScript_MomTreecko::
+	goto_if_set FLAG_UNUSED_0x027, Demo_EventScript_MomAfterTreecko
+	msgbox Demo_Text_MomTreecko, MSGBOX_NPC
+	givemon SPECIES_TREECKO, 100, ITEM_NONE
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_UNUSED_0x027
+	end
+
+Demo_EventScript_MomAfterTreecko::
+	msgbox Demo_Text_MomAfterTreecko, MSGBOX_NPC
+	end
+
+Demo_Text_MomTreecko:
+	.string "MOM: Here's a TREECKO to help you\n"
+	.string "take on the GYM!$"
+
+Demo_Text_MomAfterTreecko:
+	.string "MOM: Good luck at the GYM!$"
 
 LittlerootTown_BrendansHouse_1F_OnLoad:
 	call_if_lt VAR_LITTLEROOT_INTRO_STATE, 6, LittlerootTown_BrendansHouse_1F_EventScript_SetMovingBoxes

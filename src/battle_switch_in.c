@@ -9,6 +9,9 @@
 #include "config_changes.h"
 #include "constants/battle.h"
 #include "constants/moves.h"
+#include "constants/map_groups.h"
+
+extern const u8 BattleScript_NihaalGymAnkles[];
 
 static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues);
 static bool32 TryHazardsOnSwitchIn(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect, enum Hazards hazardType);
@@ -213,6 +216,19 @@ static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues)
 
     switch (gBattleStruct->eventState.battlerSwitchIn)
     {
+    case FIRST_EVENT_BLOCK_NIHAAL_GYM:
+        gBattleStruct->eventState.battlerSwitchIn++;
+        if (gBattleStruct->battlerState[battler].switchIn
+         && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F)
+         && gBattleMons[battler].statStages[STAT_SPEED] > 0)
+        {
+            gBattleMons[battler].statStages[STAT_SPEED]--;
+            gEffectBattler = battler;
+            BattleScriptCall(BattleScript_NihaalGymAnkles);
+            effect = TRUE;
+        }
+        break;
     case FIRST_EVENT_BLOCK_HEALING_WISH:
         if (!gBattleStruct->battlerState[battler].switchIn || !CanBattlerBeHealed(battler))
         {

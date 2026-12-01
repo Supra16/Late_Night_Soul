@@ -5082,6 +5082,8 @@ static void HandleEndTurn_BattleWon(void)
         BattleStopLowHpSound();
         gBattlescriptCurrInstr = BattleScript_LocalTrainerBattleWon;
 
+        if (GetCurrentMapMusic() != MUS_NIHAAL_THEME)
+        {
         switch (GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA))
         {
         case TRAINER_CLASS_ELITE_FOUR:
@@ -5102,6 +5104,7 @@ static void HandleEndTurn_BattleWon(void)
         default:
             PlayBGM(MUS_VICTORY_TRAINER);
             break;
+        }
         }
     }
     else
@@ -5279,7 +5282,8 @@ static void HandleEndTurn_FinishBattle(void)
         }
 
         BeginFastPaletteFade(3);
-        FadeOutMapMusic(5);
+        if (GetCurrentMapMusic() != MUS_NIHAAL_THEME || gBattleOutcome != B_OUTCOME_WON)
+            FadeOutMapMusic(5);
         TryRestoreHeldItems();
 
         for (u32 i = 0; i < PARTY_SIZE; i++)
