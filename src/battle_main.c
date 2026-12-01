@@ -78,6 +78,7 @@
 #include "constants/trainers.h"
 #include "constants/weather.h"
 #include "cable_club.h"
+#include "lns_trainer_abilities.h"
 
 extern const struct BgTemplate gBattleBgTemplates[];
 extern const struct WindowTemplate *const gBattleWindowTemplates[];
@@ -3042,6 +3043,7 @@ void SwitchInClearSetData(enum BattlerId battler, struct Volatiles *volatilesCop
             gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
     }
     #endif // TESTING
+    LNS_TryApplyTrainerAbilityOverride(battler);
 
     Ai_UpdateSwitchInData(battler);
 }
@@ -3152,6 +3154,7 @@ static void DoBattleIntro(void)
                         gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
                 }
                 #endif
+                LNS_TryApplyTrainerAbilityOverride(battler);
             }
 
             // Draw sprite.
@@ -3452,6 +3455,8 @@ static void TryDoEventsBeforeFirstTurn(void)
             }
         }
         #endif // TESTING
+        for (enum BattlerId battler = 0; battler < gBattlersCount; ++battler)
+            LNS_TryApplyTrainerAbilityOverride(battler);
 
         gBattleStruct->speedTieBreaks = RandomUniform(RNG_SPEED_TIE, 0, Factorial(MAX_BATTLERS_COUNT) - 1);
         gBattleTurnCounter = 0;

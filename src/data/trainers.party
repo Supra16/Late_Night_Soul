@@ -4907,39 +4907,65 @@ Ability: Own Tempo
 - Feint Attack
 - Protect
 
+/* Late Night Soul: SID, gym 2. Reuses Brawly's slot (no new trainer flag).
+   Draft team pending review; placeholder Bird Keeper pic until Sid's art exists.
+   Slaking's Wonder Guard is applied by src/lns_trainer_abilities.c. */
 === TRAINER_BRAWLY_1 ===
-Name: BRAWLY
+Name: SID
 Class: Leader
-Pic: Leader Brawly
+Pic: Bird Keeper
 Gender: Male
 Music: Male
 Items: Super Potion / Super Potion
 Double Battle: No
 AI: Basic Trainer
 
-Machop
-Level: 16
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Karate Chop
-- Low Kick
-- Seismic Toss
-- Bulk Up
+NOSY (Noctowl)
+Level: 17
+Ability: Insomnia
+- Hypnosis
+- Dream Eater
+- Air Slash
+- Foresight
 
-Meditite
-Level: 16
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Focus Punch
-- Light Screen
-- Reflect
-- Bulk Up
+SNEAKY (Sneasel)
+Level: 17
+Ability: Pickpocket
+- Fake Out
+- Feint Attack
+- Icy Wind
+- Thief
 
-Makuhita @ Sitrus Berry
+TALKATIVE (Toucannon)
+Level: 18
+Ability: Skill Link
+- Bullet Seed
+- Rock Blast
+- Roost
+- Echoed Voice
+
+BOMBASTIC (Bombirdier)
+Level: 18
+Ability: Big Pecks
+- Knock Off
+- Rock Throw
+- Wing Attack
+- Parting Shot
+
+SLEEPY (Slaking)
 Level: 19
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Arm Thrust
-- Vital Throw
-- Reversal
-- Bulk Up
+- Body Slam
+- Yawn
+- Slack Off
+- Shadow Claw
+
+GILDED (Gholdengo)
+Level: 20
+Ability: Good as Gold
+- Make It Rain
+- Shadow Ball
+- Nasty Plot
+- Recover
 
 === TRAINER_WATTSON_1 ===
 Name: WATTSON
