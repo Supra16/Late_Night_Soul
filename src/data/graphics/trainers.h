@@ -128,6 +128,10 @@ const u32 gTrainerFrontPic_LeaderRoxanne[] = INCGFX_U32("graphics/trainers/front
 const u16 gTrainerPalette_LeaderRoxanne[] = INCGFX_U16("graphics/trainers/front_pics/leader_roxanne.png", ".gbapal");
 const u32 gTrainerFrontPic_Nihaal[] = INCGFX_U32("graphics/trainers/front_pics/nihaal.png", ".4bpp.smol");
 const u16 gTrainerPalette_Nihaal[] = INCGFX_U16("graphics/trainers/front_pics/nihaal.png", ".gbapal");
+const u32 gTrainerFrontPic_IndoHuzz[] = INCGFX_U32("graphics/trainers/front_pics/indo_huzz.png", ".4bpp.smol");
+const u16 gTrainerPalette_IndoHuzz[] = INCGFX_U16("graphics/trainers/front_pics/indo_huzz.png", ".gbapal");
+const u32 gTrainerFrontPic_Sid[] = INCGFX_U32("graphics/trainers/front_pics/sid.png", ".4bpp.smol");
+const u16 gTrainerPalette_Sid[] = INCGFX_U16("graphics/trainers/front_pics/sid.png", ".gbapal");
 
 const u32 gTrainerFrontPic_LeaderBrawly[] = INCGFX_U32("graphics/trainers/front_pics/leader_brawly.png", ".4bpp.smol");
 const u16 gTrainerPalette_LeaderBrawly[] = INCGFX_U16("graphics/trainers/front_pics/leader_brawly.png", ".gbapal");
@@ -807,6 +811,14 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_NIHAAL] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Nihaal, gTrainerPalette_Nihaal),
+    },
+    [TRAINER_PIC_INDO_HUZZ] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_IndoHuzz, gTrainerPalette_IndoHuzz),
+    },
+    [TRAINER_PIC_SID] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Sid, gTrainerPalette_Sid),
     },
     [TRAINER_PIC_LEADER_BRAWLY] =
     {

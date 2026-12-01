@@ -549,6 +549,42 @@ static const struct SpriteFrameImage sPicTable_Nihaal[] = {
     overworld_frame(gObjectEventPic_Nihaal, 2, 4, 2),
 };
 
+static const struct SpriteFrameImage sPicTable_Caroline[] = {
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_IndoHuzz[] = {
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 0),
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 1),
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 2),
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 0),
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 0),
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 1),
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 1),
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 2),
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_Sid[] = {
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 2),
+};
+
 static const struct SpriteFrameImage sPicTable_Roxanne[] = {
     overworld_frame(gObjectEventPic_Roxanne, 2, 4, 0),
     overworld_frame(gObjectEventPic_Roxanne, 2, 4, 1),

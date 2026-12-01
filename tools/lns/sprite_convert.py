@@ -132,24 +132,26 @@ def background_mask(w, h, rows):
             return True
         if r > 170 and b > 170 and g < 110:  # magenta-ish
             return True
+        if r > 100 and b > 100 and g < 90 and abs(r - b) < 70:  # darker magenta/purple, e.g. a drawn ground line
+            return True
         if ref is not None and abs(r - ref[0]) + abs(g - ref[1]) + abs(b - ref[2]) < 60:
             return True
         return False
     return [[is_bg(p) for p in row] for row in rows]
 
 
-def bbox(mask, x0=0, x1=None):
+def bbox(mask, x0=0, x1=None, density=0.08):
+    """Bounding box of the drawing. Rows/columns with less than `density` of the busiest
+    row/column are ignored, so stray specks from the generator don't stretch the box."""
     h = len(mask)
     x1 = len(mask[0]) if x1 is None else x1
-    xs, ys = [], []
-    for y in range(h):
-        for x in range(x0, x1):
-            if not mask[y][x]:
-                xs.append(x)
-                ys.append(y)
-    if not xs:
+    cols = [sum(1 for y in range(h) if not mask[y][x]) for x in range(x0, x1)]
+    rows = [sum(1 for x in range(x0, x1) if not mask[y][x]) for y in range(h)]
+    if not any(cols):
         sys.exit('no non-background pixels found; is the background a solid colour?')
-    return min(xs), min(ys), max(xs) + 1, max(ys) + 1
+    ckeep = [i for i, c in enumerate(cols) if c >= density * max(cols)]
+    rkeep = [i for i, r in enumerate(rows) if r >= density * max(rows)]
+    return x0 + ckeep[0], rkeep[0], x0 + ckeep[-1] + 1, rkeep[-1] + 1
 
 
 def downscale(rows, mask, box, tw, th, scale=None):
@@ -258,11 +260,36 @@ def convert_front(src, dst, prev):
     return pix, palette
 
 
+def pose_columns(mask, w, h, poses=3):
+    """Column ranges of the poses, found by the empty gaps between them (not fixed thirds,
+    since generators often pack poses unevenly). Falls back to thirds."""
+    cols = [sum(1 for y in range(h) if not mask[y][x]) for x in range(w)]
+    busy = max(cols) * 0.02
+    runs, start = [], None
+    for x, c in enumerate(cols + [0]):
+        if c > busy and start is None:
+            start = x
+        elif c <= busy and start is not None:
+            runs.append([start, x])
+            start = None
+    merged = []  # join runs split by hairline gaps (under 1% of the width)
+    for r in runs:
+        if merged and r[0] - merged[-1][1] < w * 0.01:
+            merged[-1][1] = r[1]
+        else:
+            merged.append(r)
+    big = sorted(sorted(merged, key=lambda r: r[1] - r[0], reverse=True)[:poses])
+    if len(big) == poses:
+        return [(a, b) for a, b in big]
+    print(f'warning: found {len(merged)} poses, expected {poses}; splitting into equal thirds')
+    return [(k * w // poses, (k + 1) * w // poses) for k in range(poses)]
+
+
 def convert_overworld(src, dst, prev):
     w, h, rows = read_png(src)
     mask = background_mask(w, h, rows)
     # Three poses side by side (down, up, left), all at one shared scale so they match in size.
-    boxes = [bbox(mask, k * w // 3, (k + 1) * w // 3) for k in range(3)]
+    boxes = [bbox(mask, a, b) for a, b in pose_columns(mask, w, h)]
     scale = max(max((b[2] - b[0]) / 14, (b[3] - b[1]) / 31) for b in boxes)  # 1 px side margins, like stock NPCs
     frames = [downscale(rows, mask, b, 16, 32, scale) for b in boxes]
     pix_frames, palette = quantize(frames)

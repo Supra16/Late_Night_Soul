@@ -3165,12 +3165,11 @@ Level: 39
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 /* Late Night Soul: gym 2 quiz, gate 2 event trainer: "5/10 UPENN INDO HUZZ".
-   Reuses Takao's slot (an old Dewford Gym trainer). Placeholder name, team
-   and Beauty pic until her sprite and details exist. */
+   Reuses Takao's slot (an old Dewford Gym trainer). Placeholder team and lines. */
 === TRAINER_TAKAO ===
 Name: INDO HUZZ
 Class: Upenn Huzz
-Pic: Beauty
+Pic: Indo Huzz
 Gender: Female
 Music: Female
 Double Battle: No
@@ -4911,12 +4910,12 @@ Ability: Own Tempo
 - Protect
 
 /* Late Night Soul: SID, gym 2. Reuses Brawly's slot (no new trainer flag).
-   Draft team pending review; placeholder Bird Keeper pic until Sid's art exists.
+   Draft team pending review. Sprites: Gemini art converted by tools/lns.
    Slaking's Wonder Guard is applied by src/lns_trainer_abilities.c. */
 === TRAINER_BRAWLY_1 ===
 Name: SID
 Class: Leader
-Pic: Bird Keeper
+Pic: Sid
 Gender: Male
 Music: Male
 Items: Super Potion / Super Potion
