@@ -4910,8 +4910,9 @@ Ability: Own Tempo
 - Protect
 
 /* Late Night Soul: SID, gym 2. Reuses Brawly's slot (no new trainer flag).
-   Draft team pending review. Sprites: Gemini art converted by tools/lns.
-   Slaking's Wonder Guard is applied by src/lns_trainer_abilities.c. */
+   Draft team pending review. AIRY Altaria Mega Evolves (Sid's "Mega Ring" is his
+   BINOCULARS, see src/lns_trainer_custom.c). Sprites: Gemini art via tools/lns.
+   Slaking's Wonder Guard is applied by src/lns_trainer_custom.c. */
 === TRAINER_BRAWLY_1 ===
 Name: SID
 Class: Leader
@@ -4930,13 +4931,13 @@ Ability: Insomnia
 - Air Slash
 - Foresight
 
-SNEAKY (Sneasel)
-Level: 17
-Ability: Pickpocket
-- Fake Out
-- Feint Attack
-- Icy Wind
-- Thief
+AIRY (Altaria) @ Altarianite
+Level: 18
+Ability: Natural Cure
+- Hyper Voice
+- Dragon Breath
+- Cotton Guard
+- Roost
 
 TALKATIVE (Toucannon)
 Level: 18

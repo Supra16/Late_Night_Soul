@@ -4,6 +4,7 @@
 #include "battle_ai_record.h"
 #include "battle_controllers.h"
 #include "battle_message.h"
+#include "lns_trainer_custom.h"
 #include "battle_setup.h"
 #include "battle_special.h"
 #include "battle_z_move.h"
@@ -2800,6 +2801,12 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         break;
     case STRINGID_TRAINERSLIDE:
         stringPtr = gBattleStruct->trainerSlideMsg;
+        break;
+    case STRINGID_MEGAEVOREACTING:
+        // Late Night Soul: bosses can name their own key item (e.g. Sid's Binoculars).
+        stringPtr = LNS_GetMegaReactingString(gBattlerAttacker);
+        if (stringPtr == NULL)
+            stringPtr = gBattleStringsTable[stringID];
         break;
     default: // load a string from the table
         if (stringID >= STRINGID_COUNT)

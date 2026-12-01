@@ -19,7 +19,7 @@
 #include "pokemon.h"
 #include "random.h"
 #include "battle_controllers.h"
-#include "lns_trainer_abilities.h"
+#include "lns_trainer_custom.h"
 #include "battle_interface.h"
 #include "text.h"
 #include "sound.h"
