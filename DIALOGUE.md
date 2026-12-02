@@ -7,9 +7,21 @@ reproduced in full here. `{PLAYER}` represents the player's name.
 
 ## Nihaal
 
-**Location:** The neighboring house / prototype futsal gym  
+**Location:** Scenic Town's bottom-right house / prototype futsal gym  
 **Script:** `data/maps/LittlerootTown_MaysHouse_1F/scripts.inc`  
 **Trainer ID:** `TRAINER_NIHAAL`
+
+### Opening group chat
+
+> NIHAAL: Guys, come over to Scenic Town. Let's play FIFA!
+>
+> TEERTH: Sure, I'll bring eddies.
+>
+> SHIVI: Hmphh.
+>
+> SUPRA: What happened to Surya? Is he asleep?
+
+**Script:** `data/maps/LittlerootTown_BrendansHouse_2F/scripts.inc`
 
 ### On first entering the gym
 
@@ -33,6 +45,11 @@ reproduced in full here. `{PLAYER}` represents the player's name.
 
 ### Buzzwole and Stoutland appear
 
+Before they appear, Nihaal heals the player's team once:
+
+> NIHAAL: Here, use my potions!<br>
+> I'll get your team back in shape.
+
 > NIHAAL: SAVE ME!
 
 ### If the player doesn't have two healthy Pokémon for the double battle
@@ -46,7 +63,7 @@ reproduced in full here. `{PLAYER}` represents the player's name.
 
 ## Surya
 
-**Location:** Player's house in the current test demo  
+**Location:** Player's house in the earlier test demo (currently hidden)  
 **Scripts:** `data/maps/LittlerootTown_BrendansHouse_1F/scripts.inc` and
 `data/maps/RustboroCity_Gym/scripts.inc`  
 **Trainer ID:** `TRAINER_ROXANNE_1`
@@ -79,16 +96,36 @@ Roxanne and should be rewritten when those features are developed.
 
 ## Other custom dialogue
 
-### Mom — giving Treecko
+### Mom — warning before leaving
 
 **Script:** `data/maps/LittlerootTown_BrendansHouse_1F/scripts.inc`
 
-> MOM: Here's a TREECKO to help you  
-> take on the GYM!
+> MOM: 206 is dangerous. If you're  
+> going to NIHAAL's house, get a  
+> POKéMON from the professor first!
+
+### Professor Birch — starter selection
+
+**Script:** `data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc`
+
+> PROFESSOR BIRCH: Heading out?
+>
+> Choose one of the three POKéMON  
+> in those POKé BALLS!
+
+When previewing Cubchoo, Grubbin, or Sandile:
+
+> Choose {Pokémon} as your  
+> first POKéMON?
 
 Afterward:
 
-> MOM: Good luck at the GYM!
+> PROFESSOR BIRCH: Have fun, and be careful!
+> Make sure not to Bool and Battle!
+
+### Lab assistant
+
+> Enjoy your late night fun!
 
 ### Rustboro gym guide and trainers
 

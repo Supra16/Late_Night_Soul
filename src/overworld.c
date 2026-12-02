@@ -78,6 +78,7 @@
 #include "constants/abilities.h"
 #include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
+#include "constants/heal_locations.h"
 #include "constants/layouts.h"
 #include "constants/region_map_sections.h"
 #include "constants/rgb.h"
@@ -744,6 +745,23 @@ void SetWarpDestinationToHealLocation(u8 healLocationId)
         SetWarpDestination(healLocation->mapGroup, healLocation->mapNum, WARP_ID_NONE, healLocation->x, healLocation->y);
 }
 
+// Older demo saves may have skipped the truck's respawn initialization.
+static void FixUninitializedHealLocation(void)
+{
+    const struct WarpData *warp = &gSaveBlock1Ptr->lastHealLocation;
+
+    if (warp->mapGroup == 0 && warp->mapNum == 0 && warp->warpId == 0
+     && warp->x == 0 && warp->y == 0)
+    {
+        if (IS_FRLG)
+            SetLastHealLocationWarp(HEAL_LOCATION_PALLET_TOWN);
+        else if (gSaveBlock2Ptr->playerGender == MALE)
+            SetLastHealLocationWarp(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F);
+        else
+            SetLastHealLocationWarp(HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F);
+    }
+}
+
 static bool32 IsWhiteoutCutscene(void)
 {
     if (OW_WHITEOUT_CUTSCENE < GEN_4)
@@ -753,6 +771,7 @@ static bool32 IsWhiteoutCutscene(void)
 
 void SetWarpDestinationToLastHealLocation(void)
 {
+    FixUninitializedHealLocation();
     if (IsWhiteoutCutscene())
         SetWhiteoutRespawnWarpAndHealerNPC(&sWarpDestination);
     else
@@ -761,6 +780,7 @@ void SetWarpDestinationToLastHealLocation(void)
 
 void SetWarpDestinationForTeleport(void)
 {
+    FixUninitializedHealLocation();
     sWarpDestination = gSaveBlock1Ptr->lastHealLocation;
 }
 
@@ -1931,6 +1951,36 @@ static bool8 RunFieldCallback(void)
     return TRUE;
 }
 
+static u16 sOpeningBackdropColor;
+
+void LateNightEnding_HideRoom(void)
+{
+    HideBg(1);
+    HideBg(2);
+    HideBg(3);
+    ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON);
+    BlendPalettes(PALETTES_ALL, 0, RGB_BLACK);
+    sOpeningBackdropColor = gPlttBufferUnfaded[0];
+    gPlttBufferUnfaded[0] = RGB_BLACK;
+    gPlttBufferFaded[0] = RGB_BLACK;
+}
+
+static void FieldCB_LateNightOpening(void)
+{
+    Overworld_PlaySpecialMapMusic();
+    LateNightEnding_HideRoom();
+}
+
+void LateNightOpening_RevealRoom(void)
+{
+    gPlttBufferUnfaded[0] = sOpeningBackdropColor;
+    gPlttBufferFaded[0] = sOpeningBackdropColor;
+    ShowBg(1);
+    ShowBg(2);
+    ShowBg(3);
+    SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON);
+}
+
 void CB2_NewGame(void)
 {
     FieldClearVBlankHBlankCallbacks();
@@ -1941,8 +1991,11 @@ void CB2_NewGame(void)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
-    // The demo starts in the bedroom, so don't run Emerald's truck intro.
-    gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+    // The opening chat is displayed on black before revealing the bedroom.
+    if (gSaveBlock2Ptr->playerGender == MALE)
+        gFieldCallback = FieldCB_LateNightOpening;
+    else
+        gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     gFieldCallback2 = NULL;
     DoMapLoadLoop(&gMain.state);
     SetFieldVBlankCallback();

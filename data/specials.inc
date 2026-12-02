@@ -637,3 +637,6 @@ gSpecials::
 	def_special UpdateTrainerCardPhotoIcons
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
+	def_special LateNightOpening_RevealRoom
+	def_special LateNightEnding_HideRoom
+	def_special LateNightFindOriginalStarter

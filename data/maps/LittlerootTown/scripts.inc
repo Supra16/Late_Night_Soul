@@ -38,7 +38,7 @@ LittlerootTown_OnTransition:
 	setflag FLAG_VISITED_LITTLEROOT_TOWN
 	call Common_EventScript_SetupRivalGfxId
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 2, LittlerootTown_EventScript_MoveMomToMaysDoor
-	call_if_unset FLAG_RESCUED_BIRCH, LittlerootTown_EventScript_SetTwinPos
+	call_if_unset FLAG_SYS_POKEMON_GET, LittlerootTown_EventScript_SetTwinPos
 	call_if_eq VAR_LITTLEROOT_TOWN_STATE, 3, LittlerootTown_EventScript_SetMomStandingInFrontOfDoorPos
 	call_if_eq VAR_LITTLEROOT_HOUSES_STATE_MAY, 4, LittlerootTown_EventScript_SetExitedHouseAfterLatiSSTicketEvent
 	call_if_eq VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 4, LittlerootTown_EventScript_SetExitedHouseAfterLatiSSTicketEvent
@@ -75,10 +75,8 @@ LittlerootTown_EventScript_MoveMomToMaysDoor::
 	return
 
 LittlerootTown_EventScript_SetTwinPos::
-	goto_if_eq VAR_LITTLEROOT_TOWN_STATE, 0, LittlerootTown_EventScript_SetTwinGuardingRoutePos
-	setobjectxyperm LOCALID_LITTLEROOT_TWIN, 10, 1
-	setobjectmovementtype LOCALID_LITTLEROOT_TWIN, MOVEMENT_TYPE_FACE_UP
-	return
+	setvar VAR_LITTLEROOT_TOWN_STATE, 0
+	goto LittlerootTown_EventScript_SetTwinGuardingRoutePos
 
 LittlerootTown_EventScript_SetTwinGuardingRoutePos::
 	setobjectxyperm LOCALID_LITTLEROOT_TWIN, 7, 2
@@ -252,10 +250,8 @@ LittlerootTown_EventScript_Boy::
 LittlerootTown_EventScript_Twin::
 	lock
 	faceplayer
-	goto_if_set FLAG_ADVENTURE_STARTED, LittlerootTown_EventScript_GoodLuck
-	goto_if_set FLAG_RESCUED_BIRCH, LittlerootTown_EventScript_YouSavedBirch
-	goto_if_ne VAR_LITTLEROOT_TOWN_STATE, 0, LittlerootTown_EventScript_GoSaveBirch
-	msgbox LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut, MSGBOX_DEFAULT
+	goto_if_set FLAG_SYS_POKEMON_GET, LittlerootTown_EventScript_GoodLuck
+	msgbox LittlerootTown_Text_GetPokemonFromLab, MSGBOX_DEFAULT
 	release
 	end
 
@@ -281,6 +277,7 @@ LittlerootTown_EventScript_GoodLuck::
 	end
 
 LittlerootTown_EventScript_NeedPokemonTriggerLeft::
+	goto_if_set FLAG_SYS_POKEMON_GET, LittlerootTown_EventScript_ExitGateDone
 	lockall
 	applymovement LOCALID_LITTLEROOT_TWIN, LittlerootTown_Movement_TwinApproachPlayerLeft
 	waitmovement 0
@@ -291,14 +288,15 @@ LittlerootTown_EventScript_NeedPokemonTriggerLeft::
 	end
 
 LittlerootTown_EventScript_DangerousWithoutPokemon::
-	msgbox LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut, MSGBOX_DEFAULT
+	msgbox LittlerootTown_Text_GetPokemonFromLab, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_LITTLEROOT_TWIN, LittlerootTown_Movement_TwinPushPlayerFromRoute
 	applymovement LOCALID_PLAYER, LittlerootTown_Movement_PushPlayerBackFromRoute
 	waitmovement 0
-	msgbox LittlerootTown_Text_DangerousIfYouDontHavePokemon, MSGBOX_DEFAULT
-	closemessage
 	return
+
+LittlerootTown_EventScript_ExitGateDone::
+	end
 
 LittlerootTown_Movement_TwinApproachPlayerLeft:
 	face_right
@@ -339,6 +337,7 @@ LittlerootTown_Movement_PushPlayerBackFromRoute:
 	step_end
 
 LittlerootTown_EventScript_NeedPokemonTriggerRight::
+	goto_if_set FLAG_SYS_POKEMON_GET, LittlerootTown_EventScript_ExitGateDone
 	lockall
 	applymovement LOCALID_LITTLEROOT_TWIN, LittlerootTown_Movement_TwinApproachPlayerRight
 	waitmovement 0
@@ -366,6 +365,7 @@ LittlerootTown_Movement_TwinApproachPlayerRight:
 LittlerootTown_Movement_TwinReturnRight:
 	walk_left
 	walk_down
+	walk_down
 	walk_left
 	walk_left
 	walk_left
@@ -373,19 +373,7 @@ LittlerootTown_Movement_TwinReturnRight:
 	step_end
 
 LittlerootTown_EventScript_GoSaveBirchTrigger::
-	lockall
-	applymovement LOCALID_LITTLEROOT_TWIN, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	special GetPlayerBigGuyGirlString
-	msgbox LittlerootTown_Text_CanYouGoSeeWhatsHappening, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_LITTLEROOT_TWIN, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	setvar VAR_LITTLEROOT_TOWN_STATE, 2
-	releaseall
-	end
+	goto LittlerootTown_EventScript_NeedPokemonTriggerRight
 
 LittlerootTown_EventScript_TownSign::
 	msgbox LittlerootTown_Text_TownSign, MSGBOX_SIGN
@@ -969,6 +957,11 @@ LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut:
 	.string "If you go outside and go in the grass,\n"
 	.string "wild POKéMON will jump out!$"
 
+LittlerootTown_Text_GetPokemonFromLab:
+	.string "Wild POKéMON live beyond this town!\p"
+	.string "Please get a POKéMON from PROF. BIRCH\n"
+	.string "at the LAB before you go.$"
+
 LittlerootTown_Text_DangerousIfYouDontHavePokemon:
 	.string "It's dangerous if you don't have\n"
 	.string "your own POKéMON.$"
@@ -1013,4 +1006,3 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "I gave you?\p"
 	.string "I have something to show you.\n"
 	.string "Let's go to my LAB.$"
-

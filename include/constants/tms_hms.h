@@ -51,7 +51,8 @@
     F(STEEL_WING) \
     F(SKILL_SWAP) \
     F(SNATCH) \
-    F(OVERHEAT)
+    F(OVERHEAT) \
+    F(CLOSE_COMBAT)
 
 #define FOREACH_HM(F) \
     F(CUT) \

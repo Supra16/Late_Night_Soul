@@ -35,6 +35,9 @@ sound/direct_sound_samples/surya_theme.bin: sound/direct_sound_samples/surya_the
 sound/direct_sound_samples/nihaal_theme.bin: sound/direct_sound_samples/nihaal_theme.wav
 	$(WAV2AGB) -b --loop-start 0 $< $@
 
+sound/direct_sound_samples/nihaal_battle_theme.bin: sound/direct_sound_samples/nihaal_battle_theme.wav
+	$(WAV2AGB) -b --loop-start 0 $< $@
+
 $(SOUND_BIN_DIR)/%.bin: sound/%.wav
 	$(WAV2AGB) -b $< $@
 

@@ -1,7 +1,35 @@
 LittlerootTown_BrendansHouse_2F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_BrendansHouse_2F_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, LittlerootTown_BrendansHouse_2F_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, LateNightOpening_2F_OnFrame
 	.byte 0
+
+LateNightOpening_2F_OnFrame:
+	map_script_2 VAR_TEMP_1, 0, LateNightOpening_EventScript_GroupChat
+	.2byte 0
+
+LateNightOpening_EventScript_GroupChat::
+	setvar VAR_TEMP_1, 1
+	goto_if_set FLAG_UNUSED_0x02C, LateNightOpening_EventScript_GroupChatDone
+	lockall
+	msgbox LateNightOpening_Text_GroupChat, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_UNUSED_0x02C
+	special LateNightOpening_RevealRoom
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+LateNightOpening_EventScript_GroupChatDone::
+	end
+
+LateNightOpening_Text_GroupChat:
+	.string "NIHAAL: Guys, come over to Scenic\n"
+	.string "Town. Let's play FIFA!\p"
+	.string "TEERTH: Sure, I'll bring eddies.\p"
+	.string "SHIVI: Hmphh.\p"
+	.string "SUPRA: What happened to Surya?\n"
+	.string "Is he asleep?$"
 
 LittlerootTown_BrendansHouse_2F_OnTransition:
 	call_if_lt VAR_LITTLEROOT_RIVAL_STATE, 2, LittlerootTown_BrendansHouse_2F_EventScript_CheckSetReadyToMeetBrendan

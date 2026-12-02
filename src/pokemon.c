@@ -65,6 +65,7 @@
 #include "constants/battle_string_ids.h"
 #include "constants/cries.h"
 #include "constants/event_objects.h"
+#include "constants/flags.h"
 #include "constants/form_change_types.h"
 #include "constants/item_effects.h"
 #include "constants/items.h"
@@ -5043,6 +5044,10 @@ bool32 CanLearnTeachableMove(enum Species species, enum Move move)
     const u16 *teachableLearnset = GetSpeciesTeachableLearnset(species);
     if (species == SPECIES_EGG)
         return FALSE;
+    if (move == MOVE_CLOSE_COMBAT
+     && (species == SPECIES_MAKUHITA || species == SPECIES_MACHOP
+      || species == SPECIES_MANKEY || species == SPECIES_MEDITITE))
+        return TRUE;
     for (u32 i = 0; teachableLearnset[i] != MOVE_UNAVAILABLE; i++)
     {
         if (teachableLearnset[i] == move)
@@ -5094,7 +5099,7 @@ u16 GetBattleBGM(void)
     if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER))
      && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F)
      && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F))
-        return MUS_NIHAAL_THEME;
+        return MUS_NIHAAL_BATTLE_THEME;
 
     if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
     {
@@ -5196,8 +5201,8 @@ void PlayBattleBGM(void)
 void PlayMapChosenOrBattleBGM(u16 songId)
 {
     // Keep Nihaal's gym theme playing across its battle transition.
-    if (GetCurrentMapMusic() == MUS_NIHAAL_THEME
-     && GetBattleBGM() == MUS_NIHAAL_THEME)
+    if (GetCurrentMapMusic() == MUS_NIHAAL_BATTLE_THEME
+     && GetBattleBGM() == MUS_NIHAAL_BATTLE_THEME)
         return;
 
     ResetMapMusic();

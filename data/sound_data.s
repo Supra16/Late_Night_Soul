@@ -13,7 +13,5 @@
 	.include "sound/music_player_table.inc"
 	.include "sound/song_table.inc"
 	.include "sound/direct_sound_data.inc"
-	.include "sound/surya_theme.inc"
-	.include "sound/nihaal_theme.inc"
 
 	.align 2

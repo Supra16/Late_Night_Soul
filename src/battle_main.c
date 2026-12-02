@@ -5091,7 +5091,7 @@ static void HandleEndTurn_BattleWon(void)
         BattleStopLowHpSound();
         gBattlescriptCurrInstr = BattleScript_LocalTrainerBattleWon;
 
-        if (GetCurrentMapMusic() != MUS_NIHAAL_THEME)
+        if (GetCurrentMapMusic() != MUS_NIHAAL_BATTLE_THEME)
         {
         switch (GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA))
         {
@@ -5291,7 +5291,7 @@ static void HandleEndTurn_FinishBattle(void)
         }
 
         BeginFastPaletteFade(3);
-        if (GetCurrentMapMusic() != MUS_NIHAAL_THEME || gBattleOutcome != B_OUTCOME_WON)
+        if (GetCurrentMapMusic() != MUS_NIHAAL_BATTLE_THEME || gBattleOutcome != B_OUTCOME_WON)
             FadeOutMapMusic(5);
         TryRestoreHeldItems();
 

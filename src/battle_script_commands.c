@@ -2270,7 +2270,7 @@ static void Cmd_getexp(void)
             else
             {
                 // Music change in a wild battle after fainting opposing Pokémon.
-                if (GetCurrentMapMusic() != MUS_NIHAAL_THEME
+                if (GetCurrentMapMusic() != MUS_NIHAAL_BATTLE_THEME
                     && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
                     && (gBattleMons[0].hp || (IsDoubleBattle() && gBattleMons[2].hp))
                     && !IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT))
@@ -8156,6 +8156,9 @@ static void SetBallThrowShakes(void)
         return;
     }
     odds = ComputeBallShakeOdds(odds);
+    // Four successful shakes at this threshold yield about an 80% catch rate.
+    if (odds < 61981)
+        odds = 61981;
     for (shakes = 0; shakes < maxShakes; shakes++)
     {
         if (RandomUniform(RNG_BALLTHROW_SHAKE, 0, MAX_u16) >= odds)

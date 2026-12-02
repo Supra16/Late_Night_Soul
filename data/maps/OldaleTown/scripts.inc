@@ -29,6 +29,12 @@ OldaleTown_EventScript_TownSign::
 	msgbox OldaleTown_Text_TownSign, MSGBOX_SIGN
 	end
 
+OldaleTown_EventScript_NihaalGymDoor::
+	goto_if_set FLAG_UNUSED_0x02E, OldaleTown_EventScript_NihaalGymDoorUnlocked
+	msgbox OldaleTown_Text_NihaalGymDoorLocked, MSGBOX_SIGN
+OldaleTown_EventScript_NihaalGymDoorUnlocked::
+	end
+
 OldaleTown_EventScript_Girl::
 	msgbox OldaleTown_Text_SavingMyProgress, MSGBOX_NPC
 	end
@@ -392,6 +398,9 @@ OldaleTown_Text_BrendanLetsGoBack:
 	.string "{PLAYER}, you should hustle back, too.$"
 
 OldaleTown_Text_TownSign:
-	.string "OLDALE TOWN\n"
+	.string "SCENIC TOWN\n"
 	.string "“Where things start off scarce.”$"
 
+OldaleTown_Text_NihaalGymDoorLocked:
+	.string "The door is locked.\n"
+	.string "Nihaal must be in a meeting.$"

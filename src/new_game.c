@@ -51,6 +51,7 @@
 #include "constants/map_groups.h"
 #include "constants/items.h"
 #include "constants/flags.h"
+#include "constants/heal_locations.h"
 #include "constants/vars.h"
 #include "difficulty.h"
 #include "follower_npc.h"
@@ -216,6 +217,13 @@ void NewGameInitData(void)
     ResetLotteryCorner();
     UpdateDailySeed();
     WarpToTruck();
+    // The bedroom start skips the truck script that normally sets this.
+    if (IS_FRLG)
+        SetLastHealLocationWarp(HEAL_LOCATION_PALLET_TOWN);
+    else if (gSaveBlock2Ptr->playerGender == MALE)
+        SetLastHealLocationWarp(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F);
+    else
+        SetLastHealLocationWarp(HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F);
     if (IS_FRLG)
         RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
     else
@@ -224,15 +232,21 @@ void NewGameInitData(void)
     VarSet(VAR_LITTLEROOT_INTRO_STATE, 8);
     FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1);
     FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MOM_OUTSIDE);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_MOM);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_SIBLING);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_BRENDAN);
+    FlagSet(FLAG_HIDE_PLAYERS_HOUSE_DAD);
+    FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM);
     FlagSet(FLAG_UNUSED_0x025); // Hide the gym's surprise Pokémon until the cutscene.
     FlagSet(FLAG_GYM2_HIDE_KIMONO_GIRL); // Gym 2 quiz event NPCs stay hidden until their gate is answered.
     FlagSet(FLAG_GYM2_HIDE_CHALLENGER);
     FlagSet(FLAG_GYM2_HIDE_MIKA);
     // Only show Nihaal in the player's house, not the rival's mirrored house.
-    if (gSaveBlock2Ptr->playerGender == MALE)
-        FlagSet(FLAG_UNUSED_0x021);
-    else
-        FlagSet(FLAG_UNUSED_0x020);
+    FlagSet(FLAG_UNUSED_0x020);
+    FlagSet(FLAG_UNUSED_0x021);
 #if IS_FRLG
         StringCopy(gSaveBlock1Ptr->rivalName, rivalName);
 #endif

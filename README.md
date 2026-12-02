@@ -23,8 +23,9 @@ Open the resulting `pokeemerald.gba` in a GBA emulator. The first build can
 take a while. For Windows installation, emulator access, troubleshooting,
 project structure, and Git instructions, see [COLLABORATING.md](COLLABORATING.md).
 
-The current demo skips the intro on New Game: go downstairs and talk to Surya
-to receive a test team and battle. Many names and assets in the source still
+The current demo begins with a group chat, followed by the player appearing
+in their bedroom. Go downstairs to speak with Mom; the professor's lab offers
+a choice of level-10 Cubchoo, Grubbin, or Sandile. Many names and assets in the source still
 use Emerald's original labels; they are placeholders, not instructions to
 change them automatically.
 

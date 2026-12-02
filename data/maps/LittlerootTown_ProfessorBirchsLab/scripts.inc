@@ -22,10 +22,112 @@ LittlerootTown_ProfessorBirchsLab_MapScripts::
 LittlerootTown_ProfessorBirchsLab_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
 	call ProfBirch_EventScript_UpdateLocation
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
+	call_if_lt VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 4, LateNightOpening_EventScript_SetBallVisibility
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_SetJohtoStarterLayout
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter
 	end
+
+LateNightOpening_EventScript_SetBallVisibility::
+	goto_if_set FLAG_SYS_POKEMON_GET, LateNightOpening_EventScript_HideStarterBalls
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CYNDAQUIL
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_TOTODILE
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CHIKORITA
+	return
+
+LateNightOpening_EventScript_HideStarterBalls::
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CYNDAQUIL
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_TOTODILE
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CHIKORITA
+	return
+
+LateNightOpening_EventScript_Professor::
+	goto_if_set FLAG_SYS_POKEMON_GET, LateNightOpening_EventScript_ProfessorAfterStarter
+	msgbox LateNightOpening_Text_ProfessorStarter, MSGBOX_NPC
+	end
+
+LateNightOpening_EventScript_ProfessorAfterStarter::
+	msgbox LateNightOpening_Text_ProfessorAfterStarter, MSGBOX_NPC
+	end
+
+LateNightOpening_Text_ProfessorStarter:
+	.string "PROFESSOR BIRCH: Heading out?\p"
+	.string "Choose one of the three POKéMON\n"
+	.string "in those POKé BALLS!$"
+
+LateNightOpening_Text_ProfessorAfterStarter:
+	.string "PROFESSOR BIRCH: Have fun, and be\n"
+	.string "careful! Make sure not to Bool and\l"
+	.string "Battle!$"
+
+LateNightOpening_EventScript_Cubchoo::
+	setvar VAR_TEMP_0, SPECIES_CUBCHOO
+	goto LateNightOpening_EventScript_PreviewStarter
+
+LateNightOpening_EventScript_Grubbin::
+	setvar VAR_TEMP_0, SPECIES_GRUBBIN
+	goto LateNightOpening_EventScript_PreviewStarter
+
+LateNightOpening_EventScript_Sandile::
+	setvar VAR_TEMP_0, SPECIES_SANDILE
+	goto LateNightOpening_EventScript_PreviewStarter
+
+LateNightOpening_EventScript_PreviewStarter::
+	lockall
+	bufferspeciesname STR_VAR_1, VAR_TEMP_0
+	showmonpic VAR_TEMP_0, 10, 3
+	msgbox LateNightOpening_Text_ChooseStarter, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, LateNightOpening_EventScript_CancelStarter
+	checkitemspace ITEM_POKE_BALL, 10
+	goto_if_eq VAR_RESULT, FALSE, LateNightOpening_EventScript_BagFull
+	givemon VAR_TEMP_0, 10
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, LateNightOpening_EventScript_StarterReceived
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, LateNightOpening_EventScript_StarterReceived
+	hidemonpic
+	goto Common_EventScript_NoMoreRoomForPokemon
+
+LateNightOpening_EventScript_CancelStarter::
+	hidemonpic
+	releaseall
+	end
+
+LateNightOpening_EventScript_BagFull::
+	hidemonpic
+	msgbox LateNightOpening_Text_BagFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LateNightOpening_EventScript_StarterReceived::
+	copyvar VAR_UNUSED_0x40F7, VAR_TEMP_0
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_RESCUED_BIRCH
+	setvar VAR_LITTLEROOT_TOWN_STATE, 4
+	call LateNightOpening_EventScript_HideStarterBalls
+	removeobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL
+	removeobject LOCALID_BIRCHS_LAB_TOTODILE_BALL
+	removeobject LOCALID_BIRCHS_LAB_CHIKORITA_BALL
+	playfanfare MUS_OBTAIN_ITEM
+	message LateNightOpening_Text_ReceivedStarter
+	waitmessage
+	waitfanfare
+	hidemonpic
+	giveitem ITEM_POKE_BALL, 10
+	msgbox LateNightOpening_Text_ProfessorAfterStarter, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LateNightOpening_Text_ChooseStarter:
+	.string "Choose {STR_VAR_1} as your\n"
+	.string "first POKéMON?$"
+
+LateNightOpening_Text_ReceivedStarter:
+	.string "{PLAYER} received {STR_VAR_1} from\n"
+	.string "PROFESSOR BIRCH!$"
+
+LateNightOpening_Text_BagFull:
+	.string "Make room in your BAG for ten\n"
+	.string "POKé BALLS before choosing.$"
 
 LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter::
 	specialvar VAR_RESULT, HasAllHoennMons
@@ -100,7 +202,25 @@ LittlerootTown_ProfessorBirchsLab_OnFrame:
 	map_script_2 VAR_BIRCH_LAB_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedexEvent
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_ChooseJohtoStarter
+	map_script_2 VAR_TEMP_2, 0, LateNightOpening_EventScript_GreetOnEntry
 	.2byte 0
+
+LateNightOpening_EventScript_GreetOnEntry::
+	setvar VAR_TEMP_2, 1
+	goto_if_set FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH, LateNightOpening_EventScript_SkipGreeting
+	lockall
+	goto_if_set FLAG_SYS_POKEMON_GET, LateNightOpening_EventScript_GreetAfterStarter
+	msgbox LateNightOpening_Text_ProfessorStarter, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LateNightOpening_EventScript_GreetAfterStarter::
+	msgbox LateNightOpening_Text_ProfessorAfterStarter, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LateNightOpening_EventScript_SkipGreeting::
+	end
 
 @ The starter is technically given prior to this on Route 101 by special ChooseStarter
 @ This is just where the game tells you its yours and lets you nickname it
@@ -269,12 +389,12 @@ LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterLabForJohtoStarter:
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide::
 	lock
 	faceplayer
-	goto_if_ge VAR_BIRCH_LAB_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter
-	goto_if_set FLAG_BIRCH_AIDE_MET, LittlerootTown_ProfessorBirchsLab_EventScript_AideAlreadyMet
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork, MSGBOX_DEFAULT
-	setflag FLAG_BIRCH_AIDE_MET
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_LateNightFun, MSGBOX_DEFAULT
 	release
 	end
+
+LittlerootTown_ProfessorBirchsLab_Text_LateNightFun:
+	.string "Enjoy your late night fun!$"
 
 LittlerootTown_ProfessorBirchsLab_EventScript_AideAlreadyMet::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchIsntOneForDeskWork, MSGBOX_DEFAULT
@@ -287,6 +407,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Cyndaquil::
+	goto_if_unset FLAG_SYS_POKEMON_GET, LateNightOpening_EventScript_Cubchoo
 	release
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter
 	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_WalkInPlaceFasterRight
@@ -298,6 +419,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Cyndaquil::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Totodile::
+	goto_if_unset FLAG_SYS_POKEMON_GET, LateNightOpening_EventScript_Grubbin
 	release
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter
 	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_WalkInPlaceFasterRight
@@ -309,6 +431,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Totodile::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Chikorita::
+	goto_if_unset FLAG_SYS_POKEMON_GET, LateNightOpening_EventScript_Sandile
 	release
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter
 	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_WalkInPlaceFasterRight

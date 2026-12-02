@@ -3490,6 +3490,7 @@ BattleScript_StickyWebOnSwitchIn::
 BattleScript_NihaalGymAnkles::
 	printstring STRINGID_NIHAAL_GYM_ANKLES
 	waitmessage B_WAIT_TIME_LONG
+	trybattlerstatchange BS_EFFECT_BATTLER, STAT_CHANGE_NO_FLAGS
 	return
 
 BattleScript_PerishSongTakesLife::
