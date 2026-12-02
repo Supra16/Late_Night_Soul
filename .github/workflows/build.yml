@@ -143,10 +143,15 @@ jobs:
   # Late Night Soul is Emerald-only, so the upstream FireRed/LeafGreen builds are removed.
   # Passes only when all parallel build/test jobs succeed.
   build:
-    if: github.actor != 'allcontributors[bot]'
+    # always(): GitHub counts a skipped required check as passing, so this job
+    # must run and fail itself when any dependency fails, is cancelled or skips.
+    if: always() && github.actor != 'allcontributors[bot]'
     runs-on: ubuntu-latest
     needs: [build-emerald, lns-checks, release, test]
     steps:
+      - name: Fail if any build or test did not pass
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
+        run: echo "Some builds or tests did not pass." && exit 1
       - name: All builds passed
         run: echo "All builds and tests passed."
 
