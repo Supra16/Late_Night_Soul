@@ -1,3 +1,44 @@
+LateNight_EventScript_SecretFridge::
+	lockall
+	goto_if_set FLAG_UNUSED_0x030, LateNight_EventScript_SecretFridgeEmpty
+	msgbox LateNight_Text_SecretFridge, MSGBOX_DEFAULT
+	givemon SPECIES_MEWTWO, 100
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, LateNight_EventScript_SecretMewtwoParty
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, LateNight_EventScript_SecretMewtwoPC
+	msgbox LateNight_Text_SecretMewtwoNoRoom, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LateNight_EventScript_SecretMewtwoParty::
+	setflag FLAG_UNUSED_0x030
+	msgbox LateNight_Text_SecretMewtwoParty, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LateNight_EventScript_SecretMewtwoPC::
+	setflag FLAG_UNUSED_0x030
+	msgbox LateNight_Text_SecretMewtwoPC, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LateNight_EventScript_SecretFridgeEmpty::
+	msgbox LateNight_Text_SecretFridgeEmpty, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LateNight_Text_SecretFridge:
+	.string "There's a POKé BALL in the fridge!$"
+LateNight_Text_SecretMewtwoParty:
+	.string "{PLAYER} found a Lv. 100 MEWTWO!$"
+LateNight_Text_SecretMewtwoPC:
+	.string "{PLAYER} found a Lv. 100 MEWTWO!\p"
+	.string "MEWTWO was sent to the PC.$"
+LateNight_Text_SecretMewtwoNoRoom:
+	.string "There's no room for MEWTWO.\n"
+	.string "Come back after making some space.$"
+LateNight_Text_SecretFridgeEmpty:
+	.string "Just food in the fridge now.$"
+
 LittlerootTown_BrendansHouse_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, LittlerootTown_BrendansHouse_1F_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_BrendansHouse_1F_OnTransition
@@ -25,23 +66,13 @@ Demo_Text_AfterBattle:
 	.string "SURYA: Thanks for testing my team!$"
 
 Demo_EventScript_MomTreecko::
-	goto_if_set FLAG_UNUSED_0x027, Demo_EventScript_MomAfterTreecko
-	msgbox Demo_Text_MomTreecko, MSGBOX_NPC
-	givemon SPECIES_TREECKO, 100, ITEM_NONE
-	setflag FLAG_SYS_POKEMON_GET
-	setflag FLAG_UNUSED_0x027
+	msgbox LateNightOpening_Text_MomDirections, MSGBOX_NPC
 	end
 
-Demo_EventScript_MomAfterTreecko::
-	msgbox Demo_Text_MomAfterTreecko, MSGBOX_NPC
-	end
-
-Demo_Text_MomTreecko:
-	.string "MOM: Here's a TREECKO to help you\n"
-	.string "take on the GYM!$"
-
-Demo_Text_MomAfterTreecko:
-	.string "MOM: Good luck at the GYM!$"
+LateNightOpening_Text_MomDirections:
+	.string "MOM: 206 is dangerous. If you're\n"
+	.string "going to NIHAAL's house, get a\l"
+	.string "POKéMON from the professor first!$"
 
 LittlerootTown_BrendansHouse_1F_OnLoad:
 	call_if_lt VAR_LITTLEROOT_INTRO_STATE, 6, LittlerootTown_BrendansHouse_1F_EventScript_SetMovingBoxes
@@ -86,12 +117,25 @@ LittlerootTown_BrendansHouse_1F_EventScript_MoveMomToDoor::
 @ Many of the below scripts have no gender check because they assume youre in the correct house
 @ The below SS Ticket script uses Mays house state by accident(?), but theyre both set identically after the intro
 LittlerootTown_BrendansHouse_1F_OnFrame:
+	map_script_2 VAR_TEMP_1, 0, LateNightOpening_EventScript_MomDirections
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 3, LittlerootTown_BrendansHouse_1F_EventScript_EnterHouseMovingIn
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 5, LittlerootTown_BrendansHouse_1F_EventScript_GoUpstairsToSetClock
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 6, LittlerootTown_BrendansHouse_1F_EventScript_PetalburgGymReport
 	map_script_2 VAR_LITTLEROOT_HOUSES_STATE_MAY, 1, LittlerootTown_BrendansHouse_1F_EventScript_YoureNewNeighbor
 	map_script_2 VAR_LITTLEROOT_HOUSES_STATE_MAY, 3, PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV
 	.2byte 0
+
+LateNightOpening_EventScript_MomDirections::
+	setvar VAR_TEMP_1, 1
+	goto_if_set FLAG_UNUSED_0x02D, LateNightOpening_EventScript_MomDirectionsDone
+	lockall
+	msgbox LateNightOpening_Text_MomDirections, MSGBOX_DEFAULT
+	setflag FLAG_UNUSED_0x02D
+	releaseall
+	end
+
+LateNightOpening_EventScript_MomDirectionsDone::
+	end
 
 LittlerootTown_BrendansHouse_1F_EventScript_GoUpstairsToSetClock::
 	lockall

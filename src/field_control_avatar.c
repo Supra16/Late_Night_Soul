@@ -1117,6 +1117,17 @@ static bool8 TryDoorWarp(struct MapPosition *position, u16 metatileBehavior, enu
             warpEventId = GetWarpEventAtMapPosition(&gMapHeader, position);
             if (warpEventId != WARP_ID_NONE && IsWarpMetatileBehavior(metatileBehavior) == TRUE)
             {
+                // Nihaal's gym is unavailable until Surya has been defeated.
+                if (gMapHeader.mapLayoutId == LAYOUT_OLDALE_TOWN
+                 && position->x == 15 + MAP_OFFSET
+                 && position->y == 16 + MAP_OFFSET
+                 && !FlagGet(FLAG_UNUSED_0x02E))
+                {
+                    const u8 *script = GetInteractedBackgroundEventScript(position, metatileBehavior, direction);
+                    if (script != NULL)
+                        ScriptContext_SetupScript(script);
+                    return TRUE;
+                }
                 StoreInitialPlayerAvatarState();
                 SetupWarp(&gMapHeader, warpEventId, position);
                 DoDoorWarp();

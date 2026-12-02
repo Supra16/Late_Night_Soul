@@ -6,7 +6,12 @@ Route103_MapScripts::
 Route103_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
 	call ProfBirch_EventScript_UpdateLocation
+	call_if_unset FLAG_UNUSED_0x02E, Route103_EventScript_HideSuryaTM
 	end
+
+Route103_EventScript_HideSuryaTM::
+	setflag FLAG_UNUSED_0x02F
+	return
 
 Route103_OnLoad:
 	call_if_set FLAG_SYS_GAME_CLEAR, Route103_EventScript_OpenAlteringCave
@@ -19,10 +24,76 @@ Route103_EventScript_OpenAlteringCave::
 
 Route103_EventScript_Rival::
 	lockall
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, Route103_EventScript_RivalMay
-	goto_if_eq VAR_RESULT, FEMALE, Route103_EventScript_RivalBrendan
+	faceplayer
+	goto_if_unset FLAG_SYS_POKEMON_GET, Route103_EventScript_SuryaNeedsPokemon
+	msgbox Route103_Text_SuryaIntro, MSGBOX_DEFAULT
+	goto_if_ne VAR_UNUSED_0x40F7, 0, Route103_EventScript_ChooseSuryaPokemon
+	specialvar VAR_UNUSED_0x40F7, LateNightFindOriginalStarter
+Route103_EventScript_ChooseSuryaPokemon::
+	goto_if_eq VAR_UNUSED_0x40F7, SPECIES_CUBCHOO, Route103_EventScript_SuryaSandile
+	goto_if_eq VAR_UNUSED_0x40F7, SPECIES_GRUBBIN, Route103_EventScript_SuryaCubchoo
+	@ If an older save has no recognizable starter in the party, use Grubbin.
+	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_TREECKO, Route103_Text_SuryaDefeated
+	goto Route103_EventScript_SuryaVictory
+Route103_EventScript_SuryaSandile::
+	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_MUDKIP, Route103_Text_SuryaDefeated
+	goto Route103_EventScript_SuryaVictory
+Route103_EventScript_SuryaCubchoo::
+	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_TORCHIC, Route103_Text_SuryaDefeated
+Route103_EventScript_SuryaVictory::
+	setflag FLAG_UNUSED_0x02E
+	removeobject LOCALID_ROUTE103_RIVAL
+	msgbox Route103_Text_SuryaEscape, MSGBOX_DEFAULT
+	clearflag FLAG_UNUSED_0x02F
+	addobject LOCALID_ROUTE103_SURYA_TM
+	releaseall
 	end
+
+Route103_EventScript_SuryaTM::
+	lockall
+	msgbox Route103_Text_SuryaDroppedTM, MSGBOX_DEFAULT
+	giveitem ITEM_TM_CLOSE_COMBAT
+	goto_if_eq VAR_RESULT, FALSE, Route103_EventScript_SuryaTMDone
+	msgbox Route103_Text_CloseCombatTM, MSGBOX_DEFAULT
+	setflag FLAG_UNUSED_0x02F
+	removeobject LOCALID_ROUTE103_SURYA_TM
+Route103_EventScript_SuryaTMDone::
+	releaseall
+	end
+
+Route103_EventScript_SuryaNeedsPokemon::
+	msgbox Route103_Text_SuryaNeedsPokemon, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Route103_Text_SuryaIntro:
+	.string "{PLAYER}: Surya, why are you ignoring\n"
+	.string "the group? Are you trying to fade?\p"
+	.string "SURYA: I'm busy on a journey to find\n"
+	.string "myself.\p"
+	.string "I'd rather spend my valuable time\n"
+	.string "building than booling.\p"
+	.string "I guess I could spare you one battle\n"
+	.string "to satisfy you.$"
+
+Route103_Text_SuryaNeedsPokemon:
+	.string "SURYA: Come back when you have a\n"
+	.string "POKéMON. I'm busy building.$"
+
+Route103_Text_SuryaDefeated:
+	.string "$"
+
+Route103_Text_SuryaEscape:
+	.string "Surya used Nonchalance to escape!$"
+
+Route103_Text_SuryaDroppedTM:
+	.string "It looks like Surya dropped something.$"
+
+Route103_Text_CloseCombatTM:
+	.string "You picked up TM51! It contains\n"
+	.string "CLOSE COMBAT.\p"
+	.string "Maybe you could teach it to one of\n"
+	.string "your POKéMON!$"
 
 Route103_EventScript_RivalMay::
 	msgbox Route103_Text_MayRoute103Pokemon, MSGBOX_DEFAULT
@@ -344,10 +415,9 @@ Route103_Text_ShouldHaveBroughtPotion:
 
 Route103_Text_ShortcutToOldale:
 	.string "If you cross the sea from here,\n"
-	.string "it'll be a shortcut to OLDALE TOWN.\p"
+	.string "it'll be a shortcut to SCENIC TOWN.\p"
 	.string "Fufufu, that's useful, isn't it?$"
 
 Route103_Text_RouteSign:
 	.string "ROUTE 103\n"
-	.string "{DOWN_ARROW} OLDALE TOWN$"
-
+	.string "{DOWN_ARROW} SCENIC TOWN$"

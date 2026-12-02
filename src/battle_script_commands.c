@@ -8154,6 +8154,9 @@ static void SetBallThrowShakes(void)
         return;
     }
     odds = ComputeBallShakeOdds(odds);
+    // Four successful shakes at this threshold yield about an 80% catch rate.
+    if (odds < 61981)
+        odds = 61981;
     for (shakes = 0; shakes < maxShakes; shakes++)
     {
         if (RandomUniform(RNG_BALLTHROW_SHAKE, 0, MAX_u16) >= odds)

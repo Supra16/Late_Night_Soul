@@ -40,15 +40,22 @@ The current build is a test demo, not a finished game.
    folder in Windows Explorer, or copy the built ROM to a convenient location.
    Do not commit or share the built ROM through GitHub.
 
+   For desktop test builds, keep the newest ROM in `Desktop/Late Night roms/`.
+   Before placing a new build there, move the previous newest ROM and any
+   matching emulator save files into `Desktop/Late Night roms/old/`. Avoid
+   overwriting existing ROMs or saves; use a unique name if necessary.
+
 No emulator is installed by the project. Follow its own instructions for
 installation and controls. For Linux, macOS, other WSL distributions, and
 alternative build setups, see the upstream [INSTALL.md](INSTALL.md).
 
 ## Current test demo
 
-- Choose New Game to skip the introduction and start in the bedroom.
-- Talk to Surya downstairs to receive a level-100 test team and battle him.
-- Surya's battle has experimental music and a custom nighttime city background.
+- Choose New Game to see the group chat and start in the bedroom.
+- Go downstairs to hear Mom's warning, then visit the professor's lab to
+  choose a level-10 Cubchoo, Grubbin, or Sandile and receive Poké Balls.
+- The bottom-right house in Scenic Town is a prototype of Nihaal's gym.
+- Surya's previous house battle is currently hidden while the opening is rebuilt.
 
 These shortcuts and temporary team levels are for development and may change.
 
@@ -59,8 +66,8 @@ These shortcuts and temporary team levels are for development and may change.
 - `data/maps/LittlerootTown_BrendansHouse_1F/` and
   `data/maps/LittlerootTown_MaysHouse_1F/`: the demo house events and NPC.
 - `data/maps/RustboroCity_Gym/scripts.inc`: Surya's battle dialogue and rewards.
-- `src/main_menu.c`, `src/new_game.c`, `src/overworld.c`: temporary intro and
-  bedroom-start shortcuts. `include/config/battle.h` controls obedience rules.
+- `src/main_menu.c`, `src/new_game.c`, `src/overworld.c`: opening and
+  bedroom-start logic. `include/config/battle.h` controls obedience rules.
 - `graphics/object_events/pics/people/gym_leaders/roxanne.png` and
   `graphics/trainers/front_pics/leader_roxanne.png`: Surya's current sprites;
   the filenames are inherited from the base game.

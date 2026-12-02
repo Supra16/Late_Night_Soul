@@ -41,7 +41,7 @@
     },
     {
       "local_id": "LOCALID_ROUTE103_RIVAL",
-      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "graphics_id": "OBJ_EVENT_GFX_ROXANNE",
       "x": 10,
       "y": 3,
       "elevation": 3,
@@ -51,7 +51,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route103_EventScript_Rival",
-      "flag": "FLAG_HIDE_ROUTE_103_RIVAL"
+      "flag": "FLAG_UNUSED_0x02E"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
@@ -286,6 +286,20 @@
       "trainer_sight_or_berry_tree_id": "ITEM_PP_UP",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ROUTE_103_PP_UP"
+    },
+    {
+      "local_id": "LOCALID_ROUTE103_SURYA_TM",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 10,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route103_EventScript_SuryaTM",
+      "flag": "FLAG_UNUSED_0x02F"
     }
   ],
   "warp_events": [

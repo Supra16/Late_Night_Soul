@@ -107,15 +107,9 @@ Demo_EventScript_GymWildNotDefeated::
 
 Demo_EventScript_NihaalAfterBattle::
 	goto_if_set FLAG_UNUSED_0x026, Demo_EventScript_GymFinished
-	call_if_unset FLAG_UNUSED_0x02B, Demo_EventScript_NihaalHealParty
+	call_if_unset FLAG_UNUSED_0x02B, Demo_EventScript_NihaalSurprise
 	special HasEnoughMonsForDoubleBattle
 	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, Demo_EventScript_NeedTwoMons
-	fadescreen FADE_TO_BLACK
-	clearflag FLAG_UNUSED_0x025
-	addobject 5
-	addobject 6
-	fadescreen FADE_FROM_BLACK
-	msgbox Demo_Text_NihaalSaveMe, MSGBOX_DEFAULT
 	setflag FLAG_TEMP_5
 	setwildbattle SPECIES_BUZZWOLE, 7, ITEM_NONE, SPECIES_STOUTLAND, 7, ITEM_NONE
 	dowildbattle
@@ -126,10 +120,34 @@ Demo_EventScript_NihaalAfterBattle::
 	setflag FLAG_UNUSED_0x025
 	removeobject 5
 	removeobject 6
+	fadescreen FADE_TO_BLACK
+	special LateNightEnding_HideRoom
+	fadescreen FADE_FROM_BLACK
+	msgbox Demo_Text_BetaEnding, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special LateNightOpening_RevealRoom
+	fadescreen FADE_FROM_BLACK
 	release
 	end
 
-Demo_EventScript_NihaalHealParty::
+Demo_EventScript_NihaalSurprise::
+	msgbox Demo_Text_Crash, MSGBOX_DEFAULT
+	closemessage
+	playse SE_EFFECTIVE
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	fadescreen FADE_TO_BLACK
+	delay 60
+	clearflag FLAG_UNUSED_0x025
+	addobject 5
+	addobject 6
+	delay 30
+	fadescreen FADE_FROM_BLACK
 	msgbox Demo_Text_NihaalHealParty, MSGBOX_DEFAULT
 	special HealPlayerParty
 	setflag FLAG_UNUSED_0x02B
@@ -165,12 +183,17 @@ Demo_Text_NihaalIntro:
 Demo_Text_NihaalDefeat:
 	.string "NIHAAL: My SPINDA are all dizzy!$"
 
-Demo_Text_NihaalSaveMe:
-	.string "NIHAAL: SAVE ME!$"
-
 Demo_Text_NihaalHealParty:
-	.string "NIHAAL: Here, use my potions!\n"
-	.string "I'll get your team back in shape.$"
+	.string "NIHAAL: OH NOOOO! There are more bugs\n"
+	.string "and dogs! I need you to save me again!\p"
+	.string "Here, take my last potions!$"
+
+Demo_Text_Crash:
+	.string "CRASH!$"
+
+Demo_Text_BetaEnding:
+	.string "Thanks for playing the beta!\p"
+	.string "Stay tuned for the full release.$"
 
 Demo_Text_NeedTwoMons:
 	.string "NIHAAL: Something is coming!\n"

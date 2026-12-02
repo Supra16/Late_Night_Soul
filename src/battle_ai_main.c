@@ -983,6 +983,22 @@ static struct ChosenAction ChooseMoveOrAction_Singles(enum BattlerId battler)
 
     DoAIScoreProcessing(battler, opposingBattler);
 
+    // Nihaal's final Spinda deliberately uses its full-health Sturdy/Counter
+    // strategy when Counter is available, rather than choosing randomly.
+    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+     && TRAINER_BATTLE_PARAM.opponentA == TRAINER_NIHAAL
+     && !IsOnPlayerSide(battler)
+     && gBattlerPartyIndexes[battler] == 3
+     && gBattleMons[battler].hp == gBattleMons[battler].maxHP)
+    {
+        for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        {
+            if (gBattleMons[battler].moves[i] == MOVE_COUNTER
+             && !(gAiLogicData->moveLimitations[battler] & (1u << i)))
+                gAiThinkingStruct->score[i] = 255;
+        }
+    }
+
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
         gAiBattleData->finalScore[battler][opposingBattler][moveIndex] = gAiThinkingStruct->score[moveIndex];

@@ -1,4 +1,5 @@
 #include "global.h"
+
 #include "debug.h"
 #include "malloc.h"
 #include "battle.h"
@@ -5765,4 +5766,27 @@ bool8 CheckAddCoins(void)
         return FALSE;
     else
         return TRUE;
+}
+
+// Older demo saves predate the saved starter choice.
+u16 LateNightFindOriginalStarter(void)
+{
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        switch (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES))
+        {
+        case SPECIES_CUBCHOO:
+        case SPECIES_BEARTIC:
+            return SPECIES_CUBCHOO;
+        case SPECIES_GRUBBIN:
+        case SPECIES_CHARJABUG:
+        case SPECIES_VIKAVOLT:
+            return SPECIES_GRUBBIN;
+        case SPECIES_SANDILE:
+        case SPECIES_KROKOROK:
+        case SPECIES_KROOKODILE:
+            return SPECIES_SANDILE;
+        }
+    }
+    return SPECIES_NONE;
 }

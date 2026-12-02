@@ -5044,6 +5044,10 @@ bool32 CanLearnTeachableMove(enum Species species, enum Move move)
     const u16 *teachableLearnset = GetSpeciesTeachableLearnset(species);
     if (species == SPECIES_EGG)
         return FALSE;
+    if (move == MOVE_CLOSE_COMBAT
+     && (species == SPECIES_MAKUHITA || species == SPECIES_MACHOP
+      || species == SPECIES_MANKEY || species == SPECIES_MEDITITE))
+        return TRUE;
     for (u32 i = 0; teachableLearnset[i] != MOVE_UNAVAILABLE; i++)
     {
         if (teachableLearnset[i] == move)
