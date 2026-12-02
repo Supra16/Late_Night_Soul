@@ -5773,7 +5773,7 @@ u16 LateNightFindOriginalStarter(void)
 {
     for (u32 i = 0; i < PARTY_SIZE; i++)
     {
-        switch (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES))
+        switch (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES))
         {
         case SPECIES_CUBCHOO:
         case SPECIES_BEARTIC:
