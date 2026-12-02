@@ -77,6 +77,11 @@ These shortcuts and temporary team levels are for development and may change.
   `audio_rules.mk`, and `src/pokemon.c`: experimental battle music.
   The build regenerates the ignored `surya_theme.bin` from the tracked WAV.
 
+- `tools/lns/check_scripts.py`: fast checks for script and map mistakes that
+  build fine but break in game (missing object IDs, the VAR_LAST_TALKED crash,
+  shared flags, long names, boss teams). `test/lns/` holds battle-hook tests;
+  run them with `make check TESTS="LNS:"`. CI runs both on every PR.
+
 The project uses the base game's existing identifiers in several places.
 Avoid changing them just for naming consistency: they can be referenced by
 events, trainer data, or save files. Test changes in the emulator; a successful
