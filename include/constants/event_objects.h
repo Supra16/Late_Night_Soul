@@ -414,6 +414,7 @@ enum
     OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG,
     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
     OBJ_EVENT_GFX_NIHAAL,
+    OBJ_EVENT_GFX_YART,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -571,6 +572,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_SS_ANNE                 0x1133
 #define OBJ_EVENT_PAL_TAG_SURYA                   0x1134
 #define OBJ_EVENT_PAL_TAG_NIHAAL                  0x1135
+#define OBJ_EVENT_PAL_TAG_YART                    0x1136
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla
