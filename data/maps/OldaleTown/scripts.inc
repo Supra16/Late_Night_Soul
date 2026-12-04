@@ -29,6 +29,14 @@ OldaleTown_EventScript_TownSign::
 	msgbox OldaleTown_Text_TownSign, MSGBOX_SIGN
 	end
 
+OldaleTown_EventScript_WawaCenterSign::
+	msgbox OldaleTown_Text_WawaCenterSign, MSGBOX_SIGN
+	end
+
+OldaleTown_EventScript_PotionKingSign::
+	msgbox OldaleTown_Text_PotionKingSign, MSGBOX_SIGN
+	end
+
 OldaleTown_EventScript_NihaalGymDoor::
 	goto_if_set FLAG_UNUSED_0x02E, OldaleTown_EventScript_NihaalGymDoorUnlocked
 	msgbox OldaleTown_Text_NihaalGymDoorLocked, MSGBOX_SIGN
@@ -46,7 +54,7 @@ OldaleTown_EventScript_MartEmployee::
 	goto_if_set FLAG_TEMP_1, OldaleTown_EventScript_ExplainPotion
 	setflag FLAG_TEMP_1
 	playbgm MUS_FOLLOW_ME, FALSE
-	msgbox OldaleTown_Text_IWorkAtPokemonMart, MSGBOX_DEFAULT
+	msgbox OldaleTown_Text_IWorkAtPotionKing, MSGBOX_DEFAULT
 	closemessage
 	switch VAR_FACING
 	case DIR_SOUTH, OldaleTown_EventScript_GoToMartSouth
@@ -76,7 +84,7 @@ OldaleTown_EventScript_GoToMartEast::
 	end
 
 OldaleTown_EventScript_ExplainPokemonMart::
-	msgbox OldaleTown_Text_ThisIsAPokemonMart, MSGBOX_DEFAULT
+	msgbox OldaleTown_Text_ThisIsPotionKing, MSGBOX_DEFAULT
 	giveitem ITEM_POTION
 	goto_if_eq VAR_RESULT, FALSE, OldaleTown_EventScript_BagIsFull
 	msgbox OldaleTown_Text_PotionExplanation, MSGBOX_DEFAULT
@@ -349,23 +357,31 @@ OldaleTown_Text_SavingMyProgress:
 	.string "I want to take a rest, so I'm saving my\n"
 	.string "progress.$"
 
-OldaleTown_Text_IWorkAtPokemonMart:
+OldaleTown_Text_IWorkAtPotionKing:
 	.string "Hi!\n"
-	.string "I work at a POKéMON MART.\p"
+	.string "I work at POTION KING.\p"
 	.string "Can I get you to come with me?$"
 
-OldaleTown_Text_ThisIsAPokemonMart:
-	.string "This is a POKéMON MART.\n"
-	.string "Just look for our blue roof.\p"
-	.string "We sell a variety of goods including\n"
-	.string "POKé BALLS for catching POKéMON.\p"
+OldaleTown_Text_ThisIsPotionKing:
+	.string "This is POTION KING!\n"
+	.string "Look for our big teal sign.\p"
+	.string "We sell many goods, including\n"
+	.string "POKé BALLS to catch POKéMON.\p"
 	.string "Here, I'd like you to have this as\n"
 	.string "a promotional item.$"
 
+OldaleTown_Text_WawaCenterSign:
+	.string "WAWA\n"
+	.string "POKéMON CENTER$"
+
+OldaleTown_Text_PotionKingSign:
+	.string "POTION KING\n"
+	.string "ITEMS FOR TRAINERS$"
+
 OldaleTown_Text_PotionExplanation:
-	.string "A POTION can be used anytime, so it's\n"
-	.string "even more useful than a POKéMON CENTER\l"
-	.string "in certain situations.$"
+	.string "A POTION from Potion King can be\n"
+	.string "used anytime, even when you're far\n"
+	.string "from a POKéMON CENTER.$"
 
 OldaleTown_Text_WaitDontComeInHere:
 	.string "Aaaaah! Wait!\n"

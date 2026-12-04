@@ -2047,6 +2047,18 @@ const u16 ALIGNED(4) gTilesetPalettes_General[][16] =
 
 const u32 gTilesetTiles_General[] = INCGFX_U32("data/tilesets/primary/general/tiles.png", ".4bpp.smol");
 
+const u16 ALIGNED(4) gTilesetPalettes_GeneralWawa[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/general_wawa/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_wawa/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_wawa/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_wawa/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_wawa/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_wawa/palettes/05.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_GeneralWawa[] = INCGFX_U32("data/tilesets/primary/general_wawa/tiles.png", ".4bpp.smol");
+
 // trade/egg hatch
 
 const u16 gTradeGba_Pal[] = INCGFX_U16("graphics/trade/gba.pal", ".gbapal");

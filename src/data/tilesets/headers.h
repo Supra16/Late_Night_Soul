@@ -41,6 +41,17 @@ const struct Tileset gTileset_General =
     .callback = InitTilesetAnim_General,
 };
 
+const struct Tileset gTileset_GeneralWawa =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_GeneralWawa,
+    .palettes = gTilesetPalettes_GeneralWawa,
+    .metatiles = gMetatiles_GeneralWawa,
+    .metatileAttributes = gMetatileAttributes_GeneralWawa,
+    .callback = InitTilesetAnim_General,
+};
+
 const struct Tileset gTileset_Petalburg =
 {
     .isCompressed = TRUE,
@@ -234,6 +245,17 @@ const struct Tileset gTileset_PokemonCenter =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_PokemonCenter,
     .palettes = gTilesetPalettes_PokemonCenter,
+    .metatiles = gMetatiles_PokemonCenter,
+    .metatileAttributes = gMetatileAttributes_PokemonCenter,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PokemonCenterWawa =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PokemonCenter,
+    .palettes = gTilesetPalettes_PokemonCenterWawa,
     .metatiles = gMetatiles_PokemonCenter,
     .metatileAttributes = gMetatileAttributes_PokemonCenter,
     .callback = NULL,
