@@ -199,8 +199,16 @@ leader scripts. Badge, TM and rematch text is still inherited from Emerald.
 
 ### Xatu quiz gates
 
+On the first visit, gate 1's XATU waits in the entrance corridor. The
+player's first step in plays its cry and:
+
+> ... only one in a krillion answers  
+> may pass.
+
+Then it walks to its gate. It doesn't repeat after a wrong-answer reset.
+
 Questions come from the design doc. Each XATU opens with "The XATU's eyes
-glow…" and "... only one in a krillion answers may pass.". Choices are in menu order; the right answer is in bold. After a right
+glow…". Choices are in menu order; the right answer is in bold. After a right
 answer, that gate's trainer walks in from off-screen, speaks, and battles.
 A wrong answer warps the player to the entrance and resets the gym: every
 XATU returns and every gate trainer must be fought again.

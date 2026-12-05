@@ -1,5 +1,46 @@
 DewfordTown_Gym_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, DewfordTown_Gym_OnTransitionLNS
 	.byte 0
+
+@ Late Night Soul: on the first visit, gate 1's XATU waits in the entrance
+@ corridor. The first step past the door plays its line, then it walks to its gate.
+DewfordTown_Gym_OnTransitionLNS:
+	goto_if_set FLAG_GYM2_XATU_INTRO_DONE, DewfordTown_Gym_EventScript_NoXatuIntro
+	goto_if_set FLAG_GYM2_GATE_1_OPEN, DewfordTown_Gym_EventScript_NoXatuIntro
+	setobjectxyperm 2, 8, 16
+	setvar VAR_TEMP_1, 1
+DewfordTown_Gym_EventScript_NoXatuIntro:
+	end
+
+DewfordTown_Gym_EventScript_XatuIntro::
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	playmoncry SPECIES_XATU, CRY_MODE_NORMAL
+	msgbox DewfordTown_Gym_Text_XatuIntro, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	applymovement 2, DewfordTown_Gym_Movement_XatuToGate1
+	waitmovement 0
+	@ Pin it at the gate so it doesn't respawn in the corridor if it scrolls off-screen.
+	setobjectxyperm 2, 13, 12
+	setflag FLAG_GYM2_XATU_INTRO_DONE
+	setvar VAR_TEMP_1, 0
+	releaseall
+	end
+
+DewfordTown_Gym_Movement_XatuToGate1:
+	walk_up
+	walk_up
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	face_down
+	step_end
 
 DewfordTown_Gym_OnTransition:
 	call DewfordTown_Gym_EventScript_SetFlashLevel
@@ -656,23 +697,21 @@ DewfordTown_Gym_EventScript_XatuCancel::
 
 DewfordTown_Gym_Text_XatuQuestion1:
 	.string "The XATU's eyes glow…\p"
-	.string "... only one in a krillion answers\n"
-	.string "may pass.\p"
 	.string "Who does SID like the most?$"
 
 DewfordTown_Gym_Text_XatuQuestion2:
 	.string "The XATU's eyes glow…\p"
-	.string "... only one in a krillion answers\n"
-	.string "may pass.\p"
 	.string "How many guys did 5/10 UPENN\n"
 	.string "INDO HUZZ make out with?$"
 
 DewfordTown_Gym_Text_XatuQuestion3:
 	.string "The XATU's eyes glow…\p"
-	.string "... only one in a krillion answers\n"
-	.string "may pass.\p"
 	.string "Who does SID like ruminating\n"
 	.string "with the most?$"
+
+DewfordTown_Gym_Text_XatuIntro:
+	.string "... only one in a krillion answers\n"
+	.string "may pass.$"
 
 DewfordTown_Gym_Text_XatuCorrect:
 	.string "Correct! The XATU teleports away.$"

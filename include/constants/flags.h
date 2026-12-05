@@ -108,6 +108,7 @@
 #define FLAG_GYM2_HIDE_KIMONO_GIRL     FLAG_UNUSED_0x044 // Set at New Game; cleared only during the gate 1 event.
 #define FLAG_GYM2_HIDE_CHALLENGER      FLAG_UNUSED_0x045 // Set at New Game; cleared only during the gate 2 event.
 #define FLAG_GYM2_HIDE_MIKA            FLAG_UNUSED_0x046 // Set at New Game; cleared only during the gate 3 event.
+#define FLAG_GYM2_XATU_INTRO_DONE      FLAG_UNUSED_0x047 // Gate 1 XATU said its entrance line and walked to its gate.
 
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50
