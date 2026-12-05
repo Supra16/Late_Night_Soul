@@ -909,9 +909,11 @@ LittlerootTown_Text_WaitPlayer:
 
 LittlerootTown_Text_WearTheseRunningShoes:
 	.string "MOM: {PLAYER}! {PLAYER}! Did you\n"
-	.string "introduce yourself to PROF. BULUSU?\p"
+	.string "introduce yourself to\l"
+	.string "PROF. RAMA BULUSU?\p"
 	.string "Oh! What an adorable POKéMON!\n"
-	.string "You got it from PROF. BULUSU. How nice!\p"
+	.string "You got it from\l"
+	.string "PROF. RAMA BULUSU. How nice!\p"
 	.string "You're your father's child, all right.\n"
 	.string "You look good together with POKéMON!\p"
 	.string "Here, honey! If you're going out on an\n"
@@ -946,10 +948,10 @@ LittlerootTown_Text_CanUsePCToStoreItems:
 	.string "The power of science is staggering!$"
 
 LittlerootTown_Text_BirchSpendsDaysInLab:
-	.string "PROF. BULUSU spends days in his LAB\n"
-	.string "studying, then he'll suddenly go out in\l"
-	.string "the wild to do more research…\p"
-	.string "When does PROF. BULUSU spend time\n"
+	.string "PROF. RAMA BULUSU spends days in his\n"
+	.string "LAB studying, then he'll suddenly go out\l"
+	.string "in the wild to do more research…\p"
+	.string "When does PROF. RAMA BULUSU spend time\n"
 	.string "at home?$"
 
 LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut:
@@ -959,8 +961,9 @@ LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut:
 
 LittlerootTown_Text_GetPokemonFromLab:
 	.string "Wild POKéMON live beyond this town!\p"
-	.string "Please get a POKéMON from PROF. BULUSU\n"
-	.string "at the LAB before you go.$"
+	.string "Please get a POKéMON from\n"
+	.string "PROF. RAMA BULUSU at the LAB\l"
+	.string "before you go.$"
 
 LittlerootTown_Text_DangerousIfYouDontHavePokemon:
 	.string "It's dangerous if you don't have\n"
@@ -976,7 +979,7 @@ LittlerootTown_Text_CanYouGoSeeWhatsHappening:
 	.string "for me?$"
 
 LittlerootTown_Text_YouSavedBirch:
-	.string "You saved PROF. BULUSU!\n"
+	.string "You saved PROF. RAMA BULUSU!\n"
 	.string "I'm so glad!$"
 
 LittlerootTown_Text_GoodLuckCatchingPokemon:
@@ -988,16 +991,16 @@ LittlerootTown_Text_TownSign:
 	.string "“A town that can't be shaded any hue.”$"
 
 LittlerootTown_Text_ProfBirchsLab:
-	.string "PROF. BULUSU'S POKéMON LAB$"
+	.string "PROF. RAMA BULUSU'S POKéMON LAB$"
 
 LittlerootTown_Text_PlayersHouse:
 	.string "{PLAYER}'s HOUSE$"
 
 LittlerootTown_Text_ProfBirchsHouse:
-	.string "PROF. BULUSU'S HOUSE$"
+	.string "PROF. RAMA BULUSU'S HOUSE$"
 
 LittlerootTown_Text_BirchSomethingToShowYouAtLab:
-	.string "PROF. BULUSU: Well, well, {PLAYER}{KUN}!\n"
+	.string "PROF. RAMA BULUSU: Well, well, {PLAYER}{KUN}!\n"
 	.string "That was good work out there!\p"
 	.string "I knew there was something special\n"
 	.string "about you when I first saw you,\l"
