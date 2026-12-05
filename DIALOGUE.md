@@ -192,11 +192,13 @@ lines, and Petalburg/Rustboro hints.
 
 Some internal labels still say `Brawly` because Sid reuses Emerald's gym-2
 leader scripts. The badge text (Level 30 obedience, FLASH) is still Emerald's.
-SID gives no TM.
+SID gives no TM, and there is no badge speech (Emerald's "makes all POKéMON
+up to Level 30… obey… FLASH" text is cut, as in gym 1). The badge still does
+those things.
 
 ### Before battle
 
-> SID: You made it past my XATU~!
+> SID: You made it past my XATU!
 >
 > Tell you what. I'll give you the  
 > GYM BADGE for ¥1,000,000.
@@ -211,12 +213,12 @@ SID gives no TM.
 > SID: I've been PURE for 18 years.
 >
 > How could I lose to an in-state  
-> goon like you~?!
+> goon like you?!
 >
 > (voice cracks)
 
-PURE is an org Sid is part of (the double meaning is the joke). The "~" and
-"(voice cracks)" are his high-pitched voice. His team leans into it too:
+PURE is an org Sid is part of (the double meaning is the joke). "(voice cracks)"
+is his high-pitched voice. His team leans into it too:
 AIRY knows Hyper Voice, and TALKATIVE holds a Throat Spray for Echoed Voice.
 
 Then, before the badge message:
@@ -225,14 +227,15 @@ Then, before the badge message:
 
 ### After battle
 
-> (TBD) SID: Keep your eyes on the sky.
+> SID: I wish PATAGONIA made  
+> glasses too.
 
 ### Rematch (post-game, via Match Call)
 
-> (TBD) SID: Back again~? Guess you beat the krillion odds.
+> (TBD) SID: Back again? Guess you beat the krillion odds.
 > Show me how much higher you've flown!
 
-Defeat: "(TBD) Grounded again~?!" After: "(TBD) SID: The sky has no ceiling.
+Defeat: "(TBD) Grounded again?!" After: "(TBD) SID: The sky has no ceiling.
 Guess neither do you."
 
 A trainer's Match Call gossip about SID (was waves and BRUNO) now reads
@@ -242,7 +245,8 @@ krillion for his PATAGONIA jacket."
 ### BINOCULARS (key item)
 
 After the badge, SID hands over the BINOCULARS (key item, registerable
-to SELECT). The normal obtain-item message follows. If the bag is full he
+to SELECT). The handoff line plays with the item fanfare and replaces the
+generic "Obtained…" and "put … in the POCKET" messages. If the bag is full he
 offers them again when talked to.
 
 > SID: Come back when you've sold  
@@ -289,7 +293,7 @@ Later uses:
 Just before AIRY Mega Evolves, SID's trainer slide plays (before the
 "is reacting to SID's Binoculars!" message):
 
-> (TBD) SID: Binoculars on~!  
+> (TBD) SID: Binoculars on!  
 > I can see everything from up here!
 
 ### LUGIA (late-game, off the SKY BRIDGE)
@@ -317,7 +321,7 @@ Then it walks to its gate. It doesn't repeat after a wrong-answer reset.
 At gate 3, right under SID's platform, his voice carries down first:
 
 > (TBD) SID (from above): Ooh, is  
-> someone at the last gate~?!
+> someone at the last gate?!
 >
 > The XATU covers its ears!
 

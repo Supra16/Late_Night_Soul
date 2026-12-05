@@ -208,7 +208,6 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
 	message DewfordTown_Gym_Text_ReceivedKnuckleBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis, MSGBOX_DEFAULT
 	setflag FLAG_DEFEATED_DEWFORD_GYM
 	setflag FLAG_BADGE02_GET
 	addvar VAR_PETALBURG_GYM_STATE, 1
@@ -230,20 +229,33 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
 	end
 
 @ Late Night Soul: SID's spare BINOCULARS, a key item.
+@ One line for the handoff (with the item fanfare) instead of the generic
+@ "Obtained…" and "put … in the POCKET" messages.
 DewfordTown_Gym_EventScript_GiveBinoculars::
 	msgbox DewfordTown_Gym_Text_GiveBinoculars, MSGBOX_DEFAULT
-	giveitem ITEM_BINOCULARS
-	goto_if_eq VAR_RESULT, 0, Common_EventScript_BagIsFull
-	setflag FLAG_GYM2_BINOCULARS_RECEIVED
+	checkitemspace ITEM_BINOCULARS
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	call DewfordTown_Gym_EventScript_HandOverBinoculars
 	return
 
 DewfordTown_Gym_EventScript_GiveBinoculars2:
 	msgbox DewfordTown_Gym_Text_GiveBinoculars, MSGBOX_DEFAULT
-	giveitem ITEM_BINOCULARS
-	goto_if_eq VAR_RESULT, 0, Common_EventScript_ShowBagIsFull
-	setflag FLAG_GYM2_BINOCULARS_RECEIVED
+	checkitemspace ITEM_BINOCULARS
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	call DewfordTown_Gym_EventScript_HandOverBinoculars
+	closemessage
 	release
 	end
+
+DewfordTown_Gym_EventScript_HandOverBinoculars::
+	additem ITEM_BINOCULARS
+	playfanfare MUS_OBTAIN_ITEM
+	message DewfordTown_Gym_Text_HandedBinoculars
+	waitmessage
+	waitfanfare
+	waitbuttonpress
+	setflag FLAG_GYM2_BINOCULARS_RECEIVED
+	return
 
 DewfordTown_Gym_EventScript_BrawlyRematch::
 	trainerbattle_rematch_double TRAINER_BRAWLY_1, DewfordTown_Gym_Text_BrawlyPreRematch, DewfordTown_Gym_Text_BrawlyRematchDefeat, DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons
@@ -445,7 +457,7 @@ DewfordTown_Gym_Text_CristianPostBattle:
 @ Late Night Soul: "(TBD) " marks a placeholder line nobody has written for
 @ real yet, so playtesters can spot it. Replace the whole line, marker included.
 DewfordTown_Gym_Text_BrawlyIntro:
-	.string "SID: You made it past my XATU~!\p"
+	.string "SID: You made it past my XATU!\p"
 	.string "Tell you what. I'll give you the\n"
 	.string "GYM BADGE for ¥1,000,000.\p"
 	.string "…\p"
@@ -455,7 +467,7 @@ DewfordTown_Gym_Text_BrawlyIntro:
 DewfordTown_Gym_Text_BrawlyDefeat:
 	.string "SID: I've been PURE for 18 years.\p"
 	.string "How could I lose to an in-state\n"
-	.string "goon like you~?!\p"
+	.string "goon like you?!\p"
 	.string "(voice cracks)$"
 
 DewfordTown_Gym_Text_ReceivedKnuckleBadge:
@@ -465,19 +477,14 @@ DewfordTown_Gym_Text_ReceivedKnuckleBadge:
 DewfordTown_Gym_Text_HaveYourBadge:
 	.string "SID: Have your badge.$"
 
-DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
-	.string "The SKY BADGE makes all POKéMON\n"
-	.string "up to Level 30, even those you get in\l"
-	.string "trades, obey without question.\p"
-	.string "And, you'll be able to use the HM move\n"
-	.string "FLASH outside of battle.$"
-
 DewfordTown_Gym_Text_GiveBinoculars:
 	.string "SID: Come back when you've sold\n"
 	.string "your sou… Mhm.\p"
 	.string "When you've secured a place\n"
 	.string "as an ELITE.\p"
-	.string "Until then, stay sharp.\p"
+	.string "Until then, stay sharp.$"
+
+DewfordTown_Gym_Text_HandedBinoculars:
 	.string "SID handed over his\n"
 	.string "PATAGONIA BINOCULARS.$"
 
@@ -486,7 +493,8 @@ DewfordTown_Gym_Text_RegisteredBrawly:
 	.string "in the POKéNAV.$"
 
 DewfordTown_Gym_Text_BrawlyPostBattle:
-	.string "(TBD) SID: Keep your eyes on the sky.$"
+	.string "SID: I wish PATAGONIA made\n"
+	.string "glasses too.$"
 
 DewfordTown_Gym_Text_GymStatue:
 	.string "DEWFORD TOWN POKéMON GYM$"
@@ -497,20 +505,20 @@ DewfordTown_Gym_Text_GymStatueCertified:
 	.string "{PLAYER}$"
 
 DewfordTown_Gym_Text_BrawlyPreRematch:
-	.string "(TBD) SID: Back again~?\n"
+	.string "(TBD) SID: Back again?\n"
 	.string "Guess you beat the krillion odds.\p"
 	.string "Show me how much higher\n"
 	.string "you've flown!$"
 
 DewfordTown_Gym_Text_BrawlyRematchDefeat:
-	.string "(TBD) Grounded again~?!$"
+	.string "(TBD) Grounded again?!$"
 
 DewfordTown_Gym_Text_BrawlyPostRematch:
 	.string "(TBD) SID: The sky has no ceiling.\n"
 	.string "Guess neither do you.$"
 
 DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
-	.string "(TBD) SID: Back again~?\n"
+	.string "(TBD) SID: Back again?\n"
 	.string "Guess you beat the krillion odds.\p"
 	.string "Oh? You only have one POKéMON\n"
 	.string "that can battle.\p"
@@ -742,7 +750,7 @@ DewfordTown_Gym_Text_XatuQuestion3:
 
 DewfordTown_Gym_Text_SidSqueakEcho:
 	.string "(TBD) SID (from above): Ooh, is\n"
-	.string "someone at the last gate~?!\p"
+	.string "someone at the last gate?!\p"
 	.string "The XATU covers its ears!$"
 
 DewfordTown_Gym_Text_XatuIntro:
