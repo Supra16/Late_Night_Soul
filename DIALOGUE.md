@@ -207,7 +207,7 @@ leader scripts. Badge, TM and rematch text is still inherited from Emerald.
 ### Xatu quiz gates
 
 Questions come from the design doc. Each XATU opens with "The XATU's eyes
-glow…". Choices are in menu order; the right answer is in bold. After a right
+glow…" and "... only one in a krillion answers may pass.". Choices are in menu order; the right answer is in bold. After a right
 answer, that gate's trainer walks in from off-screen, speaks, and battles.
 A wrong answer warps the player to the entrance and resets the gym: every
 XATU returns and every gate trainer must be fought again.

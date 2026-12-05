@@ -656,15 +656,21 @@ DewfordTown_Gym_EventScript_XatuCancel::
 
 DewfordTown_Gym_Text_XatuQuestion1:
 	.string "The XATU's eyes glow…\p"
+	.string "... only one in a krillion answers\n"
+	.string "may pass.\p"
 	.string "Who does SID like the most?$"
 
 DewfordTown_Gym_Text_XatuQuestion2:
 	.string "The XATU's eyes glow…\p"
+	.string "... only one in a krillion answers\n"
+	.string "may pass.\p"
 	.string "How many guys did 5/10 UPENN\n"
 	.string "INDO HUZZ make out with?$"
 
 DewfordTown_Gym_Text_XatuQuestion3:
 	.string "The XATU's eyes glow…\p"
+	.string "... only one in a krillion answers\n"
+	.string "may pass.\p"
 	.string "Who does SID like ruminating\n"
 	.string "with the most?$"
 
