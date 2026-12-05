@@ -485,7 +485,7 @@ DewfordTown_Gym_Text_GiveBinoculars:
 	.string "your sou… Mhm.\p"
 	.string "When you've secured a place\n"
 	.string "as an ELITE.\p"
-	.string "Until then, stay sharp.$"
+	.string "Until then, stay seedy.$"
 
 DewfordTown_Gym_Text_HandedBinoculars:
 	.string "SID handed over his\n"
@@ -739,15 +739,13 @@ DewfordTown_Gym_EventScript_XatuCancel::
 
 DewfordTown_Gym_Text_XatuQuestion1:
 	.string "The XATU's eyes glow…\p"
-	.string "What flavor does SID like the most?$"
+	.string "What color does SID like the most?$"
 
 DewfordTown_Gym_Text_XatuQuestion2:
 	.string "How many guys did SID's UPENN\n"
 	.string "HUZZ make out with?$"
 
 DewfordTown_Gym_Text_XatuQuestion3:
-	.string "The XATU is thinking hard…\p"
-	.string "……\p"
 	.string "Who does SID like ruminating\n"
 	.string "with the most?$"
 
@@ -774,14 +772,14 @@ DewfordTown_Gym_Text_KimonoGirl:
 	.string "Chinese ting hehe$"
 
 DewfordTown_Gym_Text_ChallengerIntro:
-	.string "(TBD) INDO HUZZ: Five?!\n"
+	.string "INDO HUZZ: Five?!\n"
 	.string "Battle me!$"
 
 DewfordTown_Gym_Text_ChallengerDefeat:
 	.string "(TBD) INDO HUZZ: Fine…$"
 
 DewfordTown_Gym_Text_Mika:
-	.string "(TBD) I'm MIKA FREITOR!\p"
+	.string "I'm MIKA FREITOR!\p"
 	.string "SID likes ruminating with me most,\n"
 	.string "and I'll dig right through you!$"
 

@@ -255,7 +255,7 @@ offers them again when talked to.
 > When you've secured a place  
 > as an ELITE.
 >
-> Until then, stay sharp.
+> Until then, stay seedy.
 >
 > SID handed over his  
 > PATAGONIA BINOCULARS.
@@ -331,7 +331,7 @@ answer, that gate's trainer walks in from off-screen, speaks, and battles.
 A wrong answer warps the player to the entrance and resets the gym: every
 XATU returns and every gate trainer must be fought again.
 
-1. What flavor does SID like the most? BLACK · WHITE · **YELLOW**
+1. What color does SID like the most? BLACK · WHITE · **YELLOW**
    Trainer: KIMONO GIRL CAROLINE (`TRAINER_JOCELYN` slot). Walks in and says:
    > CAROLINE: I'm SID's  
    > Chinese ting hehe
@@ -341,15 +341,14 @@ XATU returns and every gate trainer must be fought again.
    > SID will EXcommunicate you.
 2. How many guys did SID's UPENN HUZZ make out with? 0 · **5** · 50
    Trainer: 5/10 UPENN INDO HUZZ (`TRAINER_TAKAO` slot). Lines:
-   > (TBD) INDO HUZZ: Five?!  
+   > INDO HUZZ: Five?!  
    > Battle me!
 
    > (TBD) INDO HUZZ: Fine…
-3. (Opens with "The XATU is thinking hard…" then "……".)
-   Who does SID like ruminating with the most?
+3. Who does SID like ruminating with the most?
    ROHAN ATHREYA · ATHARVA KULKARNI · **MIKA FREITOR**
    Trainer: MIKA FREITOR, who is a Drilbur (`TRAINER_LAURA` slot).
-   > (TBD) I'm MIKA FREITOR!
+   > I'm MIKA FREITOR!
    >
    > SID likes ruminating with me most,  
    > and I'll dig right through you!
