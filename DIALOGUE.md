@@ -183,7 +183,8 @@ Dewford townspeople, the Lilycove fan club, Roxanne's and others' Match Call
 lines, and Petalburg/Rustboro hints.
 
 Some internal labels still say `Brawly` because Sid reuses Emerald's gym-2
-leader scripts. Badge, TM and rematch text is still inherited from Emerald.
+leader scripts. The badge text (Level 30 obedience, FLASH) is still Emerald's.
+SID gives no TM.
 
 ### Before battle
 
@@ -232,7 +233,7 @@ krillion for his PATAGONIA jacket."
 
 ### BINOCULARS (key item)
 
-After the badge and TM, SID hands over the BINOCULARS (key item, registerable
+After the badge, SID hands over the BINOCULARS (key item, registerable
 to SELECT). The normal obtain-item message follows. If the bag is full he
 offers them again when talked to.
 
