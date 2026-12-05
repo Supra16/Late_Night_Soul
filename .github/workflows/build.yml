@@ -6,6 +6,13 @@ on:
       - main
   pull_request:
 
+# Late Night Soul: the repo is private, so every CI minute counts against the
+# owner's monthly allowance. A new push to a PR cancels that PR's older run.
+# Pushes to main never cancel each other.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   GAME_REVISION: 0
   GAME_LANGUAGE: ENGLISH
@@ -105,13 +112,41 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # The PR's merge commit plus its first parent (the base branch tip),
+          # so the next step can list the files the PR changes.
+          fetch-depth: 2
+
+      # Late Night Soul: `make check` tests the battle engine, not map scripts,
+      # dialogue, graphics or sound. A PR that only touches those skips the test
+      # steps (the job still passes, so the gate below is satisfied). Pushes to
+      # main always run the full suite, and so does any PR touching other files.
+      - name: Decide whether engine tests are needed
+        id: scope
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          engine=$(git diff --name-only HEAD^1 HEAD \
+            | grep -Ev '^(data/maps/|data/scripts/|data/text/|data/layouts/|data/tilesets/|graphics/|sound/|art/|docs/|tools/lns/|include/constants/flags.h$|include/constants/vars.h$)|\.md$' || true)
+          if [ -n "$engine" ]; then
+            echo "Engine files changed, running make check:"
+            echo "$engine" | head -20
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Only map, dialogue, graphics, sound or docs files changed; skipping make check."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Install binutils
+        if: steps.scope.outputs.run == 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3
 
       - name: Cache build tools
+        if: steps.scope.outputs.run == 'true'
         uses: actions/cache@v4
         with:
           path: |
@@ -134,6 +169,7 @@ jobs:
           key: tools-check-${{ runner.os }}-${{ hashFiles('tools/*/Makefile', 'tools/**/*.c', 'tools/**/*.cpp', 'tools/**/*.h') }}
 
       - name: Test
+        if: steps.scope.outputs.run == 'true'
         env:
           GAME_VERSION: EMERALD
           TEST: 1
