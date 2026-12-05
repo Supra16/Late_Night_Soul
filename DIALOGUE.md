@@ -29,13 +29,13 @@ reproduced in full here. `{PLAYER}` represents the player's name.
 
 ### Talking to SNOWY, one of the dogs surrounding him
 
-SNOWY (a FURFROU, after a white shih tzu) barks, then:
+SNOWY (a LILLIPUP, after a white shih tzu) barks, then:
 
 > SNOWY: Woof!  
-> Out of my way, I'm chasing Niggaal  
-> like I chased him out of leader  
-> surya's house. ill make sure he  
-> never watches a world cup game again.
+> Out of my way, I'm chasing NIGGAAL  
+> like I chased him out of LEADER  
+> SURYA's house. I'll make sure he  
+> never watches a WORLD CUP game again.
 
 The other dog is LILA, a GROWLITHE (a golden doodle).
 

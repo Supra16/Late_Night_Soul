@@ -63,11 +63,11 @@ Demo_EventScript_GymBeedrill::
 Demo_EventScript_GymSnowy::
 	lock
 	faceplayer
-	playmoncry SPECIES_FURFROU, CRY_MODE_NORMAL
+	playmoncry SPECIES_LILLIPUP, CRY_MODE_NORMAL
 	msgbox Demo_Text_SnowyChase, MSGBOX_DEFAULT
 	waitmoncry
 	closemessage
-	setwildbattle SPECIES_FURFROU, 8
+	setwildbattle SPECIES_LILLIPUP, 8
 	bufferstring STR_VAR_1, Demo_Text_SnowyName
 	setvar VAR_0x8004, 0
 	callnative LNS_NameWildMon
@@ -219,10 +219,10 @@ Demo_Text_SiaName:
 
 Demo_Text_SnowyChase:
 	.string "SNOWY: Woof!\p"
-	.string "Out of my way, I'm chasing Niggaal\n"
-	.string "like I chased him out of leader\l"
-	.string "surya's house. ill make sure he\l"
-	.string "never watches a world cup game again.$"
+	.string "Out of my way, I'm chasing NIGGAAL\n"
+	.string "like I chased him out of LEADER\l"
+	.string "SURYA's house. I'll make sure he\l"
+	.string "never watches a WORLD CUP game again.$"
 
 Demo_Text_NeedTwoMons:
 	.string "NIHAAL: Something is coming!\n"
