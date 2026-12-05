@@ -5,6 +5,10 @@ The game scripts are the source of truth: update this document when changing
 dialogue in the game. Text inherited unchanged from Pokémon Emerald is not
 reproduced in full here. `{PLAYER}` represents the player's name.
 
+A line starting with "(TBD)" is a placeholder: nobody has written the real
+line yet. The marker shows in the game too, so playtesters can spot it while
+playing. Replace the whole line, marker included.
+
 ## Nihaal
 
 **Location:** Scenic Town's bottom-right house / prototype futsal gym  
@@ -163,7 +167,7 @@ Other lines in this gym are largely inherited from Emerald.
 > GYM TESTER: Where do you want  
 > to start testing?
 
-Menu: GYM 2: ENTRANCE · GYM 2: BEFORE SID · CANCEL
+Menu: GYM 1: ENTRANCE · GYM 2: ENTRANCE · GYM 2: BEFORE SID · CANCEL. GYM 1 skips PROF. RAMA BULUSU and the rival and resets gym 1.
 
 > GYM TESTER: Here's a Lv. 100 test  
 > team and 10 SUPER POTIONS.
@@ -179,7 +183,7 @@ leader scripts. Badge, TM and rematch text is still inherited from Emerald.
 
 ### Before battle
 
-> SID: You made it past my XATU!
+> (TBD) SID: You made it past my XATU!
 >
 > Up here, every POKéMON has a name  
 > that sounds as good as it battles.
@@ -188,14 +192,14 @@ leader scripts. Badge, TM and rematch text is still inherited from Emerald.
 
 ### When defeated
 
-> SID: My whole flock, grounded!
+> (TBD) SID: My whole flock, grounded!
 >
 > Okay, you've got me.  
 > Take this GYM BADGE!
 
 ### After battle
 
-> SID: Keep your eyes on the sky.
+> (TBD) SID: Keep your eyes on the sky.
 
 ### Xatu quiz gates
 
@@ -218,27 +222,27 @@ XATU returns and every gate trainer must be fought again.
    > You are EXcommunicated by  
    > KIMONO GIRL CAROLINE!
    > CAROLINE: I'm SID's  
-   > chinese ting hehe
+   > Chinese ting hehe
 
-   Defeat (placeholder):
-   > CAROLINE: Hehe… SID will  
+   Defeat:
+   > (TBD) CAROLINE: Hehe… SID will  
    > hear about this!
 2. How many guys did 5/10 UPENN INDO HUZZ make out with? 0 · **5** · 50
-   Trainer: 5/10 UPENN INDO HUZZ (`TRAINER_TAKAO` slot). Placeholder lines:
-   > INDO HUZZ: Five?!  
+   Trainer: 5/10 UPENN INDO HUZZ (`TRAINER_TAKAO` slot). Lines:
+   > (TBD) INDO HUZZ: Five?!  
    > Battle me!
 
-   > INDO HUZZ: Fine…
+   > (TBD) INDO HUZZ: Fine…
 3. Who does SID like ruminating with the most?
    ROHAN ATHREYA · ATHARVA KULKARNI · **MIKA FREITOR**
    Trainer: MIKA FREITOR, who is a Drilbur (`TRAINER_LAURA` slot).
-   > I'm MIKA FREITOR!
+   > (TBD) I'm MIKA FREITOR!
    >
    > SID likes ruminating with me most,  
    > and I'll dig right through you!
 
-   Defeat (placeholder):
-   > MIKA FREITOR: Back underground  
+   Defeat:
+   > (TBD) MIKA FREITOR: Back underground  
    > I go…
 
 > Correct! The XATU teleports away.

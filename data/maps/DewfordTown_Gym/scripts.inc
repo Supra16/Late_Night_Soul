@@ -419,14 +419,16 @@ DewfordTown_Gym_Text_CristianPostBattle:
 	.string "You win!\n"
 	.string "Go after that BADGE!$"
 
+@ Late Night Soul: "(TBD) " marks a placeholder line nobody has written for
+@ real yet, so playtesters can spot it. Replace the whole line, marker included.
 DewfordTown_Gym_Text_BrawlyIntro:
-	.string "SID: You made it past my XATU!\p"
+	.string "(TBD) SID: You made it past my XATU!\p"
 	.string "Up here, every POKéMON has a name\n"
 	.string "that sounds as good as it battles.\p"
 	.string "Let's see if you can keep up!$"
 
 DewfordTown_Gym_Text_BrawlyDefeat:
-	.string "SID: My whole flock, grounded!\p"
+	.string "(TBD) SID: My whole flock, grounded!\p"
 	.string "Okay, you've got me.\n"
 	.string "Take this GYM BADGE!$"
 
@@ -454,7 +456,7 @@ DewfordTown_Gym_Text_RegisteredBrawly:
 	.string "in the POKéNAV.$"
 
 DewfordTown_Gym_Text_BrawlyPostBattle:
-	.string "SID: Keep your eyes on the sky.$"
+	.string "(TBD) SID: Keep your eyes on the sky.$"
 
 DewfordTown_Gym_Text_GymStatue:
 	.string "DEWFORD TOWN POKéMON GYM$"
@@ -723,27 +725,26 @@ DewfordTown_Gym_Text_XatuWrong:
 
 DewfordTown_Gym_Text_KimonoGirl:
 	.string "CAROLINE: I'm SID's\n"
-	.string "chinese ting hehe$"
+	.string "Chinese ting hehe$"
 
-@ Placeholder lines until the doc specifies them.
 DewfordTown_Gym_Text_ChallengerIntro:
-	.string "INDO HUZZ: Five?!\n"
+	.string "(TBD) INDO HUZZ: Five?!\n"
 	.string "Battle me!$"
 
 DewfordTown_Gym_Text_ChallengerDefeat:
-	.string "INDO HUZZ: Fine…$"
+	.string "(TBD) INDO HUZZ: Fine…$"
 
 DewfordTown_Gym_Text_Mika:
-	.string "I'm MIKA FREITOR!\p"
+	.string "(TBD) I'm MIKA FREITOR!\p"
 	.string "SID likes ruminating with me most,\n"
 	.string "and I'll dig right through you!$"
 
 DewfordTown_Gym_Text_MikaDefeat:
-	.string "MIKA FREITOR: Back underground\n"
+	.string "(TBD) MIKA FREITOR: Back underground\n"
 	.string "I go…$"
 
 DewfordTown_Gym_Text_CarolineDefeat:
-	.string "CAROLINE: Hehe… SID will\n"
+	.string "(TBD) CAROLINE: Hehe… SID will\n"
 	.string "hear about this!$"
 
 DewfordTown_Gym_Text_AnswerBlack:

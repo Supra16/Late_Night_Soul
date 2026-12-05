@@ -6,13 +6,34 @@ GymTester_EventScript_Tester::
 	lock
 	faceplayer
 	msgbox GymTester_Text_Intro, MSGBOX_DEFAULT
+	dynmultipush GymTester_Text_Gym1Entrance, 3
 	dynmultipush GymTester_Text_Gym2Entrance, 0
 	dynmultipush GymTester_Text_Gym2BeforeSid, 1
 	dynmultipush GymTester_Text_Cancel, 2
 	dynmultistack 0, 0, FALSE, 4, FALSE, 0, NULL
 	switch VAR_RESULT
+	case 3, GymTester_EventScript_Gym1Entrance
 	case 0, GymTester_EventScript_Gym2Entrance
 	case 1, GymTester_EventScript_Gym2BeforeSid
+	release
+	end
+
+@ ---------------------------------------------------------------- Gym 1 (Nihaal)
+
+@ Skips PROF. RAMA BULUSU and the rival: straight to the gym door with the test
+@ team. Resets the gym so the three Pokémon, the finale and NIHAAL replay.
+GymTester_EventScript_Gym1Entrance::
+	call GymTester_EventScript_Gym2Prepare
+	clearflag FLAG_UNUSED_0x022  @ Beedrill beaten
+	clearflag FLAG_UNUSED_0x023  @ first dog beaten
+	clearflag FLAG_UNUSED_0x024  @ second dog beaten
+	setflag FLAG_UNUSED_0x025    @ hides the finale pair until the cutscene
+	clearflag FLAG_UNUSED_0x026  @ gym finished
+	clearflag FLAG_UNUSED_0x029  @ NIHAAL already shouted for help
+	clearflag FLAG_UNUSED_0x02B  @ finale cutscene already played
+	cleartrainerflag TRAINER_NIHAAL
+	warp MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F, 7, 11
+	waitstate
 	release
 	end
 
@@ -70,6 +91,9 @@ GymTester_Text_Intro:
 GymTester_Text_GotTeam:
 	.string "GYM TESTER: Here's a Lv. 100 test\n"
 	.string "team and 10 SUPER POTIONS.$"
+
+GymTester_Text_Gym1Entrance:
+	.string "GYM 1: ENTRANCE$"
 
 GymTester_Text_Gym2Entrance:
 	.string "GYM 2: ENTRANCE$"
