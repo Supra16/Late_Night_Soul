@@ -3487,9 +3487,7 @@ BattleScript_StickyWebOnSwitchIn::
 	setbyte sSTICKY_WEB_STAT_DROP, 0
 	return
 
-BattleScript_NihaalGymAnkles::
-	printstring STRINGID_NIHAAL_GYM_ANKLES
-	waitmessage B_WAIT_TIME_LONG
+BattleScript_NihaalGymSpeedDrop::
 	trybattlerstatchange BS_EFFECT_BATTLER, STAT_CHANGE_NO_FLAGS
 	return
 
