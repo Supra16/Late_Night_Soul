@@ -264,8 +264,7 @@ The bag calls them "Patagonia Binoculars" (item names use title case). `ITEM_NAM
 went from 20 to 21 to fit it, and "put away the" became "put the" in the
 obtain message so the line fits the text box.
 
-Item description: "Go bird watching. The sky is full of opportunity." (The
-requested "Use them to go bird watching…" needs four lines; the bag shows three.)
+Item description: "SID's spare pair. The sky is full of opportunity."
 
 Using them anywhere except this gym:
 
