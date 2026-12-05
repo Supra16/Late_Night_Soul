@@ -197,11 +197,8 @@ leader scripts. Badge, TM and rematch text is still inherited from Emerald.
 
 > SID: I've been PURE for 18 years.
 >
-> How could I lose to a state-school  
-> goon like you?
->
-> How could someone in a COSTCO  
-> jacket like you beat me~?!
+> How could I lose to an in-state  
+> goon like you~?!
 >
 > (voice cracks)
 

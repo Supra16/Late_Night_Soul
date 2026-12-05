@@ -466,10 +466,8 @@ DewfordTown_Gym_Text_BrawlyIntro:
 
 DewfordTown_Gym_Text_BrawlyDefeat:
 	.string "SID: I've been PURE for 18 years.\p"
-	.string "How could I lose to a state-school\n"
-	.string "goon like you?\p"
-	.string "How could someone in a COSTCO\n"
-	.string "jacket like you beat me~?!\p"
+	.string "How could I lose to an in-state\n"
+	.string "goon like you~?!\p"
 	.string "(voice cracks)$"
 
 DewfordTown_Gym_Text_ReceivedKnuckleBadge:
