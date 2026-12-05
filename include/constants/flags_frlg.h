@@ -11,6 +11,23 @@
 #define FLAG_0x026               0x026
 #define FLAG_0x027               0x027
 
+// Emerald-only demo flags are referenced by shared event scripts.
+#define FLAG_UNUSED_0x020        0
+#define FLAG_UNUSED_0x021        0
+#define FLAG_UNUSED_0x022        0
+#define FLAG_UNUSED_0x023        0
+#define FLAG_UNUSED_0x024        0
+#define FLAG_UNUSED_0x025        0
+#define FLAG_UNUSED_0x026        0
+#define FLAG_UNUSED_0x028        0
+#define FLAG_UNUSED_0x029        0
+#define FLAG_UNUSED_0x02B        0
+#define FLAG_UNUSED_0x02C        0
+#define FLAG_UNUSED_0x02D        0
+#define FLAG_UNUSED_0x02E        0
+#define FLAG_UNUSED_0x02F        0
+#define FLAG_UNUSED_0x030        0
+
 // Hide/show flags
 #define FLAG_HIDE_BULBASAUR_BALL                           0x028
 #define FLAG_HIDE_SQUIRTLE_BALL                            0x029
