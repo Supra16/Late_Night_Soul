@@ -286,13 +286,29 @@ player's first step in plays its cry and:
 
 Then it walks to its gate. It doesn't repeat after a wrong-answer reset.
 
-Questions come from the design doc. Each XATU opens with "The XATU's eyes
-glow…". Choices are in menu order; the right answer is in bold. After a right
+The gate XATU stare at the sun, facing away from the player. Talking to one:
+
+> The XATU is staring at the sun.  
+> It doesn't notice you.
+>
+> …
+>
+> It slowly turns around.
+
+At gate 3, right under SID's platform, his voice carries down first:
+
+> (TBD) SID (from above): Ooh, is  
+> someone at the last gate~?!
+>
+> The XATU flinches!
+
+Questions come from the design doc. Each XATU then says "The XATU's eyes
+glow…" and asks. Choices are in menu order; the right answer is in bold. After a right
 answer, that gate's trainer walks in from off-screen, speaks, and battles.
 A wrong answer warps the player to the entrance and resets the gym: every
 XATU returns and every gate trainer must be fought again.
 
-1. Who does SID like the most? BLACK · WHITE · INDIAN · **ASIAN**
+1. What flavor does SID like the most? BLACK · WHITE · **YELLOW**
    Trainer: KIMONO GIRL CAROLINE (`TRAINER_JOCELYN` slot). Battle intro:
    > You are EXcommunicated by  
    > KIMONO GIRL CAROLINE!
@@ -302,7 +318,7 @@ XATU returns and every gate trainer must be fought again.
    Defeat:
    > (TBD) CAROLINE: Hehe… SID will  
    > hear about this!
-2. How many guys did 5/10 UPENN INDO HUZZ make out with? 0 · **5** · 50
+2. How many guys did SID's UPENN HUZZ make out with? 0 · **5** · 50
    Trainer: 5/10 UPENN INDO HUZZ (`TRAINER_TAKAO` slot). Lines:
    > (TBD) INDO HUZZ: Five?!  
    > Battle me!
@@ -325,4 +341,5 @@ XATU returns and every gate trainer must be fought again.
 > Wrong! The XATU sends you back  
 > to the bottom of the clouds!
 >
-> Every XATU is back in its place…
+> Come back when you can average  
+> 400 krillions.

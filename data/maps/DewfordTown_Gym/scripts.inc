@@ -32,6 +32,7 @@ DewfordTown_Gym_EventScript_XatuIntro::
 	lockall
 	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
 	waitmovement 0
+	turnobject 2, DIR_SOUTH
 	playmoncry SPECIES_XATU, CRY_MODE_NORMAL
 	msgbox DewfordTown_Gym_Text_XatuIntro, MSGBOX_DEFAULT
 	waitmoncry
@@ -45,6 +46,10 @@ DewfordTown_Gym_EventScript_XatuIntro::
 	releaseall
 	end
 
+DewfordTown_Gym_Movement_XatuFlinch:
+	jump_in_place_down
+	step_end
+
 DewfordTown_Gym_Movement_XatuToGate1:
 	walk_up
 	walk_up
@@ -55,7 +60,7 @@ DewfordTown_Gym_Movement_XatuToGate1:
 	walk_right
 	walk_up
 	walk_up
-	face_down
+	face_up
 	step_end
 
 DewfordTown_Gym_OnTransition:
@@ -554,12 +559,13 @@ DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
 
 DewfordTown_Gym_EventScript_XatuGate1::
 	lock
+	msgbox DewfordTown_Gym_Text_XatuStaringAtSun, MSGBOX_DEFAULT
+	closemessage
 	faceplayer
 	msgbox DewfordTown_Gym_Text_XatuQuestion1, MSGBOX_DEFAULT
 	dynmultipush DewfordTown_Gym_Text_AnswerBlack, 0
 	dynmultipush DewfordTown_Gym_Text_AnswerWhite, 1
-	dynmultipush DewfordTown_Gym_Text_AnswerIndian, 2
-	dynmultipush DewfordTown_Gym_Text_AnswerAsian, 3
+	dynmultipush DewfordTown_Gym_Text_AnswerYellow, 3
 	dynmultistack 0, 0, FALSE, 4, FALSE, 0, NULL
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, DewfordTown_Gym_EventScript_XatuCancel
 	goto_if_ne VAR_RESULT, 3, DewfordTown_Gym_EventScript_XatuWrong
@@ -594,6 +600,8 @@ DewfordTown_Gym_EventScript_CarolineBattle::
 
 DewfordTown_Gym_EventScript_XatuGate2::
 	lock
+	msgbox DewfordTown_Gym_Text_XatuStaringAtSun, MSGBOX_DEFAULT
+	closemessage
 	faceplayer
 	msgbox DewfordTown_Gym_Text_XatuQuestion2, MSGBOX_DEFAULT
 	dynmultipush DewfordTown_Gym_Text_Answer0, 0
@@ -635,6 +643,14 @@ DewfordTown_Gym_EventScript_ChallengerBattle::
 
 DewfordTown_Gym_EventScript_XatuGate3::
 	lock
+	msgbox DewfordTown_Gym_Text_XatuStaringAtSun, MSGBOX_DEFAULT
+	closemessage
+	@ Gate 3 sits right under SID's platform: his voice carries down.
+	msgbox DewfordTown_Gym_Text_SidSqueakEcho, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	applymovement 4, DewfordTown_Gym_Movement_XatuFlinch
+	waitmovement 0
 	faceplayer
 	msgbox DewfordTown_Gym_Text_XatuQuestion3, MSGBOX_DEFAULT
 	dynmultipush DewfordTown_Gym_Text_AnswerRohan, 0
@@ -749,17 +765,30 @@ DewfordTown_Gym_EventScript_XatuCancel::
 
 DewfordTown_Gym_Text_XatuQuestion1:
 	.string "The XATU's eyes glow…\p"
-	.string "Who does SID like the most?$"
+	.string "What flavor does SID like the most?$"
 
 DewfordTown_Gym_Text_XatuQuestion2:
 	.string "The XATU's eyes glow…\p"
-	.string "How many guys did 5/10 UPENN\n"
-	.string "INDO HUZZ make out with?$"
+	.string "How many guys did SID's UPENN\n"
+	.string "HUZZ make out with?$"
 
 DewfordTown_Gym_Text_XatuQuestion3:
 	.string "The XATU's eyes glow…\p"
 	.string "Who does SID like ruminating\n"
 	.string "with the most?$"
+
+@ Like real XATU, the gate XATU stand still staring at the sun (they face away
+@ from the player) and only turn around once talked to.
+DewfordTown_Gym_Text_XatuStaringAtSun:
+	.string "The XATU is staring at the sun.\n"
+	.string "It doesn't notice you.\p"
+	.string "…\p"
+	.string "It slowly turns around.$"
+
+DewfordTown_Gym_Text_SidSqueakEcho:
+	.string "(TBD) SID (from above): Ooh, is\n"
+	.string "someone at the last gate~?!\p"
+	.string "The XATU flinches!$"
 
 DewfordTown_Gym_Text_XatuIntro:
 	.string "... only one in a krillion answers\n"
@@ -771,7 +800,8 @@ DewfordTown_Gym_Text_XatuCorrect:
 DewfordTown_Gym_Text_XatuWrong:
 	.string "Wrong! The XATU sends you back\n"
 	.string "to the bottom of the clouds!\p"
-	.string "Every XATU is back in its place…$"
+	.string "Come back when you can average\n"
+	.string "400 krillions.$"
 
 DewfordTown_Gym_Text_KimonoGirl:
 	.string "CAROLINE: I'm SID's\n"
@@ -801,10 +831,8 @@ DewfordTown_Gym_Text_AnswerBlack:
 	.string "BLACK$"
 DewfordTown_Gym_Text_AnswerWhite:
 	.string "WHITE$"
-DewfordTown_Gym_Text_AnswerIndian:
-	.string "INDIAN$"
-DewfordTown_Gym_Text_AnswerAsian:
-	.string "ASIAN$"
+DewfordTown_Gym_Text_AnswerYellow:
+	.string "YELLOW$"
 DewfordTown_Gym_Text_Answer0:
 	.string "0$"
 DewfordTown_Gym_Text_Answer5:
