@@ -16105,7 +16105,7 @@ const struct ItemInfo gItemsInfo[] =
     // Late Night Soul: gym 2 key item. Reveals the hidden SKY BRIDGE in Sid's gym.
     [ITEM_BINOCULARS] =
     {
-        .name = ITEM_NAME("BINOCULARS"),
+        .name = ITEM_NAME("Patagonia Binoculars"),
         .price = 0,
         .description = COMPOUND_STRING(
             "SID's spare pair.\n"

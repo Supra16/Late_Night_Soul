@@ -169,6 +169,14 @@ Other lines in this gym are largely inherited from Emerald.
 
 Menu: GYM 1: ENTRANCE · GYM 2: ENTRANCE · GYM 2: BEFORE SID · GYM 2: SKY BIRD · CANCEL. GYM 1 skips PROF. RAMA BULUSU and the rival and resets gym 1. GYM 2: SKY BIRD gives the BINOCULARS, resets the SKY BRIDGE and LUGIA, and warps next to the bridge spot.
 
+The first visit also gives a Lv. 100 LAPRAS as the party lead (SHEER COLD,
+HORN DRILL, FALSE SWIPE, THUNDER WAVE). Once the tester team exists, SID
+fields only his Mega ALTARIA, so test runs reach the post-battle scene fast.
+Real players never get the tester flag, so they face his full team.
+
+> GYM TESTER: This Lv. 100 LAPRAS  
+> one-shots almost anything.
+
 > GYM TESTER: Here's a Lv. 100 test  
 > team and 10 SUPER POTIONS.
 
@@ -248,7 +256,9 @@ offers them again when talked to.
 > SID handed over his  
 > PATAGONIA BINOCULARS.
 
-The bag calls them BINOCULARS: item names max out at 19 characters.
+The bag calls them "Patagonia Binoculars" (item names use title case). `ITEM_NAME_LENGTH`
+went from 20 to 21 to fit it, and "put away the" became "put the" in the
+obtain message so the line fits the text box.
 
 Item description: "SID's spare pair. Use them to spot what hides in sky."
 

@@ -113,6 +113,7 @@
 #define FLAG_GYM2_BRIDGE_REVEALED      FLAG_UNUSED_0x049 // The BINOCULARS revealed the hidden SKY BRIDGE (permanent).
 #define FLAG_GYM2_HIDE_LUGIA           FLAG_UNUSED_0x04A // LUGIA is hidden; recomputed on every gym transition.
 #define FLAG_GYM2_LUGIA_GONE           FLAG_UNUSED_0x04B // LUGIA was caught or defeated, so it never returns.
+#define FLAG_GYM2_TESTER_ONESHOT_GIVEN FLAG_UNUSED_0x04C // Gym Tester handed out the one-shot LAPRAS lead.
 
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50

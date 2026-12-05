@@ -2,8 +2,11 @@
 #include "battle.h"
 #include "battle_controllers.h"
 #include "battle_setup.h"
+#include "event_data.h"
+#include "pokemon.h"
 #include "lns_trainer_custom.h"
 #include "constants/abilities.h"
+#include "constants/flags.h"
 #include "constants/opponents.h"
 #include "constants/species.h"
 
@@ -78,3 +81,38 @@ const u8 *LNS_GetMegaReactingString(enum BattlerId battler)
     return NULL;
 }
 
+
+// Gym Tester runs only: the tester NPC is removed for release, so real players
+// never have this flag and always face SID's full team.
+void LNS_TryShortenTestParty(struct Pokemon *party, u16 trainerNum)
+{
+    u32 i;
+
+    if (trainerNum != TRAINER_BRAWLY_1 || !FlagGet(FLAG_GYM2_TESTER_TEAM_GIVEN))
+        return;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&party[i], MON_DATA_SPECIES) == SPECIES_ALTARIA)
+            break;
+    }
+    if (i == PARTY_SIZE)
+        return;
+    if (i != 0)
+        party[0] = party[i];
+    for (i = 1; i < PARTY_SIZE; i++)
+        ZeroMonData(&party[i]);
+}
+
+void LNS_MoveLastPartyMonToFront(void)
+{
+    u32 i, last = CalculatePlayerPartyCount();
+    struct Pokemon mon;
+
+    if (last < 2)
+        return;
+    last--;
+    mon = gParties[B_TRAINER_PLAYER][last];
+    for (i = last; i > 0; i--)
+        gParties[B_TRAINER_PLAYER][i] = gParties[B_TRAINER_PLAYER][i - 1];
+    gParties[B_TRAINER_PLAYER][0] = mon;
+}

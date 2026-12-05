@@ -95,6 +95,7 @@ GymTester_EventScript_Gym2GiveBinoculars::
 
 @ Gives the gym-2 test team once, then heals the party before every warp.
 GymTester_EventScript_Gym2Prepare::
+	call_if_unset FLAG_GYM2_TESTER_ONESHOT_GIVEN, GymTester_EventScript_GiveOneShot
 	goto_if_set FLAG_GYM2_TESTER_TEAM_GIVEN, GymTester_EventScript_Gym2Heal
 	@ Lv 100 so playtesters can breeze through the story. Counters for Sid's team: Fighting for Wonder Guard Slaking,
 	@ Dark/Ghost for Gholdengo, Rock/Electric for the birds.
@@ -110,6 +111,18 @@ GymTester_EventScript_Gym2Heal::
 	special HealPlayerParty
 	return
 
+@ Lead for fast tests. At Lv 100 the one-hit KO moves always hit anything below
+@ Lv 70. SHEER COLD fails on ICE types and HORN DRILL on GHOST types; STURDY
+@ blocks both. FALSE SWIPE and THUNDER WAVE are for catching LUGIA.
+GymTester_EventScript_GiveOneShot::
+	givemon SPECIES_LAPRAS, 100, move1=MOVE_SHEER_COLD, move2=MOVE_HORN_DRILL, move3=MOVE_FALSE_SWIPE, move4=MOVE_THUNDER_WAVE
+	goto_if_ne VAR_RESULT, MON_GIVEN_TO_PARTY, GymTester_EventScript_OneShotDone
+	callnative LNS_MoveLastPartyMonToFront
+GymTester_EventScript_OneShotDone::
+	setflag FLAG_GYM2_TESTER_ONESHOT_GIVEN
+	msgbox GymTester_Text_GotOneShot, MSGBOX_DEFAULT
+	return
+
 GymTester_Text_Intro:
 	.string "GYM TESTER: Where do you want\n"
 	.string "to start testing?$"
@@ -117,6 +130,10 @@ GymTester_Text_Intro:
 GymTester_Text_GotTeam:
 	.string "GYM TESTER: Here's a Lv. 100 test\n"
 	.string "team and 10 SUPER POTIONS.$"
+
+GymTester_Text_GotOneShot:
+	.string "GYM TESTER: This Lv. 100 LAPRAS\n"
+	.string "one-shots almost anything.$"
 
 GymTester_Text_Gym1Entrance:
 	.string "GYM 1: ENTRANCE$"

@@ -12,7 +12,11 @@ void LNS_TryApplyTrainerAbilityOverride(enum BattlerId battler);
 // (e.g. Sid's Binoculars). Returns NULL to use the default message.
 const u8 *LNS_GetMegaReactingString(enum BattlerId battler);
 
-// Replaces "You are challenged by <trainer>!" for specific trainers. Returns NULL to
-// use the default.
+// Playtest shortcut: after the Gym Tester has been used, SID fields only his ace
+// (the Mega Altaria), so a test run reaches the post-battle scene fast.
+void LNS_TryShortenTestParty(struct Pokemon *party, u16 trainerNum);
+
+// Gym Tester: moves the last Pokémon in the player's party to the front.
+void LNS_MoveLastPartyMonToFront(void);
 
 #endif // GUARD_LNS_TRAINER_CUSTOM_H
