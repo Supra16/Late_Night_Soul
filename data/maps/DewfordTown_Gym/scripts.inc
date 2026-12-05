@@ -46,7 +46,7 @@ DewfordTown_Gym_EventScript_XatuIntro::
 	releaseall
 	end
 
-DewfordTown_Gym_Movement_XatuFlinch:
+DewfordTown_Gym_Movement_XatuStartled:
 	jump_in_place_down
 	step_end
 
@@ -649,7 +649,7 @@ DewfordTown_Gym_EventScript_XatuGate3::
 	msgbox DewfordTown_Gym_Text_SidSqueakEcho, MSGBOX_DEFAULT
 	closemessage
 	playse SE_PIN
-	applymovement 4, DewfordTown_Gym_Movement_XatuFlinch
+	applymovement 4, DewfordTown_Gym_Movement_XatuStartled
 	waitmovement 0
 	faceplayer
 	msgbox DewfordTown_Gym_Text_XatuQuestion3, MSGBOX_DEFAULT
@@ -773,6 +773,8 @@ DewfordTown_Gym_Text_XatuQuestion2:
 	.string "HUZZ make out with?$"
 
 DewfordTown_Gym_Text_XatuQuestion3:
+	.string "The XATU is thinking hard…\p"
+	.string "……\p"
 	.string "The XATU's eyes glow…\p"
 	.string "Who does SID like ruminating\n"
 	.string "with the most?$"
@@ -788,7 +790,7 @@ DewfordTown_Gym_Text_XatuStaringAtSun:
 DewfordTown_Gym_Text_SidSqueakEcho:
 	.string "(TBD) SID (from above): Ooh, is\n"
 	.string "someone at the last gate~?!\p"
-	.string "The XATU flinches!$"
+	.string "The XATU covers its ears!$"
 
 DewfordTown_Gym_Text_XatuIntro:
 	.string "... only one in a krillion answers\n"
@@ -801,7 +803,7 @@ DewfordTown_Gym_Text_XatuWrong:
 	.string "Wrong! The XATU sends you back\n"
 	.string "to the bottom of the clouds!\p"
 	.string "Come back when you can average\n"
-	.string "400 krillions.$"
+	.string "a 400 krillion.$"
 
 DewfordTown_Gym_Text_KimonoGirl:
 	.string "CAROLINE: I'm SID's\n"

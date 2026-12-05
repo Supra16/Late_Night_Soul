@@ -300,7 +300,7 @@ At gate 3, right under SID's platform, his voice carries down first:
 > (TBD) SID (from above): Ooh, is  
 > someone at the last gate~?!
 >
-> The XATU flinches!
+> The XATU covers its ears!
 
 Questions come from the design doc. Each XATU then says "The XATU's eyes
 glow…" and asks. Choices are in menu order; the right answer is in bold. After a right
@@ -324,7 +324,8 @@ XATU returns and every gate trainer must be fought again.
    > Battle me!
 
    > (TBD) INDO HUZZ: Fine…
-3. Who does SID like ruminating with the most?
+3. (Opens with "The XATU is thinking hard…" then "……" before its eyes glow.)
+   Who does SID like ruminating with the most?
    ROHAN ATHREYA · ATHARVA KULKARNI · **MIKA FREITOR**
    Trainer: MIKA FREITOR, who is a Drilbur (`TRAINER_LAURA` slot).
    > (TBD) I'm MIKA FREITOR!
@@ -342,4 +343,4 @@ XATU returns and every gate trainer must be fought again.
 > to the bottom of the clouds!
 >
 > Come back when you can average  
-> 400 krillions.
+> a 400 krillion.
