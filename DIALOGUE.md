@@ -167,7 +167,7 @@ Other lines in this gym are largely inherited from Emerald.
 > GYM TESTER: Where do you want  
 > to start testing?
 
-Menu: GYM 1: ENTRANCE · GYM 2: ENTRANCE · GYM 2: BEFORE SID · CANCEL. GYM 1 skips PROF. RAMA BULUSU and the rival and resets gym 1.
+Menu: GYM 1: ENTRANCE · GYM 2: ENTRANCE · GYM 2: BEFORE SID · GYM 2: SKY BIRD · CANCEL. GYM 1 skips PROF. RAMA BULUSU and the rival and resets gym 1. GYM 2: SKY BIRD sets badge flags 1-6 (test saves only), gives the BINOCULARS, resets the SKY BRIDGE and LUGIA, and warps next to the bridge spot.
 
 > GYM TESTER: Here's a Lv. 100 test  
 > team and 10 SUPER POTIONS.
@@ -200,6 +200,59 @@ leader scripts. Badge, TM and rematch text is still inherited from Emerald.
 ### After battle
 
 > (TBD) SID: Keep your eyes on the sky.
+
+### BINOCULARS (key item)
+
+After the badge and TM, SID hands over the BINOCULARS (key item, registerable
+to SELECT). The normal obtain-item message follows. If the bag is full he
+offers them again when talked to.
+
+> (TBD) SID: I always carry a spare pair  
+> of BINOCULARS. Take them!
+>
+> Try them out up here.
+
+Item description: "SID's spare pair. Use them to spot what hides in sky."
+
+Using them anywhere except this gym:
+
+> {PLAYER} looked through the  
+> BINOCULARS…
+>
+> There's nothing special in view.
+
+In this gym, the first use reveals a hidden SKY BRIDGE (permanent):
+
+> {PLAYER} looked through the  
+> BINOCULARS…
+
+> A hidden SKY BRIDGE appeared in  
+> the clouds!
+
+Later uses:
+
+> {PLAYER} looked through the  
+> BINOCULARS…
+>
+> There's nothing new in view.
+
+### Mega Evolution (battle)
+
+Just before AIRY Mega Evolves, SID's trainer slide plays (before the
+"is reacting to SID's Binoculars!" message):
+
+> (TBD) SID: Binoculars on~!  
+> I can see everything from up here!
+
+### LUGIA (late-game, off the SKY BRIDGE)
+
+LUGIA (Lv. 50) hovers beside the bridge's platform once the SKY BRIDGE is
+revealed and the player has the 6th badge. Stepping onto the platform's
+upper-right corner makes it swoop next to the player, cry, and start the
+battle. No dialogue. If the player runs it goes back to its spot; caught or
+defeated, it never returns. If it is defeated:
+
+> The Lugia flew away! (inherited Emerald text)
 
 ### Xatu quiz gates
 

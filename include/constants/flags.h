@@ -109,6 +109,10 @@
 #define FLAG_GYM2_HIDE_CHALLENGER      FLAG_UNUSED_0x045 // Set at New Game; cleared only during the gate 2 event.
 #define FLAG_GYM2_HIDE_MIKA            FLAG_UNUSED_0x046 // Set at New Game; cleared only during the gate 3 event.
 #define FLAG_GYM2_XATU_INTRO_DONE      FLAG_UNUSED_0x047 // Gate 1 XATU said its entrance line and walked to its gate.
+#define FLAG_GYM2_BINOCULARS_RECEIVED  FLAG_UNUSED_0x048 // SID gave the player the BINOCULARS.
+#define FLAG_GYM2_BRIDGE_REVEALED      FLAG_UNUSED_0x049 // The BINOCULARS revealed the hidden SKY BRIDGE (permanent).
+#define FLAG_GYM2_HIDE_LUGIA           FLAG_UNUSED_0x04A // LUGIA is hidden; recomputed on every gym transition.
+#define FLAG_GYM2_LUGIA_GONE           FLAG_UNUSED_0x04B // LUGIA was caught or defeated, so it never returns.
 
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50

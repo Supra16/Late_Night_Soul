@@ -1,10 +1,27 @@
 DewfordTown_Gym_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, DewfordTown_Gym_OnTransitionLNS
+	map_script MAP_SCRIPT_ON_LOAD, DewfordTown_Gym_OnLoadLNS
 	.byte 0
+
+@ Late Night Soul: once the BINOCULARS have revealed the SKY BRIDGE, rebuild it on every load.
+DewfordTown_Gym_OnLoadLNS:
+	call_if_set FLAG_GYM2_BRIDGE_REVEALED, DewfordTown_Gym_EventScript_DrawSkyBridge
+	end
+
+@ LUGIA only shows once the bridge is revealed and the player has the 6th badge,
+@ and never again after it was caught or defeated.
+DewfordTown_Gym_EventScript_UpdateLugiaFlag:
+	setflag FLAG_GYM2_HIDE_LUGIA
+	goto_if_unset FLAG_GYM2_BRIDGE_REVEALED, Common_EventScript_NopReturn
+	goto_if_unset FLAG_BADGE06_GET, Common_EventScript_NopReturn
+	goto_if_set FLAG_GYM2_LUGIA_GONE, Common_EventScript_NopReturn
+	clearflag FLAG_GYM2_HIDE_LUGIA
+	return
 
 @ Late Night Soul: on the first visit, gate 1's XATU waits in the entrance
 @ corridor. The first step past the door plays its line, then it walks to its gate.
 DewfordTown_Gym_OnTransitionLNS:
+	call DewfordTown_Gym_EventScript_UpdateLugiaFlag
 	goto_if_set FLAG_GYM2_XATU_INTRO_DONE, DewfordTown_Gym_EventScript_NoXatuIntro
 	goto_if_set FLAG_GYM2_GATE_1_OPEN, DewfordTown_Gym_EventScript_NoXatuIntro
 	setobjectxyperm 2, 8, 16
@@ -177,6 +194,7 @@ DewfordTown_Gym_EventScript_Brawly::
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, DewfordTown_Gym_EventScript_BrawlyRematch
 	goto_if_unset FLAG_RECEIVED_TM_BULK_UP, DewfordTown_Gym_EventScript_GiveBulkUp2
+	goto_if_unset FLAG_GYM2_BINOCULARS_RECEIVED, DewfordTown_Gym_EventScript_GiveBinoculars2
 	msgbox DewfordTown_Gym_Text_BrawlyPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -194,6 +212,7 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
 	setvar VAR_0x8008, 2
 	call Common_EventScript_SetGymTrainers
 	call DewfordTown_Gym_EventScript_GiveBulkUp
+	call DewfordTown_Gym_EventScript_GiveBinoculars
 	closemessage
 	delay 30
 	playfanfare MUS_REGISTER_MATCH_CALL
@@ -219,6 +238,22 @@ DewfordTown_Gym_EventScript_GiveBulkUp2:
 	goto_if_eq VAR_RESULT, 0, Common_EventScript_ShowBagIsFull
 	msgbox DewfordTown_Gym_Text_ExplainBulkUp, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_BULK_UP
+	release
+	end
+
+@ Late Night Soul: SID's spare BINOCULARS, a key item.
+DewfordTown_Gym_EventScript_GiveBinoculars::
+	msgbox DewfordTown_Gym_Text_GiveBinoculars, MSGBOX_DEFAULT
+	giveitem ITEM_BINOCULARS
+	goto_if_eq VAR_RESULT, 0, Common_EventScript_BagIsFull
+	setflag FLAG_GYM2_BINOCULARS_RECEIVED
+	return
+
+DewfordTown_Gym_EventScript_GiveBinoculars2:
+	msgbox DewfordTown_Gym_Text_GiveBinoculars, MSGBOX_DEFAULT
+	giveitem ITEM_BINOCULARS
+	goto_if_eq VAR_RESULT, 0, Common_EventScript_ShowBagIsFull
+	setflag FLAG_GYM2_BINOCULARS_RECEIVED
 	release
 	end
 
@@ -445,6 +480,11 @@ DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
 	.string "If you'd like, use this TECHNICAL\n"
 	.string "MACHINE, too.$"
 
+DewfordTown_Gym_Text_GiveBinoculars:
+	.string "(TBD) SID: I always carry a spare pair\n"
+	.string "of BINOCULARS. Take them!\p"
+	.string "Try them out up here.$"
+
 DewfordTown_Gym_Text_ExplainBulkUp:
 	.string "That TM08 contains BULK UP.\p"
 	.string "It's a move that raises both ATTACK\n"
@@ -500,7 +540,7 @@ DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
 @ every gate closes and every gate trainer must be fought again.
 @ B closes the menu without penalty.
 @ Object local IDs (map.json order): 1 Sid, 2-4 XATU, 5 Kimono Girl,
-@ 6 Challenger, 7 Mika (Drilbur).
+@ 6 Challenger, 7 Mika (Drilbur), 8-12 sky birds, 13 LUGIA.
 
 DewfordTown_Gym_EventScript_XatuGate1::
 	lock
@@ -767,3 +807,111 @@ DewfordTown_Gym_Text_AnswerAtharva:
 	.string "ATHARVA KULKARNI$"
 DewfordTown_Gym_Text_AnswerMika:
 	.string "MIKA FREITOR$"
+
+@ ---------------------------------------------------------------- BINOCULARS / SKY BRIDGE / LUGIA
+
+@ Using the BINOCULARS in this gym (see ItemUseOutOfBattle_Binoculars). The first use
+@ reveals a SKY BRIDGE off the cloud path below the gym's last gate. It leads to a
+@ platform that is void until then. The reveal is permanent (FLAG_GYM2_BRIDGE_REVEALED
+@ redraws it on every map load).
+DewfordTown_Gym_EventScript_UseBinoculars::
+	lockall
+	msgbox DewfordTown_Gym_Text_LookedThroughBinoculars, MSGBOX_DEFAULT
+	goto_if_set FLAG_GYM2_BRIDGE_REVEALED, DewfordTown_Gym_EventScript_BinocularsNothingNew
+	closemessage
+	delay 20
+	playse SE_PIN
+	call DewfordTown_Gym_EventScript_DrawSkyBridge
+	special DrawWholeMapView
+	setflag FLAG_GYM2_BRIDGE_REVEALED
+	msgbox DewfordTown_Gym_Text_FoundSkyBridge, MSGBOX_DEFAULT
+	@ LUGIA is already waiting if the player has come back with the 6th badge.
+	call DewfordTown_Gym_EventScript_UpdateLugiaFlag
+	goto_if_set FLAG_GYM2_HIDE_LUGIA, DewfordTown_Gym_EventScript_BinocularsDone
+	addobject 13
+DewfordTown_Gym_EventScript_BinocularsDone::
+	releaseall
+	end
+
+DewfordTown_Gym_EventScript_BinocularsNothingNew::
+	msgbox DewfordTown_Gym_Text_NothingNewInView, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ Bridge: (12,15)-(12,16). Platform: floor (10,17)-(14,19), front edge (10,20)-(14,20).
+@ 0x202 is the cloud floor and 0x203 the blocked cloud edge, copied from the existing rows.
+DewfordTown_Gym_EventScript_DrawSkyBridge::
+	setmetatile 12, 15, 0x202, FALSE
+	setmetatile 12, 16, 0x202, FALSE
+	setmetatileinrange 10, 17, 14, 19, 0x202, FALSE
+	setmetatileinrange 10, 20, 14, 20, 0x203, TRUE
+	return
+
+@ LUGIA hovers over the sky tile (15,16), diagonal to the platform corner (14,17).
+@ Stepping on that corner makes it swoop to (14,16), next to the player.
+DewfordTown_Gym_EventScript_LugiaTrigger::
+	goto_if_set FLAG_GYM2_HIDE_LUGIA, DewfordTown_Gym_EventScript_NoLugia
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	playse SE_THUNDERSTORM_STOP
+	applymovement 13, DewfordTown_Gym_Movement_LugiaSwoop
+	waitmovement 0
+	waitse
+	playmoncry SPECIES_LUGIA, CRY_MODE_ENCOUNTER
+	waitmoncry
+	delay 20
+	setvar VAR_LAST_TALKED, 13
+	seteventmon SPECIES_LUGIA, 50
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special BattleSetup_StartLegendaryBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, DewfordTown_Gym_EventScript_DefeatedLugia
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, DewfordTown_Gym_EventScript_RanFromLugia
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, DewfordTown_Gym_EventScript_RanFromLugia
+	@ Caught.
+	setflag FLAG_GYM2_LUGIA_GONE
+	setflag FLAG_GYM2_HIDE_LUGIA
+	removeobject 13
+	releaseall
+	end
+
+DewfordTown_Gym_EventScript_NoLugia::
+	end
+
+DewfordTown_Gym_EventScript_DefeatedLugia::
+	setflag FLAG_GYM2_LUGIA_GONE
+	setflag FLAG_GYM2_HIDE_LUGIA
+	setvar VAR_0x8004, SPECIES_LUGIA
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject 13
+	fadescreenswapbuffers FADE_FROM_BLACK
+	bufferspeciesname STR_VAR_1, VAR_0x8004
+	msgbox gText_LegendaryFlewAway, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ It can be fought again: back to its hover spot.
+DewfordTown_Gym_EventScript_RanFromLugia::
+	setobjectxyperm 13, 15, 16
+	setobjectxy 13, 15, 16
+	turnobject 13, DIR_WEST
+	releaseall
+	end
+
+DewfordTown_Gym_Movement_LugiaSwoop:
+	walk_fast_left
+	face_down
+	step_end
+
+DewfordTown_Gym_Text_LookedThroughBinoculars:
+	.string "{PLAYER} looked through the\n"
+	.string "BINOCULARS…$"
+
+DewfordTown_Gym_Text_FoundSkyBridge:
+	.string "A hidden SKY BRIDGE appeared in\n"
+	.string "the clouds!$"
+
+DewfordTown_Gym_Text_NothingNewInView:
+	.string "There's nothing new in view.$"

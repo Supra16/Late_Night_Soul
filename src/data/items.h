@@ -16102,6 +16102,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_PokeshiDoll,
         .iconPalette = gItemIconPalette_PokeshiDoll,
     },
+    // Late Night Soul: gym 2 key item. Reveals the hidden SKY BRIDGE in Sid's gym.
+    [ITEM_BINOCULARS] =
+    {
+        .name = ITEM_NAME("BINOCULARS"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "SID's spare pair.\n"
+            "Use them to spot\n"
+            "what hides in sky."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_Binoculars,
+        .iconPic = gItemIcon_DevonScope,
+        .iconPalette = gItemIconPalette_DevonScope,
+    },
 };
 
 #undef ITEM_NAME
