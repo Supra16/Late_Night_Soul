@@ -155,13 +155,6 @@ Custom portions refer to Surya and his team:
 The gym statue also displays **“SURYA'S CERTIFIED TRAINERS: {PLAYER}”**.
 Other lines in this gym are largely inherited from Emerald.
 
-### Nihaal gym — Speed effect
-
-**String:** `STRINGID_NIHAAL_GYM_ANKLES` in `src/battle_message.c`
-
-> {Pokémon}'s ankles hurt!  
-> It's slowing down!
-
 ### Gym Tester (development only)
 
 **Location:** Player's bedroom  

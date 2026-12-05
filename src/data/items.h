@@ -13056,9 +13056,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("TM51"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Fights up close, but\n"
+            "Fights up close but\n"
             "lowers the user's\n"
-            "Defense and Sp. Def."),
+            "defensive stats."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
