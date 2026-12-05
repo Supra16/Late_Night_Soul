@@ -571,6 +571,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_SS_ANNE                 0x1133
 #define OBJ_EVENT_PAL_TAG_SURYA                   0x1134
 #define OBJ_EVENT_PAL_TAG_NIHAAL                  0x1135
+#define OBJ_EVENT_PAL_TAG_BULUSU                  0x1140  // LNS: PROF. RAMA BULUSU, Birch's sprite with brown skin
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla
