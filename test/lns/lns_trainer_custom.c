@@ -68,8 +68,3 @@ TEST("LNS: other trainers keep the default Mega Ring message")
     EXPECT(LNS_GetMegaReactingString(1) == NULL);
 }
 
-TEST("LNS: Caroline's battle opens with the EXcommunicated line")
-{
-    EXPECT(LNS_GetTrainerIntroString(TRAINER_JOCELYN) != NULL);
-    EXPECT(LNS_GetTrainerIntroString(TRAINER_BRAWLY_1) == NULL);
-}

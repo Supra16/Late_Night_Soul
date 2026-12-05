@@ -8,11 +8,12 @@ DewfordTown_Gym_OnLoadLNS:
 	call_if_set FLAG_GYM2_BRIDGE_REVEALED, DewfordTown_Gym_EventScript_DrawSkyBridge
 	end
 
-@ LUGIA always hovers off the hidden platform, in sight from the gym, until it is
-@ caught or defeated. Reaching it needs the SKY BRIDGE; its Lv. 50 makes it a
-@ come-back-later catch.
+@ LUGIA hovers in the hidden sky past the platform's far edge, out of view from
+@ the gym. It only exists once the BINOCULARS revealed the SKY BRIDGE, and never
+@ again after it was caught or defeated. Lv. 50 makes it a come-back-later catch.
 DewfordTown_Gym_EventScript_UpdateLugiaFlag:
 	setflag FLAG_GYM2_HIDE_LUGIA
+	goto_if_unset FLAG_GYM2_BRIDGE_REVEALED, Common_EventScript_NopReturn
 	goto_if_set FLAG_GYM2_LUGIA_GONE, Common_EventScript_NopReturn
 	clearflag FLAG_GYM2_HIDE_LUGIA
 	return
@@ -32,7 +33,6 @@ DewfordTown_Gym_EventScript_XatuIntro::
 	lockall
 	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
 	waitmovement 0
-	turnobject 2, DIR_SOUTH
 	playmoncry SPECIES_XATU, CRY_MODE_NORMAL
 	msgbox DewfordTown_Gym_Text_XatuIntro, MSGBOX_DEFAULT
 	waitmoncry
@@ -60,7 +60,7 @@ DewfordTown_Gym_Movement_XatuToGate1:
 	walk_right
 	walk_up
 	walk_up
-	face_up
+	face_down
 	step_end
 
 DewfordTown_Gym_OnTransition:
@@ -365,7 +365,7 @@ DewfordTown_Gym_EventScript_GymStatue::
 DewfordTown_Gym_Text_GymGuideAdvice:
 	.string "Hey, how's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
-	.string "DEWFORD's GYM LEADER BRAWLY commands\n"
+	.string "DEWFORD's GYM LEADER SID commands\n"
 	.string "FIGHTING-type POKéMON.\p"
 	.string "Going against him with NORMAL-type\n"
 	.string "POKéMON is asking for trouble.\p"
@@ -394,7 +394,7 @@ DewfordTown_Gym_Text_TakaoPostBattle:
 	.string "Your technique is commendable!$"
 
 DewfordTown_Gym_Text_JocelynIntro:
-	.string "There's no need for BRAWLY to be\n"
+	.string "There's no need for SID to be\n"
 	.string "involved!\p"
 	.string "I'll crush you!$"
 
@@ -421,7 +421,7 @@ DewfordTown_Gym_Text_LauraPostBattle:
 	.string "I battle in the dark to make my heart\n"
 	.string "stronger.\p"
 	.string "But because it's so dark, I can never\n"
-	.string "see BRAWLY's face…$"
+	.string "see SID's face…$"
 
 DewfordTown_Gym_Text_LilithIntro:
 	.string "Ufufu…\n"
@@ -476,14 +476,14 @@ DewfordTown_Gym_Text_BrawlyDefeat:
 	.string "(voice cracks)$"
 
 DewfordTown_Gym_Text_ReceivedKnuckleBadge:
-	.string "{PLAYER} received the KNUCKLE BADGE\n"
-	.string "from BRAWLY.$"
+	.string "{PLAYER} received the SKY BADGE\n"
+	.string "from SID.$"
 
 DewfordTown_Gym_Text_HaveYourBadge:
 	.string "SID: Have your badge.$"
 
 DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
-	.string "The KNUCKLE BADGE makes all POKéMON\n"
+	.string "The SKY BADGE makes all POKéMON\n"
 	.string "up to Level 30, even those you get in\l"
 	.string "trades, obey without question.\p"
 	.string "And, you'll be able to use the HM move\n"
@@ -507,7 +507,7 @@ DewfordTown_Gym_Text_ExplainBulkUp:
 	.string "… … … … … …$"
 
 DewfordTown_Gym_Text_RegisteredBrawly:
-	.string "Registered GYM LEADER BRAWLY\n"
+	.string "Registered GYM LEADER SID\n"
 	.string "in the POKéNAV.$"
 
 DewfordTown_Gym_Text_BrawlyPostBattle:
@@ -518,11 +518,11 @@ DewfordTown_Gym_Text_GymStatue:
 
 DewfordTown_Gym_Text_GymStatueCertified:
 	.string "DEWFORD TOWN POKéMON GYM\p"
-	.string "BRAWLY'S CERTIFIED TRAINERS:\n"
+	.string "SID'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 
 DewfordTown_Gym_Text_BrawlyPreRematch:
-	.string "BRAWLY: A wave may draw back, but it\n"
+	.string "SID: A wave may draw back, but it\n"
 	.string "always returns to the shore.\p"
 	.string "A giant wave of a talent like you…\n"
 	.string "I knew you would return!\p"
@@ -534,12 +534,12 @@ DewfordTown_Gym_Text_BrawlyRematchDefeat:
 	.string "Swamped again!$"
 
 DewfordTown_Gym_Text_BrawlyPostRematch:
-	.string "BRAWLY: Battling is vast and it's deep.\n"
+	.string "SID: Battling is vast and it's deep.\n"
 	.string "You can't see the bottom.\l"
 	.string "It's just like the sea of HOENN!$"
 
 DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
-	.string "BRAWLY: A wave may draw back, but it\n"
+	.string "SID: A wave may draw back, but it\n"
 	.string "always returns to the shore.\p"
 	.string "A giant wave of a talent like you…\n"
 	.string "I knew you would return!\p"
@@ -559,8 +559,6 @@ DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
 
 DewfordTown_Gym_EventScript_XatuGate1::
 	lock
-	msgbox DewfordTown_Gym_Text_XatuStaringAtSun, MSGBOX_DEFAULT
-	closemessage
 	faceplayer
 	msgbox DewfordTown_Gym_Text_XatuQuestion1, MSGBOX_DEFAULT
 	dynmultipush DewfordTown_Gym_Text_AnswerBlack, 0
@@ -600,8 +598,6 @@ DewfordTown_Gym_EventScript_CarolineBattle::
 
 DewfordTown_Gym_EventScript_XatuGate2::
 	lock
-	msgbox DewfordTown_Gym_Text_XatuStaringAtSun, MSGBOX_DEFAULT
-	closemessage
 	faceplayer
 	msgbox DewfordTown_Gym_Text_XatuQuestion2, MSGBOX_DEFAULT
 	dynmultipush DewfordTown_Gym_Text_Answer0, 0
@@ -643,8 +639,6 @@ DewfordTown_Gym_EventScript_ChallengerBattle::
 
 DewfordTown_Gym_EventScript_XatuGate3::
 	lock
-	msgbox DewfordTown_Gym_Text_XatuStaringAtSun, MSGBOX_DEFAULT
-	closemessage
 	@ Gate 3 sits right under SID's platform: his voice carries down.
 	msgbox DewfordTown_Gym_Text_SidSqueakEcho, MSGBOX_DEFAULT
 	closemessage
@@ -768,24 +762,14 @@ DewfordTown_Gym_Text_XatuQuestion1:
 	.string "What flavor does SID like the most?$"
 
 DewfordTown_Gym_Text_XatuQuestion2:
-	.string "The XATU's eyes glow…\p"
 	.string "How many guys did SID's UPENN\n"
 	.string "HUZZ make out with?$"
 
 DewfordTown_Gym_Text_XatuQuestion3:
 	.string "The XATU is thinking hard…\p"
 	.string "……\p"
-	.string "The XATU's eyes glow…\p"
 	.string "Who does SID like ruminating\n"
 	.string "with the most?$"
-
-@ Like real XATU, the gate XATU stand still staring at the sun (they face away
-@ from the player) and only turn around once talked to.
-DewfordTown_Gym_Text_XatuStaringAtSun:
-	.string "The XATU is staring at the sun.\n"
-	.string "It doesn't notice you.\p"
-	.string "…\p"
-	.string "It slowly turns around.$"
 
 DewfordTown_Gym_Text_SidSqueakEcho:
 	.string "(TBD) SID (from above): Ooh, is\n"
@@ -826,8 +810,8 @@ DewfordTown_Gym_Text_MikaDefeat:
 	.string "I go…$"
 
 DewfordTown_Gym_Text_CarolineDefeat:
-	.string "(TBD) CAROLINE: Hehe… SID will\n"
-	.string "hear about this!$"
+	.string "CAROLINE: You win today, but\n"
+	.string "SID will EXcommunicate you.$"
 
 DewfordTown_Gym_Text_AnswerBlack:
 	.string "BLACK$"
@@ -865,6 +849,9 @@ DewfordTown_Gym_EventScript_UseBinoculars::
 	special DrawWholeMapView
 	setflag FLAG_GYM2_BRIDGE_REVEALED
 	msgbox DewfordTown_Gym_Text_FoundSkyBridge, MSGBOX_DEFAULT
+	call DewfordTown_Gym_EventScript_UpdateLugiaFlag
+	goto_if_set FLAG_GYM2_HIDE_LUGIA, DewfordTown_Gym_EventScript_BinocularsDone
+	addobject 13
 DewfordTown_Gym_EventScript_BinocularsDone::
 	releaseall
 	end
@@ -876,19 +863,22 @@ DewfordTown_Gym_EventScript_BinocularsNothingNew::
 
 @ Bridge: (12,15)-(12,16). Platform: floor (10,17)-(14,19), front edge (10,20)-(14,20).
 @ 0x202 is the cloud floor and 0x203 the blocked cloud edge, copied from the existing rows.
+@ The gym map is wider than the gym: columns 16-29 are open sky until the
+@ BINOCULARS reveal a cloud bridge east from gate 1's room (row 13) to a large
+@ platform (columns 20-26, rows 9-13). 0x202 is cloud floor, 0x203 its lower edge.
 DewfordTown_Gym_EventScript_DrawSkyBridge::
-	setmetatile 12, 15, 0x202, FALSE
-	setmetatile 12, 16, 0x202, FALSE
-	setmetatileinrange 10, 17, 14, 19, 0x202, FALSE
-	setmetatileinrange 10, 20, 14, 20, 0x203, TRUE
+	setmetatileinrange 14, 13, 19, 13, 0x202, FALSE
+	setmetatileinrange 14, 14, 19, 14, 0x203, TRUE
+	setmetatileinrange 20, 9, 26, 13, 0x202, FALSE
+	setmetatileinrange 20, 14, 26, 14, 0x203, TRUE
 	return
 
-@ LUGIA hovers over the sky tile (15,16), diagonal to the platform corner (14,17).
-@ Stepping on that corner makes it swoop to (14,16), next to the player.
+@ LUGIA hovers over the sky tile (28,11), two tiles past the platform's east edge.
+@ Stepping onto the edge tile (26,11) makes it swoop to (27,11), next to the player.
 DewfordTown_Gym_EventScript_LugiaTrigger::
 	goto_if_set FLAG_GYM2_HIDE_LUGIA, DewfordTown_Gym_EventScript_NoLugia
 	lockall
-	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
 	waitmovement 0
 	playse SE_THUNDERSTORM_STOP
 	applymovement 13, DewfordTown_Gym_Movement_LugiaSwoop
@@ -930,15 +920,15 @@ DewfordTown_Gym_EventScript_DefeatedLugia::
 
 @ It can be fought again: back to its hover spot.
 DewfordTown_Gym_EventScript_RanFromLugia::
-	setobjectxyperm 13, 15, 16
-	setobjectxy 13, 15, 16
+	setobjectxyperm 13, 28, 11
+	setobjectxy 13, 28, 11
 	turnobject 13, DIR_WEST
 	releaseall
 	end
 
 DewfordTown_Gym_Movement_LugiaSwoop:
 	walk_fast_left
-	face_down
+	face_left
 	step_end
 
 DewfordTown_Gym_Text_LookedThroughBinoculars:

@@ -2499,7 +2499,7 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
                     stringPtr = sText_TwoTrainersWantToBattle;
                 else if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
                     stringPtr = sText_TwoTrainersWantToBattle;
-                else if ((stringPtr = LNS_GetTrainerIntroString(TRAINER_BATTLE_PARAM.opponentA)) == NULL)
+                else
                     stringPtr = sText_Trainer1WantsToBattle;
             }
         }

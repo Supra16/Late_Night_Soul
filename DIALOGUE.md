@@ -176,7 +176,11 @@ Menu: GYM 1: ENTRANCE · GYM 2: ENTRANCE · GYM 2: BEFORE SID · GYM 2: SKY BIRD
 
 **Location:** Sky gym (reuses the Dewford Gym map slot)  
 **Script:** `data/maps/DewfordTown_Gym/scripts.inc`  
-**Trainer ID:** `TRAINER_BRAWLY_1`
+**Trainer ID:** `TRAINER_BRAWLY_1`  
+**Badge:** SKY BADGE (Emerald's KNUCKLE BADGE renamed). In-game text that named
+BRAWLY now says SID: the gym sign (motto "Only one in a krillion may pass."),
+Dewford townspeople, the Lilycove fan club, Roxanne's and others' Match Call
+lines, and Petalburg/Rustboro hints.
 
 Some internal labels still say `Brawly` because Sid reuses Emerald's gym-2
 leader scripts. Badge, TM and rematch text is still inherited from Emerald.
@@ -267,11 +271,12 @@ Just before AIRY Mega Evolves, SID's trainer slide plays (before the
 
 ### LUGIA (late-game, off the SKY BRIDGE)
 
-LUGIA (Lv. 50) always hovers in the sky beside the hidden platform, so the
-player can see it from the gym, but reaching it takes the SKY BRIDGE. Its
-level makes it a come-back-later catch. Stepping onto the platform's
-upper-right corner makes it swoop next to the player, cry, and start the
-battle. No dialogue. If the player runs it goes back to its spot; caught or
+The gym map is wider than what the player sees at first: past the east side
+is open sky. The BINOCULARS reveal a SKY BRIDGE from gate 1's room out to a
+large cloud platform there. LUGIA (Lv. 50) only appears once the bridge is
+revealed, hovering past the platform's far edge, out of view from the gym.
+Its level makes it a come-back-later catch. Stepping onto the platform's east
+edge makes it swoop next to the player, cry, and start the battle. No dialogue. If the player runs it goes back to its spot; caught or
 defeated, it never returns. If it is defeated:
 
 > The Lugia flew away! (inherited Emerald text)
@@ -286,15 +291,6 @@ player's first step in plays its cry and:
 
 Then it walks to its gate. It doesn't repeat after a wrong-answer reset.
 
-The gate XATU stare at the sun, facing away from the player. Talking to one:
-
-> The XATU is staring at the sun.  
-> It doesn't notice you.
->
-> …
->
-> It slowly turns around.
-
 At gate 3, right under SID's platform, his voice carries down first:
 
 > (TBD) SID (from above): Ooh, is  
@@ -302,29 +298,27 @@ At gate 3, right under SID's platform, his voice carries down first:
 >
 > The XATU covers its ears!
 
-Questions come from the design doc. Each XATU then says "The XATU's eyes
-glow…" and asks. Choices are in menu order; the right answer is in bold. After a right
+Questions come from the design doc. Gate 1's XATU opens with "The XATU's eyes
+glow…"; the others ask straight away. Choices are in menu order; the right answer is in bold. After a right
 answer, that gate's trainer walks in from off-screen, speaks, and battles.
 A wrong answer warps the player to the entrance and resets the gym: every
 XATU returns and every gate trainer must be fought again.
 
 1. What flavor does SID like the most? BLACK · WHITE · **YELLOW**
-   Trainer: KIMONO GIRL CAROLINE (`TRAINER_JOCELYN` slot). Battle intro:
-   > You are EXcommunicated by  
-   > KIMONO GIRL CAROLINE!
+   Trainer: KIMONO GIRL CAROLINE (`TRAINER_JOCELYN` slot). Walks in and says:
    > CAROLINE: I'm SID's  
    > Chinese ting hehe
 
    Defeat:
-   > (TBD) CAROLINE: Hehe… SID will  
-   > hear about this!
+   > CAROLINE: You win today, but  
+   > SID will EXcommunicate you.
 2. How many guys did SID's UPENN HUZZ make out with? 0 · **5** · 50
    Trainer: 5/10 UPENN INDO HUZZ (`TRAINER_TAKAO` slot). Lines:
    > (TBD) INDO HUZZ: Five?!  
    > Battle me!
 
    > (TBD) INDO HUZZ: Fine…
-3. (Opens with "The XATU is thinking hard…" then "……" before its eyes glow.)
+3. (Opens with "The XATU is thinking hard…" then "……".)
    Who does SID like ruminating with the most?
    ROHAN ATHREYA · ATHARVA KULKARNI · **MIKA FREITOR**
    Trainer: MIKA FREITOR, who is a Drilbur (`TRAINER_LAURA` slot).
