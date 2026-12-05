@@ -218,6 +218,18 @@ Then, before the badge message:
 
 > (TBD) SID: Keep your eyes on the sky.
 
+### Rematch (post-game, via Match Call)
+
+> (TBD) SID: Back again~? Guess you beat the krillion odds.
+> Show me how much higher you've flown!
+
+Defeat: "(TBD) Grounded again~?!" After: "(TBD) SID: The sky has no ceiling.
+Guess neither do you."
+
+A trainer's Match Call gossip about SID (was waves and BRUNO) now reads
+"(TBD) … Something about training above the clouds… I hear he turned down a
+krillion for his PATAGONIA jacket."
+
 ### BINOCULARS (key item)
 
 After the badge and TM, SID hands over the BINOCULARS (key item, registerable

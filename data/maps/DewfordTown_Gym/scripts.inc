@@ -522,27 +522,21 @@ DewfordTown_Gym_Text_GymStatueCertified:
 	.string "{PLAYER}$"
 
 DewfordTown_Gym_Text_BrawlyPreRematch:
-	.string "SID: A wave may draw back, but it\n"
-	.string "always returns to the shore.\p"
-	.string "A giant wave of a talent like you…\n"
-	.string "I knew you would return!\p"
+	.string "(TBD) SID: Back again~?\n"
+	.string "Guess you beat the krillion odds.\p"
 	.string "Show me how much higher\n"
-	.string "you've gone!$"
+	.string "you've flown!$"
 
 DewfordTown_Gym_Text_BrawlyRematchDefeat:
-	.string "Wow!\n"
-	.string "Swamped again!$"
+	.string "(TBD) Grounded again~?!$"
 
 DewfordTown_Gym_Text_BrawlyPostRematch:
-	.string "SID: Battling is vast and it's deep.\n"
-	.string "You can't see the bottom.\l"
-	.string "It's just like the sea of HOENN!$"
+	.string "(TBD) SID: The sky has no ceiling.\n"
+	.string "Guess neither do you.$"
 
 DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
-	.string "SID: A wave may draw back, but it\n"
-	.string "always returns to the shore.\p"
-	.string "A giant wave of a talent like you…\n"
-	.string "I knew you would return!\p"
+	.string "(TBD) SID: Back again~?\n"
+	.string "Guess you beat the krillion odds.\p"
 	.string "Oh? You only have one POKéMON\n"
 	.string "that can battle.\p"
 	.string "I'm sorry, but I'd like you to come back\n"
