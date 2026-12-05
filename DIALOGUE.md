@@ -167,7 +167,7 @@ Other lines in this gym are largely inherited from Emerald.
 > GYM TESTER: Where do you want  
 > to start testing?
 
-Menu: GYM 1: ENTRANCE · GYM 2: ENTRANCE · GYM 2: BEFORE SID · GYM 2: SKY BIRD · CANCEL. GYM 1 skips PROF. RAMA BULUSU and the rival and resets gym 1. GYM 2: SKY BIRD sets badge flags 1-6 (test saves only), gives the BINOCULARS, resets the SKY BRIDGE and LUGIA, and warps next to the bridge spot.
+Menu: GYM 1: ENTRANCE · GYM 2: ENTRANCE · GYM 2: BEFORE SID · GYM 2: SKY BIRD · CANCEL. GYM 1 skips PROF. RAMA BULUSU and the rival and resets gym 1. GYM 2: SKY BIRD gives the BINOCULARS, resets the SKY BRIDGE and LUGIA, and warps next to the bridge spot.
 
 > GYM TESTER: Here's a Lv. 100 test  
 > team and 10 SUPER POTIONS.
@@ -183,7 +183,7 @@ leader scripts. Badge, TM and rematch text is still inherited from Emerald.
 
 ### Before battle
 
-> SID: You made it past my XATU!
+> SID: You made it past my XATU~!
 >
 > Tell you what. I'll give you the  
 > GYM BADGE for ¥1,000,000.
@@ -197,13 +197,21 @@ leader scripts. Badge, TM and rematch text is still inherited from Emerald.
 
 > SID: I've been PURE for 18 years.
 >
-> No semen leaked. High FI  
-> investment banking.
+> How could I lose to a state-school  
+> goon like you?
 >
 > How could someone in a COSTCO  
-> jacket like you beat me??
+> jacket like you beat me~?!
+>
+> (voice cracks)
 
-PURE is an org Sid is part of (the double meaning is the joke).
+PURE is an org Sid is part of (the double meaning is the joke). The "~" and
+"(voice cracks)" are his high-pitched voice. His team leans into it too:
+AIRY knows Hyper Voice, and TALKATIVE holds a Throat Spray for Echoed Voice.
+
+Then, before the badge message:
+
+> SID: Have your badge.
 
 ### After battle
 
@@ -215,10 +223,18 @@ After the badge and TM, SID hands over the BINOCULARS (key item, registerable
 to SELECT). The normal obtain-item message follows. If the bag is full he
 offers them again when talked to.
 
-> (TBD) SID: I always carry a spare pair  
-> of BINOCULARS. Take them!
+> SID: Come back when you've sold  
+> your sou… Mhm.
 >
-> Try them out up here.
+> When you've secured a place  
+> as an ELITE.
+>
+> Until then, stay sharp.
+>
+> SID handed over his  
+> PATAGONIA BINOCULARS.
+
+The bag calls them BINOCULARS: item names max out at 19 characters.
 
 Item description: "SID's spare pair. Use them to spot what hides in sky."
 
@@ -254,8 +270,9 @@ Just before AIRY Mega Evolves, SID's trainer slide plays (before the
 
 ### LUGIA (late-game, off the SKY BRIDGE)
 
-LUGIA (Lv. 50) hovers beside the bridge's platform once the SKY BRIDGE is
-revealed and the player has the 6th badge. Stepping onto the platform's
+LUGIA (Lv. 50) always hovers in the sky beside the hidden platform, so the
+player can see it from the gym, but reaching it takes the SKY BRIDGE. Its
+level makes it a come-back-later catch. Stepping onto the platform's
 upper-right corner makes it swoop next to the player, cry, and start the
 battle. No dialogue. If the player runs it goes back to its spot; caught or
 defeated, it never returns. If it is defeated:

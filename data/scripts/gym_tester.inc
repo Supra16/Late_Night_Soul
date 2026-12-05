@@ -69,20 +69,13 @@ GymTester_EventScript_Gym2BeforeSid::
 	release
 	end
 
-@ Tests the BINOCULARS, the SKY BRIDGE and LUGIA. Sets badge flags 1-6, so use test
-@ saves only. Gives the BINOCULARS if missing, and resets the bridge and LUGIA so a
-@ re-test replays the reveal and the encounter.
+@ Tests the BINOCULARS, the SKY BRIDGE and LUGIA. Gives the BINOCULARS if missing,
+@ and resets the bridge and LUGIA so a re-test replays the reveal and the encounter.
 GymTester_EventScript_Gym2SkyBird::
 	call GymTester_EventScript_Gym2Prepare
 	setflag FLAG_GYM2_GATE_1_OPEN
 	setflag FLAG_GYM2_GATE_2_OPEN
 	setflag FLAG_GYM2_GATE_3_OPEN
-	setflag FLAG_BADGE01_GET
-	setflag FLAG_BADGE02_GET
-	setflag FLAG_BADGE03_GET
-	setflag FLAG_BADGE04_GET
-	setflag FLAG_BADGE05_GET
-	setflag FLAG_BADGE06_GET
 	clearflag FLAG_GYM2_LUGIA_GONE
 	clearflag FLAG_GYM2_BRIDGE_REVEALED
 	checkitem ITEM_BINOCULARS

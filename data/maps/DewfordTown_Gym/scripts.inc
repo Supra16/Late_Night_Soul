@@ -8,12 +8,11 @@ DewfordTown_Gym_OnLoadLNS:
 	call_if_set FLAG_GYM2_BRIDGE_REVEALED, DewfordTown_Gym_EventScript_DrawSkyBridge
 	end
 
-@ LUGIA only shows once the bridge is revealed and the player has the 6th badge,
-@ and never again after it was caught or defeated.
+@ LUGIA always hovers off the hidden platform, in sight from the gym, until it is
+@ caught or defeated. Reaching it needs the SKY BRIDGE; its Lv. 50 makes it a
+@ come-back-later catch.
 DewfordTown_Gym_EventScript_UpdateLugiaFlag:
 	setflag FLAG_GYM2_HIDE_LUGIA
-	goto_if_unset FLAG_GYM2_BRIDGE_REVEALED, Common_EventScript_NopReturn
-	goto_if_unset FLAG_BADGE06_GET, Common_EventScript_NopReturn
 	goto_if_set FLAG_GYM2_LUGIA_GONE, Common_EventScript_NopReturn
 	clearflag FLAG_GYM2_HIDE_LUGIA
 	return
@@ -201,6 +200,7 @@ DewfordTown_Gym_EventScript_Brawly::
 
 DewfordTown_Gym_EventScript_BrawlyDefeated::
 	@ Late Night Soul: no flash animation; the sky gym is always lit.
+	msgbox DewfordTown_Gym_Text_HaveYourBadge, MSGBOX_DEFAULT
 	message DewfordTown_Gym_Text_ReceivedKnuckleBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
@@ -457,7 +457,7 @@ DewfordTown_Gym_Text_CristianPostBattle:
 @ Late Night Soul: "(TBD) " marks a placeholder line nobody has written for
 @ real yet, so playtesters can spot it. Replace the whole line, marker included.
 DewfordTown_Gym_Text_BrawlyIntro:
-	.string "SID: You made it past my XATU!\p"
+	.string "SID: You made it past my XATU~!\p"
 	.string "Tell you what. I'll give you the\n"
 	.string "GYM BADGE for ¥1,000,000.\p"
 	.string "…\p"
@@ -466,14 +466,18 @@ DewfordTown_Gym_Text_BrawlyIntro:
 
 DewfordTown_Gym_Text_BrawlyDefeat:
 	.string "SID: I've been PURE for 18 years.\p"
-	.string "No semen leaked. High FI\n"
-	.string "investment banking.\p"
+	.string "How could I lose to a state-school\n"
+	.string "goon like you?\p"
 	.string "How could someone in a COSTCO\n"
-	.string "jacket like you beat me??$"
+	.string "jacket like you beat me~?!\p"
+	.string "(voice cracks)$"
 
 DewfordTown_Gym_Text_ReceivedKnuckleBadge:
 	.string "{PLAYER} received the KNUCKLE BADGE\n"
 	.string "from BRAWLY.$"
+
+DewfordTown_Gym_Text_HaveYourBadge:
+	.string "SID: Have your badge.$"
 
 DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
 	.string "The KNUCKLE BADGE makes all POKéMON\n"
@@ -485,9 +489,13 @@ DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
 	.string "MACHINE, too.$"
 
 DewfordTown_Gym_Text_GiveBinoculars:
-	.string "(TBD) SID: I always carry a spare pair\n"
-	.string "of BINOCULARS. Take them!\p"
-	.string "Try them out up here.$"
+	.string "SID: Come back when you've sold\n"
+	.string "your sou… Mhm.\p"
+	.string "When you've secured a place\n"
+	.string "as an ELITE.\p"
+	.string "Until then, stay sharp.\p"
+	.string "SID handed over his\n"
+	.string "PATAGONIA BINOCULARS.$"
 
 DewfordTown_Gym_Text_ExplainBulkUp:
 	.string "That TM08 contains BULK UP.\p"
@@ -829,10 +837,6 @@ DewfordTown_Gym_EventScript_UseBinoculars::
 	special DrawWholeMapView
 	setflag FLAG_GYM2_BRIDGE_REVEALED
 	msgbox DewfordTown_Gym_Text_FoundSkyBridge, MSGBOX_DEFAULT
-	@ LUGIA is already waiting if the player has come back with the 6th badge.
-	call DewfordTown_Gym_EventScript_UpdateLugiaFlag
-	goto_if_set FLAG_GYM2_HIDE_LUGIA, DewfordTown_Gym_EventScript_BinocularsDone
-	addobject 13
 DewfordTown_Gym_EventScript_BinocularsDone::
 	releaseall
 	end
