@@ -245,7 +245,8 @@ krillion for his PATAGONIA jacket."
 
 After the badge, SID hands over the BINOCULARS (key item, registerable
 to SELECT). The handoff line plays with the item fanfare and replaces the
-generic "Obtained…" and "put … in the POCKET" messages. If the bag is full he
+generic "Obtained…" message. Then the standard "{PLAYER} put the Patagonia
+Binoculars in the KEY ITEMS POCKET." follows. If the bag is full he
 offers them again when talked to.
 
 > SID: Come back when you've sold  
@@ -263,7 +264,8 @@ The bag calls them "Patagonia Binoculars" (item names use title case). `ITEM_NAM
 went from 20 to 21 to fit it, and "put away the" became "put the" in the
 obtain message so the line fits the text box.
 
-Item description: "SID's spare pair. Use them to spot what hides in sky."
+Item description: "Go bird watching. The sky is full of opportunity." (The
+requested "Use them to go bird watching…" needs four lines; the bag shows three.)
 
 Using them anywhere except this gym:
 

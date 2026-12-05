@@ -16108,9 +16108,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Patagonia Binoculars"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "SID's spare pair.\n"
-            "Use them to spot\n"
-            "what hides in sky."),
+            "Go bird watching.\n"
+            "The sky is full of\n"
+            "opportunity."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,

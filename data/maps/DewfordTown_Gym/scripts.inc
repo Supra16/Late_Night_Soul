@@ -229,8 +229,8 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
 	end
 
 @ Late Night Soul: SID's spare BINOCULARS, a key item.
-@ One line for the handoff (with the item fanfare) instead of the generic
-@ "Obtained…" and "put … in the POCKET" messages.
+@ SID's handoff line (with the item fanfare) replaces the generic "Obtained…";
+@ the standard "put … in the KEY ITEMS POCKET" line follows.
 DewfordTown_Gym_EventScript_GiveBinoculars::
 	msgbox DewfordTown_Gym_Text_GiveBinoculars, MSGBOX_DEFAULT
 	checkitemspace ITEM_BINOCULARS
@@ -254,6 +254,9 @@ DewfordTown_Gym_EventScript_HandOverBinoculars::
 	waitmessage
 	waitfanfare
 	waitbuttonpress
+	bufferitemname STR_VAR_2, ITEM_BINOCULARS
+	bufferstdstring STR_VAR_3, STDSTRING_KEYITEMS
+	msgbox gText_PutItemInPocket, MSGBOX_DEFAULT
 	setflag FLAG_GYM2_BINOCULARS_RECEIVED
 	return
 
