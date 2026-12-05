@@ -191,8 +191,7 @@ Dewford townspeople, the Lilycove fan club, Roxanne's and others' Match Call
 lines, and Petalburg/Rustboro hints.
 
 Some internal labels still say `Brawly` because Sid reuses Emerald's gym-2
-leader scripts. The badge text (Level 30 obedience, FLASH) is still Emerald's.
-SID gives no TM, and there is no badge speech (Emerald's "makes all POKéMON
+leader scripts. SID gives no TM, and there is no badge speech (Emerald's "makes all POKéMON
 up to Level 30… obey… FLASH" text is cut, as in gym 1). The badge still does
 those things.
 
@@ -299,7 +298,7 @@ Just before AIRY Mega Evolves, SID's trainer slide plays (before the
 ### LUGIA (late-game, off the SKY BRIDGE)
 
 The gym map is wider than what the player sees at first: past the east side
-is open sky. The BINOCULARS reveal a SKY BRIDGE from gate 1's room out to a
+is open sky. The PATAGONIA BINOCULARS reveal a SKY BRIDGE from gate 1's room out to a
 large cloud platform there. LUGIA (Lv. 50) only appears once the bridge is
 revealed, hovering past the platform's far edge, out of view from the gym.
 Its level makes it a come-back-later catch. Stepping onto the platform's east
