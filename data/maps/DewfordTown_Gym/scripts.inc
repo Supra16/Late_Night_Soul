@@ -457,15 +457,19 @@ DewfordTown_Gym_Text_CristianPostBattle:
 @ Late Night Soul: "(TBD) " marks a placeholder line nobody has written for
 @ real yet, so playtesters can spot it. Replace the whole line, marker included.
 DewfordTown_Gym_Text_BrawlyIntro:
-	.string "(TBD) SID: You made it past my XATU!\p"
-	.string "Up here, every POKéMON has a name\n"
-	.string "that sounds as good as it battles.\p"
-	.string "Let's see if you can keep up!$"
+	.string "SID: You made it past my XATU!\p"
+	.string "Tell you what. I'll give you the\n"
+	.string "GYM BADGE for ¥1,000,000.\p"
+	.string "…\p"
+	.string "But based on your outfit… nvm.\n"
+	.string "Let's just battle.$"
 
 DewfordTown_Gym_Text_BrawlyDefeat:
-	.string "(TBD) SID: My whole flock, grounded!\p"
-	.string "Okay, you've got me.\n"
-	.string "Take this GYM BADGE!$"
+	.string "SID: I've been PURE for 18 years.\p"
+	.string "No semen leaked. High FI\n"
+	.string "investment banking.\p"
+	.string "How could someone in a COSTCO\n"
+	.string "jacket like you beat me??$"
 
 DewfordTown_Gym_Text_ReceivedKnuckleBadge:
 	.string "{PLAYER} received the KNUCKLE BADGE\n"

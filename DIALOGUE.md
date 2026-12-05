@@ -183,19 +183,27 @@ leader scripts. Badge, TM and rematch text is still inherited from Emerald.
 
 ### Before battle
 
-> (TBD) SID: You made it past my XATU!
+> SID: You made it past my XATU!
 >
-> Up here, every POKéMON has a name  
-> that sounds as good as it battles.
+> Tell you what. I'll give you the  
+> GYM BADGE for ¥1,000,000.
 >
-> Let's see if you can keep up!
+> …
+>
+> But based on your outfit… nvm.  
+> Let's just battle.
 
 ### When defeated
 
-> (TBD) SID: My whole flock, grounded!
+> SID: I've been PURE for 18 years.
 >
-> Okay, you've got me.  
-> Take this GYM BADGE!
+> No semen leaked. High FI  
+> investment banking.
+>
+> How could someone in a COSTCO  
+> jacket like you beat me??
+
+PURE is an org Sid is part of (the double meaning is the joke).
 
 ### After battle
 
