@@ -746,8 +746,8 @@ DewfordTown_Gym_Text_XatuQuestion2:
 	.string "HUZZ make out with?$"
 
 DewfordTown_Gym_Text_XatuQuestion3:
-	.string "Who does SID like ruminating\n"
-	.string "with the most?$"
+	.string "Who does SID spend the most time\n"
+	.string "with?$"
 
 DewfordTown_Gym_Text_SidSqueakEcho:
 	.string "SID (from above): Ooh, is\n"

@@ -345,7 +345,7 @@ XATU returns and every gate trainer must be fought again.
    > Battle me!
 
    > (TBD) INDO HUZZ: Fine…
-3. Who does SID like ruminating with the most?
+3. Who does SID spend the most time with?
    ROHAN ATHREYA · ATHARVA KULKARNI · **MIKA FREITOR**
    Trainer: MIKA FREITOR, who is a Drilbur (`TRAINER_LAURA` slot).
    > I'm MIKA FREITOR!
