@@ -301,7 +301,7 @@ Just before AIRY Mega Evolves, SID's trainer slide plays (before the
 The gym map is wider than what the player sees at first: past the east side
 is open sky. The PATAGONIA BINOCULARS reveal a SKY BRIDGE from gate 1's room out to a
 large cloud platform there. LUGIA (Lv. 50) only appears once the bridge is
-revealed, hovering past the platform's far edge, out of view from the gym.
+revealed, flapping in place past the platform's far edge, out of view from the gym.
 Its level makes it a come-back-later catch. Stepping onto the platform's east
 edge makes it swoop next to the player, cry, and start the battle. No dialogue. If the player runs it goes back to its spot; caught or
 defeated, it never returns. If it is defeated:
@@ -320,7 +320,7 @@ Then it walks to its gate. It doesn't repeat after a wrong-answer reset.
 
 At gate 3, right under SID's platform, his voice carries down first:
 
-> (TBD) SID (from above): Ooh, is  
+> SID (from above): Ooh, is  
 > someone at the last gate?!
 >
 > The XATU covers its ears!
@@ -331,7 +331,7 @@ answer, that gate's trainer walks in from off-screen, speaks, and battles.
 A wrong answer warps the player to the entrance and resets the gym: every
 XATU returns and every gate trainer must be fought again.
 
-1. What color does SID like the most? BLACK · WHITE · **YELLOW**
+1. What color does SID like the most? RED · BLUE · **YELLOW**
    Trainer: KIMONO GIRL CAROLINE (`TRAINER_JOCELYN` slot). Walks in and says:
    > CAROLINE: I'm SID's  
    > Chinese ting hehe

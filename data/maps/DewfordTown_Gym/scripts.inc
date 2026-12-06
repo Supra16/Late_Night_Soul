@@ -541,8 +541,8 @@ DewfordTown_Gym_EventScript_XatuGate1::
 	lock
 	faceplayer
 	msgbox DewfordTown_Gym_Text_XatuQuestion1, MSGBOX_DEFAULT
-	dynmultipush DewfordTown_Gym_Text_AnswerBlack, 0
-	dynmultipush DewfordTown_Gym_Text_AnswerWhite, 1
+	dynmultipush DewfordTown_Gym_Text_AnswerRed, 0
+	dynmultipush DewfordTown_Gym_Text_AnswerBlue, 1
 	dynmultipush DewfordTown_Gym_Text_AnswerYellow, 3
 	dynmultistack 0, 0, FALSE, 4, FALSE, 0, NULL
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, DewfordTown_Gym_EventScript_XatuCancel
@@ -750,7 +750,7 @@ DewfordTown_Gym_Text_XatuQuestion3:
 	.string "with the most?$"
 
 DewfordTown_Gym_Text_SidSqueakEcho:
-	.string "(TBD) SID (from above): Ooh, is\n"
+	.string "SID (from above): Ooh, is\n"
 	.string "someone at the last gate?!\p"
 	.string "The XATU covers its ears!$"
 
@@ -791,10 +791,10 @@ DewfordTown_Gym_Text_CarolineDefeat:
 	.string "CAROLINE: You win today, but\n"
 	.string "SID will EXcommunicate you.$"
 
-DewfordTown_Gym_Text_AnswerBlack:
-	.string "BLACK$"
-DewfordTown_Gym_Text_AnswerWhite:
-	.string "WHITE$"
+DewfordTown_Gym_Text_AnswerRed:
+	.string "RED$"
+DewfordTown_Gym_Text_AnswerBlue:
+	.string "BLUE$"
 DewfordTown_Gym_Text_AnswerYellow:
 	.string "YELLOW$"
 DewfordTown_Gym_Text_Answer0:
