@@ -159,5 +159,5 @@ Other lines in this gym are largely inherited from Emerald.
 
 **String:** `STRINGID_NIHAAL_GYM_ANKLES` in `src/battle_message.c`
 
-> {Pokémon}'s ankles hurt!  
+> {Pokémon} is feeling sluggish!  
 > It's slowing down!
