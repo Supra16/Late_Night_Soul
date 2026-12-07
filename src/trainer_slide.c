@@ -64,7 +64,7 @@ static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_
         // Late Night Soul, gym 2: SID's line just before AIRY Mega Evolves.
         [TRAINER_BRAWLY_1] =
         {
-            [TRAINER_SLIDE_ATTACKER_MEGA_EVOLUTION] = COMPOUND_STRING("(TBD) SID: Binoculars on!\nI can see everything from up here!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_ATTACKER_MEGA_EVOLUTION] = COMPOUND_STRING("SID: Binoculars on!\nI can see everything from up here!{PAUSE_UNTIL_PRESS}"),
         },
     },
 };

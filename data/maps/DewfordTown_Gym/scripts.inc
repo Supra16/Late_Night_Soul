@@ -261,8 +261,9 @@ DewfordTown_Gym_EventScript_HandOverBinoculars::
 	return
 
 DewfordTown_Gym_EventScript_BrawlyRematch::
-	trainerbattle_rematch_double TRAINER_BRAWLY_1, DewfordTown_Gym_Text_BrawlyPreRematch, DewfordTown_Gym_Text_BrawlyRematchDefeat, DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons
-	msgbox DewfordTown_Gym_Text_BrawlyPostRematch, MSGBOX_AUTOCLOSE
+	@ Late Night Soul: the rematch reuses the first battle's lines.
+	trainerbattle_rematch_double TRAINER_BRAWLY_1, DewfordTown_Gym_Text_BrawlyIntro, DewfordTown_Gym_Text_BrawlyDefeat, DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons
+	msgbox DewfordTown_Gym_Text_BrawlyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 DewfordTown_Gym_EventScript_Takao::
@@ -507,23 +508,8 @@ DewfordTown_Gym_Text_GymStatueCertified:
 	.string "SID'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 
-DewfordTown_Gym_Text_BrawlyPreRematch:
-	.string "(TBD) SID: Back again?\n"
-	.string "Guess you beat the krillion odds.\p"
-	.string "Show me how much higher\n"
-	.string "you've flown!$"
-
-DewfordTown_Gym_Text_BrawlyRematchDefeat:
-	.string "(TBD) Grounded again?!$"
-
-DewfordTown_Gym_Text_BrawlyPostRematch:
-	.string "(TBD) SID: The sky has no ceiling.\n"
-	.string "Guess neither do you.$"
-
 DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
-	.string "(TBD) SID: Back again?\n"
-	.string "Guess you beat the krillion odds.\p"
-	.string "Oh? You only have one POKéMON\n"
+	.string "SID: Oh? You only have one POKéMON\n"
 	.string "that can battle.\p"
 	.string "I'm sorry, but I'd like you to come back\n"
 	.string "with at least two POKéMON.$"
@@ -776,7 +762,7 @@ DewfordTown_Gym_Text_ChallengerIntro:
 	.string "Battle me!$"
 
 DewfordTown_Gym_Text_ChallengerDefeat:
-	.string "(TBD) INDO HUZZ: Fine…$"
+	.string "INDO HUZZ: I regret nothing.$"
 
 DewfordTown_Gym_Text_Mika:
 	.string "I'm MIKA FREITOR!\p"
@@ -784,8 +770,7 @@ DewfordTown_Gym_Text_Mika:
 	.string "and I'll dig right through you!$"
 
 DewfordTown_Gym_Text_MikaDefeat:
-	.string "(TBD) MIKA FREITOR: Back underground\n"
-	.string "I go…$"
+	.string "MIKA FREITOR: You bested me.$"
 
 DewfordTown_Gym_Text_CarolineDefeat:
 	.string "CAROLINE: You win today, but\n"

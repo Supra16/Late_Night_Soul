@@ -220,7 +220,8 @@ Dewford townspeople, the Lilycove fan club, Roxanne's and others' Match Call
 lines, and Petalburg/Rustboro hints.
 
 Some internal labels still say `Brawly` because Sid reuses Emerald's gym-2
-leader scripts. SID gives no TM, and there is no badge speech (Emerald's "makes all POKéMON
+leader scripts. The TRAINER CARD shows the SKY BADGE as a gold-framed cloud
+with a bird (`graphics/trainer_card/badges.png`, slot 2). SID gives no TM, and there is no badge speech (Emerald's "makes all POKéMON
 up to Level 30… obey… FLASH" text is cut, as in gym 1). The badge still does
 those things.
 
@@ -260,11 +261,16 @@ Then, before the badge message:
 
 ### Rematch (post-game, via Match Call)
 
-> (TBD) SID: Back again? Guess you beat the krillion odds.
-> Show me how much higher you've flown!
+The rematch reuses the first battle's lines: the same intro, defeat speech and
+after-battle line. New rematch lines are a stretch goal for after the core game.
 
-Defeat: "(TBD) Grounded again?!" After: "(TBD) SID: The sky has no ceiling.
-Guess neither do you."
+If the player has only one POKéMON that can battle (rematches are doubles):
+
+> SID: Oh? You only have one POKéMON
+> that can battle.
+>
+> I'm sorry, but I'd like you to come back
+> with at least two POKéMON.
 
 A trainer's Match Call gossip about SID (was waves and BRUNO) now reads
 "(TBD) … Something about training above the clouds… I hear he turned down a
@@ -322,7 +328,7 @@ Later uses:
 Just before AIRY Mega Evolves, SID's trainer slide plays (before the
 "is reacting to SID's Binoculars!" message):
 
-> (TBD) SID: Binoculars on!  
+> SID: Binoculars on!  
 > I can see everything from up here!
 
 ### LUGIA (late-game, off the SKY BRIDGE)
@@ -373,7 +379,7 @@ XATU returns and every gate trainer must be fought again.
    > INDO HUZZ: Five?!  
    > Battle me!
 
-   > (TBD) INDO HUZZ: Fine…
+   > INDO HUZZ: I regret nothing.
 3. Who does SID spend the most time with?
    ROHAN ATHREYA · ATHARVA KULKARNI · **MIKA FREITOR**
    Trainer: MIKA FREITOR, who is a Drilbur (`TRAINER_LAURA` slot).
@@ -383,8 +389,7 @@ XATU returns and every gate trainer must be fought again.
    > and I'll dig right through you!
 
    Defeat:
-   > (TBD) MIKA FREITOR: Back underground  
-   > I go…
+   > MIKA FREITOR: You bested me.
 
 > Correct! The XATU teleports away.
 
