@@ -11,6 +11,8 @@ GymTester_EventScript_Tester::
 	dynmultipush GymTester_Text_Gym2BeforeSid, 1
 	dynmultipush GymTester_Text_Gym2SkyBird, 4
 	dynmultipush GymTester_Text_SakshamLab, 5
+	dynmultipush GymTester_Text_SkyFogWalk, 6
+	dynmultipush GymTester_Text_SkyBirdRide, 7
 	dynmultipush GymTester_Text_Cancel, 2
 	dynmultistack 0, 0, FALSE, 6, FALSE, 0, NULL
 	switch VAR_RESULT
@@ -19,6 +21,8 @@ GymTester_EventScript_Tester::
 	case 1, GymTester_EventScript_Gym2BeforeSid
 	case 4, GymTester_EventScript_Gym2SkyBird
 	case 5, GymTester_EventScript_SakshamLab
+	case 6, GymTester_EventScript_SkyFogWalk
+	case 7, GymTester_EventScript_SkyBirdRide
 	release
 	end
 
@@ -133,6 +137,32 @@ GymTester_EventScript_SakshamPrepare::
 	special HealPlayerParty
 	return
 
+@ ---------------------------------------------------------------- SKY TOWN (prototypes)
+
+@ A: the foot of the foggy land route (data/maps/SkyTownApproachProto). Walk north,
+@ then east; the route joins DEWFORD TOWN's west edge with no warp.
+GymTester_EventScript_SkyFogWalk::
+	warp MAP_SKY_TOWN_APPROACH_PROTO, 4, 17
+	waitstate
+	release
+	end
+
+@ B: inside MR. BRINEY's cottage. Talk to him and say YES; his boat is a bird (LUGIA)
+@ on this branch. Resets the Briney state so the ride replays from Route 104 on any save.
+GymTester_EventScript_SkyBirdRide::
+	setflag FLAG_MR_BRINEY_SAILING_INTRO     @ skips the PEEKO intro
+	setflag FLAG_ENABLE_NORMAN_MATCH_CALL    @ skips DAD's POKéNAV call mid-flight
+	clearflag FLAG_HIDE_BRINEYS_HOUSE_MR_BRINEY
+	clearflag FLAG_HIDE_BRINEYS_HOUSE_PEEKO
+	clearflag FLAG_HIDE_ROUTE_104_MR_BRINEY_BOAT
+	setflag FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN
+	setflag FLAG_HIDE_MR_BRINEY_BOAT_DEWFORD_TOWN
+	setvar VAR_BOARD_BRINEY_BOAT_STATE, 0
+	warp MAP_ROUTE104_MR_BRINEYS_HOUSE, 5, 7
+	waitstate
+	release
+	end
+
 @ Gives the gym-2 test team once, then heals the party before every warp.
 GymTester_EventScript_Gym2Prepare::
 	call_if_unset FLAG_GYM2_TESTER_ONESHOT_GIVEN, GymTester_EventScript_GiveOneShot
@@ -193,6 +223,12 @@ GymTester_Text_Gym2SkyBird:
 
 GymTester_Text_SakshamLab:
 	.string "SAKSHAM LAB (PROTO)$"
+
+GymTester_Text_SkyFogWalk:
+	.string "SKY TOWN: FOG WALK$"
+
+GymTester_Text_SkyBirdRide:
+	.string "SKY TOWN: BIRD RIDE$"
 
 GymTester_Text_Cancel:
 	.string "CANCEL$"
