@@ -395,10 +395,11 @@ Route104_EventScript_ArriveInDewford::
 	clearflag FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN
 	applymovement LOCALID_DEWFORD_BRINEY, Route104_Movement_BrineyExitBoat
 	waitmovement 0
-	@ Sky town prototype B: the boat is now a bird (LUGIA). It flies off instead of
-	@ docking; the flag still puts Briney's boat at the dock for the trip back.
+	@ Sky town prototype B: the boat is now a bird (LUGIA). It flies off, then
+	@ Briney's boat appears at the dock for the trip back.
 	applymovement LOCALID_ROUTE104_BOAT, Route104_Movement_BirdFliesAway, MAP_ROUTE104
 	waitmovement LOCALID_ROUTE104_BOAT, MAP_ROUTE104
+	addobject LOCALID_DEWFORD_BOAT
 	clearflag FLAG_HIDE_MR_BRINEY_BOAT_DEWFORD_TOWN
 	call Common_EventScript_StopBrineysBoatMusic
 	setflag FLAG_HIDE_ROUTE_104_MR_BRINEY_BOAT
