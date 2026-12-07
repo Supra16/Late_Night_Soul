@@ -19,4 +19,7 @@ void LNS_TryShortenTestParty(struct Pokemon *party, u16 trainerNum);
 // Gym Tester: moves the last Pokémon in the player's party to the front.
 void LNS_MoveLastPartyMonToFront(void);
 
+// Gym Tester: moves the whole party to the PC (SAKSHAM LAB gives a fresh one-mon team).
+void LNS_SendPartyToPC(void);
+
 #endif // GUARD_LNS_TRAINER_CUSTOM_H

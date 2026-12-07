@@ -180,6 +180,13 @@ Real players never get the tester flag, so they face his full team.
 > GYM TESTER: Here's a Lv. 100 test  
 > team and 10 SUPER POTIONS.
 
+SAKSHAM LAB (PROTO) skips the LAPRAS and the test team. Every visit sends the
+party to the PC and gives a fresh Lv. 60 BEAR3 (ICE HAMMER, CLOSE COMBAT,
+ICICLE CRASH, BULK UP) as the only Pokémon.
+
+> (TBD) GYM TESTER: Your team is in  
+> the PC. Take this Lv. 60 BEAR3 TBD.
+
 ## Saksham's lab (prototype)
 
 **Location:** Standalone test map, reached only from the Gym Tester's SAKSHAM LAB (PROTO) option  

@@ -10666,6 +10666,79 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         )
         .levelUpLearnset = sBearticLevelUpLearnset,
         .teachableLearnset = sBearticTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 55, SPECIES_BEAR3}), // Late Night Soul: placeholder level
+    },
+
+    // Late Night Soul: Beartic's evolution. Working name; rename via SPECIES_BEAR3 and .speciesName.
+    [SPECIES_BEAR3] =
+    {
+        .baseHP        = 110,
+        .baseAttack    = 150,
+        .baseDefense   = 105,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 90,
+        .types = MON_TYPES(TYPE_ICE, TYPE_FIGHTING),
+        .catchRate = 60,
+        .expYield = 250,
+        .evYield_Attack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+    #if P_UPDATED_ABILITIES >= GEN_7
+        .abilities = { ABILITY_SNOW_CLOAK, ABILITY_SLUSH_RUSH, ABILITY_SWIFT_SWIM },
+    #else
+        .abilities = { ABILITY_SNOW_CLOAK, ABILITY_NONE, ABILITY_SWIFT_SWIM },
+    #endif
+        .bodyColor = BODY_COLOR_WHITE,
+        .speciesName = _("BEAR3 TBD"),
+        .cryId = CRY_BEARTIC,
+        .natDexNum = NATIONAL_DEX_BEAR3,
+        .categoryName = _("(TBD) Bear"),
+        .height = 30,
+        .weight = 3200,
+        .description = COMPOUND_STRING(
+            "(TBD) Placeholder entry. The final\n"
+            "evolution of BEARTIC. Its fists are\n"
+            "coated in ice harder than steel."),
+        .pokemonScale = 256,
+        .pokemonOffset = 2,
+        .trainerScale = 432,
+        .trainerOffset = 4,
+        .frontPic = gMonFrontPic_Bear3,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 20),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_H_SHAKE,
+        .backPic = gMonBackPic_Bear3,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_V_SHAKE_H_SLIDE,
+        .palette = gMonPalette_Bear3,
+        .shinyPalette = gMonShinyPalette_Bear3,
+        .iconSprite = gMonIcon_Bear3,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(1, 13, SHADOW_SIZE_L)
+        FOOTPRINT(Bear3)
+        OVERWORLD(
+            sPicTable_Beartic,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Beartic,
+            gShinyOverworldPalette_Beartic
+        )
+        .levelUpLearnset = sBear3LevelUpLearnset,
+        .teachableLearnset = sBear3TeachableLearnset,
     },
 #endif //P_FAMILY_CUBCHOO
 

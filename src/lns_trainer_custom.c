@@ -4,6 +4,7 @@
 #include "battle_setup.h"
 #include "event_data.h"
 #include "pokemon.h"
+#include "pokemon_storage_system.h"
 #include "lns_trainer_custom.h"
 #include "constants/abilities.h"
 #include "constants/flags.h"
@@ -115,4 +116,20 @@ void LNS_MoveLastPartyMonToFront(void)
     for (i = last; i > 0; i--)
         gParties[B_TRAINER_PLAYER][i] = gParties[B_TRAINER_PLAYER][i - 1];
     gParties[B_TRAINER_PLAYER][0] = mon;
+}
+
+// Moves every party Pokémon to the PC, keeping any that don't fit if the PC is full.
+void LNS_SendPartyToPC(void)
+{
+    u32 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && CopyMonToPC(mon) == MON_GIVEN_TO_PC)
+            ZeroMonData(mon);
+    }
+    CompactPartySlots();
+    CalculatePlayerPartyCount();
 }
