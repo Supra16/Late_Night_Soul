@@ -42,6 +42,7 @@
 #include "strings.h"
 #include "string_util.h"
 #include "task.h"
+#include "test_runner.h"
 #include "trainer_hill.h"
 #include "trainer_pools.h"
 #include "trainer_see.h"
@@ -717,6 +718,17 @@ static void CB2_EndWildBattle(void)
         DowngradeBadPoison();
         gFieldCallback = FieldCB_ReturnToFieldNoScriptCheckMusic;
     }
+}
+
+// Late Night Soul: random wild encounters skip the battle intro slide.
+// Trainer battles and scripted wild battles (gym ambushes, finales) keep it.
+// Random encounters (grass, water, fishing, roamers, the Safari Zone) are the
+// battles that return through CB2_EndWildBattle or CB2_EndSafariBattle.
+bool32 ShouldSkipBattleIntroSlide(void)
+{
+    return B_FAST_INTRO_NO_SLIDE || gTestRunnerHeadless
+        || gMain.savedCallback == CB2_EndWildBattle
+        || gMain.savedCallback == CB2_EndSafariBattle;
 }
 
 static void CB2_EndScriptedWildBattle(void)
