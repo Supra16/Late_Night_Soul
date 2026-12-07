@@ -9334,17 +9334,6 @@
       "border_filepath": "data/layouts/SakshamLabProto/border.bin",
       "blockdata_filepath": "data/layouts/SakshamLabProto/map.bin",
       "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_SKY_TOWN_APPROACH_PROTO",
-      "name": "SkyTownApproachProto_Layout",
-      "width": 20,
-      "height": 20,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Dewford",
-      "border_filepath": "data/layouts/SkyTownApproachProto/border.bin",
-      "blockdata_filepath": "data/layouts/SkyTownApproachProto/map.bin",
-      "layout_version": "emerald"
     }
   ]
 }

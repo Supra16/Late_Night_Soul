@@ -181,7 +181,7 @@ Other lines in this gym are largely inherited from Emerald.
 > GYM TESTER: Where do you want  
 > to start testing?
 
-Menu: GYM 1: ENTRANCE · GYM 2: ENTRANCE · GYM 2: BEFORE SID · GYM 2: SKY BIRD · SAKSHAM LAB (PROTO) · CANCEL. GYM 1 skips PROF. RAMA BULUSU and the rival and resets gym 1. GYM 2: SKY BIRD gives the BINOCULARS, resets the SKY BRIDGE and LUGIA, and warps next to the bridge spot.
+Menu: GYM 1: ENTRANCE · GYM 2: ENTRANCE · GYM 2: BEFORE SID · GYM 2: SKY BIRD · SAKSHAM LAB (PROTO) · DEWFORD: BIRD RIDE · CANCEL. GYM 1 skips PROF. RAMA BULUSU and the rival and resets gym 1. GYM 2: SKY BIRD gives the BINOCULARS, resets the SKY BRIDGE and LUGIA, and warps next to the bridge spot.
 
 The first visit also gives a Lv. 100 LAPRAS as the party lead (SHEER COLD,
 HORN DRILL, FALSE SWIPE, THUNDER WAVE). Once the tester team exists, SID
@@ -200,6 +200,19 @@ ICICLE CRASH, BULK UP) as the only Pokémon.
 
 > (TBD) GYM TESTER: Your team is in  
 > the PC. Take this Lv. 60 BEAR3 TBD.
+
+DEWFORD: BIRD RIDE resets MR. BRINEY and warps into his cottage, so the flight
+to DEWFORD replays on any save.
+
+### MR. BRINEY — flying to DEWFORD
+
+**Script:** `data/maps/Route104_MrBrineysHouse/scripts.inc`
+
+MR. BRINEY's boat is his PEEKO, now a PELIPPER, on every trip. Fog rolls in
+over Route 106 on the way to DEWFORD and clears on landing.
+
+> (TBD) MR. BRINEY: To DEWFORD!  
+> PEEKO, take us up!
 
 ## Saksham's lab (prototype)
 
