@@ -195,11 +195,11 @@ Real players never get the tester flag, so they face his full team.
 > team and 10 SUPER POTIONS.
 
 SAKSHAM LAB (PROTO) skips the LAPRAS and the test team. Every visit sends the
-party to the PC and gives a fresh Lv. 60 BEAR3 (ICE HAMMER, CLOSE COMBAT,
+party to the PC and gives a fresh Lv. 60 ICEBEARD (ICE HAMMER, CLOSE COMBAT,
 ICICLE CRASH, BULK UP) as the only Pokémon.
 
 > (TBD) GYM TESTER: Your team is in  
-> the PC. Take this Lv. 60 BEAR3 TBD.
+> the PC. Take this Lv. 60 ICEBEARD.
 
 DEWFORD: BIRD RIDE resets MR. BRINEY and warps into his cottage, so the flight
 to DEWFORD replays on any save.

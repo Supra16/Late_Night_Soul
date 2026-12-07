@@ -18699,14 +18699,14 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
-    // Late Night Soul: BEAR3 (working name). Overworld sprite reuses Beartic's.
-    const u32 gMonFrontPic_Bear3[] = INCGFX_U32("graphics/pokemon/bear3/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_Bear3[] = INCGFX_U16("graphics/pokemon/bear3/normal.pal", ".gbapal");
-    const u32 gMonBackPic_Bear3[] = INCGFX_U32("graphics/pokemon/bear3/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_Bear3[] = INCGFX_U16("graphics/pokemon/bear3/shiny.pal", ".gbapal");
-    const u8 gMonIcon_Bear3[] = INCGFX_U8("graphics/pokemon/bear3/icon.png", ".4bpp");
+    // Late Night Soul: ICEBEARD (working name). Overworld sprite reuses Beartic's.
+    const u32 gMonFrontPic_Icebeard[] = INCGFX_U32("graphics/pokemon/icebeard/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Icebeard[] = INCGFX_U16("graphics/pokemon/icebeard/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Icebeard[] = INCGFX_U32("graphics/pokemon/icebeard/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Icebeard[] = INCGFX_U16("graphics/pokemon/icebeard/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Icebeard[] = INCGFX_U8("graphics/pokemon/icebeard/icon.png", ".4bpp");
 #if P_FOOTPRINTS
-    const u8 gMonFootprint_Bear3[] = INCGFX_U8("graphics/pokemon/bear3/footprint.png", ".1bpp");
+    const u8 gMonFootprint_Icebeard[] = INCGFX_U8("graphics/pokemon/icebeard/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 #endif //P_FAMILY_CUBCHOO
 

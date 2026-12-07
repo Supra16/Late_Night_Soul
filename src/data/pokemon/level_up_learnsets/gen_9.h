@@ -14058,7 +14058,7 @@ static const struct LevelUpMove sBearticLevelUpLearnset[] = {
 
 // Late Night Soul: Beartic's learnset (its evolution move ICICLE CRASH moved to Lv 1)
 // plus ICE HAMMER and CLOSE COMBAT. Placeholder.
-static const struct LevelUpMove sBear3LevelUpLearnset[] = {
+static const struct LevelUpMove sIcebeardLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_ICICLE_CRASH),
     LEVEL_UP_MOVE( 1, MOVE_ENDURE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),

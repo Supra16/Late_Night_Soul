@@ -5777,7 +5777,7 @@ u16 LateNightFindOriginalStarter(void)
         {
         case SPECIES_CUBCHOO:
         case SPECIES_BEARTIC:
-        case SPECIES_BEAR3:
+        case SPECIES_ICEBEARD:
             return SPECIES_CUBCHOO;
         case SPECIES_GRUBBIN:
         case SPECIES_CHARJABUG:

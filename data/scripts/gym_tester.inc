@@ -100,7 +100,7 @@ GymTester_EventScript_Gym2GiveBinoculars::
 @ ---------------------------------------------------------------- SAKSHAM LAB (prototype)
 
 @ Portal to the throwaway SAKSHAM LAB spike (data/maps/SakshamLabProto). Resets every
-@ part so each visit replays from the WORDLE terminal. The player gets only BEAR3.
+@ part so each visit replays from the WORDLE terminal. The player gets only ICEBEARD.
 GymTester_EventScript_SakshamLab::
 	call GymTester_EventScript_SakshamPrepare
 	clearflag FLAG_LAB_WORDLE_SOLVED
@@ -121,13 +121,13 @@ GymTester_EventScript_SakshamLab::
 	release
 	end
 
-@ Sends the party to the PC (nothing is deleted) and gives a fresh Lv. 60 BEAR3 on
+@ Sends the party to the PC (nothing is deleted) and gives a fresh Lv. 60 ICEBEARD on
 @ every visit, so each run starts from the same one-Pokémon team.
 GymTester_EventScript_SakshamPrepare::
 	callnative LNS_SendPartyToPC
-	givemon SPECIES_BEAR3, 60, move1=MOVE_ICE_HAMMER, move2=MOVE_CLOSE_COMBAT, move3=MOVE_ICICLE_CRASH, move4=MOVE_BULK_UP
+	givemon SPECIES_ICEBEARD, 60, move1=MOVE_ICE_HAMMER, move2=MOVE_CLOSE_COMBAT, move3=MOVE_ICICLE_CRASH, move4=MOVE_BULK_UP
 	setflag FLAG_SYS_POKEMON_GET
-	msgbox GymTester_Text_GotBear3, MSGBOX_DEFAULT
+	msgbox GymTester_Text_GotIcebeard, MSGBOX_DEFAULT
 	special HealPlayerParty
 	return
 
@@ -192,9 +192,9 @@ GymTester_Text_GotOneShot:
 	.string "GYM TESTER: This Lv. 100 LAPRAS\n"
 	.string "one-shots almost anything.$"
 
-GymTester_Text_GotBear3:
+GymTester_Text_GotIcebeard:
 	.string "(TBD) GYM TESTER: Your team is in\n"
-	.string "the PC. Take this Lv. 60 BEAR3 TBD.$"
+	.string "the PC. Take this Lv. 60 ICEBEARD.$"
 
 GymTester_Text_Gym1Entrance:
 	.string "GYM 1: ENTRANCE$"

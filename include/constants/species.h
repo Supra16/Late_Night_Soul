@@ -1692,7 +1692,7 @@ enum __attribute__((packed)) Species
 
     SPECIES_CUSTOM_START = SPECIES_GLIMMORA_MEGA,
     // Add any custom species between here and SPECIES_CUSTOM_END
-    SPECIES_BEAR3 = 1573, // Late Night Soul: Beartic's evolution (working name)
+    SPECIES_ICEBEARD = 1573, // Late Night Soul: Beartic's evolution
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

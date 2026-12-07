@@ -10666,11 +10666,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         )
         .levelUpLearnset = sBearticLevelUpLearnset,
         .teachableLearnset = sBearticTeachableLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 55, SPECIES_BEAR3}), // Late Night Soul: placeholder level
+        .evolutions = EVOLUTION({EVO_LEVEL, 55, SPECIES_ICEBEARD}), // Late Night Soul: placeholder level
     },
 
-    // Late Night Soul: Beartic's evolution. Working name; rename via SPECIES_BEAR3 and .speciesName.
-    [SPECIES_BEAR3] =
+    // Late Night Soul: ICEBEARD, Beartic's evolution. Category and dex entry are still (TBD).
+    [SPECIES_ICEBEARD] =
     {
         .baseHP        = 110,
         .baseAttack    = 150,
@@ -10693,9 +10693,9 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .abilities = { ABILITY_SNOW_CLOAK, ABILITY_NONE, ABILITY_SWIFT_SWIM },
     #endif
         .bodyColor = BODY_COLOR_WHITE,
-        .speciesName = _("BEAR3 TBD"),
+        .speciesName = _("ICEBEARD"),
         .cryId = CRY_BEARTIC,
-        .natDexNum = NATIONAL_DEX_BEAR3,
+        .natDexNum = NATIONAL_DEX_ICEBEARD,
         .categoryName = _("(TBD) Bear"),
         .height = 30,
         .weight = 3200,
@@ -10707,7 +10707,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .pokemonOffset = 2,
         .trainerScale = 432,
         .trainerOffset = 4,
-        .frontPic = gMonFrontPic_Bear3,
+        .frontPic = gMonFrontPic_Icebeard,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
@@ -10717,17 +10717,17 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             ANIMCMD_FRAME(0, 10),
         ),
         .frontAnimId = ANIM_H_SHAKE,
-        .backPic = gMonBackPic_Bear3,
+        .backPic = gMonBackPic_Icebeard,
         .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_V_SHAKE_H_SLIDE,
-        .palette = gMonPalette_Bear3,
-        .shinyPalette = gMonShinyPalette_Bear3,
-        .iconSprite = gMonIcon_Bear3,
+        .palette = gMonPalette_Icebeard,
+        .shinyPalette = gMonShinyPalette_Icebeard,
+        .iconSprite = gMonIcon_Icebeard,
         .iconPalIndex = 3,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(1, 13, SHADOW_SIZE_L)
-        FOOTPRINT(Bear3)
+        FOOTPRINT(Icebeard)
         OVERWORLD(
             sPicTable_Beartic,
             SIZE_32x32,
@@ -10737,8 +10737,8 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             gOverworldPalette_Beartic,
             gShinyOverworldPalette_Beartic
         )
-        .levelUpLearnset = sBear3LevelUpLearnset,
-        .teachableLearnset = sBear3TeachableLearnset,
+        .levelUpLearnset = sIcebeardLevelUpLearnset,
+        .teachableLearnset = sIcebeardTeachableLearnset,
     },
 #endif //P_FAMILY_CUBCHOO
 
