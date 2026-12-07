@@ -83,6 +83,7 @@ SakshamLabProto_EventScript_WordleAsk:
 	buffernumberstring STR_VAR_3, VAR_LAB_WORDLE_GUESSES
 	msgbox SakshamLabProto_Text_WordleAsk, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SakshamLabProto_EventScript_TerminalExit
+	fadescreen FADE_TO_BLACK
 	special EnterCode
 	waitstate
 	callnative LNS_Lab_WordleGuess
@@ -143,6 +144,7 @@ SakshamLabProto_EventScript_WordHuntAsk:
 	msgbox SakshamLabProto_Text_WordHuntAsk, MSGBOX_YESNO
 	callnative LNS_Lab_HideWordHuntGrid
 	goto_if_eq VAR_RESULT, NO, SakshamLabProto_EventScript_TerminalExit
+	fadescreen FADE_TO_BLACK
 	special EnterCode
 	waitstate
 	callnative LNS_Lab_WordHuntCheck
@@ -346,6 +348,7 @@ SakshamLabProto_EventScript_Door::
 SakshamLabProto_EventScript_DoorAsk:
 	msgbox SakshamLabProto_Text_DoorAsk, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SakshamLabProto_EventScript_TerminalExit
+	fadescreen FADE_TO_BLACK
 	special EnterCode
 	waitstate
 	callnative LNS_Lab_CheckDoorWord
@@ -450,7 +453,11 @@ SakshamLabProto_Text_WordHuntIntro:
 	.string "the grid. Tiles must touch,\l"
 	.string "diagonals count.\p"
 	.string "No tile twice. 4+ letters.\n"
-	.string "Find 4 words to pass.$"
+	.string "Find 4 words to pass.\p"
+	.string "K  N  I  G\n"
+	.string "R  O  H  T\p"
+	.string "O  O  K  S\n"
+	.string "P  A  W  N$"
 
 SakshamLabProto_Text_WordHuntAsk:
 	.string "(TBD) Words found: {STR_VAR_1}/4.\n"
