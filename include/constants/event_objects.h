@@ -417,6 +417,7 @@ enum
     OBJ_EVENT_GFX_SID,
     OBJ_EVENT_GFX_INDO_HUZZ,
     OBJ_EVENT_GFX_CAROLINE,
+    OBJ_EVENT_GFX_YART,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -577,6 +578,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_CAROLINE                0x1138  // LNS
 #define OBJ_EVENT_PAL_TAG_INDO_HUZZ               0x1137  // LNS
 #define OBJ_EVENT_PAL_TAG_SID                     0x1136  // LNS
+#define OBJ_EVENT_PAL_TAG_YART                    0x1139  // LNS (0x1136 is SID)
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla
