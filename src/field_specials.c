@@ -5790,3 +5790,11 @@ u16 LateNightFindOriginalStarter(void)
     }
     return SPECIES_NONE;
 }
+
+// Late Night Soul: name a scripted wild Pokémon so battle text uses its name
+// ("Wild SNOWY appeared!"). Call it after setwildbattle and before dowildbattle,
+// with the name in STR_VAR_1 and the enemy party slot (0 or 1) in VAR_0x8004.
+void LNS_NameWildMon(struct ScriptContext *ctx)
+{
+    SetMonData(&gParties[B_TRAINER_OPPONENT_A][gSpecialVar_0x8004], MON_DATA_NICKNAME, gStringVar1);
+}

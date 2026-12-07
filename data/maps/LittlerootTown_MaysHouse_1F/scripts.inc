@@ -60,10 +60,17 @@ Demo_EventScript_GymBeedrill::
 	release
 	end
 
-Demo_EventScript_GymHerdier::
+Demo_EventScript_GymSnowy::
 	lock
 	faceplayer
-	setwildbattle SPECIES_HERDIER, 8
+	playmoncry SPECIES_LILLIPUP, CRY_MODE_NORMAL
+	msgbox Demo_Text_SnowyChase, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	setwildbattle SPECIES_LILLIPUP, 8
+	bufferstring STR_VAR_1, Demo_Text_SnowyName
+	setvar VAR_0x8004, 0
+	callnative LNS_NameWildMon
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, Demo_EventScript_GymWildNotDefeated
@@ -73,10 +80,13 @@ Demo_EventScript_GymHerdier::
 	release
 	end
 
-Demo_EventScript_GymRockruff::
+Demo_EventScript_GymLila::
 	lock
 	faceplayer
-	setwildbattle SPECIES_ROCKRUFF, 7
+	setwildbattle SPECIES_GROWLITHE, 7
+	bufferstring STR_VAR_1, Demo_Text_LilaName
+	setvar VAR_0x8004, 0
+	callnative LNS_NameWildMon
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, Demo_EventScript_GymWildNotDefeated
@@ -111,7 +121,10 @@ Demo_EventScript_NihaalAfterBattle::
 	special HasEnoughMonsForDoubleBattle
 	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, Demo_EventScript_NeedTwoMons
 	setflag FLAG_TEMP_5
-	setwildbattle SPECIES_BUZZWOLE, 7, ITEM_NONE, SPECIES_STOUTLAND, 7, ITEM_NONE
+	setwildbattle SPECIES_BUZZWOLE, 7, ITEM_NONE, SPECIES_GROWLITHE, 7, ITEM_NONE
+	bufferstring STR_VAR_1, Demo_Text_SiaName
+	setvar VAR_0x8004, 1
+	callnative LNS_NameWildMon
 	dowildbattle
 	clearflag FLAG_TEMP_5
 	specialvar VAR_RESULT, GetBattleOutcome
@@ -194,6 +207,22 @@ Demo_Text_Crash:
 Demo_Text_BetaEnding:
 	.string "Thanks for playing the beta!\p"
 	.string "Stay tuned for the full release.$"
+
+Demo_Text_SnowyName:
+	.string "SNOWY$"
+
+Demo_Text_LilaName:
+	.string "LILA$"
+
+Demo_Text_SiaName:
+	.string "SIA$"
+
+Demo_Text_SnowyChase:
+	.string "SNOWY: Woof!\p"
+	.string "Out of my way, I'm chasing NIGGAAL\n"
+	.string "like I chased him out of LEADER\l"
+	.string "SURYA's house. I'll make sure he\l"
+	.string "never watches a WORLD CUP game again.$"
 
 Demo_Text_NeedTwoMons:
 	.string "NIHAAL: Something is coming!\n"
