@@ -32,6 +32,7 @@ LateNightOpening_Text_GroupChat:
 	.string "Is he asleep?$"
 
 LittlerootTown_BrendansHouse_2F_OnTransition:
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_POKE_BALL
 	call_if_lt VAR_LITTLEROOT_RIVAL_STATE, 2, LittlerootTown_BrendansHouse_2F_EventScript_CheckSetReadyToMeetBrendan
 	call_if_ge VAR_LITTLEROOT_RIVAL_STATE, 3, LittlerootTown_BrendansHouse_2F_EventScript_CheckShouldUpdateBrendanPos
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 4, PlayersHouse_2F_EventScript_BlockStairsUntilClockIsSet
@@ -76,10 +77,14 @@ LittlerootTown_BrendansHouse_2F_EventScript_CheckInitDecor::
 
 LittlerootTown_BrendansHouse_2F_EventScript_RivalsPokeBall::
 	lockall
-	goto_if_eq VAR_LITTLEROOT_RIVAL_STATE, 2, LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendan
-	msgbox RivalsHouse_2F_Text_ItsRivalsPokeBall, MSGBOX_DEFAULT
+	msgbox LateNight_Text_Yart, MSGBOX_DEFAULT
 	releaseall
 	end
+
+LateNight_Text_Yart:
+	.string "Aadhavan's words echoed…\p"
+	.string "“Don't touch the yart. The day's\n"
+	.string "just started.”$"
 
 LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendan::
 	delay 10

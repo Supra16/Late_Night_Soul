@@ -258,11 +258,13 @@ static void (*const sCameraObjectFuncs[])(struct Sprite *) = {
 #include "data/object_events/object_event_graphics.h"
 
 static void MovementType_NihaalGymChase(struct Sprite *sprite);
+static void MovementType_LnsSkyPatrol(struct Sprite *sprite);
 
 // movement type callbacks
 static void (*const sMovementTypeCallbacks[])(struct Sprite *) =
 {
     [MOVEMENT_TYPE_NIHAAL_GYM_CHASE] = MovementType_NihaalGymChase,
+    [MOVEMENT_TYPE_LNS_SKY_PATROL] = MovementType_LnsSkyPatrol,
     [MOVEMENT_TYPE_NONE] = MovementType_None,
     [MOVEMENT_TYPE_LOOK_AROUND] = MovementType_LookAround,
     [MOVEMENT_TYPE_WANDER_AROUND] = MovementType_WanderAround,
@@ -355,6 +357,7 @@ static void (*const sMovementTypeCallbacks[])(struct Sprite *) =
 };
 
 static const bool8 sMovementTypeHasRange[NUM_MOVEMENT_TYPES] = {
+    [MOVEMENT_TYPE_LNS_SKY_PATROL] = TRUE,
     [MOVEMENT_TYPE_WANDER_AROUND] = TRUE,
     [MOVEMENT_TYPE_WANDER_UP_AND_DOWN] = TRUE,
     [MOVEMENT_TYPE_WANDER_DOWN_AND_UP] = TRUE,
@@ -399,6 +402,7 @@ static const bool8 sMovementTypeHasRange[NUM_MOVEMENT_TYPES] = {
 };
 
 const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
+    [MOVEMENT_TYPE_LNS_SKY_PATROL] = DIR_EAST,
     [MOVEMENT_TYPE_NONE] = DIR_SOUTH,
     [MOVEMENT_TYPE_LOOK_AROUND] = DIR_SOUTH,
     [MOVEMENT_TYPE_WANDER_AROUND] = DIR_SOUTH,
@@ -586,10 +590,14 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPaletteLight2,             OBJ_EVENT_PAL_TAG_LIGHT_2},
     {gObjectEventPaletteEmotes,             OBJ_EVENT_PAL_TAG_EMOTES},
     {gObjectEventPaletteNeonLight,          OBJ_EVENT_PAL_TAG_NEON_LIGHT},
+    {gObjectEventPal_Yart,                  OBJ_EVENT_PAL_TAG_YART},
 #ifdef BUGFIX
     {gObjectEventPal_Surya,                 OBJ_EVENT_PAL_TAG_SURYA},
     {gObjectEventPal_Nihaal,                OBJ_EVENT_PAL_TAG_NIHAAL},
     {gObjectEventPal_Bulusu,                OBJ_EVENT_PAL_TAG_BULUSU},
+    {gObjectEventPal_Caroline,               OBJ_EVENT_PAL_TAG_CAROLINE}, // LNS
+    {gObjectEventPal_IndoHuzz,               OBJ_EVENT_PAL_TAG_INDO_HUZZ}, // LNS
+    {gObjectEventPal_Sid,                    OBJ_EVENT_PAL_TAG_SID}, // LNS
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else
     {}, // BUG: FindObjectEventPaletteIndexByTag looks for OBJ_EVENT_PAL_TAG_NONE and not 0x0.
@@ -5098,6 +5106,52 @@ static u8 NihaalGymChase_Callback(struct ObjectEvent *objectEvent, struct Sprite
 static void MovementType_NihaalGymChase(struct Sprite *sprite)
 {
     UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, NihaalGymChase_Callback);
+}
+
+// Late Night Soul: decorative flyers (e.g. birds in Sid's sky gym). Patrols back and
+// forth horizontally, up to movement_range_x tiles either side of its start, without
+// collision checks, so it can cross sky tiles that block walking. Place its lane over
+// open sky so it never flies through the player.
+static u8 LnsSkyPatrol_Callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    enum Direction direction;
+    s16 x = objectEvent->currentCoords.x;
+    s16 home = objectEvent->initialCoords.x;
+    s16 range = objectEvent->range.rangeX;
+
+    switch (sprite->sTypeFuncId)
+    {
+    case 0:
+        ClearObjectEventMovement(objectEvent, sprite);
+        sprite->sTypeFuncId = 1;
+        return TRUE;
+    case 1:
+        direction = objectEvent->movementDirection;
+        if (direction != DIR_EAST && direction != DIR_WEST)
+            direction = DIR_EAST;
+        if (direction == DIR_EAST && x >= home + range)
+            direction = DIR_WEST;
+        else if (direction == DIR_WEST && x <= home - range)
+            direction = DIR_EAST;
+        SetObjectEventDirection(objectEvent, direction);
+        ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkNormalMovementAction(direction));
+        objectEvent->singleMovementActive = TRUE;
+        sprite->sTypeFuncId = 2;
+        return TRUE;
+    case 2:
+        if (ObjectEventExecSingleMovementAction(objectEvent, sprite))
+        {
+            objectEvent->singleMovementActive = FALSE;
+            sprite->sTypeFuncId = 1;
+        }
+        return FALSE;
+    }
+    return FALSE;
+}
+
+static void MovementType_LnsSkyPatrol(struct Sprite *sprite)
+{
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, LnsSkyPatrol_Callback);
 }
 
 bool8 MovementType_WalkSequence_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)

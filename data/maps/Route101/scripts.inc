@@ -296,5 +296,5 @@ Route101_Text_WildPokemonInTallGrass:
 	.string "to go into the tall grass and search.$"
 
 Route101_Text_RouteSign:
-	.string "ROUTE 101\n"
+	.string "ROUTE 206\n"
 	.string "{UP_ARROW} SCENIC TOWN$"

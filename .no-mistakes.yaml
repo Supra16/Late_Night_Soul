@@ -1,0 +1,49 @@
+# Per-repo no-mistakes gate configuration.
+# Schema: https://kunchenguid.github.io/no-mistakes/reference/repo-config/
+#
+# commands.* is read only from the default-branch copy of this file, so these
+# commands take effect for validation runs after this lands on main.
+#
+# Nobody reviews code by hand in this project: the review loop is the code
+# review, and play-testing happens after merge. CI (.github/workflows/build.yml)
+# repeats these checks and also runs the full `make check` battle-engine suite.
+
+commands:
+  # Script and map mistakes that build fine but break in game.
+  lint: "python3 tools/lns/check_scripts.py"
+  # Build the ROM, then run the Late Night Soul battle-hook tests (test/lns/).
+  # The two host tools are built first because macOS clang rejects the linker
+  # flags the top-level Makefile passes them. DEVKITPRO is only set where the
+  # macOS devkitARM install exists, so Linux/WSL toolchains are unaffected.
+  test: >-
+    { [ -d /opt/devkitpro/devkitARM ] && export DEVKITPRO=/opt/devkitpro DEVKITARM=/opt/devkitpro/devkitARM; true; } &&
+    make -C tools/patchelf >/dev/null &&
+    make -C tools/mgba-rom-test-hydra >/dev/null &&
+    make -j"$(getconf _NPROCESSORS_ONLN)" &&
+    make -j"$(getconf _NPROCESSORS_ONLN)" check TESTS="LNS:"
+
+test:
+  instructions: |
+    This is a Pokémon Emerald ROM hack (pokeemerald-expansion). Do not open an
+    emulator or try to play the game: people play-test builds after merge.
+    Verify changes with the commands above. If a change touches battle hooks in
+    src/lns_trainer_custom.c, add or update a TEST in test/lns/. If it touches map
+    scripts, make sure tools/lns/check_scripts.py still passes.
+
+review:
+  path_instructions:
+    - path: "data/maps/**"
+      instructions: |
+        Check object local IDs against the map.json object_events order (1-based),
+        flags set or cleared on every path (including the wrong-answer reset in
+        gym quizzes), and that trainer battles started from scripts point
+        VAR_LAST_TALKED at an object that still exists.
+    - path: "src/data/trainers.party"
+      instructions: |
+        Trainer names are at most 10 characters. Abilities a species cannot
+        normally have are silently replaced, so custom abilities belong in
+        src/lns_trainer_custom.c instead.
+    - path: "include/constants/flags.h"
+      instructions: |
+        Each gym owns its own FLAG_UNUSED range (gym 1: 0x020-0x02F, gym 2:
+        0x040-0x04F). Flag a change that reuses another gym's range.

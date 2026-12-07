@@ -56,6 +56,13 @@ alternative build setups, see the upstream [INSTALL.md](INSTALL.md).
   choose a level-10 Cubchoo, Grubbin, or Sandile and receive Poké Balls.
 - The bottom-right house in Scenic Town is a prototype of Nihaal's gym.
 - Surya's previous house battle is currently hidden while the opening is rebuilt.
+- The GYM TESTER in the bedroom warps you to gym checkpoints (currently gym 2)
+  and gives a test team the first time. Use it on a fresh New Game; its
+  checkpoints survive rebuilds, unlike emulator save states.
+  Script: `data/scripts/gym_tester.inc`.
+- On macOS, `tools/lns/play.sh` quits mGBA, rebuilds, and reopens the fresh
+  ROM (`--mute` for no sound, `--no-build` to just reopen). mGBA keeps the
+  ROM it loaded in memory, so reopen it after every rebuild.
 
 These shortcuts and temporary team levels are for development and may change.
 
@@ -77,6 +84,11 @@ These shortcuts and temporary team levels are for development and may change.
   `mus_nihaal_battle_theme.mid`, and `src/pokemon.c`: experimental MIDI music.
   The original recording sources remain available but are not linked into
   the ROM. MIDI-to-GBA conversion settings are in `sound/songs/midi/midi.cfg`.
+
+- `tools/lns/check_scripts.py`: fast checks for script and map mistakes that
+  build fine but break in game (missing object IDs, the VAR_LAST_TALKED crash,
+  shared flags, long names, boss teams). `test/lns/` holds battle-hook tests;
+  run them with `make check TESTS="LNS:"`. CI runs both on every PR.
 
 The project uses the base game's existing identifiers in several places.
 Avoid changing them just for naming consistency: they can be referenced by

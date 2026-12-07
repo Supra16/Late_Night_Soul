@@ -414,6 +414,10 @@ enum
     OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG,
     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
     OBJ_EVENT_GFX_NIHAAL,
+    OBJ_EVENT_GFX_SID,
+    OBJ_EVENT_GFX_INDO_HUZZ,
+    OBJ_EVENT_GFX_CAROLINE,
+    OBJ_EVENT_GFX_YART,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -572,6 +576,10 @@ enum
 #define OBJ_EVENT_PAL_TAG_SURYA                   0x1134
 #define OBJ_EVENT_PAL_TAG_NIHAAL                  0x1135
 #define OBJ_EVENT_PAL_TAG_BULUSU                  0x1140  // LNS: PROF. RAMA BULUSU, Birch's sprite with brown skin
+#define OBJ_EVENT_PAL_TAG_CAROLINE                0x1138  // LNS
+#define OBJ_EVENT_PAL_TAG_INDO_HUZZ               0x1137  // LNS
+#define OBJ_EVENT_PAL_TAG_SID                     0x1136  // LNS
+#define OBJ_EVENT_PAL_TAG_YART                    0x1139  // LNS (0x1136 is SID)
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla
