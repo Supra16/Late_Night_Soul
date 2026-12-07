@@ -1,10 +1,9 @@
 @ Late Night Soul: SAKSHAM LAB prototype (throwaway spike, reached from the Gym Tester).
-@ One map, five sections from the entrance (bottom) to SAKSHAM (top), split by railings.
+@ One map, four sections from the entrance (bottom) to SAKSHAM (top), split by railings.
 @ Each railing has one crate "gate"; solving a section swaps that crate for floor:
-@   gate 1 (8,34)  WORDLE terminal              FLAG_LAB_WORDLE_SOLVED
-@   gate 2 (3,28)  WORD HUNT terminal           FLAG_LAB_WORDHUNT_SOLVED
-@   gate 3 (12,20) keep all three bottles       FLAG_LAB_BOTTLES_SOLVED
-@   gate 4 (7,9)   type CHESS at SAKSHAM's door FLAG_LAB_DOOR_OPEN
+@   gate 1 (8,28)  WORDLE terminal              FLAG_LAB_WORDLE_SOLVED
+@   gate 2 (12,20) keep all three bottles       FLAG_LAB_BOTTLES_SOLVED
+@   gate 3 (7,9)   type CHESS at SAKSHAM's door FLAG_LAB_DOOR_OPEN
 @ Word scoring and letter buffering live in src/lns_saksham_proto.c.
 @ Every line here is a placeholder, so every message starts with "(TBD) ".
 
@@ -18,24 +17,19 @@ SakshamLabProto_MapScripts::
 @ (the bottle reset warps back into this map).
 SakshamLabProto_OnLoad:
 	call_if_set FLAG_LAB_WORDLE_SOLVED, SakshamLabProto_EventScript_DrawGate1Open
-	call_if_set FLAG_LAB_WORDHUNT_SOLVED, SakshamLabProto_EventScript_DrawGate2Open
-	call_if_set FLAG_LAB_BOTTLES_SOLVED, SakshamLabProto_EventScript_DrawGate3Open
-	call_if_set FLAG_LAB_DOOR_OPEN, SakshamLabProto_EventScript_DrawGate4Open
+	call_if_set FLAG_LAB_BOTTLES_SOLVED, SakshamLabProto_EventScript_DrawGate2Open
+	call_if_set FLAG_LAB_DOOR_OPEN, SakshamLabProto_EventScript_DrawGate3Open
 	end
 
 SakshamLabProto_EventScript_DrawGate1Open::
-	setmetatile 8, 34, LAB_METATILE_FLOOR, FALSE
+	setmetatile 8, 28, LAB_METATILE_FLOOR, FALSE
 	return
 
 SakshamLabProto_EventScript_DrawGate2Open::
-	setmetatile 3, 28, LAB_METATILE_FLOOR, FALSE
-	return
-
-SakshamLabProto_EventScript_DrawGate3Open::
 	setmetatile 12, 20, LAB_METATILE_FLOOR, FALSE
 	return
 
-SakshamLabProto_EventScript_DrawGate4Open::
+SakshamLabProto_EventScript_DrawGate3Open::
 	setmetatile 7, 9, LAB_METATILE_FLOOR, FALSE
 	return
 
@@ -59,13 +53,8 @@ SakshamLabProto_EventScript_Gate1::
 	end
 
 SakshamLabProto_EventScript_Gate2::
-	goto_if_set FLAG_LAB_WORDHUNT_SOLVED, SakshamLabProto_EventScript_Nothing
-	msgbox SakshamLabProto_Text_Gate2, MSGBOX_SIGN
-	end
-
-SakshamLabProto_EventScript_Gate3::
 	goto_if_set FLAG_LAB_BOTTLES_SOLVED, SakshamLabProto_EventScript_Nothing
-	msgbox SakshamLabProto_Text_Gate3, MSGBOX_SIGN
+	msgbox SakshamLabProto_Text_Gate2, MSGBOX_SIGN
 	end
 
 SakshamLabProto_EventScript_Nothing::
@@ -123,69 +112,7 @@ SakshamLabProto_EventScript_TerminalExit::
 	releaseall
 	end
 
-@ ---------------------------------------------------------------- Part 2: WORD HUNT
-@ Grid (shown in a small window while the terminal is open):
-@   K N I G
-@   R O H T
-@   O O K S
-@   P A W N
-@ Find 4 of the words listed in src/lns_saksham_proto.c (4+ letters, touching tiles,
-@ diagonals allowed, no tile twice). Found words are a bitmask, so repeats don't count.
-
-SakshamLabProto_EventScript_WordHunt::
-	lockall
-	goto_if_set FLAG_LAB_WORDHUNT_SOLVED, SakshamLabProto_EventScript_WordHuntDone
-	callnative LNS_Lab_ShowWordHuntGrid
-	msgbox SakshamLabProto_Text_WordHuntIntro, MSGBOX_DEFAULT
-SakshamLabProto_EventScript_WordHuntAsk:
-	callnative LNS_Lab_ShowWordHuntGrid
-	callnative LNS_Lab_WordHuntCount
-	buffernumberstring STR_VAR_1, VAR_0x8005
-	msgbox SakshamLabProto_Text_WordHuntAsk, MSGBOX_YESNO
-	callnative LNS_Lab_HideWordHuntGrid
-	goto_if_eq VAR_RESULT, NO, SakshamLabProto_EventScript_TerminalExit
-	fadescreen FADE_TO_BLACK
-	special EnterCode
-	waitstate
-	callnative LNS_Lab_WordHuntCheck
-	call_if_eq VAR_RESULT, 0, SakshamLabProto_EventScript_WordHuntNotOnList
-	call_if_eq VAR_RESULT, 1, SakshamLabProto_EventScript_WordHuntNewWord
-	call_if_eq VAR_RESULT, 2, SakshamLabProto_EventScript_WordHuntRepeat
-	call_if_eq VAR_RESULT, 3, SakshamLabProto_EventScript_WordHuntTooShort
-	goto_if_ge VAR_0x8005, 4, SakshamLabProto_EventScript_WordHuntSolved
-	goto SakshamLabProto_EventScript_WordHuntAsk
-
-SakshamLabProto_EventScript_WordHuntNotOnList:
-	msgbox SakshamLabProto_Text_WordHuntNotOnList, MSGBOX_DEFAULT
-	return
-
-SakshamLabProto_EventScript_WordHuntNewWord:
-	playse SE_SUCCESS
-	msgbox SakshamLabProto_Text_WordHuntNewWord, MSGBOX_DEFAULT
-	return
-
-SakshamLabProto_EventScript_WordHuntRepeat:
-	msgbox SakshamLabProto_Text_WordHuntRepeat, MSGBOX_DEFAULT
-	return
-
-SakshamLabProto_EventScript_WordHuntTooShort:
-	msgbox SakshamLabProto_Text_WordHuntTooShort, MSGBOX_DEFAULT
-	return
-
-SakshamLabProto_EventScript_WordHuntSolved:
-	setflag FLAG_LAB_WORDHUNT_SOLVED
-	msgbox SakshamLabProto_Text_WordHuntSolved, MSGBOX_DEFAULT
-	call SakshamLabProto_EventScript_DrawGate2Open
-	call SakshamLabProto_EventScript_GateSlides
-	releaseall
-	end
-
-SakshamLabProto_EventScript_WordHuntDone:
-	msgbox SakshamLabProto_Text_WordHuntDone, MSGBOX_DEFAULT
-	releaseall
-	end
-
-@ ---------------------------------------------------------------- Part 3: bottles
+@ ---------------------------------------------------------------- Part 2: bottles
 @ The LAB AIDE says to toss every bottle. The right answer is to keep all three
 @ (SAKSHAM argued against tossing the drinks on the beach house trip, and once dove
 @ to catch bottles knocked off a table). Tossing any bottle resets the room.
@@ -241,7 +168,7 @@ SakshamLabProto_EventScript_CheckBottles:
 	goto_if_unset FLAG_LAB_BOTTLE_3_KEPT, SakshamLabProto_EventScript_BottlesNotDone
 	setflag FLAG_LAB_BOTTLES_SOLVED
 	msgbox SakshamLabProto_Text_BottlesAllKept, MSGBOX_DEFAULT
-	call SakshamLabProto_EventScript_DrawGate3Open
+	call SakshamLabProto_EventScript_DrawGate2Open
 	call SakshamLabProto_EventScript_GateSlides
 	release
 	end
@@ -265,13 +192,13 @@ SakshamLabProto_EventScript_BottleReset:
 	clearflag FLAG_LAB_BOTTLE_2_KEPT
 	clearflag FLAG_LAB_BOTTLE_3_KEPT
 	playse SE_WARP_IN
-	@ Just inside gate 2; the reload brings every bottle back.
-	warp MAP_SAKSHAM_LAB_PROTO, 3, 27
+	@ Just inside gate 1; the reload brings every bottle back.
+	warp MAP_SAKSHAM_LAB_PROTO, 8, 27
 	waitstate
 	release
 	end
 
-@ ---------------------------------------------------------------- Part 4: letter tiles
+@ ---------------------------------------------------------------- Part 3: letter tiles
 @ Battle a trainer, win a letter tile (gym 2 flipped). The tiles are the trainers' own
 @ defeated flags. In trainer order they read S E C S H: CHESS, scrambled.
 @ Reused Mauville Gym trainers, with their own parties.
@@ -362,7 +289,7 @@ SakshamLabProto_EventScript_DoorRight:
 	setflag FLAG_LAB_DOOR_OPEN
 	msgbox SakshamLabProto_Text_DoorRight, MSGBOX_DEFAULT
 	closemessage
-	call SakshamLabProto_EventScript_DrawGate4Open
+	call SakshamLabProto_EventScript_DrawGate3Open
 	playse SE_UNLOCK
 	special DrawWholeMapView
 	waitse
@@ -374,7 +301,7 @@ SakshamLabProto_EventScript_DoorIsOpen:
 	releaseall
 	end
 
-@ ---------------------------------------------------------------- Part 5: SAKSHAM
+@ ---------------------------------------------------------------- Part 4: SAKSHAM
 @ Placeholder battle: Wattson's leader slot and party. No badge.
 
 SakshamLabProto_EventScript_Saksham::
@@ -415,10 +342,6 @@ SakshamLabProto_Text_Gate1:
 
 SakshamLabProto_Text_Gate2:
 	.string "(TBD) A crate blocks the way.\n"
-	.string "Beat WORD HUNT to move it.$"
-
-SakshamLabProto_Text_Gate3:
-	.string "(TBD) A crate blocks the way.\n"
 	.string "Sort out the bottles first.$"
 
 SakshamLabProto_Text_WordleIntro:
@@ -447,42 +370,6 @@ SakshamLabProto_Text_WordleOut:
 SakshamLabProto_Text_WordleDone:
 	.string "(TBD) WORDLE.EXE: Solved.\n"
 	.string "The word was BLITZ.$"
-
-SakshamLabProto_Text_WordHuntIntro:
-	.string "(TBD) WORD HUNT: Find words in\n"
-	.string "the grid. Tiles must touch,\l"
-	.string "diagonals count.\p"
-	.string "No tile twice. 4+ letters.\n"
-	.string "Find 4 words to pass.\p"
-	.string "K  N  I  G\n"
-	.string "R  O  H  T\p"
-	.string "O  O  K  S\n"
-	.string "P  A  W  N$"
-
-SakshamLabProto_Text_WordHuntAsk:
-	.string "(TBD) Words found: {STR_VAR_1}/4.\n"
-	.string "Type a word?$"
-
-SakshamLabProto_Text_WordHuntNotOnList:
-	.string "(TBD) {STR_VAR_2}?\n"
-	.string "Not a word in this grid.$"
-
-SakshamLabProto_Text_WordHuntNewWord:
-	.string "(TBD) {STR_VAR_2}! Nice find.$"
-
-SakshamLabProto_Text_WordHuntRepeat:
-	.string "(TBD) You already found\n"
-	.string "{STR_VAR_2}.$"
-
-SakshamLabProto_Text_WordHuntTooShort:
-	.string "(TBD) Words need 4+ letters.$"
-
-SakshamLabProto_Text_WordHuntSolved:
-	.string "(TBD) 4 words! WORD HUNT\n"
-	.string "cleared.$"
-
-SakshamLabProto_Text_WordHuntDone:
-	.string "(TBD) WORD HUNT: Cleared.$"
 
 SakshamLabProto_Text_LabAide:
 	.string "(TBD) LAB AIDE: Rule one: no\n"

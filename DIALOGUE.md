@@ -222,6 +222,10 @@ over Route 106 on the way to DEWFORD and clears on landing.
 
 A throwaway spike: every line is a "(TBD)" placeholder, kept only in the script file above.
 
+Route, bottom to top: WORDLE terminal → keep all three bottles → win the five
+letter tiles from the lab crew → type CHESS at SAKSHAM's door → SAKSHAM. A crate
+in each railing opens when its section is solved.
+
 ## Sid (gym 2)
 
 **Location:** Sky gym (reuses the Dewford Gym map slot)  

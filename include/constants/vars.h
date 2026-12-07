@@ -277,10 +277,7 @@
 #define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
 
 // Late Night Soul: SAKSHAM LAB prototype (throwaway spike).
-#define VAR_LAB_WORDLE_GUESSES      VAR_UNUSED_0x40F8 // Wordle guesses used (0-6).
-#define VAR_LAB_WORDHUNT_FOUND_LO   VAR_UNUSED_0x40F9 // Word Hunt found-word bitmask, words 0-15.
-#define VAR_LAB_WORDHUNT_FOUND_MID  VAR_UNUSED_0x40FA // Word Hunt found-word bitmask, words 16-31.
-#define VAR_LAB_WORDHUNT_FOUND_HI   VAR_UNUSED_0x40FB // Word Hunt found-word bitmask, words 32-47.
+#define VAR_LAB_WORDLE_GUESSES      VAR_UNUSED_0x40F8 // Wordle guesses used (0-6). 0x40F9-0x40FB are free again.
 
 #define VARS_END                                         0x40FF
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)

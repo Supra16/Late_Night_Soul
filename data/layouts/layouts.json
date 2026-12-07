@@ -9328,7 +9328,7 @@
       "id": "LAYOUT_SAKSHAM_LAB_PROTO",
       "name": "SakshamLabProto_Layout",
       "width": 16,
-      "height": 44,
+      "height": 38,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Facility",
       "border_filepath": "data/layouts/SakshamLabProto/border.bin",

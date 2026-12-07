@@ -1,10 +1,8 @@
 #include "global.h"
 #include "battle_setup.h"
 #include "event_data.h"
-#include "menu.h"
 #include "string_util.h"
 #include "text.h"
-#include "window.h"
 #include "lns_saksham_proto.h"
 #include "constants/characters.h"
 #include "constants/opponents.h"
@@ -14,7 +12,6 @@
 // data/maps/SakshamLabProto/scripts.inc; this file only scores words and buffers letters.
 
 #define WORDLE_LENGTH 5
-#define WORDHUNT_MIN_LENGTH 4
 
 static const u8 sWordleAnswer[] = _("BLITZ");
 static const u8 sDoorWord[] = _("CHESS");
@@ -27,42 +24,10 @@ static const u8 sMarkRightSpot[] = _("+ ");
 static const u8 sMarkWrongSpot[] = _("? ");
 static const u8 sMarkNotInWord[] = _("- ");
 
-// Word Hunt grid. Every word below was checked on it with 8-neighbour paths and no
-// tile used twice (the solver lives outside the repo; see the prototype notes).
-static const u8 sWordHuntGrid[4][4] = {
-    { CHAR_K, CHAR_N, CHAR_I, CHAR_G },
-    { CHAR_R, CHAR_O, CHAR_H, CHAR_T },
-    { CHAR_O, CHAR_O, CHAR_K, CHAR_S },
-    { CHAR_P, CHAR_A, CHAR_W, CHAR_N },
-};
-
-static const u8 *const sWordHuntWords[] = {
-    COMPOUND_STRING("KNIGHTS"), COMPOUND_STRING("KNIGHT"), COMPOUND_STRING("NIGHTS"), COMPOUND_STRING("NIGHT"),
-    COMPOUND_STRING("THINK"), COMPOUND_STRING("THORN"), COMPOUND_STRING("STINK"), COMPOUND_STRING("SHORN"),
-    COMPOUND_STRING("SHOWN"), COMPOUND_STRING("SWOON"), COMPOUND_STRING("SWOOP"), COMPOUND_STRING("SWORN"),
-    COMPOUND_STRING("SHOOK"), COMPOUND_STRING("ROOKS"), COMPOUND_STRING("ROOK"), COMPOUND_STRING("PAWNS"),
-    COMPOUND_STRING("PAWN"), COMPOUND_STRING("PAWS"), COMPOUND_STRING("HOOKS"), COMPOUND_STRING("HOOK"),
-    COMPOUND_STRING("NOOKS"), COMPOUND_STRING("NOOK"), COMPOUND_STRING("HONK"), COMPOUND_STRING("HOOP"),
-    COMPOUND_STRING("HORN"), COMPOUND_STRING("KNIT"), COMPOUND_STRING("POOR"), COMPOUND_STRING("PORK"),
-    COMPOUND_STRING("SHOP"), COMPOUND_STRING("SHOW"), COMPOUND_STRING("SWAP"), COMPOUND_STRING("THIN"),
-    COMPOUND_STRING("WORK"), COMPOUND_STRING("WORN"), COMPOUND_STRING("ROWS"), COMPOUND_STRING("WOKS"),
-    COMPOUND_STRING("OAKS"), COMPOUND_STRING("SHIN"), COMPOUND_STRING("NIGH"), COMPOUND_STRING("SHOO"),
-};
-
-STATIC_ASSERT(ARRAY_COUNT(sWordHuntWords) <= 48, WordHuntWordsFitThreeVars);
-
-static const u16 sWordHuntFoundVars[] = {
-    VAR_LAB_WORDHUNT_FOUND_LO, VAR_LAB_WORDHUNT_FOUND_MID, VAR_LAB_WORDHUNT_FOUND_HI,
-};
-
 // The five letter trainers, in the order the hall meets them, and the tile each one
 // gives. The tiles spell CHESS scrambled, so the door is an anagram.
 static const u16 sTileTrainers[] = { TRAINER_KIRK, TRAINER_SHAWN, TRAINER_BEN, TRAINER_VIVIAN, TRAINER_ANGELO };
 static const u8 sTileLetters[] = { CHAR_S, CHAR_E, CHAR_C, CHAR_S, CHAR_H };
-
-// EWRAM starts zeroed, so track "shown" separately instead of a WINDOW_NONE sentinel.
-static EWRAM_DATA bool8 sGridShown = FALSE;
-static EWRAM_DATA u8 sGridWindowId = 0;
 
 // Uppercases the typed word in place and drops spaces. Returns its length.
 static u32 NormalizeTypedWord(u8 *str)
@@ -152,88 +117,6 @@ void LNS_Lab_WordleGuess(void)
             StringAppend(out, sMarkNotInWord);
     }
     gSpecialVar_Result = (rightSpots == WORDLE_LENGTH) ? 2 : 1;
-}
-
-static bool32 IsWordFound(u32 index)
-{
-    return (VarGet(sWordHuntFoundVars[index / 16]) >> (index % 16)) & 1;
-}
-
-void LNS_Lab_WordHuntCount(void)
-{
-    u32 i, count = 0;
-
-    for (i = 0; i < ARRAY_COUNT(sWordHuntWords); i++)
-    {
-        if (IsWordFound(i))
-            count++;
-    }
-    gSpecialVar_0x8005 = count;
-}
-
-void LNS_Lab_WordHuntCheck(void)
-{
-    u32 i;
-
-    if (NormalizeTypedWord(gStringVar2) < WORDHUNT_MIN_LENGTH)
-    {
-        gSpecialVar_Result = 3;
-    }
-    else
-    {
-        gSpecialVar_Result = 0;
-        for (i = 0; i < ARRAY_COUNT(sWordHuntWords); i++)
-        {
-            if (StringCompare(gStringVar2, sWordHuntWords[i]) != 0)
-                continue;
-            if (IsWordFound(i))
-            {
-                gSpecialVar_Result = 2;
-            }
-            else
-            {
-                u16 var = sWordHuntFoundVars[i / 16];
-                VarSet(var, VarGet(var) | (1 << (i % 16)));
-                gSpecialVar_Result = 1;
-            }
-            break;
-        }
-    }
-    LNS_Lab_WordHuntCount();
-}
-
-void LNS_Lab_ShowWordHuntGrid(void)
-{
-    struct WindowTemplate template;
-    u32 row, col;
-
-    if (sGridShown)
-        return;
-    // Same tile range and frame as the coins box, which never shows at the same time.
-    SetWindowTemplateFields(&template, 0, 2, 2, 7, 8, 15, 0x141);
-    sGridWindowId = AddWindow(&template);
-    sGridShown = TRUE;
-    FillWindowPixelBuffer(sGridWindowId, PIXEL_FILL(1));
-    PutWindowTilemap(sGridWindowId);
-    DrawStdFrameWithCustomTileAndPalette(sGridWindowId, FALSE, 0x214, 0xE);
-    for (row = 0; row < 4; row++)
-    {
-        for (col = 0; col < 4; col++)
-        {
-            u8 letter[2] = { sWordHuntGrid[row][col], EOS };
-            AddTextPrinterParameterized(sGridWindowId, FONT_NORMAL, letter, 4 + col * 13, row * 16, TEXT_SKIP_DRAW, NULL);
-        }
-    }
-    CopyWindowToVram(sGridWindowId, COPYWIN_FULL);
-}
-
-void LNS_Lab_HideWordHuntGrid(void)
-{
-    if (!sGridShown)
-        return;
-    ClearStdWindowAndFrame(sGridWindowId, TRUE);
-    RemoveWindow(sGridWindowId);
-    sGridShown = FALSE;
 }
 
 void LNS_Lab_BufferTiles(void)

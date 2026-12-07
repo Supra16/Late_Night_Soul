@@ -104,23 +104,19 @@ GymTester_EventScript_Gym2GiveBinoculars::
 GymTester_EventScript_SakshamLab::
 	call GymTester_EventScript_SakshamPrepare
 	clearflag FLAG_LAB_WORDLE_SOLVED
-	clearflag FLAG_LAB_WORDHUNT_SOLVED
 	clearflag FLAG_LAB_BOTTLE_1_KEPT
 	clearflag FLAG_LAB_BOTTLE_2_KEPT
 	clearflag FLAG_LAB_BOTTLE_3_KEPT
 	clearflag FLAG_LAB_BOTTLES_SOLVED
 	clearflag FLAG_LAB_DOOR_OPEN
 	setvar VAR_LAB_WORDLE_GUESSES, 0
-	setvar VAR_LAB_WORDHUNT_FOUND_LO, 0
-	setvar VAR_LAB_WORDHUNT_FOUND_MID, 0
-	setvar VAR_LAB_WORDHUNT_FOUND_HI, 0
 	cleartrainerflag TRAINER_KIRK
 	cleartrainerflag TRAINER_SHAWN
 	cleartrainerflag TRAINER_BEN
 	cleartrainerflag TRAINER_VIVIAN
 	cleartrainerflag TRAINER_ANGELO
 	cleartrainerflag TRAINER_WATTSON_1
-	warp MAP_SAKSHAM_LAB_PROTO, 7, 42
+	warp MAP_SAKSHAM_LAB_PROTO, 7, 36
 	waitstate
 	release
 	end
