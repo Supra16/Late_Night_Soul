@@ -293,7 +293,7 @@ Later uses:
 Just before AIRY Mega Evolves, SID's trainer slide plays (before the
 "is reacting to SID's Binoculars!" message):
 
-> (TBD) SID: Binoculars on!  
+> SID: Binoculars on!  
 > I can see everything from up here!
 
 ### LUGIA (late-game, off the SKY BRIDGE)
