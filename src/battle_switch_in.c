@@ -13,7 +13,7 @@
 #include "constants/map_groups.h"
 #include "constants/opponents.h"
 
-extern const u8 BattleScript_NihaalGymAnkles[];
+extern const u8 BattleScript_NihaalGymSpeedDrop[];
 
 static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues);
 static bool32 TryHazardsOnSwitchIn(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect, enum Hazards hazardType);
@@ -237,7 +237,7 @@ static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues)
             {
                 gEffectBattler = battler;
                 SetStatChange(battler, STAT_SPEED, -1);
-                BattleScriptCall(BattleScript_NihaalGymAnkles);
+                BattleScriptCall(BattleScript_NihaalGymSpeedDrop);
                 effect = TRUE;
             }
         }

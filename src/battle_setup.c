@@ -27,6 +27,7 @@
 #include "gym_leader_rematch.h"
 #include "item.h"
 #include "load_save.h"
+#include "lns_trainer_custom.h"
 #include "malloc.h"
 #include "metatile_behavior.h"
 #include "mirage_tower.h"
@@ -2235,6 +2236,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
         CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
+        LNS_TryShortenTestParty(party, trainerNum);
         return;
     }
 
