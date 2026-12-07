@@ -167,7 +167,7 @@ Other lines in this gym are largely inherited from Emerald.
 > GYM TESTER: Where do you want  
 > to start testing?
 
-Menu: GYM 1: ENTRANCE · GYM 2: ENTRANCE · GYM 2: BEFORE SID · GYM 2: SKY BIRD · CANCEL. GYM 1 skips PROF. RAMA BULUSU and the rival and resets gym 1. GYM 2: SKY BIRD gives the BINOCULARS, resets the SKY BRIDGE and LUGIA, and warps next to the bridge spot.
+Menu: GYM 1: ENTRANCE · GYM 2: ENTRANCE · GYM 2: BEFORE SID · GYM 2: SKY BIRD · SAKSHAM LAB (PROTO) · CANCEL. GYM 1 skips PROF. RAMA BULUSU and the rival and resets gym 1. GYM 2: SKY BIRD gives the BINOCULARS, resets the SKY BRIDGE and LUGIA, and warps next to the bridge spot.
 
 The first visit also gives a Lv. 100 LAPRAS as the party lead (SHEER COLD,
 HORN DRILL, FALSE SWIPE, THUNDER WAVE). Once the tester team exists, SID
@@ -179,6 +179,14 @@ Real players never get the tester flag, so they face his full team.
 
 > GYM TESTER: Here's a Lv. 100 test  
 > team and 10 SUPER POTIONS.
+
+## Saksham's lab (prototype)
+
+**Location:** Standalone test map, reached only from the Gym Tester's SAKSHAM LAB (PROTO) option  
+**Script:** `data/maps/SakshamLabProto/scripts.inc`  
+**Trainer IDs:** `TRAINER_KIRK`, `TRAINER_SHAWN`, `TRAINER_BEN`, `TRAINER_VIVIAN`, `TRAINER_ANGELO` (letter tiles), `TRAINER_WATTSON_1` (SAKSHAM)
+
+A throwaway spike: every line is a "(TBD)" placeholder, kept only in the script file above.
 
 ## Sid (gym 2)
 

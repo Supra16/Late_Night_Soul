@@ -10,13 +10,15 @@ GymTester_EventScript_Tester::
 	dynmultipush GymTester_Text_Gym2Entrance, 0
 	dynmultipush GymTester_Text_Gym2BeforeSid, 1
 	dynmultipush GymTester_Text_Gym2SkyBird, 4
+	dynmultipush GymTester_Text_SakshamLab, 5
 	dynmultipush GymTester_Text_Cancel, 2
-	dynmultistack 0, 0, FALSE, 5, FALSE, 0, NULL
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, NULL
 	switch VAR_RESULT
 	case 3, GymTester_EventScript_Gym1Entrance
 	case 0, GymTester_EventScript_Gym2Entrance
 	case 1, GymTester_EventScript_Gym2BeforeSid
 	case 4, GymTester_EventScript_Gym2SkyBird
+	case 5, GymTester_EventScript_SakshamLab
 	release
 	end
 
@@ -93,6 +95,34 @@ GymTester_EventScript_Gym2GiveBinoculars::
 	goto GymTester_EventScript_Gym2SkyBirdWarp
 	end
 
+@ ---------------------------------------------------------------- SAKSHAM LAB (prototype)
+
+@ Portal to the throwaway SAKSHAM LAB spike (data/maps/SakshamLabProto). Resets every
+@ part so each visit replays from the WORDLE terminal.
+GymTester_EventScript_SakshamLab::
+	call GymTester_EventScript_Gym2Prepare
+	clearflag FLAG_LAB_WORDLE_SOLVED
+	clearflag FLAG_LAB_WORDHUNT_SOLVED
+	clearflag FLAG_LAB_BOTTLE_1_KEPT
+	clearflag FLAG_LAB_BOTTLE_2_KEPT
+	clearflag FLAG_LAB_BOTTLE_3_KEPT
+	clearflag FLAG_LAB_BOTTLES_SOLVED
+	clearflag FLAG_LAB_DOOR_OPEN
+	setvar VAR_LAB_WORDLE_GUESSES, 0
+	setvar VAR_LAB_WORDHUNT_FOUND_LO, 0
+	setvar VAR_LAB_WORDHUNT_FOUND_MID, 0
+	setvar VAR_LAB_WORDHUNT_FOUND_HI, 0
+	cleartrainerflag TRAINER_KIRK
+	cleartrainerflag TRAINER_SHAWN
+	cleartrainerflag TRAINER_BEN
+	cleartrainerflag TRAINER_VIVIAN
+	cleartrainerflag TRAINER_ANGELO
+	cleartrainerflag TRAINER_WATTSON_1
+	warp MAP_SAKSHAM_LAB_PROTO, 7, 42
+	waitstate
+	release
+	end
+
 @ Gives the gym-2 test team once, then heals the party before every warp.
 GymTester_EventScript_Gym2Prepare::
 	call_if_unset FLAG_GYM2_TESTER_ONESHOT_GIVEN, GymTester_EventScript_GiveOneShot
@@ -146,6 +176,9 @@ GymTester_Text_Gym2BeforeSid:
 
 GymTester_Text_Gym2SkyBird:
 	.string "GYM 2: SKY BIRD$"
+
+GymTester_Text_SakshamLab:
+	.string "SAKSHAM LAB (PROTO)$"
 
 GymTester_Text_Cancel:
 	.string "CANCEL$"
