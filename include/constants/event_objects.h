@@ -575,6 +575,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_SS_ANNE                 0x1133
 #define OBJ_EVENT_PAL_TAG_SURYA                   0x1134
 #define OBJ_EVENT_PAL_TAG_NIHAAL                  0x1135
+#define OBJ_EVENT_PAL_TAG_BULUSU                  0x1140  // LNS: PROF. RAMA BULUSU, Birch's sprite with brown skin
 #define OBJ_EVENT_PAL_TAG_CAROLINE                0x1138  // LNS
 #define OBJ_EVENT_PAL_TAG_INDO_HUZZ               0x1137  // LNS
 #define OBJ_EVENT_PAL_TAG_SID                     0x1136  // LNS

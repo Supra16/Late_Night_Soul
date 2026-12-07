@@ -61,6 +61,7 @@ const u32 gObjectEventPic_MayWatering[] = INCGFX_U32("graphics/object_events/pic
 const u16 gObjectEventPal_Npc1[] = INCGFX_U16("graphics/object_events/palettes/npc_1.pal", ".gbapal");
 const u16 gObjectEventPal_Surya[] = INCGFX_U16("graphics/object_events/pics/people/gym_leaders/roxanne.png", ".gbapal");
 const u16 gObjectEventPal_Nihaal[] = INCGFX_U16("graphics/object_events/pics/people/nihaal.png", ".gbapal");
+const u16 gObjectEventPal_Bulusu[] = INCGFX_U16("graphics/object_events/pics/people/prof_birch.png", ".gbapal");
 const u32 gObjectEventPic_Nihaal[] = INCGFX_U32("graphics/object_events/pics/people/nihaal.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Caroline[] = INCGFX_U16("graphics/object_events/pics/people/caroline.png", ".gbapal");
 const u32 gObjectEventPic_Caroline[] = INCGFX_U32("graphics/object_events/pics/people/caroline.png", ".4bpp", "-mwidth 2 -mheight 4");

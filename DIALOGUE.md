@@ -31,6 +31,18 @@ playing. Replace the whole line, marker included.
 
 > NIHAAL: HELP!
 
+### Talking to SNOWY, one of the dogs surrounding him
+
+SNOWY (a LILLIPUP, after a white shih tzu) barks, then:
+
+> SNOWY: Woof!  
+> Out of my way, I'm chasing NIGGAAL  
+> like I chased him out of LEADER  
+> SURYA's house. I'll make sure he  
+> never watches a WORLD CUP game again.
+
+The other dog is LILA, a GROWLITHE (a golden doodle).
+
 ### Talking to him before defeating all three surrounding Pokémon
 
 > NIHAAL: SAVE ME! SAVE ME!
@@ -47,7 +59,9 @@ playing. Replace the whole line, marker included.
 
 > NIHAAL: My SPINDA are all dizzy!
 
-### Buzzwole and Stoutland appear
+### Buzzwole and SIA appear
+
+SIA is LILA's fellow golden doodle, a GROWLITHE.
 
 Before they appear, Nihaal heals the player's team once:
 
