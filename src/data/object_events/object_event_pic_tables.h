@@ -541,6 +541,42 @@ static const struct SpriteFrameImage sPicTable_Nihaal[] = {
     overworld_ascending_frames(gObjectEventPic_Nihaal, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Caroline[] = {
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_IndoHuzz[] = {
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 0),
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 1),
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 2),
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 0),
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 0),
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 1),
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 1),
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 2),
+    overworld_frame(gObjectEventPic_IndoHuzz, 2, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_Sid[] = {
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Sid, 2, 4, 2),
+};
+
 static const struct SpriteFrameImage sPicTable_Roxanne[] = {
     overworld_frame(gObjectEventPic_Roxanne, 2, 4, 0),
     overworld_frame(gObjectEventPic_Roxanne, 2, 4, 1),
@@ -1106,6 +1142,10 @@ static const struct SpriteFrameImage sPicTable_Lucy[] = {
 
 static const struct SpriteFrameImage sPicTable_Brandon[] = {
     overworld_ascending_frames(gObjectEventPic_Brandon, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Yart[] = {
+    overworld_frame(gObjectEventPic_Yart, 2, 2, 0),
 };
 
 static const struct SpriteFrameImage sPicTable_PokeBall[] = {

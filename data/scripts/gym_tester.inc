@@ -1,0 +1,151 @@
+@ Gym Tester: a development NPC in the player's bedroom (the New Game start).
+@ Each gym adds checkpoints here so playtesters can jump straight to a section
+@ on any build and any fresh save. Remove the NPC from the bedroom map for release.
+
+GymTester_EventScript_Tester::
+	lock
+	faceplayer
+	msgbox GymTester_Text_Intro, MSGBOX_DEFAULT
+	dynmultipush GymTester_Text_Gym1Entrance, 3
+	dynmultipush GymTester_Text_Gym2Entrance, 0
+	dynmultipush GymTester_Text_Gym2BeforeSid, 1
+	dynmultipush GymTester_Text_Gym2SkyBird, 4
+	dynmultipush GymTester_Text_Cancel, 2
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, NULL
+	switch VAR_RESULT
+	case 3, GymTester_EventScript_Gym1Entrance
+	case 0, GymTester_EventScript_Gym2Entrance
+	case 1, GymTester_EventScript_Gym2BeforeSid
+	case 4, GymTester_EventScript_Gym2SkyBird
+	release
+	end
+
+@ ---------------------------------------------------------------- Gym 1 (Nihaal)
+
+@ Skips PROF. RAMA BULUSU and the rival: straight to the gym door with the test
+@ team. Resets the gym so the three Pokémon, the finale and NIHAAL replay.
+GymTester_EventScript_Gym1Entrance::
+	call GymTester_EventScript_Gym2Prepare
+	clearflag FLAG_UNUSED_0x022  @ Beedrill beaten
+	clearflag FLAG_UNUSED_0x023  @ first dog beaten
+	clearflag FLAG_UNUSED_0x024  @ second dog beaten
+	setflag FLAG_UNUSED_0x025    @ hides the finale pair until the cutscene
+	clearflag FLAG_UNUSED_0x026  @ gym finished
+	clearflag FLAG_UNUSED_0x029  @ NIHAAL already shouted for help
+	clearflag FLAG_UNUSED_0x02B  @ finale cutscene already played
+	cleartrainerflag TRAINER_NIHAAL
+	warp MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F, 7, 11
+	waitstate
+	release
+	end
+
+@ ---------------------------------------------------------------- Gym 2 (Sid)
+
+GymTester_EventScript_Gym2Entrance::
+	call GymTester_EventScript_Gym2Prepare
+	clearflag FLAG_GYM2_GATE_1_OPEN
+	clearflag FLAG_GYM2_GATE_2_OPEN
+	clearflag FLAG_GYM2_GATE_3_OPEN
+	@ Reset the quiz events so a re-test replays them.
+	setflag FLAG_GYM2_HIDE_KIMONO_GIRL
+	setflag FLAG_GYM2_HIDE_CHALLENGER
+	setflag FLAG_GYM2_HIDE_MIKA
+	cleartrainerflag TRAINER_TAKAO
+	cleartrainerflag TRAINER_JOCELYN
+	cleartrainerflag TRAINER_LAURA
+	warp MAP_DEWFORD_TOWN_GYM, 7, 20
+	waitstate
+	release
+	end
+
+GymTester_EventScript_Gym2BeforeSid::
+	call GymTester_EventScript_Gym2Prepare
+	setflag FLAG_GYM2_GATE_1_OPEN
+	setflag FLAG_GYM2_GATE_2_OPEN
+	setflag FLAG_GYM2_GATE_3_OPEN
+	@ Top cloud, two steps below Sid (8,1).
+	warp MAP_DEWFORD_TOWN_GYM, 8, 3
+	waitstate
+	release
+	end
+
+@ Tests the BINOCULARS, the SKY BRIDGE and LUGIA. Gives the BINOCULARS if missing,
+@ and resets the bridge and LUGIA so a re-test replays the reveal and the encounter.
+GymTester_EventScript_Gym2SkyBird::
+	call GymTester_EventScript_Gym2Prepare
+	setflag FLAG_GYM2_GATE_1_OPEN
+	setflag FLAG_GYM2_GATE_2_OPEN
+	setflag FLAG_GYM2_GATE_3_OPEN
+	clearflag FLAG_GYM2_LUGIA_GONE
+	clearflag FLAG_GYM2_BRIDGE_REVEALED
+	checkitem ITEM_BINOCULARS
+	goto_if_eq VAR_RESULT, FALSE, GymTester_EventScript_Gym2GiveBinoculars
+GymTester_EventScript_Gym2SkyBirdWarp::
+	@ First cloud room, next to where the SKY BRIDGE appears at (12,15).
+	warp MAP_DEWFORD_TOWN_GYM, 11, 14
+	waitstate
+	release
+	end
+
+GymTester_EventScript_Gym2GiveBinoculars::
+	additem ITEM_BINOCULARS
+	setflag FLAG_GYM2_BINOCULARS_RECEIVED
+	goto GymTester_EventScript_Gym2SkyBirdWarp
+	end
+
+@ Gives the gym-2 test team once, then heals the party before every warp.
+GymTester_EventScript_Gym2Prepare::
+	call_if_unset FLAG_GYM2_TESTER_ONESHOT_GIVEN, GymTester_EventScript_GiveOneShot
+	goto_if_set FLAG_GYM2_TESTER_TEAM_GIVEN, GymTester_EventScript_Gym2Heal
+	@ Lv 100 so playtesters can breeze through the story. Counters for Sid's team: Fighting for Wonder Guard Slaking,
+	@ Dark/Ghost for Gholdengo, Rock/Electric for the birds.
+	givemon SPECIES_MAKUHITA, 100, move1=MOVE_ARM_THRUST, move2=MOVE_FAKE_OUT, move3=MOVE_KNOCK_OFF, move4=MOVE_BULK_UP
+	givemon SPECIES_GEODUDE, 100, move1=MOVE_ROCK_THROW, move2=MOVE_ROLLOUT, move3=MOVE_MAGNITUDE, move4=MOVE_DEFENSE_CURL
+	givemon SPECIES_ELECTRIKE, 100, move1=MOVE_SPARK, move2=MOVE_QUICK_ATTACK, move3=MOVE_BITE, move4=MOVE_HOWL
+	givemon SPECIES_SHUPPET, 100, move1=MOVE_SHADOW_SNEAK, move2=MOVE_NIGHT_SHADE, move3=MOVE_WILL_O_WISP, move4=MOVE_KNOCK_OFF
+	additem ITEM_SUPER_POTION, 10
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_GYM2_TESTER_TEAM_GIVEN
+	msgbox GymTester_Text_GotTeam, MSGBOX_DEFAULT
+GymTester_EventScript_Gym2Heal::
+	special HealPlayerParty
+	return
+
+@ Lead for fast tests. At Lv 100 the one-hit KO moves always hit anything below
+@ Lv 70. SHEER COLD fails on ICE types and HORN DRILL on GHOST types; STURDY
+@ blocks both. FALSE SWIPE and THUNDER WAVE are for catching LUGIA.
+GymTester_EventScript_GiveOneShot::
+	givemon SPECIES_LAPRAS, 100, move1=MOVE_SHEER_COLD, move2=MOVE_HORN_DRILL, move3=MOVE_FALSE_SWIPE, move4=MOVE_THUNDER_WAVE
+	goto_if_ne VAR_RESULT, MON_GIVEN_TO_PARTY, GymTester_EventScript_OneShotDone
+	callnative LNS_MoveLastPartyMonToFront
+GymTester_EventScript_OneShotDone::
+	setflag FLAG_GYM2_TESTER_ONESHOT_GIVEN
+	msgbox GymTester_Text_GotOneShot, MSGBOX_DEFAULT
+	return
+
+GymTester_Text_Intro:
+	.string "GYM TESTER: Where do you want\n"
+	.string "to start testing?$"
+
+GymTester_Text_GotTeam:
+	.string "GYM TESTER: Here's a Lv. 100 test\n"
+	.string "team and 10 SUPER POTIONS.$"
+
+GymTester_Text_GotOneShot:
+	.string "GYM TESTER: This Lv. 100 LAPRAS\n"
+	.string "one-shots almost anything.$"
+
+GymTester_Text_Gym1Entrance:
+	.string "GYM 1: ENTRANCE$"
+
+GymTester_Text_Gym2Entrance:
+	.string "GYM 2: ENTRANCE$"
+
+GymTester_Text_Gym2BeforeSid:
+	.string "GYM 2: BEFORE SID$"
+
+GymTester_Text_Gym2SkyBird:
+	.string "GYM 2: SKY BIRD$"
+
+GymTester_Text_Cancel:
+	.string "CANCEL$"

@@ -100,6 +100,21 @@
 #define FLAG_UNUSED_0x04E    0x4E // Unused Flag
 #define FLAG_UNUSED_0x04F    0x4F // Unused Flag
 
+// Late Night Soul: 0x040-0x04F are reserved for gym 2 (Sid).
+#define FLAG_GYM2_TESTER_TEAM_GIVEN    FLAG_UNUSED_0x040 // Gym Tester NPC handed out the gym-2 test team.
+#define FLAG_GYM2_GATE_1_OPEN          FLAG_UNUSED_0x041 // Xatu quiz gate 1 answered correctly.
+#define FLAG_GYM2_GATE_2_OPEN          FLAG_UNUSED_0x042 // Xatu quiz gate 2 answered correctly.
+#define FLAG_GYM2_GATE_3_OPEN          FLAG_UNUSED_0x043 // Xatu quiz gate 3 answered correctly.
+#define FLAG_GYM2_HIDE_KIMONO_GIRL     FLAG_UNUSED_0x044 // Set at New Game; cleared only during the gate 1 event.
+#define FLAG_GYM2_HIDE_CHALLENGER      FLAG_UNUSED_0x045 // Set at New Game; cleared only during the gate 2 event.
+#define FLAG_GYM2_HIDE_MIKA            FLAG_UNUSED_0x046 // Set at New Game; cleared only during the gate 3 event.
+#define FLAG_GYM2_XATU_INTRO_DONE      FLAG_UNUSED_0x047 // Gate 1 XATU said its entrance line and walked to its gate.
+#define FLAG_GYM2_BINOCULARS_RECEIVED  FLAG_UNUSED_0x048 // SID gave the player the BINOCULARS.
+#define FLAG_GYM2_BRIDGE_REVEALED      FLAG_UNUSED_0x049 // The BINOCULARS revealed the hidden SKY BRIDGE (permanent).
+#define FLAG_GYM2_HIDE_LUGIA           FLAG_UNUSED_0x04A // LUGIA is hidden; recomputed on every gym transition.
+#define FLAG_GYM2_LUGIA_GONE           FLAG_UNUSED_0x04B // LUGIA was caught or defeated, so it never returns.
+#define FLAG_GYM2_TESTER_ONESHOT_GIVEN FLAG_UNUSED_0x04C // Gym Tester handed out the one-shot LAPRAS lead.
+
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50
 #define FLAG_SET_WALL_CLOCK                      0x51

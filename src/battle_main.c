@@ -78,6 +78,7 @@
 #include "constants/trainers.h"
 #include "constants/weather.h"
 #include "cable_club.h"
+#include "lns_trainer_custom.h"
 
 extern const struct BgTemplate gBattleBgTemplates[];
 extern const struct WindowTemplate *const gBattleWindowTemplates[];
@@ -414,6 +415,10 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_RUIN_MANIAC_FRLG] =     { _("RUIN MANIAC"), 12 },
     [TRAINER_CLASS_LADY_FRLG] =            { _("LADY"), 50 },
     [TRAINER_CLASS_PAINTER_FRLG] =         { _("PAINTER"), 4 },
+    // Late Night Soul: shown with her name as "5/10 UPENN INDO HUZZ".
+    [TRAINER_CLASS_UPENN_HUZZ] =           { _("5/10 UPENN"), 20 },
+    [TRAINER_CLASS_KIMONO_GIRL] =          { _("KIMONO GIRL"), 20 },
+    [TRAINER_CLASS_MIKA] =                 { _("MIKA"), 20 },
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =
@@ -3042,6 +3047,7 @@ void SwitchInClearSetData(enum BattlerId battler, struct Volatiles *volatilesCop
             gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
     }
     #endif // TESTING
+    LNS_TryApplyTrainerAbilityOverride(battler);
 
     Ai_UpdateSwitchInData(battler);
 }
@@ -3152,6 +3158,7 @@ static void DoBattleIntro(void)
                         gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
                 }
                 #endif
+                LNS_TryApplyTrainerAbilityOverride(battler);
             }
 
             // Draw sprite.
@@ -3452,6 +3459,8 @@ static void TryDoEventsBeforeFirstTurn(void)
             }
         }
         #endif // TESTING
+        for (enum BattlerId battler = 0; battler < gBattlersCount; ++battler)
+            LNS_TryApplyTrainerAbilityOverride(battler);
 
         gBattleStruct->speedTieBreaks = RandomUniform(RNG_SPEED_TIE, 0, Factorial(MAX_BATTLERS_COUNT) - 1);
         gBattleTurnCounter = 0;

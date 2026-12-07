@@ -3164,17 +3164,19 @@ Sharpedo
 Level: 39
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
+/* Late Night Soul: gym 2 quiz, gate 2 event trainer: "5/10 UPENN INDO HUZZ".
+   Reuses Takao's slot (an old Dewford Gym trainer). Placeholder team and lines. */
 === TRAINER_TAKAO ===
-Name: TAKAO
-Class: Black Belt
-Pic: Black Belt
-Gender: Male
-Music: Intense
+Name: INDO HUZZ
+Class: Upenn Huzz
+Pic: Indo Huzz
+Gender: Female
+Music: Female
 Double Battle: No
 AI: Check Bad Move
 
 Machop
-Level: 13
+Level: 17
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
 === TRAINER_HITOSHI ===
@@ -4891,39 +4893,66 @@ Ability: Own Tempo
 - Tackle
 - Quick Attack
 
+/* Late Night Soul: SID, gym 2. Reuses Brawly's slot (no new trainer flag).
+   Draft team pending review. AIRY Altaria Mega Evolves (Sid's "Mega Ring" is his
+   BINOCULARS, see src/lns_trainer_custom.c). Sprites: Gemini art via tools/lns.
+   Slaking's Wonder Guard is applied by src/lns_trainer_custom.c. */
 === TRAINER_BRAWLY_1 ===
-Name: BRAWLY
+Name: SID
 Class: Leader
-Pic: Leader Brawly
+Pic: Sid
 Gender: Male
 Music: Male
 Items: Super Potion / Super Potion
 Double Battle: No
 AI: Basic Trainer
 
-Machop
-Level: 16
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Karate Chop
-- Low Kick
-- Seismic Toss
-- Bulk Up
+NOSY (Noctowl)
+Level: 17
+Ability: Insomnia
+- Hypnosis
+- Dream Eater
+- Air Slash
+- Foresight
 
-Meditite
-Level: 16
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Focus Punch
-- Light Screen
-- Reflect
-- Bulk Up
+AIRY (Altaria) @ Altarianite
+Level: 18
+Ability: Natural Cure
+- Hyper Voice
+- Dragon Breath
+- Cotton Guard
+- Roost
 
-Makuhita @ Sitrus Berry
+TALKATIVE (Toucannon) @ Throat Spray
+Level: 18
+Ability: Skill Link
+- Bullet Seed
+- Rock Blast
+- Roost
+- Echoed Voice
+
+BOMBASTIC (Bombirdier)
+Level: 18
+Ability: Big Pecks
+- Knock Off
+- Rock Throw
+- Wing Attack
+- Parting Shot
+
+SLEEPY (Slaking)
 Level: 19
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Arm Thrust
-- Vital Throw
-- Reversal
-- Bulk Up
+- Body Slam
+- Yawn
+- Slack Off
+- Shadow Claw
+
+GILDED (Gholdengo)
+Level: 20
+Ability: Good as Gold
+- Make It Rain
+- Shadow Ball
+- Nasty Plot
+- Recover
 
 === TRAINER_WATTSON_1 ===
 Name: WATTSON
@@ -7900,30 +7929,35 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - Tackle
 - Sludge
 
+/* Late Night Soul: gym 2 quiz, gate 1 event trainer: KIMONO GIRL CAROLINE.
+   Reuses Jocelyn's slot (an old Dewford Gym trainer). Placeholder team. */
 === TRAINER_JOCELYN ===
-Name: JOCELYN
-Class: Battle Girl
-Pic: Battle Girl
+Name: CAROLINE
+Class: Kimono Girl
+Pic: Caroline
 Gender: Female
-Music: Intense
+Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Meditite
-Level: 13
+Eevee
+Level: 17
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
+/* Late Night Soul: gym 2 quiz, gate 3 event trainer: MIKA FREITOR, who is a
+   Drilbur. Class "MIKA" + name "FREITOR" shows as "MIKA FREITOR". Reuses
+   Laura's slot (an old Dewford Gym trainer). */
 === TRAINER_LAURA ===
-Name: LAURA
-Class: Battle Girl
-Pic: Battle Girl
+Name: FREITOR
+Class: Mika
+Pic: Mika Freitor
 Gender: Female
-Music: Intense
+Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Meditite
-Level: 13
+MIKA (Drilbur)
+Level: 18
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_CYNDY_1 ===

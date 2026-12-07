@@ -151,7 +151,7 @@ enum ContestCategories
 };
 
 // string lengths
-#define ITEM_NAME_LENGTH 20
+#define ITEM_NAME_LENGTH 21 // Late Night Soul: 20 fits "Patagonia Binoculars" (was 19)
 #define ITEM_NAME_PLURAL_LENGTH ITEM_NAME_LENGTH + 2 // 2 is used for the instance where a word's suffix becomes y->ies
 #define POKEMON_NAME_LENGTH 12
 #define VANILLA_POKEMON_NAME_LENGTH 10
