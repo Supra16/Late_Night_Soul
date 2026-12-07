@@ -354,8 +354,7 @@ XATU returns and every gate trainer must be fought again.
    > and I'll dig right through you!
 
    Defeat:
-   > (TBD) MIKA FREITOR: Back underground  
-   > I go…
+   > MIKA FREITOR: You bested me.
 
 > Correct! The XATU teleports away.
 

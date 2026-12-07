@@ -784,8 +784,7 @@ DewfordTown_Gym_Text_Mika:
 	.string "and I'll dig right through you!$"
 
 DewfordTown_Gym_Text_MikaDefeat:
-	.string "(TBD) MIKA FREITOR: Back underground\n"
-	.string "I go…$"
+	.string "MIKA FREITOR: You bested me.$"
 
 DewfordTown_Gym_Text_CarolineDefeat:
 	.string "CAROLINE: You win today, but\n"
