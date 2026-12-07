@@ -5,6 +5,10 @@ The game scripts are the source of truth: update this document when changing
 dialogue in the game. Text inherited unchanged from Pokémon Emerald is not
 reproduced in full here. `{PLAYER}` represents the player's name.
 
+A line starting with "(TBD)" is a placeholder: nobody has written the real
+line yet. The marker shows in the game too, so playtesters can spot it while
+playing. Replace the whole line, marker included.
+
 ## Nihaal
 
 **Location:** Scenic Town's bottom-right house / prototype futsal gym  
@@ -155,9 +159,208 @@ Custom portions refer to Surya and his team:
 The gym statue also displays **“SURYA'S CERTIFIED TRAINERS: {PLAYER}”**.
 Other lines in this gym are largely inherited from Emerald.
 
-### Nihaal gym — Speed effect
+### Gym Tester (development only)
 
-**String:** `STRINGID_NIHAAL_GYM_ANKLES` in `src/battle_message.c`
+**Location:** Player's bedroom  
+**Script:** `data/scripts/gym_tester.inc`
 
-> {Pokémon} is feeling sluggish!  
-> It's slowing down!
+> GYM TESTER: Where do you want  
+> to start testing?
+
+Menu: GYM 1: ENTRANCE · GYM 2: ENTRANCE · GYM 2: BEFORE SID · GYM 2: SKY BIRD · CANCEL. GYM 1 skips PROF. RAMA BULUSU and the rival and resets gym 1. GYM 2: SKY BIRD gives the BINOCULARS, resets the SKY BRIDGE and LUGIA, and warps next to the bridge spot.
+
+The first visit also gives a Lv. 100 LAPRAS as the party lead (SHEER COLD,
+HORN DRILL, FALSE SWIPE, THUNDER WAVE). Once the tester team exists, SID
+fields only his Mega ALTARIA, so test runs reach the post-battle scene fast.
+Real players never get the tester flag, so they face his full team.
+
+> GYM TESTER: This Lv. 100 LAPRAS  
+> one-shots almost anything.
+
+> GYM TESTER: Here's a Lv. 100 test  
+> team and 10 SUPER POTIONS.
+
+## Sid (gym 2)
+
+**Location:** Sky gym (reuses the Dewford Gym map slot)  
+**Script:** `data/maps/DewfordTown_Gym/scripts.inc`  
+**Trainer ID:** `TRAINER_BRAWLY_1`  
+**Badge:** SKY BADGE (Emerald's KNUCKLE BADGE renamed). In-game text that named
+BRAWLY now says SID: the gym sign (motto "Only one in a krillion may pass."),
+Dewford townspeople, the Lilycove fan club, Roxanne's and others' Match Call
+lines, and Petalburg/Rustboro hints.
+
+Some internal labels still say `Brawly` because Sid reuses Emerald's gym-2
+leader scripts. SID gives no TM, and there is no badge speech (Emerald's "makes all POKéMON
+up to Level 30… obey… FLASH" text is cut, as in gym 1). The badge still does
+those things.
+
+### Before battle
+
+> SID: You made it past my XATU!
+>
+> Tell you what. I'll give you the  
+> GYM BADGE for ¥1,000,000.
+>
+> …
+>
+> But based on your outfit… nvm.  
+> Let's just battle.
+
+### When defeated
+
+> SID: I've been PURE for 18 years.
+>
+> How could I lose to an in-state  
+> goon like you?!
+>
+> (voice cracks)
+
+PURE is an org Sid is part of (the double meaning is the joke). "(voice cracks)"
+is his high-pitched voice. His team leans into it too:
+AIRY knows Hyper Voice, and TALKATIVE holds a Throat Spray for Echoed Voice.
+
+Then, before the badge message:
+
+> SID: Have your badge.
+
+### After battle
+
+> SID: I wish PATAGONIA made  
+> glasses too.
+
+### Rematch (post-game, via Match Call)
+
+> (TBD) SID: Back again? Guess you beat the krillion odds.
+> Show me how much higher you've flown!
+
+Defeat: "(TBD) Grounded again?!" After: "(TBD) SID: The sky has no ceiling.
+Guess neither do you."
+
+A trainer's Match Call gossip about SID (was waves and BRUNO) now reads
+"(TBD) … Something about training above the clouds… I hear he turned down a
+krillion for his PATAGONIA jacket."
+
+### BINOCULARS (key item)
+
+After the badge, SID hands over the BINOCULARS (key item, registerable
+to SELECT). The handoff line plays with the item fanfare and replaces the
+generic "Obtained…" message. Then the standard "{PLAYER} put the Patagonia
+Binoculars in the KEY ITEMS POCKET." follows. If the bag is full he
+offers them again when talked to.
+
+> SID: Come back when you've sold  
+> your sou… Mhm.
+>
+> When you've secured a place  
+> as an ELITE.
+>
+> Until then, stay seedy.
+>
+> SID handed over his  
+> PATAGONIA BINOCULARS.
+
+The bag calls them "Patagonia Binoculars" (item names use title case). `ITEM_NAME_LENGTH`
+went from 20 to 21 to fit it, and "put away the" became "put the" in the
+obtain message so the line fits the text box.
+
+Item description: "SID's spare pair. The sky is full of opportunity."
+
+Using them anywhere except this gym:
+
+> {PLAYER} looked through the  
+> BINOCULARS…
+>
+> There's nothing special in view.
+
+In this gym, the first use reveals a hidden SKY BRIDGE (permanent):
+
+> {PLAYER} looked through the  
+> BINOCULARS…
+
+> A hidden SKY BRIDGE appeared in  
+> the clouds!
+
+Later uses:
+
+> {PLAYER} looked through the  
+> BINOCULARS…
+>
+> There's nothing new in view.
+
+### Mega Evolution (battle)
+
+Just before AIRY Mega Evolves, SID's trainer slide plays (before the
+"is reacting to SID's Binoculars!" message):
+
+> (TBD) SID: Binoculars on!  
+> I can see everything from up here!
+
+### LUGIA (late-game, off the SKY BRIDGE)
+
+The gym map is wider than what the player sees at first: past the east side
+is open sky. The PATAGONIA BINOCULARS reveal a SKY BRIDGE from gate 1's room out to a
+large cloud platform there. LUGIA (Lv. 50) only appears once the bridge is
+revealed, flapping in place past the platform's far edge, out of view from the gym.
+Its level makes it a come-back-later catch. Stepping onto the platform's east
+edge makes it swoop next to the player, cry, and start the battle. No dialogue. If the player runs it goes back to its spot; caught or
+defeated, it never returns. If it is defeated:
+
+> The Lugia flew away! (inherited Emerald text)
+
+### Xatu quiz gates
+
+On the first visit, gate 1's XATU waits in the entrance corridor. The
+player's first step in plays its cry and:
+
+> ... only one in a krillion answers  
+> may pass.
+
+Then it walks to its gate. It doesn't repeat after a wrong-answer reset.
+
+At gate 3, right under SID's platform, his voice carries down first:
+
+> SID (from above): Ooh, is  
+> someone at the last gate?!
+>
+> The XATU covers its ears!
+
+Questions come from the design doc. Gate 1's XATU opens with "The XATU's eyes
+glow…"; the others ask straight away. Choices are in menu order; the right answer is in bold. After a right
+answer, that gate's trainer walks in from off-screen, speaks, and battles.
+A wrong answer warps the player to the entrance and resets the gym: every
+XATU returns and every gate trainer must be fought again.
+
+1. What color does SID like the most? RED · BLUE · **YELLOW**
+   Trainer: KIMONO GIRL CAROLINE (`TRAINER_JOCELYN` slot). Walks in and says:
+   > CAROLINE: I'm SID's  
+   > Chinese ting hehe
+
+   Defeat:
+   > CAROLINE: You win today, but  
+   > SID will EXcommunicate you.
+2. How many guys did SID's UPENN HUZZ make out with? 0 · **5** · 50
+   Trainer: 5/10 UPENN INDO HUZZ (`TRAINER_TAKAO` slot). Lines:
+   > INDO HUZZ: Five?!  
+   > Battle me!
+
+   > (TBD) INDO HUZZ: Fine…
+3. Who does SID spend the most time with?
+   ROHAN ATHREYA · ATHARVA KULKARNI · **MIKA FREITOR**
+   Trainer: MIKA FREITOR, who is a Drilbur (`TRAINER_LAURA` slot).
+   > I'm MIKA FREITOR!
+   >
+   > SID likes ruminating with me most,  
+   > and I'll dig right through you!
+
+   Defeat:
+   > (TBD) MIKA FREITOR: Back underground  
+   > I go…
+
+> Correct! The XATU teleports away.
+
+> Wrong! The XATU sends you back  
+> to the bottom of the clouds!
+>
+> Come back when you can average  
+> a 400 krillion.

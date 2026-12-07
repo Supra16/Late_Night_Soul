@@ -455,4 +455,7 @@
 #define B_POOL_RULE_MEGA_STONE_CLAUSE       FALSE    // Pick only 1 Pokémon with a Mega Stone.
 #define B_POOL_RULE_Z_CRYSTAL_CLAUSE        FALSE    // Pick only 1 Pokémon with a Z-Crystal.
 
+// Late Night Soul settings
+#define B_LNS_CATCH_SHAKE_FLOOR            TRUE     // Every ball shake passes at least 61981/65536 of the time, so most throws catch. Tests turn this off to check vanilla catch odds.
+
 #endif // GUARD_CONFIG_BATTLE_H

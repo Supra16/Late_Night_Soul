@@ -114,6 +114,8 @@ const u16 gMetatileAttributes_LilycoveMuseum[] = INCBIN_U16("data/tilesets/secon
 const u16 gMetatiles_BrendansMaysHouse[] = INCBIN_U16("data/tilesets/secondary/brendans_mays_house/metatiles.bin");
 const u16 gMetatiles_NihaalGym[] = INCBIN_U16("data/tilesets/secondary/nihaal_gym/metatiles.bin");
 const u16 gMetatileAttributes_NihaalGym[] = INCBIN_U16("data/tilesets/secondary/nihaal_gym/metatile_attributes.bin");
+const u16 gMetatiles_SidGym[] = INCBIN_U16("data/tilesets/secondary/sid_gym/metatiles.bin");
+const u16 gMetatileAttributes_SidGym[] = INCBIN_U16("data/tilesets/secondary/sid_gym/metatile_attributes.bin");
 const u16 gMetatileAttributes_BrendansMaysHouse[] = INCBIN_U16("data/tilesets/secondary/brendans_mays_house/metatile_attributes.bin");
 
 const u16 gMetatiles_Lab[] = INCBIN_U16("data/tilesets/secondary/lab/metatiles.bin");

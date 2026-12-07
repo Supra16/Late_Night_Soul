@@ -178,6 +178,10 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_POKEMON_BREEDER_FRLG,
     TRAINER_PIC_PAINTER_FRLG,
     TRAINER_PIC_NIHAAL,
+    TRAINER_PIC_SID,
+    TRAINER_PIC_INDO_HUZZ,
+    TRAINER_PIC_CAROLINE,
+    TRAINER_PIC_MIKA_FREITOR,
     TRAINER_PIC_COUNT,
 };
 
@@ -522,6 +526,9 @@ enum TrainerClassID
     TRAINER_CLASS_RUIN_MANIAC_FRLG,
     TRAINER_CLASS_LADY_FRLG,
     TRAINER_CLASS_PAINTER_FRLG,
+    TRAINER_CLASS_UPENN_HUZZ, // Late Night Soul: gym 2, gate 2 event trainer.
+    TRAINER_CLASS_KIMONO_GIRL, // Late Night Soul: gym 2, gate 1 (Caroline).
+    TRAINER_CLASS_MIKA,        // Late Night Soul: gym 2, gate 3; shows as "MIKA FREITOR".
 
     TRAINER_CLASS_COUNT,
 };
