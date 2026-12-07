@@ -355,17 +355,19 @@ SakshamLabProto_Text_Gate2:
 	.string "Sort out the bottles first.$"
 
 SakshamLabProto_Text_RishiIntro:
-	.string "RISHI: SAKSHAM exiled me from\n"
-	.string "the QUANTUM COMPUTING CLUB!\p"
+	.string "RISHI VEMIREDDY: SAKSHAM\n"
+	.string "exiled me from the QUANTUM\l"
+	.string "COMPUTING CLUB!\p"
 	.string "Now I'm in a superposition:\n"
 	.string "bitter AND battle-ready!$"
 
 SakshamLabProto_Text_RishiDefeat:
-	.string "RISHI: Exiled twice. First by\n"
-	.string "SAKSHAM, now by you.$"
+	.string "RISHI VEMIREDDY: Exiled twice.\n"
+	.string "First by SAKSHAM, now by you.$"
 
 SakshamLabProto_Text_RishiAfter:
-	.string "RISHI: I still have my 1600.$"
+	.string "RISHI VEMIREDDY: I still have\n"
+	.string "my 1600.$"
 
 SakshamLabProto_Text_WordleIntro:
 	.string "(TBD) WORDLE.EXE: Guess the\n"

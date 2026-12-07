@@ -228,22 +228,25 @@ in each railing opens when its section is solved.
 
 ### RISHI VEMIREDDY (opening trainer)
 
-SCIENTIST RISHI stands beside the WORDLE terminal, so stepping up to it starts
-his battle. SAKSHAM exiled him from the quantum computing club SAKSHAM founded
-in high school. Team: Lv. 18 MAGNEMITE, Lv. 19 PORYGON. These lines are final.
+SCIENTIST VEMIREDDY (battle name; trainer names cap at 10 letters) stands
+beside the WORDLE terminal, so stepping up to it starts his battle. SAKSHAM
+exiled him from the quantum computing club SAKSHAM founded in high school.
+Team: Lv. 18 MAGNEMITE, Lv. 19 PORYGON. These lines are final.
 
-> RISHI: SAKSHAM exiled me from  
-> the QUANTUM COMPUTING CLUB!
+> RISHI VEMIREDDY: SAKSHAM  
+> exiled me from the QUANTUM  
+> COMPUTING CLUB!
 >
 > Now I'm in a superposition:  
 > bitter AND battle-ready!
 
 Defeat:
-> RISHI: Exiled twice. First by  
-> SAKSHAM, now by you.
+> RISHI VEMIREDDY: Exiled twice.  
+> First by SAKSHAM, now by you.
 
 After the battle:
-> RISHI: I still have my 1600.
+> RISHI VEMIREDDY: I still have  
+> my 1600.
 
 ## Sid (gym 2)
 
