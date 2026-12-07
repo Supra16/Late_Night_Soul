@@ -18699,7 +18699,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
-    // Late Night Soul: ICEBEARD (working name). Overworld sprite reuses Beartic's.
+    // Late Night Soul: ICEBEARD, Beartic's evolution.
     const u32 gMonFrontPic_Icebeard[] = INCGFX_U32("graphics/pokemon/icebeard/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Icebeard[] = INCGFX_U16("graphics/pokemon/icebeard/normal.pal", ".gbapal");
     const u32 gMonBackPic_Icebeard[] = INCGFX_U32("graphics/pokemon/icebeard/back.png", ".4bpp.smol");
@@ -18708,6 +18708,13 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Icebeard[] = INCGFX_U8("graphics/pokemon/icebeard/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Icebeard[] = INCGFX_COMP("graphics/pokemon/icebeard/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Icebeard[] = INCGFX_U16("graphics/pokemon/icebeard/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Icebeard[] = INCGFX_U16("graphics/pokemon/icebeard/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_CUBCHOO
 
 #if P_FAMILY_CRYOGONAL

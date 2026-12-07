@@ -4269,6 +4269,9 @@ static const struct SpriteFrameImage sPicTable_Cubchoo[] = {
 static const struct SpriteFrameImage sPicTable_Beartic[] = {
     overworld_ascending_frames(gObjectEventPic_Beartic, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_Icebeard[] = {
+    overworld_ascending_frames(gObjectEventPic_Icebeard, 4, 4),
+};
 #endif //P_FAMILY_CUBCHOO
 
 #if P_FAMILY_CRYOGONAL

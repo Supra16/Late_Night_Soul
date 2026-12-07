@@ -10729,13 +10729,13 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         SHADOW(1, 13, SHADOW_SIZE_L)
         FOOTPRINT(Icebeard)
         OVERWORLD(
-            sPicTable_Beartic,
+            sPicTable_Icebeard,
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
-            gOverworldPalette_Beartic,
-            gShinyOverworldPalette_Beartic
+            gOverworldPalette_Icebeard,
+            gShinyOverworldPalette_Icebeard
         )
         .levelUpLearnset = sIcebeardLevelUpLearnset,
         .teachableLearnset = sIcebeardTeachableLearnset,
