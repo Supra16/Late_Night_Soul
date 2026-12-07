@@ -9330,7 +9330,7 @@
       "width": 16,
       "height": 38,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Facility",
+      "secondary_tileset": "gTileset_SakshamLab",
       "border_filepath": "data/layouts/SakshamLabProto/border.bin",
       "blockdata_filepath": "data/layouts/SakshamLabProto/map.bin",
       "layout_version": "emerald"

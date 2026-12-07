@@ -683,6 +683,29 @@ const u16 gTilesetPalettes_Facility[][16] =
     INCGFX_U16("data/tilesets/secondary/facility/palettes/15.pal", ".gbapal"),
 };
 
+// Late Night Soul: SAKSHAM LAB synth recolor of facility (see data/tilesets/secondary/saksham_lab).
+const u32 gTilesetTiles_SakshamLab[] = INCGFX_U32("data/tilesets/secondary/saksham_lab/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_SakshamLab[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_BikeShop[] = INCGFX_U32("data/tilesets/secondary/bike_shop/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_BikeShop[][16] =

@@ -360,6 +360,18 @@ const struct Tileset gTileset_Facility =
     .callback = NULL,
 };
 
+// Late Night Soul: the SAKSHAM LAB's own copy of gTileset_Facility, recolored neon synth.
+const struct Tileset gTileset_SakshamLab =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SakshamLab,
+    .palettes = gTilesetPalettes_SakshamLab,
+    .metatiles = gMetatiles_SakshamLab,
+    .metatileAttributes = gMetatileAttributes_SakshamLab,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_BikeShop =
 {
     .isCompressed = TRUE,

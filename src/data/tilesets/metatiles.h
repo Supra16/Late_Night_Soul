@@ -96,6 +96,9 @@ const u16 gMetatileAttributes_PokemonDayCare[] = INCBIN_U16("data/tilesets/secon
 const u16 gMetatiles_Facility[] = INCBIN_U16("data/tilesets/secondary/facility/metatiles.bin");
 const u16 gMetatileAttributes_Facility[] = INCBIN_U16("data/tilesets/secondary/facility/metatile_attributes.bin");
 
+const u16 gMetatiles_SakshamLab[] = INCBIN_U16("data/tilesets/secondary/saksham_lab/metatiles.bin");
+const u16 gMetatileAttributes_SakshamLab[] = INCBIN_U16("data/tilesets/secondary/saksham_lab/metatile_attributes.bin");
+
 const u16 gMetatiles_BikeShop[] = INCBIN_U16("data/tilesets/secondary/bike_shop/metatiles.bin");
 const u16 gMetatileAttributes_BikeShop[] = INCBIN_U16("data/tilesets/secondary/bike_shop/metatile_attributes.bin");
 
