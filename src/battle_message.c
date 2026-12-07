@@ -4,6 +4,7 @@
 #include "battle_ai_record.h"
 #include "battle_controllers.h"
 #include "battle_message.h"
+#include "lns_trainer_custom.h"
 #include "battle_setup.h"
 #include "battle_special.h"
 #include "battle_z_move.h"
@@ -191,7 +192,6 @@ static const u8 sText_TerrainReturnedToNormal[] = _("The terrain returned to nor
 
 const u8 *const gBattleStringsTable[STRINGID_COUNT] =
 {
-    [STRINGID_NIHAAL_GYM_ANKLES]                    = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX}'s ankles hurt!\nIt's slowing down!"),
     [STRINGID_TRAINER1LOSETEXT]                     = COMPOUND_STRING("{B_TRAINER1_LOSE_TEXT}"),
     [STRINGID_PKMNGAINEDEXP]                        = COMPOUND_STRING("{B_BUFF1} gained{B_BUFF2} {B_BUFF3} Exp. Points!\p"),
     [STRINGID_PKMNGREWTOLV]                         = COMPOUND_STRING("{B_BUFF1} grew to Lv. {B_BUFF2}!{WAIT_SE}\p"),
@@ -2800,6 +2800,12 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         break;
     case STRINGID_TRAINERSLIDE:
         stringPtr = gBattleStruct->trainerSlideMsg;
+        break;
+    case STRINGID_MEGAEVOREACTING:
+        // Late Night Soul: bosses can name their own key item (e.g. Sid's Binoculars).
+        stringPtr = LNS_GetMegaReactingString(gBattlerAttacker);
+        if (stringPtr == NULL)
+            stringPtr = gBattleStringsTable[stringID];
         break;
     default: // load a string from the table
         if (stringID >= STRINGID_COUNT)

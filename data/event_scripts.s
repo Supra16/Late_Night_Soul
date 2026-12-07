@@ -1257,6 +1257,18 @@ EventScript_RegionMap::
 	releaseall
 	end
 
+@ Late Night Soul: using the BINOCULARS anywhere but SID's gym.
+EventScript_BinocularsNothing::
+	lockall
+	msgbox Common_Text_BinocularsNothing, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Common_Text_BinocularsNothing:
+	.string "{PLAYER} looked through the\n"
+	.string "BINOCULARS…\p"
+	.string "There's nothing special in view.$"
+
 Common_EventScript_PlayBrineysBoatMusic::
 	setflag FLAG_DONT_TRANSITION_MUSIC
 	playbgm MUS_SAILING, FALSE
@@ -1738,3 +1750,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/battle_frontier.inc"
 	.include "data/scripts/apricorn_tree.inc"
 	.include "data/scripts/wild_encounter.inc"
+	.include "data/scripts/gym_tester.inc"

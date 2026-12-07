@@ -1145,4 +1145,8 @@
 //  Move animation testing
 #define T_SHOULD_RUN_MOVE_ANIM  FALSE       //  If TRUE, enables the move animation tests, these are very computationally heavy and takes a long time to run.
 
+// Late Night Soul: upstream catch tests expect vanilla odds.
+#undef B_LNS_CATCH_SHAKE_FLOOR
+#define B_LNS_CATCH_SHAKE_FLOOR FALSE
+
 #endif // GUARD_CONFIG_TEST_H
