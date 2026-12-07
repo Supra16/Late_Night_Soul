@@ -218,13 +218,32 @@ over Route 106 on the way to DEWFORD and clears on landing.
 
 **Location:** Standalone test map, reached only from the Gym Tester's SAKSHAM LAB (PROTO) option  
 **Script:** `data/maps/SakshamLabProto/scripts.inc`  
-**Trainer IDs:** `TRAINER_KIRK`, `TRAINER_SHAWN`, `TRAINER_BEN`, `TRAINER_VIVIAN`, `TRAINER_ANGELO` (letter tiles), `TRAINER_WATTSON_1` (SAKSHAM)
+**Trainer IDs:** `TRAINER_GRUNT_UNUSED` (RISHI), `TRAINER_KIRK`, `TRAINER_SHAWN`, `TRAINER_BEN`, `TRAINER_VIVIAN`, `TRAINER_ANGELO` (letter tiles), `TRAINER_WATTSON_1` (SAKSHAM)
 
-A throwaway spike: every line is a "(TBD)" placeholder, kept only in the script file above.
+A throwaway spike: apart from RISHI's, every line is a "(TBD)" placeholder, kept only in the script file above.
 
 Route, bottom to top: WORDLE terminal → keep all three bottles → win the five
 letter tiles from the lab crew → type CHESS at SAKSHAM's door → SAKSHAM. A crate
 in each railing opens when its section is solved.
+
+### RISHI VEMIREDDY (opening trainer)
+
+SCIENTIST RISHI stands beside the WORDLE terminal, so stepping up to it starts
+his battle. SAKSHAM exiled him from the quantum computing club SAKSHAM founded
+in high school. Team: Lv. 18 MAGNEMITE, Lv. 19 PORYGON. These lines are final.
+
+> RISHI: SAKSHAM exiled me from  
+> the QUANTUM COMPUTING CLUB!
+>
+> Now I'm in a superposition:  
+> bitter AND battle-ready!
+
+Defeat:
+> RISHI: Exiled twice. First by  
+> SAKSHAM, now by you.
+
+After the battle:
+> RISHI: I still have my 1600.
 
 ## Sid (gym 2)
 

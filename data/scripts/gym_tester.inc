@@ -110,6 +110,7 @@ GymTester_EventScript_SakshamLab::
 	clearflag FLAG_LAB_BOTTLES_SOLVED
 	clearflag FLAG_LAB_DOOR_OPEN
 	setvar VAR_LAB_WORDLE_GUESSES, 0
+	cleartrainerflag TRAINER_GRUNT_UNUSED  @ RISHI
 	cleartrainerflag TRAINER_KIRK
 	cleartrainerflag TRAINER_SHAWN
 	cleartrainerflag TRAINER_BEN

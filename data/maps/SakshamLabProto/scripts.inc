@@ -5,7 +5,7 @@
 @   gate 2 (12,20) keep all three bottles       FLAG_LAB_BOTTLES_SOLVED
 @   gate 3 (7,9)   type CHESS at SAKSHAM's door FLAG_LAB_DOOR_OPEN
 @ Word scoring and letter buffering live in src/lns_saksham_proto.c.
-@ Every line here is a placeholder, so every message starts with "(TBD) ".
+@ Every line here is a placeholder starting with "(TBD) ", except RISHI's (final).
 
 .set LAB_METATILE_FLOOR, 0x2F0
 
@@ -58,6 +58,16 @@ SakshamLabProto_EventScript_Gate2::
 	end
 
 SakshamLabProto_EventScript_Nothing::
+	end
+
+@ ---------------------------------------------------------------- RISHI (entrance)
+@ The lab's opening trainer. He stands beside the WORDLE terminal facing it, so stepping
+@ up to the terminal walks into his sight line. Reuses the never-placed TRAINER_GRUNT_UNUSED.
+@ His lines are final (no "(TBD) ").
+
+SakshamLabProto_EventScript_Rishi::
+	trainerbattle_single TRAINER_GRUNT_UNUSED, SakshamLabProto_Text_RishiIntro, SakshamLabProto_Text_RishiDefeat
+	msgbox SakshamLabProto_Text_RishiAfter, MSGBOX_AUTOCLOSE
 	end
 
 @ ---------------------------------------------------------------- Part 1: WORDLE
@@ -343,6 +353,19 @@ SakshamLabProto_Text_Gate1:
 SakshamLabProto_Text_Gate2:
 	.string "(TBD) A crate blocks the way.\n"
 	.string "Sort out the bottles first.$"
+
+SakshamLabProto_Text_RishiIntro:
+	.string "RISHI: SAKSHAM exiled me from\n"
+	.string "the QUANTUM COMPUTING CLUB!\p"
+	.string "Now I'm in a superposition:\n"
+	.string "bitter AND battle-ready!$"
+
+SakshamLabProto_Text_RishiDefeat:
+	.string "RISHI: Exiled twice. First by\n"
+	.string "SAKSHAM, now by you.$"
+
+SakshamLabProto_Text_RishiAfter:
+	.string "RISHI: I still have my 1600.$"
 
 SakshamLabProto_Text_WordleIntro:
 	.string "(TBD) WORDLE.EXE: Guess the\n"
