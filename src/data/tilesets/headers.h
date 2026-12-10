@@ -145,6 +145,20 @@ const struct Tileset gTileset_LavaridgeSynth =
     .callback = InitTilesetAnim_Lavaridge,
 };
 
+// Late Night Soul: Jagged Pass, the trail down into the synth district (built by tools/lns/lavaridge_synth.py).
+// Vanilla Lavaridge's tiles and metatile IDs with synth palettes; it connects to no map, so nothing
+// else draws with it. Mt. Chimney, Fiery Path and Magma Hideout keep gTileset_Lavaridge.
+const struct Tileset gTileset_JaggedSynth =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Lavaridge,
+    .palettes = gTilesetPalettes_JaggedSynth,
+    .metatiles = gMetatiles_JaggedSynth,
+    .metatileAttributes = gMetatileAttributes_JaggedSynth,
+    .callback = InitTilesetAnim_Lavaridge,
+};
+
 const struct Tileset gTileset_Fallarbor =
 {
     .isCompressed = TRUE,

@@ -37,6 +37,10 @@ OUT = f'{ROOT}/data/tilesets/secondary/lavaridge_synth'
 GEN = f'{ROOT}/data/tilesets/primary/general'
 DOORS = f'{ROOT}/graphics/door_anims'
 TOWN = f'{ROOT}/data/layouts/LavaridgeTown'
+R112 = f'{ROOT}/data/layouts/Route112'
+JAGGED = f'{ROOT}/data/layouts/JaggedPass'
+JOUT = f'{ROOT}/data/tilesets/secondary/jagged_synth'
+VAN = f'{ROOT}/tools/lns/vanilla'   # vanilla Route 112 and Jagged Pass maps: the inputs, never written
 MAX_TILES = 503            # gTilesetTiles_LavaridgeSynth is built with -num_tiles 503 (door VRAM after)
 ANIM_TILES = set(range(160, 164)) | set(range(288, 296))   # lava and steam: TilesetAnim_Lavaridge writes these
 SA, SG, SP, SR = 12, 11, 9, 6
@@ -95,8 +99,9 @@ def attr_of(m): return PATTRS[m] if m < 512 else SATTRS[m - 512]
 def tile_px(t): return PTILES[t] if t < 512 else (STILES[t - 512] if t - 512 < len(STILES) else [0] * 64)
 
 LAYOUTS = {l['id']: l for l in json.load(open(f'{ROOT}/data/layouts/layouts.json'))['layouts'] if 'id' in l}
+VANILLA_BLOCKS = {'LAYOUT_ROUTE112': f'{VAN}/Route112_map.bin', 'LAYOUT_JAGGED_PASS': f'{VAN}/JaggedPass_map.bin'}
 def grid(lid):
-    l = LAYOUTS[lid]; b = open(f"{ROOT}/{l['blockdata_filepath']}", 'rb').read()
+    l = LAYOUTS[lid]; b = open(VANILLA_BLOCKS.get(lid, f"{ROOT}/{l['blockdata_filepath']}"), 'rb').read()
     v = [x & 0x3FF for x in struct.unpack(f'<{len(b) // 2}H', b)]
     bb = open(f"{ROOT}/{l['border_filepath']}", 'rb').read()
     return l['width'], l['height'], v, [x & 0x3FF for x in struct.unpack(f'<{len(bb) // 2}H', bb)]
@@ -171,21 +176,27 @@ DOOR1 = {**OUTLINE, 13: 12, 14: 13}                  # red door -> neon magenta 
 HOUSE5 = {**OUTLINE, 2: 9, 3: 9, 4: 10,              # window glass -> cyan glow
           11: 11, 12: 12, 13: 5, 14: 6}              # yellow walls -> violet, light pillars -> pink
 PATH5 = {11: 1, 12: 2, 13: 3, 14: 4}                 # sand path yellows -> lavender ramp
+# Primary palette 3 (stairs, route signs) has no free slot of its own: its tiles move into SA.
+# Greys -> lavender ramp, browns -> violet ramp, greens -> ground indigo.
+P3 = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 15, 7: 5, 8: 8, 9: 2, 10: 3, 11: 4, 12: 5, 13: 6, 14: 7, 15: 15}
 
-def new_entries(m):
-    """Entries for town metatile m, as (pal, tile, hflip, vflip, remap or None)."""
+def new_entries(m, district=False):
+    """Entries for town or district metatile m, as (pal, tile, hflip, vflip, remap or None).
+    Palette 3 moves only for district metatiles: the town's hot springs keep their vanilla pal 3 parts."""
     out = []
     for e in mt_of(m):
         t, hf, vf, p = e & 0x3FF, e >> 10 & 1, e >> 11 & 1, e >> 12
         remap = None
-        if p == 2:
+        if p == 3 and district:
+            p, remap = SA, P3
+        elif p == 2:
             p = SG
         elif p == 8:
             p = SP
         elif p == 10:
             p, remap = SR, ROCK
-        elif p not in (0, 1, 5) or m in PC_MART:
-            pass
+        elif p not in (0, 1, 5) or (m in PC_MART and not district):
+            pass                                       # (Route 112 uses 0x40 as a fence-end tree)
         elif m in GYM_SIGN and p == 1:
             p = SA                                     # sign face: plain SA like other signs
         elif m in GYM:
@@ -249,6 +260,35 @@ for m in TOWN_MTS:
     attrs[nid - 512] = attr_of(m)
     ID_MAP[m] = nid
 
+# ---------------------------------------------------------------- synth district on Route 112
+# Route 112 south of the plateau's fence line and west of the junction joins the town: the plaza
+# with the Fiery Path entrance and the Mt. Chimney sign, the stairs, the junction below them, and the
+# pocket by Lavaridge with the Jagged Pass entrance and the ledges. A neon city wall closes it off:
+#   row 30, x 0-30: across the mountain, along the fence the Magma grunts guard; the fence gap
+#                   (x 26-27, where the grunts stand) becomes the gate up to the cable car.
+#   x 30, rows 31-41 and row 42, x 25-30: down the cliffs east of the plaza, then west above the grass.
+#   x 25, rows 43-59: across the path to Route 111, with a gate on the path (rows 50-51).
+# Everything outside keeps its vanilla metatile IDs, so it looks exactly as before, and Route 111
+# (sees x 33-39) and Route 113 (sees rows 0-6) never see a synth cell.
+R112_W, R112_H = 40, 60
+def in_district(x, y): return (31 <= y <= 41 and x <= 29) or (42 <= y <= 59 and x <= 24)
+_, _, R112_V, _ = grid('LAYOUT_ROUTE112')
+DISTRICT_MTS = sorted({R112_V[y * R112_W + x] for y in range(R112_H) for x in range(R112_W) if in_district(x, y)})
+for m in DISTRICT_MTS:
+    if m in ID_MAP:
+        continue
+    ents = []
+    for p, t, hf, vf, remap in new_entries(m, district=True):
+        if remap:
+            t = remap_tile(t, remap)
+        ents.append(t | hf << 10 | vf << 11 | p << 12)
+    if ents == mt_of(m):
+        continue
+    nid = free_ids.pop(0)                      # every Route 112 metatile is protected: new ID
+    mts[nid - 512] = ents
+    attrs[nid - 512] = attr_of(m)
+    ID_MAP[m] = nid
+
 # ---------------------------------------------------------------- acid glints on the hot spring
 # A few water tiles (all color 9) get highlight pixels in color 3, so the pool shimmers.
 GLINT = {'dash': [(1, 2), (2, 2), (3, 2)], 'dot': [(5, 5), (6, 5), (5, 4)],
@@ -271,12 +311,15 @@ for m, pats in GLINT_MTS.items():
             ents[q] = (e & ~0x3FF) | new_tile(px)
 
 # ---------------------------------------------------------------- city wall
-# A neon wall closes the town's east side (column 19) against Route 112, so the color change
-# happens behind it. Column 19 held trees, grass and the cliff foot; wall cells are blocked.
-# The path (rows 9-10) stays open as a gate: neon posts end the wall on both sides, and a beam
-# on the path cells' top layer (layer type NORMAL, so it draws over the player) forms an archway.
-# Drawn in SA: dark violet panels, neon magenta trim, a cyan light strip. Route 112 is untouched.
-WALL_X = 19
+# The neon wall around the district (see "synth district" above), so the color change happens
+# behind it, never as a gradient. Drawn in SA: dark violet panels, neon magenta trim, a cyan light
+# strip. Wall cells are blocked; their elevation is kept. Runs north-south are a top-down strip
+# ('mid'), runs east-west the same strip turned ('h_mid'); lamp towers mark corners and gate posts.
+# Gates keep the cell's collision, elevation and behavior:
+#   path gate (x 25, rows 50-51): synth path under a beam on the top layer (layer type NORMAL, so it
+#     draws over the player), between lamp posts, as the town's old east gate had;
+#   fence gate (row 30, x 26-27, where the Magma grunts stand): synth ground with a glowing
+#     threshold on the top layer, layer type COVERED so it draws under the grunts and the player.
 def art(rows): return [int(c, 16) if c != '.' else 0 for r in rows for c in r]
 # Columns: outline 8, magenta trim c, pink glow b, panels, cyan light strip in the middle.
 def body_row(y):
@@ -298,9 +341,15 @@ LAMP_FACE = ['8cccccccccccccc8', '8bbbbbbbbbbbbbb8',
              '877777c99c777778', '8777777cc7777778', '8888888888888888']
 LAMP_TOP = ['8cb6666cc6666bc8', '8cb666c99c666bc8', '8cb66c9119c66bc8',
             '8cb66c9119c66bc8', '8cb666c99c666bc8', '8cb6666cc6666bc8']
+MID = [body_row(y) for y in range(16)]
+TOWER = CAP + ['8cb6666cc6666bc8', '8cb666c99c666bc8', '8cb66c9119c66bc8', '8cb6c911119c6bc8',
+               '8cb6c911119c6bc8', '8cb66c9119c66bc8', '8cb666c99c666bc8', '8cb6666cc6666bc8',
+               '8cbbbbbbbbbbbbc8', '8cccccccccccccc8', '8777779999777778', '8777777777777778',
+               '8888888888888888'][:13]
 WALL_ART = {
-    'mid': [body_row(y) for y in range(16)],
-    'top': CAP + [body_row(y) for y in range(3, 16)],                       # north end, at the map edge
+    'mid': MID,
+    'h_mid': [''.join(MID[x][y] for x in range(16)) for y in range(16)],   # the strip, turned
+    'tower': TOWER,                                                         # corner / gate post
     'post_n': [body_row(y) for y in range(8)] + LAMP_FACE,                  # gate post above the path
     'post_s': CAP + LAMP_TOP + [body_row(y) for y in range(9, 16)],         # gate post below the path
     'bottom': [body_row(y) for y in range(8)] + FACE,                       # south end, at the map edge
@@ -308,27 +357,35 @@ WALL_ART = {
 for k, rows in WALL_ART.items():
     assert len(rows) == 16 and all(len(r) == 16 for r in rows), (k, [len(r) for r in rows])
 BEAM = ['....8c7997c8....' if (y // 4) % 2 == 0 else '....8c7aa7c8....' for y in range(16)]
+THRESHOLD = ['................'] * 6 + ['8888888888888888', 'a9a9a9a9a9a9a9a9', '9a9a9a9a9a9a9a9a',
+                                        'cccccccccccccccc'] + ['................'] * 6
 def quads(rows):
     px = art(rows)
     return [[px[(qy * 8 + y) * 16 + qx * 8 + x] for y in range(8) for x in range(8)] for qy in (0, 1) for qx in (0, 1)]
+def layer(rows): return [(new_tile(q) | SA << 12) if any(q) else 0 for q in quads(rows)]
 WALL_IDS = {}
 def wall_mt(name, bottom, top, attr):
     nid = free_ids.pop(0); mts[nid - 512] = bottom + top; attrs[nid - 512] = attr; WALL_IDS[name] = nid
     return nid
 for name, rows in WALL_ART.items():
-    wall_mt(name, [new_tile(q) | SA << 12 for q in quads(rows)], [0] * 4, 0x0000)   # MB_NORMAL; blocked by collision
-beam = [(new_tile(q) | SA << 12) if any(q) else 0 for q in quads(BEAM)]
-for m in (0x119, 0x129):                       # path top and bottom edge, as in town rows 9-10
-    wall_mt(f'gate_{m:x}', mts[ID_MAP[m] - 512][:4], beam, attr_of(m))
-WALL_KIND = ['top'] + ['mid'] * 7 + ['post_n', 'gate_119', 'gate_129', 'post_s'] + ['mid'] * 7 + ['bottom']
-assert ORIG[9 * 20 + WALL_X] & 0x3FF == 0x119 and ORIG[10 * 20 + WALL_X] & 0x3FF == 0x129
-WALL_CELLS = {}      # town cell index -> map.bin value
-for y, kind in enumerate(WALL_KIND):
-    o = ORIG[y * 20 + WALL_X]
-    if kind.startswith('gate'):
-        WALL_CELLS[y * 20 + WALL_X] = (o & ~0x3FF) | WALL_IDS[kind]           # collision/elevation kept
-    else:
-        WALL_CELLS[y * 20 + WALL_X] = (o & 0xF000) | 1 << 10 | WALL_IDS[kind]  # elevation kept, blocked
+    wall_mt(name, layer(rows), [0] * 4, 0x0000)   # MB_NORMAL; blocked by collision
+for m in (0x119, 0x129):                           # path top and bottom edge
+    wall_mt(f'gate_{m:x}', mts[ID_MAP[m] - 512][:4], layer(BEAM), attr_of(m))
+assert all(e & 0x3FF == 0 for e in mt_of(0x271)[4:]) and attr_of(0x271) >> 12 == 0
+wall_mt('h_gate', mts[ID_MAP[0x271] - 512][:4], layer(THRESHOLD), attr_of(0x271) | 1 << 12)   # COVERED
+
+WALL_KIND = {}       # Route 112 (x, y) -> wall piece
+for x in range(0, 31): WALL_KIND[(x, 30)] = 'h_mid'
+WALL_KIND.update({(25, 30): 'tower', (26, 30): 'h_gate', (27, 30): 'h_gate', (28, 30): 'tower', (30, 30): 'tower'})
+for y in range(31, 42): WALL_KIND[(30, y)] = 'mid'
+for x in range(25, 31): WALL_KIND[(x, 42)] = 'h_mid'
+WALL_KIND.update({(25, 42): 'tower', (30, 42): 'tower'})
+for y in range(43, 60): WALL_KIND[(25, y)] = 'mid'
+WALL_KIND.update({(25, 49): 'post_n', (25, 50): 'gate_119', (25, 51): 'gate_129', (25, 52): 'post_s', (25, 59): 'bottom'})
+assert not any(in_district(x, y) for x, y in WALL_KIND)
+GATE_SRC = {'gate_119': 0x119, 'gate_129': 0x129, 'h_gate': 0x271}
+for (x, y), k in WALL_KIND.items():
+    assert k not in GATE_SRC or R112_V[y * R112_W + x] == GATE_SRC[k], (x, y, k)
 
 n_mts = max(len(SMTS), max(list(ID_MAP.values()) + list(WALL_IDS.values())) - 512 + 1)
 mts, attrs = mts[:n_mts], attrs[:n_mts]
@@ -355,10 +412,26 @@ open(f'{OUT}/metatile_attributes.bin', 'wb').write(b''.join(struct.pack('<H', a)
 
 # ---------------------------------------------------------------- town map (collision/elevation kept)
 out = [(v & ~0x3FF) | ID_MAP.get(v & 0x3FF, v & 0x3FF) for v in ORIG]
-for i, val in WALL_CELLS.items(): out[i] = val
 open(f'{TOWN}/map.bin', 'wb').write(struct.pack('<400H', *out))
 bout = [(v & ~0x3FF) | ID_MAP.get(v & 0x3FF, v & 0x3FF) for v in ORIG_BORDER]
 open(f'{TOWN}/border.bin', 'wb').write(struct.pack('<4H', *bout))
+
+# ---------------------------------------------------------------- Route 112 map
+# District cells take their synth copies, wall cells their wall piece; everything else stays.
+r112 = list(struct.unpack(f'<{R112_W * R112_H}H', open(f'{VAN}/Route112_map.bin', 'rb').read()))
+NEWLY_BLOCKED = []
+for i, v in enumerate(r112):
+    x, y = i % R112_W, i // R112_W
+    if (x, y) in WALL_KIND:
+        k = WALL_KIND[(x, y)]
+        if k in GATE_SRC:
+            r112[i] = (v & ~0x3FF) | WALL_IDS[k]                   # collision/elevation kept
+        else:
+            if not v >> 10 & 3: NEWLY_BLOCKED.append((x, y))
+            r112[i] = (v & 0xF000) | 1 << 10 | WALL_IDS[k]          # elevation kept, blocked
+    elif in_district(x, y):
+        r112[i] = (v & ~0x3FF) | ID_MAP.get(v & 0x3FF, v & 0x3FF)
+open(f'{R112}/map.bin', 'wb').write(struct.pack(f'<{len(r112)}H', *r112))
 
 # ---------------------------------------------------------------- door animations
 def recolor(src, dst, pick):
@@ -374,6 +447,57 @@ def recolor(src, dst, pick):
 recolor('general.png', 'lavaridge_synth_house.png', lambda blk: DOOR1)
 recolor('gym.png', 'lavaridge_synth_gym.png', lambda blk: GYM_ROOF if {13, 14} & set(blk) else GYM_MAP)
 
+# ---------------------------------------------------------------- Jagged Pass
+# Jagged Pass connects to no map (warps only), so it gets its own secondary tileset,
+# gTileset_JaggedSynth: vanilla Lavaridge's metatiles and tiles (graphics.h points it at
+# gTilesetTiles_Lavaridge) with synth palettes at the same color indices. Every secondary metatile
+# keeps its ID, so the IDs that scripts and C set on this map (Magma Hideout door and rock wall,
+# ash grass, cut grass) draw in synth colors with no script change. Slots 8-11 are recolored in place;
+# primary palettes 2 (trees, grass) and 3 (boulders) get synth copies in slots 12 and 7, and entries
+# using them point there. Primary metatiles on the map get secondary copies at appended IDs.
+J_COLS = {
+    7: [T, '#EDE0FF', '#B9A2F2', '#9580E0', '#7B5CD6', '#6334AD',   # primary 3: greys -> lavender
+        '#2E2780', '#3A3194', '#1A0B3D',                         # greens -> indigo, outline
+        '#B9A2F2', '#9580E0', '#7B5CD6', '#6334AD', '#4E2394', '#2E1466', '#3A3194'],   # browns -> violet
+    8: SP_COLS,                                                    # wooden steps -> lavender (as the springs' sand)
+    9: [T, '#EDE0FF', '#B9A2F2', '#9580E0', '#7B5CD6', '#4E2394',   # ash browns -> lavender/violet
+        '#2E1466', '#1A0B3D', '#000000', '#000000', '#000000',
+        '#133A66', '#6334AD', '#3A3194', '#2E2780', '#221A5C'],     # greens -> SG's indigo floor
+    10: [T, '#EDE0FF', '#B9A2F2', '#9580E0', '#7B5CD6', '#7B5CD6',  # mountain rock, as SR in the town
+         '#000000', '#000000', '#000000',
+         '#FF6BD6', '#241447', '#33205E', '#46307A', '#170C33', '#0B061F', '#3A3194'],
+    11: [T, '#EDE0FF', '#B9A2F2', '#7B5CD6', '#4E2394', '#000000',  # ash trees and rock edges
+         '#2E1466', '#000000', '#0B061F',
+         '#FF6BD6', '#241447', '#33205E', '#46307A', '#170C33', '#0B061F', '#2E1466'],
+    12: SG_COLS,                                                   # primary 2: trees, grass
+}
+J_PAL = {2: 12, 3: 7}
+assert all(len(c) == 16 for c in J_COLS.values())
+def jswap(ents): return [(e & 0x0FFF) | J_PAL.get(e >> 12, e >> 12) << 12 for e in ents]
+jm = [jswap(m) for m in SMTS]; ja = list(SATTRS)
+jv = list(struct.unpack('<1380H', open(f'{VAN}/JaggedPass_map.bin', 'rb').read()))   # 30 x 46
+jb = list(struct.unpack('<4H', open(f'{VAN}/JaggedPass_border.bin', 'rb').read()))
+J_COPY = {}
+for m in sorted({v & 0x3FF for v in jv + jb if v & 0x3FF < 512}):
+    for e in PMTS[m]:
+        assert e >> 12 in J_PAL or not any(tile_px(e & 0x3FF)), (hex(m), e >> 12)   # only pal 2/3 draw
+    J_COPY[m] = 512 + len(jm); jm.append(jswap(PMTS[m])); ja.append(PATTRS[m])
+assert len(jm) <= 512
+os.makedirs(f'{JOUT}/palettes', exist_ok=True)
+for i in range(16):
+    src = open(f'{SRC}/palettes/{i:02d}.pal', newline='').read()
+    if i in J_COLS:
+        src = 'JASC-PAL\r\n0100\r\n16\r\n' + ''.join('%d %d %d\r\n' % h(c) for c in J_COLS[i])
+    open(f'{JOUT}/palettes/{i:02d}.pal', 'w', newline='').write(src)
+open(f'{JOUT}/metatiles.bin', 'wb').write(b''.join(struct.pack('<8H', *m) for m in jm))
+open(f'{JOUT}/metatile_attributes.bin', 'wb').write(b''.join(struct.pack('<H', a) for a in ja))
+def jmap(vals): return [(v & ~0x3FF) | J_COPY.get(v & 0x3FF, v & 0x3FF) for v in vals]
+open(f'{JAGGED}/map.bin', 'wb').write(struct.pack('<1380H', *jmap(jv)))
+open(f'{JAGGED}/border.bin', 'wb').write(struct.pack('<4H', *jmap(jb)))
+
+print('Route 112 district metatiles:', len(DISTRICT_MTS), ' wall cells:', len(WALL_KIND),
+      ' walkable -> blocked:', NEWLY_BLOCKED)
+print('Jagged Pass: primary metatiles copied:', len(J_COPY), ' metatiles:', len(jm))
 print('wall metatiles:', len(WALL_IDS))
 print('town metatiles changed:', len(ID_MAP), ' new IDs:', sum(1 for k, v in ID_MAP.items() if k != v))
 print('remapped tiles:', sum(1 for k, v in remapped.items() if v != k[0]), ' free tiles left:', len(free_tiles),
