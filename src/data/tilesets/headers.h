@@ -132,8 +132,9 @@ const struct Tileset gTileset_Lavaridge =
 };
 
 // Late Night Soul: Lavaridge Town as SAKSHAM's neon synth town (built by tools/lns/lavaridge_synth.py).
-// Route 112 uses it too, so the connected maps draw with matching metatiles; Route 112's own
-// metatiles, tiles and palette colors are unchanged here. The hot spring steam still animates.
+// Route 112 uses it too, so the connected maps draw with matching metatiles: the district's part of
+// Route 112 uses synth copies at new IDs, while every vanilla Route 112 metatile keeps its tiles and
+// palette colors here, so the rest of the route looks as before. The hot spring steam still animates.
 const struct Tileset gTileset_LavaridgeSynth =
 {
     .isCompressed = TRUE,
@@ -142,6 +143,20 @@ const struct Tileset gTileset_LavaridgeSynth =
     .palettes = gTilesetPalettes_LavaridgeSynth,
     .metatiles = gMetatiles_LavaridgeSynth,
     .metatileAttributes = gMetatileAttributes_LavaridgeSynth,
+    .callback = InitTilesetAnim_Lavaridge,
+};
+
+// Late Night Soul: Jagged Pass, the trail down into the synth district (built by tools/lns/lavaridge_synth.py).
+// Vanilla Lavaridge's tiles and metatile IDs with synth palettes; it connects to no map, so nothing
+// else draws with it. Mt. Chimney, Fiery Path and Magma Hideout keep gTileset_Lavaridge.
+const struct Tileset gTileset_JaggedSynth =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Lavaridge,
+    .palettes = gTilesetPalettes_JaggedSynth,
+    .metatiles = gMetatiles_JaggedSynth,
+    .metatileAttributes = gMetatileAttributes_JaggedSynth,
     .callback = InitTilesetAnim_Lavaridge,
 };
 
