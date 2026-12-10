@@ -10593,6 +10593,79 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .levelUpLearnset = sCubchooLevelUpLearnset,
         .teachableLearnset = sCubchooTeachableLearnset,
         .eggMoveLearnset = sCubchooEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_GLACIARR}), // Late Night Soul: was Beartic at 37
+    },
+
+    // Late Night Soul: GLACIARR, the middle stage between Cubchoo (Lv 20) and Beartic (Lv 37).
+    // Category and dex entry are still (TBD).
+    [SPECIES_GLACIARR] =
+    {
+        .baseHP        = 80,
+        .baseAttack    = 105,
+        .baseDefense   = 60,
+        .baseSpeed     = 50,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 60,
+        .types = MON_TYPES(TYPE_ICE),
+        .catchRate = 90,
+        .expYield = 120,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+    #if P_UPDATED_ABILITIES >= GEN_7
+        .abilities = { ABILITY_SNOW_CLOAK, ABILITY_SLUSH_RUSH, ABILITY_SWIFT_SWIM },
+    #else
+        .abilities = { ABILITY_SNOW_CLOAK, ABILITY_NONE, ABILITY_SWIFT_SWIM },
+    #endif
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("GLACIARR"),
+        .cryId = CRY_BEARTIC,
+        .natDexNum = NATIONAL_DEX_GLACIARR,
+        .categoryName = _("(TBD) Bear"),
+        .height = 15,
+        .weight = 1100,
+        .description = COMPOUND_STRING(
+            "(TBD) Placeholder entry. It evolves\n"
+            "from CUBCHOO and into BEARTIC."),
+        .pokemonScale = 282,
+        .pokemonOffset = 6,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Glaciarr,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 20),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_H_SHAKE,
+        .backPic = gMonBackPic_Glaciarr,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_V_SHAKE_H_SLIDE,
+        .palette = gMonPalette_Glaciarr,
+        .shinyPalette = gMonShinyPalette_Glaciarr,
+        .iconSprite = gMonIcon_Glaciarr,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(1, 13, SHADOW_SIZE_L)
+        FOOTPRINT(Glaciarr)
+        OVERWORLD(
+            sPicTable_Glaciarr,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Glaciarr,
+            gShinyOverworldPalette_Glaciarr
+        )
+        .levelUpLearnset = sGlaciarrLevelUpLearnset,
+        .teachableLearnset = sGlaciarrTeachableLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 37, SPECIES_BEARTIC}),
     },
 
@@ -10666,42 +10739,40 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         )
         .levelUpLearnset = sBearticLevelUpLearnset,
         .teachableLearnset = sBearticTeachableLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 55, SPECIES_ICEBEARD}), // Late Night Soul: placeholder level
+        .formSpeciesIdTable = sBearticFormSpeciesIdTable,
+        .formChangeTable = sBearticFormChangeTable,
     },
 
-    // Late Night Soul: ICEBEARD, Beartic's evolution. Category and dex entry are still (TBD).
+    // Late Night Soul: ICEBEARD, Beartic's Mega Evolution (holding the ICEBEARDITE).
+    // Beartic's stats +100. Category and dex entry are still (TBD).
     [SPECIES_ICEBEARD] =
     {
-        .baseHP        = 110,
-        .baseAttack    = 150,
-        .baseDefense   = 105,
-        .baseSpeed     = 55,
+        .baseHP        = 95,
+        .baseAttack    = 170,
+        .baseDefense   = 110,
+        .baseSpeed     = 60,
         .baseSpAttack  = 70,
-        .baseSpDefense = 90,
+        .baseSpDefense = 100,
         .types = MON_TYPES(TYPE_ICE, TYPE_FIGHTING),
         .catchRate = 60,
-        .expYield = 250,
-        .evYield_Attack = 3,
+        .expYield = 212,
+        .evYield_Attack = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-    #if P_UPDATED_ABILITIES >= GEN_7
-        .abilities = { ABILITY_SNOW_CLOAK, ABILITY_SLUSH_RUSH, ABILITY_SWIFT_SWIM },
-    #else
-        .abilities = { ABILITY_SNOW_CLOAK, ABILITY_NONE, ABILITY_SWIFT_SWIM },
-    #endif
+        .abilities = { ABILITY_IRON_FIST, ABILITY_IRON_FIST, ABILITY_IRON_FIST },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("ICEBEARD"),
         .cryId = CRY_BEARTIC,
-        .natDexNum = NATIONAL_DEX_ICEBEARD,
+        .natDexNum = NATIONAL_DEX_BEARTIC,
         .categoryName = _("(TBD) Bear"),
         .height = 30,
         .weight = 3200,
         .description = COMPOUND_STRING(
-            "(TBD) Placeholder entry. The final\n"
-            "evolution of BEARTIC. Its fists are\n"
+            "(TBD) Placeholder entry. BEARTIC's\n"
+            "Mega Evolution. Its fists are\n"
             "coated in ice harder than steel."),
         .pokemonScale = 256,
         .pokemonOffset = 2,
@@ -10728,6 +10799,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(1, 13, SHADOW_SIZE_L)
         FOOTPRINT(Icebeard)
+    #if OW_BATTLE_ONLY_FORMS
         OVERWORLD(
             sPicTable_Icebeard,
             SIZE_32x32,
@@ -10737,8 +10809,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             gOverworldPalette_Icebeard,
             gShinyOverworldPalette_Icebeard
         )
-        .levelUpLearnset = sIcebeardLevelUpLearnset,
-        .teachableLearnset = sIcebeardTeachableLearnset,
+    #endif //OW_BATTLE_ONLY_FORMS
+        .isMegaEvolution = TRUE,
+        .levelUpLearnset = sBearticLevelUpLearnset,
+        .teachableLearnset = sBearticTeachableLearnset,
+        .formSpeciesIdTable = sBearticFormSpeciesIdTable,
+        .formChangeTable = sBearticFormChangeTable,
     },
 #endif //P_FAMILY_CUBCHOO
 

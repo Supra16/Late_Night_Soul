@@ -14056,10 +14056,9 @@ static const struct LevelUpMove sBearticLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-// Late Night Soul: Beartic's learnset (its evolution move ICICLE CRASH moved to Lv 1)
-// plus ICE HAMMER and CLOSE COMBAT. Placeholder.
-static const struct LevelUpMove sIcebeardLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ICICLE_CRASH),
+// Late Night Soul: GLACIARR, Cubchoo's learnset plus Beartic's Lv 1 moves (AQUA JET,
+// CHARM) and its SWAGGER at 27. Placeholder.
+static const struct LevelUpMove sGlaciarrLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_ENDURE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_MOVE( 1, MOVE_FURY_SWIPES),
@@ -14076,11 +14075,8 @@ static const struct LevelUpMove sIcebeardLevelUpLearnset[] = {
     LEVEL_UP_MOVE(30, MOVE_SNOWSCAPE),
     LEVEL_UP_MOVE(33, MOVE_THRASH),
     LEVEL_UP_MOVE(36, MOVE_REST),
-    LEVEL_UP_MOVE(41, MOVE_BLIZZARD),
-    LEVEL_UP_MOVE(46, MOVE_SHEER_COLD),
-    LEVEL_UP_MOVE(51, MOVE_SUPERPOWER),
-    LEVEL_UP_MOVE(55, MOVE_ICE_HAMMER),
-    LEVEL_UP_MOVE(60, MOVE_CLOSE_COMBAT),
+    LEVEL_UP_MOVE(39, MOVE_BLIZZARD),
+    LEVEL_UP_MOVE(42, MOVE_SHEER_COLD),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_CUBCHOO

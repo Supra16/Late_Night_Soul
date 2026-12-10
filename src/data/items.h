@@ -16118,6 +16118,24 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_DevonScope,
         .iconPalette = gItemIconPalette_DevonScope,
     },
+
+    // Late Night Soul: Beartic's Mega Stone. Reuses Abomasite's icon.
+    [ITEM_ICEBEARDITE] =
+    {
+        .name = ITEM_NAME("ICEBEARDITE"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "(TBD) Beartic's\n"
+            "Mega Stone."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_Abomasite,
+        .iconPalette = gItemIconPalette_Abomasite,
+    },
 };
 
 #undef ITEM_NAME

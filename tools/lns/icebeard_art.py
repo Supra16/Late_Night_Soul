@@ -2,11 +2,11 @@
 """Late Night Soul: build ICEBEARD's icon (32x64, icon palette 3) and overworld sheet (192x32:
 down, down bobbed 1 px, up, up, left, left) from the Gemini art in art/gen/raw. Needs Pillow.
 usage: icebeard_art.py art/gen/raw/icebeard_icon.png art/gen/raw/icebeard_overworld.png . OUTDIR
-Figure x-ranges in the overworld art are hand-picked (#2 and #3 are smeared and skipped)."""
+Figure x-ranges in the overworld art are hand-picked (#2 and #3 are smeared and skipped).
+tools/lns/glaciarr_art.py imports the helpers below."""
 import sys
 from collections import deque
 from PIL import Image
-ICON_SRC, OW_SRC, REPO, OUT = sys.argv[1:5]
 
 def haze_amount(p):
     """How much magenta is mixed into a pixel, assuming the bear under it is white/blue (r ~ 0.9 g)."""
@@ -145,48 +145,54 @@ def to_indexed(cells, pal, allowed, transparent_index=0, chooser=None):
 def preview(img, path, k=8):
     img.convert('RGBA').resize((img.size[0] * k, img.size[1] * k), Image.NEAREST).save(path)
 
-# ---------------------------------------------------------------- icon
-icon_src = Image.open(ICON_SRC).convert('RGB')
-icon_figs = [figure(icon_src, (60, 0, 1456, icon_src.size[1])), figure(icon_src, (1456, 0, icon_src.size[0], icon_src.size[1]))]
-s = min(28 / max(f.size[1] for f in icon_figs), 30 / max(f.size[0] for f in icon_figs))
-pal3 = read_pal(f'{REPO}/graphics/pokemon/icon_palettes/pal3.pal')
-ICON_OK = [3, 4, 5, 6]   # white and the three blues inside; index 15 (dark) only on the outline
-icon_cells = [outline(place(shrink(f, s), 31), pal3[15]) for f in icon_figs]
-icon_strip = to_indexed(icon_cells, pal3, ICON_OK, chooser=by_lum([(200, 3), (150, 6), (100, 5), (0, 4)]))          # 64x32, two frames side by side
-icon = Image.new('P', (32, 64), 0); icon.putpalette(icon_strip.getpalette()[:48])
-icon.paste(icon_strip.crop((0, 0, 32, 32)), (0, 0)); icon.paste(icon_strip.crop((32, 0, 64, 32)), (0, 32))
-icon.save(f'{OUT}/icon.png', bits=4)
-print('icon scale', s, [c.getbbox() for c in icon_cells])
+def main():
+    ICON_SRC, OW_SRC, REPO, OUT = sys.argv[1:5]
+    # ---------------------------------------------------------------- icon
+    icon_src = Image.open(ICON_SRC).convert('RGB')
+    icon_figs = [figure(icon_src, (60, 0, 1456, icon_src.size[1])), figure(icon_src, (1456, 0, icon_src.size[0], icon_src.size[1]))]
+    s = min(28 / max(f.size[1] for f in icon_figs), 30 / max(f.size[0] for f in icon_figs))
+    pal3 = read_pal(f'{REPO}/graphics/pokemon/icon_palettes/pal3.pal')
+    ICON_OK = [3, 4, 5, 6]   # white and the three blues inside; index 15 (dark) only on the outline
+    icon_cells = [outline(place(shrink(f, s), 31), pal3[15]) for f in icon_figs]
+    icon_strip = to_indexed(icon_cells, pal3, ICON_OK, chooser=by_lum([(200, 3), (150, 6), (100, 5), (0, 4)]))          # 64x32, two frames side by side
+    icon = Image.new('P', (32, 64), 0); icon.putpalette(icon_strip.getpalette()[:48])
+    icon.paste(icon_strip.crop((0, 0, 32, 32)), (0, 0)); icon.paste(icon_strip.crop((32, 0, 64, 32)), (0, 32))
+    icon.save(f'{OUT}/icon.png', bits=4)
+    print('icon scale', s, [c.getbbox() for c in icon_cells])
 
-# ---------------------------------------------------------------- overworld
-ow = Image.open(OW_SRC).convert('RGB')
-H = ow.size[1]
-boxes = {1: (20, 0, 672, H), 4: (1985, 0, 2690, H), 5: (2752, 0, 3600, H), 6: (3800, 0, 4420, H), 7: (4500, 0, ow.size[0], H)}
-figs = {k: figure(ow, b) for k, b in boxes.items()}
-print({k: f.size for k, f in figs.items()})
-s = min(26 / max(f.size[1] for f in figs.values()), 28 / max(f.size[0] for f in figs.values()))
-sm = {k: shrink(f, s) for k, f in figs.items()}
-sm[6] = sm[6].transpose(Image.FLIP_LEFT_RIGHT); sm[7] = sm[7].transpose(Image.FLIP_LEFT_RIGHT)
-BASE = 30
-frames = [place(sm[1], BASE), place(sm[1], BASE - 1), place(sm[4], BASE), place(sm[5], BASE), place(sm[6], BASE), place(sm[7], BASE)]
-# Shared 15-color palette (slot 0 = transparent, Beartic's key green).
-allpix = Image.new('RGB', (192, 32), (0, 0, 0)); mask = []
-x0 = 0
-for f in frames:
-    allpix.paste(f.convert('RGB'), (x0, 0), f); x0 += 32
-opaque = [allpix.getpixel((x, y)) for x in range(192) for y in range(32) if frames[x // 32].getpixel((x % 32, y))[3]]
-sample = Image.new('RGB', (len(opaque), 1)); sample.putdata(opaque)
-q = sample.quantize(colors=14, method=Image.MEDIANCUT)
-qp = q.getpalette()[:14 * 3]
-cols = sorted({tuple(qp[i:i + 3]) for i in range(0, len(qp), 3)}, key=lambda c: sum(c))
-dark = (24, 32, 64)
-pal = [(153, 210, 164), dark] + cols
-pal += [(0, 0, 0)] * (16 - len(pal))
-frames = [outline(f, dark) for f in frames]
-sheet = to_indexed(frames, pal, list(range(1, 2 + len(cols))))
-sheet.save(f'{OUT}/overworld.png', bits=4)
-write_pal(f'{OUT}/overworld_normal.pal', pal)
-write_pal(f'{OUT}/overworld_shiny.pal', pal)
-print('ow scale', s, [sheet.crop((i * 32, 0, i * 32 + 32, 32)).point(lambda v: 255 if v else 0).getbbox() for i in range(6)])
-preview(sheet, f'{OUT}/preview_overworld.png')
-preview(icon, f'{OUT}/preview_icon.png')
+    # ---------------------------------------------------------------- overworld
+    ow = Image.open(OW_SRC).convert('RGB')
+    H = ow.size[1]
+    boxes = {1: (20, 0, 672, H), 4: (1985, 0, 2690, H), 5: (2752, 0, 3600, H), 6: (3800, 0, 4420, H), 7: (4500, 0, ow.size[0], H)}
+    figs = {k: figure(ow, b) for k, b in boxes.items()}
+    print({k: f.size for k, f in figs.items()})
+    s = min(26 / max(f.size[1] for f in figs.values()), 28 / max(f.size[0] for f in figs.values()))
+    sm = {k: shrink(f, s) for k, f in figs.items()}
+    sm[6] = sm[6].transpose(Image.FLIP_LEFT_RIGHT); sm[7] = sm[7].transpose(Image.FLIP_LEFT_RIGHT)
+    BASE = 30
+    frames = [place(sm[1], BASE), place(sm[1], BASE - 1), place(sm[4], BASE), place(sm[5], BASE), place(sm[6], BASE), place(sm[7], BASE)]
+    # Shared 15-color palette (slot 0 = transparent, Beartic's key green).
+    allpix = Image.new('RGB', (192, 32), (0, 0, 0)); mask = []
+    x0 = 0
+    for f in frames:
+        allpix.paste(f.convert('RGB'), (x0, 0), f); x0 += 32
+    opaque = [allpix.getpixel((x, y)) for x in range(192) for y in range(32) if frames[x // 32].getpixel((x % 32, y))[3]]
+    sample = Image.new('RGB', (len(opaque), 1)); sample.putdata(opaque)
+    q = sample.quantize(colors=14, method=Image.MEDIANCUT)
+    qp = q.getpalette()[:14 * 3]
+    cols = sorted({tuple(qp[i:i + 3]) for i in range(0, len(qp), 3)}, key=lambda c: sum(c))
+    dark = (24, 32, 64)
+    pal = [(153, 210, 164), dark] + cols
+    pal += [(0, 0, 0)] * (16 - len(pal))
+    frames = [outline(f, dark) for f in frames]
+    sheet = to_indexed(frames, pal, list(range(1, 2 + len(cols))))
+    sheet.save(f'{OUT}/overworld.png', bits=4)
+    write_pal(f'{OUT}/overworld_normal.pal', pal)
+    write_pal(f'{OUT}/overworld_shiny.pal', pal)
+    print('ow scale', s, [sheet.crop((i * 32, 0, i * 32 + 32, 32)).point(lambda v: 255 if v else 0).getbbox() for i in range(6)])
+    preview(sheet, f'{OUT}/preview_overworld.png')
+    preview(icon, f'{OUT}/preview_icon.png')
+
+
+if __name__ == '__main__':
+    main()

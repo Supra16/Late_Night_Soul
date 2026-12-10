@@ -122,7 +122,7 @@ GymTester_EventScript_Gym2GiveBinoculars::
 @ ---------------------------------------------------------------- SAKSHAM LAB (prototype)
 
 @ Portal to the throwaway SAKSHAM LAB spike (data/maps/SakshamLabProto). Resets every
-@ part so each visit replays from the WORDLE terminal. The player gets only ICEBEARD.
+@ part so each visit replays from the WORDLE terminal. The player gets the lab test team.
 GymTester_EventScript_SakshamLab::
 	call GymTester_EventScript_SakshamPrepare
 	clearflag FLAG_LAB_WORDLE_SOLVED
@@ -158,16 +158,26 @@ GymTester_EventScript_SakshamBeforeBoss::
 	release
 	end
 
-@ Sends the party to the PC (nothing is deleted) and gives a fresh Lv. 60 ICEBEARD and
-@ ALAKAZAM on every visit, so each run starts from the same team. ICEBEARD leads; the
-@ ALAKAZAM is there so ALYSSA and NICOLE's double battle has two Pokémon on the player's side.
+@ Sends the party to the PC (nothing is deleted) and gives a fresh Lv. 60 team on every
+@ visit, so each run starts the same. BEARTIC leads, holding the ICEBEARDITE: with the
+@ MEGA RING (given once) it Mega Evolves into ICEBEARD in battle. ALAKAZAM is there so
+@ ALYSSA and NICOLE's double battle has two Pokémon on the player's side; GLACIARR is
+@ there to check its sprites and summary.
 GymTester_EventScript_SakshamPrepare::
 	callnative LNS_SendPartyToPC
-	givemon SPECIES_ICEBEARD, 60, move1=MOVE_ICE_HAMMER, move2=MOVE_CLOSE_COMBAT, move3=MOVE_ICICLE_CRASH, move4=MOVE_BULK_UP
+	givemon SPECIES_BEARTIC, 60, item=ITEM_ICEBEARDITE, move1=MOVE_ICE_HAMMER, move2=MOVE_CLOSE_COMBAT, move3=MOVE_ICICLE_CRASH, move4=MOVE_BULK_UP
 	givemon SPECIES_ALAKAZAM, 60, move1=MOVE_PSYCHIC, move2=MOVE_SHADOW_BALL, move3=MOVE_DAZZLING_GLEAM, move4=MOVE_RECOVER
+	givemon SPECIES_GLACIARR, 60
+	checkitem ITEM_MEGA_RING
+	call_if_eq VAR_RESULT, FALSE, GymTester_EventScript_GiveMegaRing
 	setflag FLAG_SYS_POKEMON_GET
-	msgbox GymTester_Text_GotIcebeard, MSGBOX_DEFAULT
+	msgbox GymTester_Text_GotLabTeam, MSGBOX_DEFAULT
 	special HealPlayerParty
+	return
+
+@ Mega Evolution needs the MEGA RING in the bag (CanMegaEvolve in src/battle_util.c).
+GymTester_EventScript_GiveMegaRing::
+	additem ITEM_MEGA_RING
 	return
 
 @ ---------------------------------------------------------------- DEWFORD arrival
@@ -231,11 +241,13 @@ GymTester_Text_GotOneShot:
 	.string "GYM TESTER: This Lv. 100 LAPRAS\n"
 	.string "one-shots almost anything.$"
 
-GymTester_Text_GotIcebeard:
+GymTester_Text_GotLabTeam:
 	.string "(TBD) GYM TESTER: Your team is in\n"
 	.string "the PC. Take these Lv. 60 POKéMON:\p"
-	.string "ICEBEARD and ALAKAZAM, for the\n"
-	.string "lab's double battle.$"
+	.string "BEARTIC, ALAKAZAM and GLACIARR.\p"
+	.string "BEARTIC holds the ICEBEARDITE.\n"
+	.string "With your MEGA RING, it can\l"
+	.string "Mega Evolve into ICEBEARD.$"
 
 GymTester_Text_Gym1Entrance:
 	.string "GYM 1: ENTRANCE$"

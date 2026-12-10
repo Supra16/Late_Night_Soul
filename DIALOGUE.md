@@ -195,16 +195,27 @@ Real players never get the tester flag, so they face his full team.
 > team and 10 SUPER POTIONS.
 
 SAKSHAM LAB (PROTO) and SAKSHAM: BEFORE SAKSHAM skip the LAPRAS and the test
-team. Every visit sends the party to the PC and gives a fresh Lv. 60 ICEBEARD
-(ICE HAMMER, CLOSE COMBAT, ICICLE CRASH, BULK UP) as the lead and a Lv. 60
-ALAKAZAM (PSYCHIC, SHADOW BALL, DAZZLING GLEAM, RECOVER), so ALYSSA and
-NICOLE's double battle has two Pokémon on the player's side.
+team. Every visit sends the party to the PC and gives a fresh Lv. 60 team:
+BEARTIC holding the ICEBEARDITE (ICE HAMMER, CLOSE COMBAT, ICICLE CRASH,
+BULK UP) as the lead, ALAKAZAM (PSYCHIC, SHADOW BALL, DAZZLING GLEAM, RECOVER)
+so ALYSSA and NICOLE's double battle has two Pokémon on the player's side, and
+GLACIARR (level-up moves). It also gives the MEGA RING once, so BEARTIC can Mega
+Evolve into ICEBEARD in battle.
 
 > (TBD) GYM TESTER: Your team is in  
 > the PC. Take these Lv. 60 POKéMON:
 >
-> ICEBEARD and ALAKAZAM, for the  
-> lab's double battle.
+> BEARTIC, ALAKAZAM and GLACIARR.
+>
+> BEARTIC holds the ICEBEARDITE.  
+> With your MEGA RING, it can  
+> Mega Evolve into ICEBEARD.
+
+The bear line (placeholder names and dex text): CUBCHOO evolves into GLACIARR
+at Lv. 20, GLACIARR into BEARTIC at Lv. 37. ICEBEARD is BEARTIC's Mega
+Evolution (Ice/Fighting, Iron Fist), triggered by the ICEBEARDITE Mega Stone and
+the MEGA RING. GLACIARR's and ICEBEARD's dex category and entry, and the
+ICEBEARDITE's description, are "(TBD)" placeholders in the source.
 
 DEWFORD: BIRD RIDE resets MR. BRINEY and warps into his cottage, so the flight
 to DEWFORD replays on any save.
