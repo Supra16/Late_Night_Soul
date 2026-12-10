@@ -356,10 +356,18 @@ After the battle, and when talking to NICOLE (ALYSSA repeats her line above):
 
 Each piece walks like its chess piece: ROOK slides along a row and back, BISHOP
 zig-zags along a diagonal and back, KNIGHT hops in L-shapes (two steps, one
-sideways) across and back. Each gives a two-letter tile: ROOK AL, BISHOP YS, KNIGHT SA.
-The tile board and the keypad show them scrambled (YS SA AL). In battle they
+sideways) across and back. Each gives a two-letter tile: ROOK SL, BISHOP AY, KNIGHT AS.
+No tile is an in-order chunk of the word; the six letters rearranged spell ALYSSA.
+The tile board and the keypad show the collected tiles (all three: AY AS SL). In battle they
 show as ROBOT ROOK, ROBOT BISHOP and ROBOT KNIGHT (trainer class ROBOT), one
-Pokémon each: Lv. 17 ELECTRIKE, VOLTORB and ZIGZAGOON. After-battle lines:
+Pokémon each: Lv. 17 ELECTRIKE, VOLTORB and ZIGZAGOON.
+
+ROOK on the battle screen when beaten:
+
+> ROOK: SAKSHAM pays for YOUTUBE  
+> MUSIC. On purpose.
+
+After-battle lines:
 
 > ROOK: SAKSHAM only talks to girls  
 > when it's about WORD HUNT.
@@ -375,7 +383,7 @@ Pokémon each: Lv. 17 ELECTRIKE, VOLTORB and ZIGZAGOON. After-battle lines:
 > SAKSHAM'S DOOR: The keypad wants  
 > a 6-letter word.
 >
-> TILES: {collected tiles, e.g. YS SA AL}
+> TILES: {collected tiles, e.g. AY AS SL}
 
 The word is ALYSSA.
 

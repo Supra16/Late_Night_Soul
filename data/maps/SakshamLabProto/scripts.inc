@@ -352,8 +352,8 @@ SakshamLabProto_EventScript_DuoBattle:
 
 @ ---------------------------------------------------------------- Part 3: chess tiles
 @ Battle a chess piece, win a two-letter tile (gym 2 flipped). The tiles are the
-@ trainers' own defeated flags: ROOK AL, BISHOP YS, KNIGHT SA. The board shows them
-@ scrambled (YS SA AL); unscrambled they spell ALYSSA. Their class is ROBOT. Each piece walks like its chess
+@ trainers' own defeated flags: ROOK SL, BISHOP AY, KNIGHT AS. No tile is an in-order
+@ chunk of the word; the six letters rearranged spell ALYSSA. Their class is ROBOT. Each piece walks like its chess
 @ piece (MOVEMENT_TYPE_LNS_CHESS_*). They are SAKSHAM's robots, in never-placed trainer
 @ slots: ROOK is TRAINER_TERRY, BISHOP TRAINER_LUCAS_2, KNIGHT TRAINER_MIKE_1.
 
@@ -363,7 +363,7 @@ SakshamLabProto_EventScript_Rook::
 	end
 
 SakshamLabProto_EventScript_RookTile::
-	bufferstring STR_VAR_2, SakshamLabProto_Text_TileAL
+	bufferstring STR_VAR_2, SakshamLabProto_Text_TileSL
 	goto SakshamLabProto_EventScript_GotTile
 
 SakshamLabProto_EventScript_Bishop::
@@ -372,7 +372,7 @@ SakshamLabProto_EventScript_Bishop::
 	end
 
 SakshamLabProto_EventScript_BishopTile::
-	bufferstring STR_VAR_2, SakshamLabProto_Text_TileYS
+	bufferstring STR_VAR_2, SakshamLabProto_Text_TileAY
 	goto SakshamLabProto_EventScript_GotTile
 
 SakshamLabProto_EventScript_Knight::
@@ -381,7 +381,7 @@ SakshamLabProto_EventScript_Knight::
 	end
 
 SakshamLabProto_EventScript_KnightTile::
-	bufferstring STR_VAR_2, SakshamLabProto_Text_TileSA
+	bufferstring STR_VAR_2, SakshamLabProto_Text_TileAS
 	goto SakshamLabProto_EventScript_GotTile
 
 SakshamLabProto_EventScript_GotTile:
@@ -575,14 +575,14 @@ SakshamLabProto_Text_BottlesAllKept:
 	.string "(TBD) SAKSHAM (intercom): You\n"
 	.string "kept every bottle? Respect.$"
 
-SakshamLabProto_Text_TileAL:
-	.string "AL$"
+SakshamLabProto_Text_TileSL:
+	.string "SL$"
 
-SakshamLabProto_Text_TileYS:
-	.string "YS$"
+SakshamLabProto_Text_TileAY:
+	.string "AY$"
 
-SakshamLabProto_Text_TileSA:
-	.string "SA$"
+SakshamLabProto_Text_TileAS:
+	.string "AS$"
 
 SakshamLabProto_Text_GotTile:
 	.string "(TBD) {PLAYER} won a tile:\n"
@@ -619,7 +619,8 @@ SakshamLabProto_Text_RookIntro:
 	.string "Beat me first!$"
 
 SakshamLabProto_Text_RookDefeat:
-	.string "(TBD) ROOK: Fine, take it.$"
+	.string "ROOK: SAKSHAM pays for YOUTUBE\n"
+	.string "MUSIC. On purpose.$"
 
 SakshamLabProto_Text_RookAfter:
 	.string "ROOK: SAKSHAM only talks to girls\n"

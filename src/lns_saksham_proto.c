@@ -24,11 +24,11 @@ static const u8 sMarkRightSpot[] = _("+ ");
 static const u8 sMarkWrongSpot[] = _("? ");
 static const u8 sMarkNotInWord[] = _("- ");
 
-// The three chess robots and the two-letter tile each one gives: ROOK (TERRY's slot) AL,
-// BISHOP (LUCAS_2's) YS, KNIGHT (MIKE_1's) SA. The board lists them in a scrambled order,
-// YS SA AL, so the door word ALYSSA is an anagram of the tiles.
+// The three chess robots and the two-letter tile each one gives: ROOK (TERRY's slot) SL,
+// BISHOP (LUCAS_2's) AY, KNIGHT (MIKE_1's) AS. The letters inside each tile are scrambled
+// too, so the door word ALYSSA is only an anagram of the six letters (board: AY AS SL).
 static const u16 sTileTrainers[] = { TRAINER_LUCAS_2, TRAINER_MIKE_1, TRAINER_TERRY };
-static const u8 sTileLetters[][2] = { { CHAR_Y, CHAR_S }, { CHAR_S, CHAR_A }, { CHAR_A, CHAR_L } };
+static const u8 sTileLetters[][2] = { { CHAR_A, CHAR_Y }, { CHAR_A, CHAR_S }, { CHAR_S, CHAR_L } };
 
 // Uppercases the typed word in place and drops spaces. Returns its length.
 static u32 NormalizeTypedWord(u8 *str)
