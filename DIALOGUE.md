@@ -181,7 +181,7 @@ Other lines in this gym are largely inherited from Emerald.
 > GYM TESTER: Where do you want  
 > to start testing?
 
-Menu: GYM 1: ENTRANCE · GYM 2: ENTRANCE · GYM 2: BEFORE SID · GYM 2: SKY BIRD · SAKSHAM LAB (PROTO) · DEWFORD: BIRD RIDE · CANCEL. GYM 1 skips PROF. RAMA BULUSU and the rival and resets gym 1. GYM 2: SKY BIRD gives the BINOCULARS, resets the SKY BRIDGE and LUGIA, and warps next to the bridge spot.
+Menu: GYM 1: ENTRANCE · GYM 1: BEFORE NIHAAL · GYM 2: ENTRANCE · GYM 2: BEFORE SID · GYM 2: SKY BIRD · GYM 4: ENTRANCE · GYM 4: BEFORE SAKSHAM · DEWFORD: BIRD RIDE · CANCEL. GYM 1 skips PROF. RAMA BULUSU and the rival and resets gym 1. GYM 2: SKY BIRD gives the BINOCULARS, resets the SKY BRIDGE and LUGIA, and warps next to the bridge spot.
 
 The first visit also gives a Lv. 100 LAPRAS as the party lead (SHEER COLD,
 HORN DRILL, FALSE SWIPE, THUNDER WAVE). Once the tester team exists, SID
@@ -194,7 +194,7 @@ Real players never get the tester flag, so they face his full team.
 > GYM TESTER: Here's a Lv. 100 test  
 > team and 10 SUPER POTIONS.
 
-SAKSHAM LAB (PROTO) and SAKSHAM: BEFORE SAKSHAM skip the LAPRAS and the test
+GYM 4: ENTRANCE and GYM 4: BEFORE SAKSHAM skip the LAPRAS and the test
 team. Every visit sends the party to the PC and gives a fresh Lv. 60 team:
 BEARTIC holding the ICEBEARDITE (ICE HAMMER, CLOSE COMBAT, ICICLE CRASH,
 BULK UP) as the lead, ALAKAZAM (PSYCHIC, SHADOW BALL, DAZZLING GLEAM, RECOVER)
@@ -202,7 +202,7 @@ so ALYSSA and NICOLE's double battle has two Pokémon on the player's side, and
 GLACIARR (level-up moves). It also gives the MEGA RING once, so BEARTIC can Mega
 Evolve into ICEBEARD in battle.
 
-> (TBD) GYM TESTER: Your team is in  
+> GYM TESTER: Your team is in  
 > the PC. Take these Lv. 60 POKéMON:
 >
 > BEARTIC, ALAKAZAM and GLACIARR.
@@ -241,35 +241,39 @@ over Route 106 on the way to DEWFORD and clears on landing.
 
 ## Saksham's lab (prototype)
 
-**Location:** Gym 4, behind LAVARIDGE TOWN's gym door (the lab's entrance mat leads back out to it). The Gym Tester's SAKSHAM LAB (PROTO) option also warps here.  
+**Location:** Gym 4, behind LAVARIDGE TOWN's gym door (the lab's entrance mat leads back out to it). The Gym Tester's GYM 4: ENTRANCE option also warps here.  
 **Script:** `data/maps/SakshamLabProto/scripts.inc`  
 **Trainer IDs:** `TRAINER_GRUNT_UNUSED` (RISHI), `TRAINER_CINDY_2` (ALYSSA), `TRAINER_KAYLEE` (NICOLE), `TRAINER_TERRY` (ROOK), `TRAINER_LUCAS_2` (BISHOP), `TRAINER_MIKE_1` (KNIGHT), `TRAINER_FLANNERY_1` (SAKSHAM, LEADER)
 
 SAKSHAM automated his gym with AI agents: the chess pieces are robots
 (`OBJ_EVENT_GFX_LAB_ROBOT_2`, a dark boxy robot, for ROOK and KNIGHT;
 `OBJ_EVENT_GFX_LAB_ROBOT`, a white-and-violet android, for BISHOP; battle pic
-`TRAINER_PIC_LAB_ROBOT`). The named friends (RISHI, SIDDANTH, ALYSSA, NICOLE)
-stay human. SAKSHAM has his own overworld sprite and battle pic.
+`TRAINER_PIC_LAB_ROBOT`). Their trainer class is ROBOT. The named friends (RISHI,
+SIDDANTH, ALYSSA, NICOLE) stay human. SAKSHAM has his own overworld sprite and
+battle pic. ALYSSA (`OBJ_EVENT_GFX_ALYSSA`, `TRAINER_PIC_ALYSSA`) is an East Asian
+goth girl; NICOLE (`OBJ_EVENT_GFX_NICOLE`, `TRAINER_PIC_NICOLE`) an East Asian girl
+in a pink jacket and jeans; SIDDANTH (`OBJ_EVENT_GFX_SIDDANTH`) a South Asian lab
+assistant in a white coat.
 
 A throwaway spike. The lines quoted below are approved or marked "(TBD)"; the
 other placeholders (WORDLE, crates, bottle prompts, chess intros, door alarm,
 SAKSHAM) are "(TBD)" lines kept only in the script file above.
 
-Route, bottom to top: SAKSHAM's intercom → RISHI → WORDLE terminal (BLITZ) →
-gate 1 → keep all three bottles (gate 2) → ALYSSA and NICOLE's double battle
-right below gate 2 → win a two-letter tile from each chess piece → type KNIGHT
-at SAKSHAM's door → SAKSHAM. A crate in each railing opens when its section is
-solved.
+Route, bottom to top: SAKSHAM at the entrance → RISHI → WORDLE terminal (UNCLE) →
+gate 1 → SIDDANTH stops the player → keep all three bottles (gate 2) → win a
+two-letter tile from each chess piece → type ALYSSA at SAKSHAM's door → ALYSSA
+and NICOLE's double battle just inside the door → SAKSHAM. A crate in each
+railing opens when its section is solved.
 
-### Opening intercom
+### SAKSHAM at the entrance
 
-Plays once, the moment the player first steps into the lab. The tester's SAKSHAM
-LAB option replays it. "Statistically defending" is intentional.
+Plays once, the moment the player first steps into the lab: SAKSHAM walks down
+into view, says this to the player's face, then runs north out of sight. His
+battle spot at the top of the lab is unchanged. The tester's GYM 4: ENTRANCE
+option replays it. "Statistically defending" is intentional.
 
-> SAKSHAM (intercom): Statistically  
-> defending, my PAWNS will beat
->
-> you first.
+> SAKSHAM: Statistically defending,  
+> my PAWNS will beat you first.
 
 ### RISHI VEMIREDDY (opening trainer)
 
@@ -296,7 +300,9 @@ After the battle:
 ### SIDDANTH (bottles room)
 
 SIDDANTH (the old LAB AIDE) gives the wrong rule on purpose: the right answer is
-to keep all three bottles. The bottles are hand-drawn liquor bottles
+to keep all three bottles. The first time the player walks past him, he turns to
+them and says his rule (forced, once; the tester's GYM 4: ENTRANCE resets it).
+Talking to him repeats it until the bottles are solved. The bottles are hand-drawn liquor bottles
 (`OBJ_EVENT_GFX_LAB_BOTTLE`).
 
 > SIDDANTH: Cops traced us from  
@@ -319,8 +325,9 @@ Bottle 3, on the table edge (YES keeps it):
 
 ### ALYSSA and NICOLE (double battle)
 
-They stand on either side of the tile right below gate 2, facing each other.
-Stepping between them (or talking to either) starts a double battle: ALYSSA and
+The last fight before SAKSHAM. They stand just inside his door, on either side of
+the first tile, facing each other. Stepping through the door between them (or
+talking to either) starts a double battle: ALYSSA and
 NICOLE on one side, the player on the other. Their AI attacks each other and
 never the player's Pokémon; once one faints, the other only uses HONE CLAWS.
 ALYSSA: COOLTRAINER, Lv. 18 PURRLOIN. NICOLE: LASS, Lv. 18 GLAMEOW. Not yet
@@ -349,10 +356,10 @@ After the battle, and when talking to NICOLE (ALYSSA repeats her line above):
 
 Each piece walks like its chess piece: ROOK slides along a row and back, BISHOP
 zig-zags along a diagonal and back, KNIGHT hops in L-shapes (two steps, one
-sideways) across and back. Each gives a two-letter tile: ROOK KN, BISHOP IG, KNIGHT HT.
-The tile board and the keypad show them scrambled (IG HT KN). In battle they
-show as {PKMN} TRAINER ROOK, BISHOP and KNIGHT (an existing class; no ROBOT
-class yet), one Pokémon each: Lv. 17 ELECTRIKE, VOLTORB and ZIGZAGOON. After-battle lines:
+sideways) across and back. Each gives a two-letter tile: ROOK AL, BISHOP YS, KNIGHT SA.
+The tile board and the keypad show them scrambled (YS SA AL). In battle they
+show as ROBOT ROOK, ROBOT BISHOP and ROBOT KNIGHT (trainer class ROBOT), one
+Pokémon each: Lv. 17 ELECTRIKE, VOLTORB and ZIGZAGOON. After-battle lines:
 
 > ROOK: SAKSHAM only talks to girls  
 > when it's about WORD HUNT.
@@ -368,9 +375,9 @@ class yet), one Pokémon each: Lv. 17 ELECTRIKE, VOLTORB and ZIGZAGOON. After-ba
 > SAKSHAM'S DOOR: The keypad wants  
 > a 6-letter word.
 >
-> TILES: {collected tiles, e.g. IG HT KN}
+> TILES: {collected tiles, e.g. YS SA AL}
 
-The word is KNIGHT.
+The word is ALYSSA.
 
 ### SAKSHAM
 

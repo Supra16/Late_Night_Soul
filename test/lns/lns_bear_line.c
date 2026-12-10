@@ -34,3 +34,39 @@ TEST("LNS: Cubchoo evolves into GLACIARR at 20, GLACIARR into Beartic at 37")
     EXPECT(GetSpeciesEvolutions(SPECIES_BEARTIC) == NULL
         || GetSpeciesEvolutions(SPECIES_BEARTIC)[0].method == EVOLUTIONS_END);
 }
+
+// The lab tester's BEARTIC holds the ICEBEARDITE. It must stay BEARTIC until the
+// player chooses Mega Evolution, and be BEARTIC again after the battle.
+SINGLE_BATTLE_TEST("LNS: Beartic holding the ICEBEARDITE stays Beartic unless the player Mega Evolves")
+{
+    GIVEN {
+        PLAYER(SPECIES_BEARTIC) { Item(ITEM_ICEBEARDITE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); }
+        TURN { MOVE(player, MOVE_CELEBRATE); }
+    } SCENE {
+        NONE_OF { ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, player); }
+    } THEN {
+        EXPECT_EQ(player->species, SPECIES_BEARTIC);
+    }
+}
+
+SINGLE_BATTLE_TEST("LNS: Beartic Mega Evolves on the turn the player chooses it, and reverts after battle")
+{
+    GIVEN {
+        PLAYER(SPECIES_BEARTIC) { Item(ITEM_ICEBEARDITE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); }
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+    } SCENE {
+        MESSAGE("Beartic used Celebrate!");
+        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, player);
+        MESSAGE("Beartic has Mega Evolved into Mega ICEBEARD!");
+    } THEN {
+        EXPECT_EQ(player->species, SPECIES_ICEBEARD);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_BEARTIC);
+    }
+}

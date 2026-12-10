@@ -117,12 +117,13 @@
 
 // Late Night Soul: 0x031-0x03F are reserved for the SAKSHAM LAB prototype (throwaway spike).
 // The three letter tiles are the chess trainers' own defeated flags (KIRK, SHAWN, BEN).
-#define FLAG_LAB_WORDLE_SOLVED      FLAG_UNUSED_0x031 // Wordle terminal solved; gate 1 open. (0x032 is free.)
+#define FLAG_LAB_WORDLE_SOLVED      FLAG_UNUSED_0x031 // Wordle terminal solved; gate 1 open.
+#define FLAG_LAB_SAKSHAM_INTRO_GONE FLAG_UNUSED_0x032 // Hides SAKSHAM's entrance-scene object once he has run off.
 #define FLAG_LAB_BOTTLE_1_KEPT      FLAG_UNUSED_0x033 // Bottle 1 kept (also hides its object).
 #define FLAG_LAB_BOTTLE_2_KEPT      FLAG_UNUSED_0x034 // Bottle 2 kept (also hides its object).
 #define FLAG_LAB_BOTTLE_3_KEPT      FLAG_UNUSED_0x035 // Bottle 3 caught (also hides its object).
 #define FLAG_LAB_BOTTLES_SOLVED     FLAG_UNUSED_0x036 // Every bottle kept; gate 2 open.
-#define FLAG_LAB_DOOR_OPEN          FLAG_UNUSED_0x037 // KNIGHT entered at SAKSHAM's door; gate 3 open.
+#define FLAG_LAB_DOOR_OPEN          FLAG_UNUSED_0x037 // ALYSSA entered at SAKSHAM's door; gate 3 open.
 
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50

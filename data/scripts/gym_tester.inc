@@ -119,10 +119,11 @@ GymTester_EventScript_Gym2GiveBinoculars::
 	goto GymTester_EventScript_Gym2SkyBirdWarp
 	end
 
-@ ---------------------------------------------------------------- SAKSHAM LAB (prototype)
+@ ---------------------------------------------------------------- Gym 4 (SAKSHAM LAB)
 
-@ Portal to the throwaway SAKSHAM LAB spike (data/maps/SakshamLabProto). Resets every
-@ part so each visit replays from the WORDLE terminal. The player gets the lab test team.
+@ GYM 4: ENTRANCE. Portal to the SAKSHAM LAB spike (data/maps/SakshamLabProto). Resets
+@ every part so each visit replays from SAKSHAM's entrance scene. The player gets the
+@ lab test team.
 GymTester_EventScript_SakshamLab::
 	call GymTester_EventScript_SakshamPrepare
 	clearflag FLAG_LAB_WORDLE_SOLVED
@@ -132,7 +133,9 @@ GymTester_EventScript_SakshamLab::
 	clearflag FLAG_LAB_BOTTLES_SOLVED
 	clearflag FLAG_LAB_DOOR_OPEN
 	setvar VAR_LAB_WORDLE_GUESSES, 0
-	setvar VAR_LAB_INTERCOM_PLAYED, 0      @ SAKSHAM's opening intercom replays
+	setvar VAR_LAB_OPENING_PLAYED, 0       @ SAKSHAM's entrance scene replays
+	clearflag FLAG_LAB_SAKSHAM_INTRO_GONE  @ ...so his entrance object is back
+	setvar VAR_LAB_SIDDANTH_STOPPED, 0     @ SIDDANTH stops the player again
 	setvar VAR_LAB_DUO_BEATEN, 0
 	cleartrainerflag TRAINER_GRUNT_UNUSED  @ RISHI
 	cleartrainerflag TRAINER_CINDY_2       @ ALYSSA
@@ -146,13 +149,15 @@ GymTester_EventScript_SakshamLab::
 	release
 	end
 
-@ Straight to SAKSHAM's room with his door open; the lab before it stays as it was.
+@ GYM 4: BEFORE SAKSHAM. Straight to SAKSHAM's room with his door open; the lab before
+@ it stays as it was.
 GymTester_EventScript_SakshamBeforeBoss::
 	call GymTester_EventScript_SakshamPrepare
 	setflag FLAG_LAB_DOOR_OPEN
-	setvar VAR_LAB_INTERCOM_PLAYED, 1  @ skip the entrance intercom up here
+	setvar VAR_LAB_OPENING_PLAYED, 1     @ skip SAKSHAM's entrance scene
+	setflag FLAG_LAB_SAKSHAM_INTRO_GONE  @ ...and hide his entrance object
 	cleartrainerflag TRAINER_FLANNERY_1  @ SAKSHAM
-	@ Two steps below SAKSHAM (7,5), past the door at (7,9).
+	@ Two steps below SAKSHAM (7,5), past the door at (7,9) and ALYSSA and NICOLE's tile (7,8).
 	warp MAP_SAKSHAM_LAB_PROTO, 7, 7
 	waitstate
 	release
@@ -164,15 +169,20 @@ GymTester_EventScript_SakshamBeforeBoss::
 @ ALYSSA and NICOLE's double battle has two Pokémon on the player's side; GLACIARR is
 @ there to check its sprites and summary.
 GymTester_EventScript_SakshamPrepare::
+	call GymTester_EventScript_GiveLabTeam
+	setflag FLAG_SYS_POKEMON_GET
+	msgbox GymTester_Text_GotLabTeam, MSGBOX_DEFAULT
+	special HealPlayerParty
+	return
+
+@ No messages here, so test/lns/lns_gym_tester.c can run it as is.
+GymTester_EventScript_GiveLabTeam::
 	callnative LNS_SendPartyToPC
 	givemon SPECIES_BEARTIC, 60, item=ITEM_ICEBEARDITE, move1=MOVE_ICE_HAMMER, move2=MOVE_CLOSE_COMBAT, move3=MOVE_ICICLE_CRASH, move4=MOVE_BULK_UP
 	givemon SPECIES_ALAKAZAM, 60, move1=MOVE_PSYCHIC, move2=MOVE_SHADOW_BALL, move3=MOVE_DAZZLING_GLEAM, move4=MOVE_RECOVER
 	givemon SPECIES_GLACIARR, 60
 	checkitem ITEM_MEGA_RING
 	call_if_eq VAR_RESULT, FALSE, GymTester_EventScript_GiveMegaRing
-	setflag FLAG_SYS_POKEMON_GET
-	msgbox GymTester_Text_GotLabTeam, MSGBOX_DEFAULT
-	special HealPlayerParty
 	return
 
 @ Mega Evolution needs the MEGA RING in the bag (CanMegaEvolve in src/battle_util.c).
@@ -242,7 +252,7 @@ GymTester_Text_GotOneShot:
 	.string "one-shots almost anything.$"
 
 GymTester_Text_GotLabTeam:
-	.string "(TBD) GYM TESTER: Your team is in\n"
+	.string "GYM TESTER: Your team is in\n"
 	.string "the PC. Take these Lv. 60 POKéMON:\p"
 	.string "BEARTIC, ALAKAZAM and GLACIARR.\p"
 	.string "BEARTIC holds the ICEBEARDITE.\n"
@@ -256,7 +266,7 @@ GymTester_Text_Gym1BeforeNihaal:
 	.string "GYM 1: BEFORE NIHAAL$"
 
 GymTester_Text_SakshamBeforeBoss:
-	.string "SAKSHAM: BEFORE SAKSHAM$"
+	.string "GYM 4: BEFORE SAKSHAM$"
 
 GymTester_Text_Gym2Entrance:
 	.string "GYM 2: ENTRANCE$"
@@ -268,7 +278,7 @@ GymTester_Text_Gym2SkyBird:
 	.string "GYM 2: SKY BIRD$"
 
 GymTester_Text_SakshamLab:
-	.string "SAKSHAM LAB (PROTO)$"
+	.string "GYM 4: ENTRANCE$"
 
 GymTester_Text_SkyBirdRide:
 	.string "DEWFORD: BIRD RIDE$"
