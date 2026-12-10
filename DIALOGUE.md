@@ -217,17 +217,26 @@ Evolution (Ice/Fighting, Iron Fist), triggered by the ICEBEARDITE Mega Stone and
 the MEGA RING. GLACIARR's and ICEBEARD's dex category and entry, and the
 ICEBEARDITE's description, are "(TBD)" placeholders in the source.
 
-DEWFORD: BIRD RIDE resets MR. BRINEY and warps into his cottage, so the flight
+DEWFORD: BIRD RIDE resets SCIOLY ADVISOR (Emerald's MR. BRINEY) and warps into his cottage, so the flight
 to DEWFORD replays on any save.
 
-### MR. BRINEY — flying to DEWFORD
+### SCIOLY ADVISOR (Emerald's MR. BRINEY) — flying to DEWFORD
 
 **Script:** `data/maps/Route104_MrBrineysHouse/scripts.inc`
 
-MR. BRINEY's boat is his PEEKO, now a PELIPPER, on every trip. Fog rolls in
+"SCIOLY ADVISOR" is a placeholder for his real name (he is SID's Science
+Olympiad advisor). Every line that displayed MR. BRINEY (or BRINEY, CAPTAIN
+BRINEY, CAPT. BRINEY) now says SCIOLY ADVISOR, across DEWFORD, ROUTE 104 and
+his cottage, ROUTE 109, RUSTBORO, RUSTURF TUNNEL, SLATEPORT, the S.S. TIDAL,
+the event-ticket island trips, MAY's Match Call, MOM's S.S. TICKET line and the
+POKéNAV landmark ("SCIOLY ADVISOR'S HOME"; "COTTAGE" overflows that window).
+To rename him, find-and-replace "SCIOLY ADVISOR" in `data/`, `src/` and this
+file, then re-check line widths. Code labels and flags still say Briney.
+
+SCIOLY ADVISOR's boat is his PEEKO, now a PELIPPER, on every trip. Fog rolls in
 over Route 106 on the way to DEWFORD and clears on landing.
 
-> MR. BRINEY: To DEWFORD!  
+> SCIOLY ADVISOR: To DEWFORD!  
 > PEEKO, take us up!
 
 ## Saksham's lab (prototype)

@@ -941,7 +941,7 @@ Route104_EventScript_Darian::
 
 Route104_Text_BrineyLivesInSeasideCottage:
 	.string "That seaside cottage is where\n"
-	.string "MR. BRINEY lives.\p"
+	.string "SCIOLY ADVISOR lives.\p"
 	.string "He was once a mighty sailor who never\n"
 	.string "feared the sea, however stormy.$"
 
@@ -998,7 +998,7 @@ Route104_Text_FlowerShopSellingSaplings:
 	.string "shopping. Where should I put them?$"
 
 Route104_Text_MrBrineysCottage:
-	.string "MR. BRINEY'S COTTAGE$"
+	.string "SCIOLY ADVISOR'S COTTAGE$"
 
 Route104_Text_RouteSignPetalburg:
 	.string "ROUTE 1O4\n"
@@ -1064,7 +1064,8 @@ Route104_Text_MayPostBattle:
 	.string "MAY: I can tell you've gotten pretty\n"
 	.string "good with the way you handle POKéMON.\p"
 	.string "But instead of only making them\n"
-	.string "battle, you should be like MR. BRINEY.\p"
+	.string "battle, you should be like\l"
+	.string "SCIOLY ADVISOR.\p"
 	.string "It's important to become friends with\n"
 	.string "POKéMON, too.$"
 
@@ -1109,5 +1110,5 @@ Route104_Text_BrendanPostBattle:
 	.string "at handling POKéMON.\p"
 	.string "But, you know, you shouldn't just be\n"
 	.string "making POKéMON battle.\p"
-	.string "Like MR. BRINEY, it's important to\n"
+	.string "Like SCIOLY ADVISOR, it's important to\n"
 	.string "become friends with your POKéMON.$"
