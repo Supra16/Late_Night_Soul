@@ -334,6 +334,10 @@
 #define METATILE_Lavaridge_NormalGrass          0x206
 #define METATILE_Lavaridge_RockWall             0x274
 
+// gTileset_LavaridgeSynth (Late Night Soul: copies made by tools/lns/lavaridge_synth.py)
+#define METATILE_LavaridgeSynth_Door      0x232
+#define METATILE_LavaridgeSynth_Door_Gym  0x2A2
+
 // gTileset_LavenderTown
 #define METATILE_LavenderTown_Door  0x2A2
 

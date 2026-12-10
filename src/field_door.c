@@ -60,6 +60,9 @@ static const u8 sDoorAnimTiles_General[] = INCGFX_U8("graphics/door_anims/genera
 static const u16 sDoorNullPalette6[16] = {};
 static const u8 sDoorAnimTiles_PokeCenter[] = INCGFX_U8("graphics/door_anims/poke_center.png", ".4bpp");
 static const u8 sDoorAnimTiles_Gym[] = INCGFX_U8("graphics/door_anims/gym.png", ".4bpp");
+// Late Night Soul: written by tools/lns/lavaridge_synth.py with the same remaps as the map tiles.
+static const u8 sDoorAnimTiles_LavaridgeSynthHouse[] = INCGFX_U8("graphics/door_anims/lavaridge_synth_house.png", ".4bpp");
+static const u8 sDoorAnimTiles_LavaridgeSynthGym[] = INCGFX_U8("graphics/door_anims/lavaridge_synth_gym.png", ".4bpp");
 static const u8 sDoorAnimTiles_PokeMart[] = INCGFX_U8("graphics/door_anims/poke_mart.png", ".4bpp");
 static const u8 sDoorAnimTiles_PotionKing[] = INCGFX_U8("graphics/door_anims/potion_king.png", ".4bpp");
 static const u8 sDoorAnimTiles_Wawa[] = INCGFX_U8("graphics/door_anims/wawa.png", ".4bpp");
@@ -265,6 +268,7 @@ static const struct DoorSizeInfo sDoorSizeInfo[DOOR_SIZE_COUNT] =
 static const u8 sDoorAnimPalettes_General[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PokeCenter[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_Gym[] = {5, 5, 5, 5, 5, 5, 5, 5};
+static const u8 sDoorAnimPalettes_LavaridgeSynth[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_PokeMart[] = {0, 0, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PotionKing[] = {4, 4, 4, 4, 4, 4, 4, 4};
 static const u8 sDoorAnimPalettes_Wawa[] = {3, 3, 3, 3, 3, 3, 3, 3};
@@ -399,6 +403,24 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_PokeMart,
         .palettes = sDoorAnimPalettes_PokeMart
+    },
+    // Late Night Soul: Lavaridge Town's house and gym doors are synth copies in gTileset_LavaridgeSynth.
+    // Its PC and Mart doors are still the General ones above.
+    {
+        .metatileNum = METATILE_LavaridgeSynth_Door,
+        .tileset = &gTileset_LavaridgeSynth,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_LavaridgeSynthHouse,
+        .palettes = sDoorAnimPalettes_LavaridgeSynth
+    },
+    {
+        .metatileNum = METATILE_LavaridgeSynth_Door_Gym,
+        .tileset = &gTileset_LavaridgeSynth,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_LavaridgeSynthGym,
+        .palettes = sDoorAnimPalettes_LavaridgeSynth
     },
     {
         .metatileNum = METATILE_General_Door_PokeMart,

@@ -131,6 +131,20 @@ const struct Tileset gTileset_Lavaridge =
     .callback = InitTilesetAnim_Lavaridge,
 };
 
+// Late Night Soul: Lavaridge Town as SAKSHAM's neon synth town (built by tools/lns/lavaridge_synth.py).
+// Route 112 uses it too, so the connected maps draw with matching metatiles; Route 112's own
+// metatiles, tiles and palette colors are unchanged here. The hot spring steam still animates.
+const struct Tileset gTileset_LavaridgeSynth =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_LavaridgeSynth,
+    .palettes = gTilesetPalettes_LavaridgeSynth,
+    .metatiles = gMetatiles_LavaridgeSynth,
+    .metatileAttributes = gMetatileAttributes_LavaridgeSynth,
+    .callback = InitTilesetAnim_Lavaridge,
+};
+
 const struct Tileset gTileset_Fallarbor =
 {
     .isCompressed = TRUE,
