@@ -189,7 +189,7 @@ GymTester_EventScript_Gym2Prepare::
 	call_if_unset FLAG_GYM2_TESTER_ONESHOT_GIVEN, GymTester_EventScript_GiveOneShot
 	goto_if_set FLAG_GYM2_TESTER_TEAM_GIVEN, GymTester_EventScript_Gym2Heal
 	@ Lv 100 so playtesters can breeze through the story. Counters for Sid's team: Fighting for Wonder Guard Slaking,
-	@ Dark/Ghost for Gholdengo, Rock/Electric for the birds.
+	@ Dark/Ghost for Drifblim (Knock Off also pops its Air Balloon), Rock/Electric for the birds.
 	givemon SPECIES_MAKUHITA, 100, move1=MOVE_ARM_THRUST, move2=MOVE_FAKE_OUT, move3=MOVE_KNOCK_OFF, move4=MOVE_BULK_UP
 	givemon SPECIES_GEODUDE, 100, move1=MOVE_ROCK_THROW, move2=MOVE_ROLLOUT, move3=MOVE_MAGNITUDE, move4=MOVE_DEFENSE_CURL
 	givemon SPECIES_ELECTRIKE, 100, move1=MOVE_SPARK, move2=MOVE_QUICK_ATTACK, move3=MOVE_BITE, move4=MOVE_HOWL

@@ -36,7 +36,7 @@ playing. Replace the whole line, marker included.
 SNOWY (a LILLIPUP, after a white shih tzu) barks, then:
 
 > SNOWY: Woof!  
-> Out of my way, I'm chasing NIGGAAL  
+> Out of my way, I'm chasing NIHAAL  
 > like I chased him out of LEADER  
 > SURYA's house. I'll make sure he  
 > never watches a WORLD CUP game again.
@@ -283,11 +283,14 @@ those things.
 > How could I lose to an in-state  
 > goon like you?!
 >
-> (voice cracks)
+> (voice squeaks)
 
-PURE is an org Sid is part of (the double meaning is the joke). "(voice cracks)"
+PURE is an org Sid is part of (the double meaning is the joke). "(voice squeaks)"
 is his high-pitched voice. His team leans into it too:
-AIRY knows Hyper Voice, and TALKATIVE holds a Throat Spray for Echoed Voice.
+his ALTARIA knows Hyper Voice, TALKATIVE holds a Throat Spray for Echoed Voice,
+and his DRIFBLIM (no nickname) is a helium balloon. It holds an Air Balloon;
+once that pops, Unburden doubles its Speed (Acrobatics, Shadow Ball,
+Will-O-Wisp, Strength Sap).
 
 Then, before the badge message:
 
@@ -364,7 +367,7 @@ Later uses:
 
 ### Mega Evolution (battle)
 
-Just before AIRY Mega Evolves, SID's trainer slide plays (before the
+Just before his ALTARIA Mega Evolves, SID's trainer slide plays (before the
 "is reacting to SID's Binoculars!" message):
 
 > SID: Binoculars on!  
@@ -428,7 +431,8 @@ XATU returns and every gate trainer must be fought again.
    > and I'll dig right through you!
 
    Defeat:
-   > MIKA FREITOR: You bested me.
+   > MIKA FREITOR: I'm gonna report  
+   > you to SID.
 
 > Correct! The XATU teleports away.
 

@@ -472,7 +472,7 @@ DewfordTown_Gym_Text_BrawlyDefeat:
 	.string "SID: I've been PURE for 18 years.\p"
 	.string "How could I lose to an in-state\n"
 	.string "goon like you?!\p"
-	.string "(voice cracks)$"
+	.string "(voice squeaks)$"
 
 DewfordTown_Gym_Text_ReceivedKnuckleBadge:
 	.string "{PLAYER} received the SKY BADGE\n"
@@ -779,7 +779,8 @@ DewfordTown_Gym_Text_Mika:
 	.string "and I'll dig right through you!$"
 
 DewfordTown_Gym_Text_MikaDefeat:
-	.string "MIKA FREITOR: You bested me.$"
+	.string "MIKA FREITOR: I'm gonna report\n"
+	.string "you to SID.$"
 
 DewfordTown_Gym_Text_CarolineDefeat:
 	.string "CAROLINE: You win today, but\n"

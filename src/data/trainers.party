@@ -4894,9 +4894,11 @@ Ability: Own Tempo
 - Quick Attack
 
 /* Late Night Soul: SID, gym 2. Reuses Brawly's slot (no new trainer flag).
-   Draft team pending review. AIRY Altaria Mega Evolves (Sid's "Mega Ring" is his
+   Draft team pending review. His Altaria Mega Evolves (Sid's "Mega Ring" is his
    BINOCULARS, see src/lns_trainer_custom.c). Sprites: Gemini art via tools/lns.
-   Slaking's Wonder Guard is applied by src/lns_trainer_custom.c. */
+   Slaking's Wonder Guard is applied by src/lns_trainer_custom.c.
+   Drifblim is the helium balloon: hit, its Air Balloon pops and Unburden doubles
+   its Speed (and Acrobatics' power). */
 === TRAINER_BRAWLY_1 ===
 Name: SID
 Class: Leader
@@ -4915,7 +4917,7 @@ Ability: Insomnia
 - Air Slash
 - Foresight
 
-AIRY (Altaria) @ Altarianite
+Altaria @ Altarianite
 Level: 18
 Ability: Natural Cure
 - Hyper Voice
@@ -4946,13 +4948,13 @@ Level: 19
 - Slack Off
 - Shadow Claw
 
-GILDED (Gholdengo)
+Drifblim @ Air Balloon
 Level: 20
-Ability: Good as Gold
-- Make It Rain
+Ability: Unburden
+- Acrobatics
 - Shadow Ball
-- Nasty Plot
-- Recover
+- Will-O-Wisp
+- Strength Sap
 
 === TRAINER_WATTSON_1 ===
 Name: WATTSON
