@@ -9,12 +9,20 @@ OldaleTown_PokemonCenter_1F_OnTransition:
 	end
 
 OldaleTown_PokemonCenter_1F_EventScript_Nurse::
+	call OldaleTown_PokemonCenter_1F_EventScript_WawaWelcome
 	setvar VAR_0x800B, LOCALID_OLDALE_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
 	waitbuttonpress
 	release
 	end
+
+OldaleTown_PokemonCenter_1F_EventScript_WawaWelcome::
+	lock
+	faceplayer
+	msgbox OldaleTown_PokemonCenter_1F_Text_WawaWelcome, MSGBOX_DEFAULT
+	release
+	return
 
 OldaleTown_PokemonCenter_1F_EventScript_Gentleman::
 	msgbox OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC, MSGBOX_NPC
@@ -38,25 +46,30 @@ OldaleTown_PokemonCenter_1F_EventScript_WirelessClubAvailable::
 	end
 
 OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC:
-	.string "That PC in the corner there is\n"
-	.string "for any POKéMON TRAINER to use.\p"
-	.string "Naturally, that means you're welcome\n"
-	.string "to use it, too.$"
+	.string "Wawa's PC in the corner is for\n"
+	.string "any POKéMON TRAINER to use.\p"
+	.string "Feel free to use it, too.$"
 
 OldaleTown_PokemonCenter_1F_Text_PokemonCentersAreGreat:
-	.string "POKéMON CENTERS are great!\p"
-	.string "You can use their services as much\n"
-	.string "as you like, and it's all for free.\l"
-	.string "You never have to worry!$"
+	.string "Wawa's POKéMON CENTER is great!\p"
+	.string "You can rest your team as often as\n"
+	.string "you like, and it's all for free!$"
 
 OldaleTown_PokemonCenter_1F_Text_WirelessClubNotAvailable:
 	.string "The POKéMON WIRELESS CLUB on\n"
-	.string "the second floor was built recently.\p"
+	.string "Wawa's second floor was built\n"
+	.string "recently.\p"
 	.string "But they say they're still making\n"
 	.string "adjustments.$"
 
 OldaleTown_PokemonCenter_1F_Text_TradedInWirelessClub:
 	.string "The POKéMON WIRELESS CLUB on\n"
-	.string "the second floor was built recently.\p"
+	.string "Wawa's second floor was built\n"
+	.string "recently.\p"
 	.string "I traded POKéMON right away.$"
+
+OldaleTown_PokemonCenter_1F_Text_WawaWelcome:
+	.string "Welcome to Wawa!\n"
+	.string "Let us get your POKéMON back\n"
+	.string "in shape.$"
 
