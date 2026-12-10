@@ -277,7 +277,9 @@
 #define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
 
 // Late Night Soul: SAKSHAM LAB prototype (throwaway spike).
-#define VAR_LAB_WORDLE_GUESSES      VAR_UNUSED_0x40F8 // Wordle guesses used (0-6). 0x40F9-0x40FB are free again.
+#define VAR_LAB_WORDLE_GUESSES      VAR_UNUSED_0x40F8 // Wordle guesses used (0-6).
+#define VAR_LAB_INTERCOM_PLAYED     VAR_UNUSED_0x40F9 // 1 once SAKSHAM's opening intercom has played.
+#define VAR_LAB_DUO_BEATEN          VAR_UNUSED_0x40FA // 1 once ALYSSA and NICOLE's double battle is won. (0x40FB is free.)
 
 #define VARS_END                                         0x40FF
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)

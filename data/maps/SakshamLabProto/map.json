@@ -17,7 +17,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_LAB_BOTTLE_1",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_LAB_BOTTLE",
       "x": 8,
       "y": 25,
       "elevation": 3,
@@ -31,7 +31,7 @@
     },
     {
       "local_id": "LOCALID_LAB_BOTTLE_2",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_LAB_BOTTLE",
       "x": 2,
       "y": 22,
       "elevation": 3,
@@ -45,7 +45,7 @@
     },
     {
       "local_id": "LOCALID_LAB_BOTTLE_3",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_LAB_BOTTLE",
       "x": 13,
       "y": 24,
       "elevation": 3,
@@ -58,7 +58,7 @@
       "flag": "FLAG_LAB_BOTTLE_3_KEPT"
     },
     {
-      "local_id": "LOCALID_LAB_AIDE",
+      "local_id": "LOCALID_LAB_SIDDANTH",
       "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
       "x": 4,
       "y": 26,
@@ -68,77 +68,49 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SakshamLabProto_EventScript_LabAide",
+      "script": "SakshamLabProto_EventScript_Siddanth",
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_LAB_TRAINER_1",
+      "local_id": "LOCALID_LAB_ROOK",
       "graphics_id": "OBJ_EVENT_GFX_MAN_5",
-      "x": 14,
+      "x": 7,
       "y": 18,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_LNS_CHESS_ROOK",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "2",
-      "script": "SakshamLabProto_EventScript_Trainer1",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "SakshamLabProto_EventScript_Rook",
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_LAB_TRAINER_2",
+      "local_id": "LOCALID_LAB_BISHOP",
       "graphics_id": "OBJ_EVENT_GFX_MAN_5",
-      "x": 9,
+      "x": 6,
       "y": 16,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_LNS_CHESS_BISHOP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
-      "script": "SakshamLabProto_EventScript_Trainer2",
+      "script": "SakshamLabProto_EventScript_Bishop",
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_LAB_TRAINER_3",
+      "local_id": "LOCALID_LAB_KNIGHT",
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
-      "x": 14,
+      "x": 12,
       "y": 14,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "2",
-      "script": "SakshamLabProto_EventScript_Trainer3",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_LAB_TRAINER_4",
-      "graphics_id": "OBJ_EVENT_GFX_GIRL_3",
-      "x": 9,
-      "y": 12,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_LNS_CHESS_KNIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
-      "script": "SakshamLabProto_EventScript_Trainer4",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_LAB_TRAINER_5",
-      "graphics_id": "OBJ_EVENT_GFX_MANIAC",
-      "x": 4,
-      "y": 10,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "3",
-      "script": "SakshamLabProto_EventScript_Trainer5",
+      "script": "SakshamLabProto_EventScript_Knight",
       "flag": "0"
     },
     {
@@ -168,6 +140,34 @@
       "trainer_sight_or_berry_tree_id": "3",
       "script": "SakshamLabProto_EventScript_Rishi",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_LAB_ALYSSA",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
+      "x": 11,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SakshamLabProto_EventScript_Alyssa",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_LAB_NICOLE",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 13,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SakshamLabProto_EventScript_Nicole",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -186,7 +186,17 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 21,
+      "elevation": 0,
+      "var": "VAR_LAB_DUO_BEATEN",
+      "var_value": "0",
+      "script": "SakshamLabProto_EventScript_DuoTrigger"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

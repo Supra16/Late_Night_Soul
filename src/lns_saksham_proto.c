@@ -14,7 +14,7 @@
 #define WORDLE_LENGTH 5
 
 static const u8 sWordleAnswer[] = _("BLITZ");
-static const u8 sDoorWord[] = _("CHESS");
+static const u8 sDoorWord[] = _("KNIGHT");
 
 // Wordle feedback, one token per letter: color, letter, mark.
 static const u8 sColorRightSpot[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}");
@@ -24,10 +24,11 @@ static const u8 sMarkRightSpot[] = _("+ ");
 static const u8 sMarkWrongSpot[] = _("? ");
 static const u8 sMarkNotInWord[] = _("- ");
 
-// The five letter trainers, in the order the hall meets them, and the tile each one
-// gives. The tiles spell CHESS scrambled, so the door is an anagram.
-static const u16 sTileTrainers[] = { TRAINER_KIRK, TRAINER_SHAWN, TRAINER_BEN, TRAINER_VIVIAN, TRAINER_ANGELO };
-static const u8 sTileLetters[] = { CHAR_S, CHAR_E, CHAR_C, CHAR_S, CHAR_H };
+// The three chess trainers and the two-letter tile each one gives: ROOK (KIRK's slot) KN,
+// BISHOP (SHAWN's) IG, KNIGHT (BEN's) HT. The board lists them in a scrambled order,
+// IG HT KN, so the door word KNIGHT is an anagram of the tiles.
+static const u16 sTileTrainers[] = { TRAINER_SHAWN, TRAINER_BEN, TRAINER_KIRK };
+static const u8 sTileLetters[][2] = { { CHAR_I, CHAR_G }, { CHAR_H, CHAR_T }, { CHAR_K, CHAR_N } };
 
 // Uppercases the typed word in place and drops spaces. Returns its length.
 static u32 NormalizeTypedWord(u8 *str)
@@ -126,7 +127,10 @@ void LNS_Lab_BufferTiles(void)
 
     for (i = 0; i < ARRAY_COUNT(sTileTrainers); i++)
     {
-        *out++ = HasTrainerBeenFought(sTileTrainers[i]) ? sTileLetters[i] : CHAR_QUESTION_MARK;
+        bool32 won = HasTrainerBeenFought(sTileTrainers[i]);
+
+        *out++ = won ? sTileLetters[i][0] : CHAR_QUESTION_MARK;
+        *out++ = won ? sTileLetters[i][1] : CHAR_QUESTION_MARK;
         if (i != ARRAY_COUNT(sTileTrainers) - 1)
             *out++ = CHAR_SPACE;
     }

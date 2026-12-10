@@ -2,9 +2,11 @@
 #include "battle.h"
 #include "battle_controllers.h"
 #include "battle_setup.h"
+#include "battle_util.h"
 #include "event_data.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
+#include "random.h"
 #include "lns_trainer_custom.h"
 #include "constants/abilities.h"
 #include "constants/flags.h"
@@ -81,6 +83,54 @@ const u8 *LNS_GetMegaReactingString(enum BattlerId battler)
             return sTrainerMegaKeyItems[i].reactingString;
     }
     return NULL;
+}
+
+// Saksham lab: ALYSSA (CINDY_2's slot) and NICOLE (KAYLEE's slot) both think SAKSHAM
+// asked them to play WORD HUNT. In their double battle against the player they only
+// attack each other: while the partner stands, a random usable single-target attack
+// aimed at her; once she's down, a move that targets the user (their HONE CLAWS),
+// so the player's Pokémon are never hit.
+static const u16 sInfightingTrainers[] = { TRAINER_CINDY_2, TRAINER_KAYLEE };
+
+static bool32 IsInfightingTrainer(enum BattlerId battler)
+{
+    u32 i, trainerId = GetOpposingTrainerId(battler);
+
+    if (trainerId == TRAINER_NONE || !IsDoubleBattle())
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(sInfightingTrainers); i++)
+    {
+        if (sInfightingTrainers[i] == trainerId)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+bool32 LNS_TryChooseInfightingMove(enum BattlerId battler, u32 *moveIndex, enum BattlerId *target)
+{
+    enum BattlerId partner = GetPartnerBattler(battler);
+    bool32 attackPartner = IsBattlerAlive(partner);
+    u32 i, count = 0, unusable;
+    u8 options[MAX_MON_MOVES];
+
+    if (!IsInfightingTrainer(battler))
+        return FALSE;
+    unusable = CheckMoveLimitations(battler, 0, MOVE_LIMITATIONS_ALL);
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = gBattleMons[battler].moves[i];
+
+        if (move == MOVE_NONE || (unusable & (1u << i)))
+            continue;
+        if (attackPartner ? (!IsBattleMoveStatus(move) && GetMoveTarget(move) == TARGET_SELECTED)
+                          : (GetMoveTarget(move) == TARGET_USER))
+            options[count++] = i;
+    }
+    if (count == 0)
+        return FALSE;
+    *moveIndex = options[Random() % count];
+    *target = attackPartner ? partner : battler;
+    return TRUE;
 }
 
 

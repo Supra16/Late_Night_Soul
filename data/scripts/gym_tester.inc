@@ -132,12 +132,14 @@ GymTester_EventScript_SakshamLab::
 	clearflag FLAG_LAB_BOTTLES_SOLVED
 	clearflag FLAG_LAB_DOOR_OPEN
 	setvar VAR_LAB_WORDLE_GUESSES, 0
+	setvar VAR_LAB_INTERCOM_PLAYED, 0      @ SAKSHAM's opening intercom replays
+	setvar VAR_LAB_DUO_BEATEN, 0
 	cleartrainerflag TRAINER_GRUNT_UNUSED  @ RISHI
-	cleartrainerflag TRAINER_KIRK
-	cleartrainerflag TRAINER_SHAWN
-	cleartrainerflag TRAINER_BEN
-	cleartrainerflag TRAINER_VIVIAN
-	cleartrainerflag TRAINER_ANGELO
+	cleartrainerflag TRAINER_CINDY_2       @ ALYSSA
+	cleartrainerflag TRAINER_KAYLEE        @ NICOLE
+	cleartrainerflag TRAINER_KIRK          @ ROOK
+	cleartrainerflag TRAINER_SHAWN         @ BISHOP
+	cleartrainerflag TRAINER_BEN           @ KNIGHT
 	cleartrainerflag TRAINER_WATTSON_1
 	warp MAP_SAKSHAM_LAB_PROTO, 7, 36
 	waitstate
@@ -148,6 +150,7 @@ GymTester_EventScript_SakshamLab::
 GymTester_EventScript_SakshamBeforeBoss::
 	call GymTester_EventScript_SakshamPrepare
 	setflag FLAG_LAB_DOOR_OPEN
+	setvar VAR_LAB_INTERCOM_PLAYED, 1  @ skip the entrance intercom up here
 	cleartrainerflag TRAINER_WATTSON_1
 	@ Two steps below SAKSHAM (7,5), past the door at (7,9).
 	warp MAP_SAKSHAM_LAB_PROTO, 7, 7
@@ -155,11 +158,13 @@ GymTester_EventScript_SakshamBeforeBoss::
 	release
 	end
 
-@ Sends the party to the PC (nothing is deleted) and gives a fresh Lv. 60 ICEBEARD on
-@ every visit, so each run starts from the same one-Pokémon team.
+@ Sends the party to the PC (nothing is deleted) and gives a fresh Lv. 60 ICEBEARD and
+@ ALAKAZAM on every visit, so each run starts from the same team. ICEBEARD leads; the
+@ ALAKAZAM is there so ALYSSA and NICOLE's double battle has two Pokémon on the player's side.
 GymTester_EventScript_SakshamPrepare::
 	callnative LNS_SendPartyToPC
 	givemon SPECIES_ICEBEARD, 60, move1=MOVE_ICE_HAMMER, move2=MOVE_CLOSE_COMBAT, move3=MOVE_ICICLE_CRASH, move4=MOVE_BULK_UP
+	givemon SPECIES_ALAKAZAM, 60, move1=MOVE_PSYCHIC, move2=MOVE_SHADOW_BALL, move3=MOVE_DAZZLING_GLEAM, move4=MOVE_RECOVER
 	setflag FLAG_SYS_POKEMON_GET
 	msgbox GymTester_Text_GotIcebeard, MSGBOX_DEFAULT
 	special HealPlayerParty
@@ -228,7 +233,9 @@ GymTester_Text_GotOneShot:
 
 GymTester_Text_GotIcebeard:
 	.string "(TBD) GYM TESTER: Your team is in\n"
-	.string "the PC. Take this Lv. 60 ICEBEARD.$"
+	.string "the PC. Take these Lv. 60 POKéMON:\p"
+	.string "ICEBEARD and ALAKAZAM, for the\n"
+	.string "lab's double battle.$"
 
 GymTester_Text_Gym1Entrance:
 	.string "GYM 1: ENTRANCE$"

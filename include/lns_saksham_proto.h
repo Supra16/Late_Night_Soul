@@ -8,10 +8,11 @@
 // Wordle: 0 = not 5 letters, 1 = scored (feedback in gStringVar1), 2 = solved.
 void LNS_Lab_WordleGuess(void);
 
-// Letter tiles won from the five trainers, in trainer order, into gStringVar1.
+// Two-letter tiles won from the three chess trainers, in a fixed scrambled order
+// ("??" for a tile not won yet), into gStringVar1.
 void LNS_Lab_BufferTiles(void);
 
-// SAKSHAM's door: 1 if the typed word is CHESS.
+// SAKSHAM's door: 1 if the typed word is KNIGHT.
 void LNS_Lab_CheckDoorWord(void);
 
 #endif // GUARD_LNS_SAKSHAM_PROTO_H

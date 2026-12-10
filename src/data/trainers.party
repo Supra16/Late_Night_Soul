@@ -2176,21 +2176,26 @@ Numel
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+/* Late Night Soul: ALYSSA, SAKSHAM LAB. Reuses the never-placed CINDY_2 slot. She and
+   NICOLE (KAYLEE's slot) battle the player together, and src/lns_trainer_custom.c
+   makes them attack each other. One Pokémon each: three single-target attacks for
+   the partner, and HONE CLAWS for once the partner faints (so the player is never hit). */
 === TRAINER_CINDY_2 ===
-Name: CINDY
-Class: Lady
-Pic: Lady
+Name: ALYSSA
+Class: Cooltrainer
+Pic: Cooltrainer F
 Gender: Female
 Music: Female
-Items: Full Restore
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Zigzagoon @ Nugget
-Level: 11
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
-- Tail Whip
+Purrloin
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Scratch
+- Fury Swipes
+- Assurance
+- Hone Claws
 
 === TRAINER_BRIANNA ===
 Name: BRIANNA
@@ -8517,22 +8522,24 @@ Seadra
 Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+/* Late Night Soul: NICOLE, SAKSHAM LAB. Reuses the never-placed KAYLEE slot; see ALYSSA
+   (CINDY_2) above. */
 === TRAINER_KAYLEE ===
-Name: KAYLEE
-Class: Swimmer F
-Pic: Swimmer F
+Name: NICOLE
+Class: Lass
+Pic: Lass
 Gender: Female
-Music: Swimmer
+Music: Female
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Lanturn
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Pelipper
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Glameow
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Scratch
+- Fury Swipes
+- Bite
+- Hone Claws
 
 === TRAINER_LAUREL ===
 Name: LAUREL

@@ -3,15 +3,31 @@
 @ Each railing has one crate "gate"; solving a section swaps that crate for floor:
 @   gate 1 (8,28)  WORDLE terminal              FLAG_LAB_WORDLE_SOLVED
 @   gate 2 (12,20) keep all three bottles       FLAG_LAB_BOTTLES_SOLVED
-@   gate 3 (7,9)   type CHESS at SAKSHAM's door FLAG_LAB_DOOR_OPEN
-@ Word scoring and letter buffering live in src/lns_saksham_proto.c.
-@ Every line here is a placeholder starting with "(TBD) ", except RISHI's (final).
+@   gate 3 (7,9)   type KNIGHT at SAKSHAM's door FLAG_LAB_DOOR_OPEN
+@ Word scoring and tile buffering live in src/lns_saksham_proto.c.
+@ Lines starting with "(TBD) " are placeholders; the rest are approved (see DIALOGUE.md).
 
 .set LAB_METATILE_FLOOR, 0x2F0
 
 SakshamLabProto_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, SakshamLabProto_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, SakshamLabProto_OnFrame
 	.byte 0
+
+@ SAKSHAM's opening intercom plays once, the moment the player first steps into the lab.
+@ The Gym Tester's SAKSHAM LAB option clears VAR_LAB_INTERCOM_PLAYED to replay it.
+SakshamLabProto_OnFrame:
+	map_script_2 VAR_LAB_INTERCOM_PLAYED, 0, SakshamLabProto_EventScript_Intercom
+	.2byte 0
+
+SakshamLabProto_EventScript_Intercom::
+	lockall
+	setvar VAR_LAB_INTERCOM_PLAYED, 1
+	playse SE_PC_ON
+	waitse
+	msgbox SakshamLabProto_Text_Intercom, MSGBOX_DEFAULT
+	releaseall
+	end
 
 @ setmetatile only changes the loaded map, so redraw every opened gate on each load
 @ (the bottle reset warps back into this map).
@@ -123,20 +139,20 @@ SakshamLabProto_EventScript_TerminalExit::
 	end
 
 @ ---------------------------------------------------------------- Part 2: bottles
-@ The LAB AIDE says to toss every bottle. The right answer is to keep all three
+@ SIDDANTH says to toss every bottle. The right answer is to keep all three
 @ (SAKSHAM argued against tossing the drinks on the beach house trip, and once dove
 @ to catch bottles knocked off a table). Tossing any bottle resets the room.
 
-SakshamLabProto_EventScript_LabAide::
+SakshamLabProto_EventScript_Siddanth::
 	lock
 	faceplayer
-	goto_if_set FLAG_LAB_BOTTLES_SOLVED, SakshamLabProto_EventScript_LabAideAfter
-	msgbox SakshamLabProto_Text_LabAide, MSGBOX_DEFAULT
+	goto_if_set FLAG_LAB_BOTTLES_SOLVED, SakshamLabProto_EventScript_SiddanthAfter
+	msgbox SakshamLabProto_Text_Siddanth, MSGBOX_DEFAULT
 	release
 	end
 
-SakshamLabProto_EventScript_LabAideAfter:
-	msgbox SakshamLabProto_Text_LabAideAfter, MSGBOX_DEFAULT
+SakshamLabProto_EventScript_SiddanthAfter:
+	msgbox SakshamLabProto_Text_SiddanthAfter, MSGBOX_DEFAULT
 	release
 	end
 
@@ -208,54 +224,87 @@ SakshamLabProto_EventScript_BottleReset:
 	release
 	end
 
-@ ---------------------------------------------------------------- Part 3: letter tiles
-@ Battle a trainer, win a letter tile (gym 2 flipped). The tiles are the trainers' own
-@ defeated flags. In trainer order they read S E C S H: CHESS, scrambled.
-@ Reused Mauville Gym trainers, with their own parties.
+@ ---------------------------------------------------------------- ALYSSA and NICOLE
+@ Both think SAKSHAM asked them to play WORD HUNT. They stand on either side of the only
+@ tile below gate 2 (12,21), facing each other; stepping between them starts a double
+@ battle against both. Their AI attacks each other instead of the player
+@ (LNS_GetInfightingTarget in src/lns_trainer_custom.c). Never-placed trainer slots:
+@ ALYSSA is TRAINER_CINDY_2, NICOLE is TRAINER_KAYLEE.
 
-SakshamLabProto_EventScript_Trainer1::
-	trainerbattle_single TRAINER_KIRK, SakshamLabProto_Text_Trainer1Intro, SakshamLabProto_Text_Trainer1Defeat, SakshamLabProto_EventScript_Tile1
-	msgbox SakshamLabProto_Text_Trainer1After, MSGBOX_AUTOCLOSE
+SakshamLabProto_EventScript_DuoTrigger::
+	lockall
+	call SakshamLabProto_EventScript_DuoBattle
+	releaseall
 	end
 
-SakshamLabProto_EventScript_Tile1::
-	bufferstring STR_VAR_2, SakshamLabProto_Text_LetterS
+SakshamLabProto_EventScript_Alyssa::
+	lock
+	goto_if_ne VAR_LAB_DUO_BEATEN, 0, SakshamLabProto_EventScript_AlyssaAfter
+	call SakshamLabProto_EventScript_DuoBattle
+	release
+	end
+
+SakshamLabProto_EventScript_AlyssaAfter:
+	faceplayer
+	msgbox SakshamLabProto_Text_AlyssaDefeat, MSGBOX_DEFAULT
+	release
+	end
+
+SakshamLabProto_EventScript_Nicole::
+	lock
+	goto_if_ne VAR_LAB_DUO_BEATEN, 0, SakshamLabProto_EventScript_NicoleAfter
+	call SakshamLabProto_EventScript_DuoBattle
+	release
+	end
+
+SakshamLabProto_EventScript_NicoleAfter:
+	faceplayer
+	msgbox SakshamLabProto_Text_NicoleAfter, MSGBOX_DEFAULT
+	release
+	end
+
+SakshamLabProto_EventScript_DuoBattle:
+	msgbox SakshamLabProto_Text_DuoIntro, MSGBOX_DEFAULT
+	@ The battle setup moves the "last talked" object; a step trigger has none, so
+	@ point it at ALYSSA.
+	setvar VAR_LAST_TALKED, LOCALID_LAB_ALYSSA
+	trainerbattle_two_trainers TRAINER_CINDY_2, SakshamLabProto_Text_AlyssaDefeat, TRAINER_KAYLEE, SakshamLabProto_Text_NicoleDefeat
+	setvar VAR_LAB_DUO_BEATEN, 1
+	msgbox SakshamLabProto_Text_NicoleAfter, MSGBOX_DEFAULT
+	return
+
+@ ---------------------------------------------------------------- Part 3: chess tiles
+@ Battle a chess piece, win a two-letter tile (gym 2 flipped). The tiles are the
+@ trainers' own defeated flags: ROOK KN, BISHOP IG, KNIGHT HT. The board shows them
+@ scrambled (IG HT KN); unscrambled they spell KNIGHT. Each piece walks like its chess
+@ piece (MOVEMENT_TYPE_LNS_CHESS_*). Reused Mauville Gym trainer slots, with their own
+@ parties and battle names (KIRK, SHAWN, BEN).
+
+SakshamLabProto_EventScript_Rook::
+	trainerbattle_single TRAINER_KIRK, SakshamLabProto_Text_RookIntro, SakshamLabProto_Text_RookDefeat, SakshamLabProto_EventScript_RookTile
+	msgbox SakshamLabProto_Text_RookAfter, MSGBOX_AUTOCLOSE
+	end
+
+SakshamLabProto_EventScript_RookTile::
+	bufferstring STR_VAR_2, SakshamLabProto_Text_TileKN
 	goto SakshamLabProto_EventScript_GotTile
 
-SakshamLabProto_EventScript_Trainer2::
-	trainerbattle_single TRAINER_SHAWN, SakshamLabProto_Text_Trainer2Intro, SakshamLabProto_Text_Trainer2Defeat, SakshamLabProto_EventScript_Tile2
-	msgbox SakshamLabProto_Text_Trainer2After, MSGBOX_AUTOCLOSE
+SakshamLabProto_EventScript_Bishop::
+	trainerbattle_single TRAINER_SHAWN, SakshamLabProto_Text_BishopIntro, SakshamLabProto_Text_BishopDefeat, SakshamLabProto_EventScript_BishopTile
+	msgbox SakshamLabProto_Text_BishopAfter, MSGBOX_AUTOCLOSE
 	end
 
-SakshamLabProto_EventScript_Tile2::
-	bufferstring STR_VAR_2, SakshamLabProto_Text_LetterE
+SakshamLabProto_EventScript_BishopTile::
+	bufferstring STR_VAR_2, SakshamLabProto_Text_TileIG
 	goto SakshamLabProto_EventScript_GotTile
 
-SakshamLabProto_EventScript_Trainer3::
-	trainerbattle_single TRAINER_BEN, SakshamLabProto_Text_Trainer3Intro, SakshamLabProto_Text_Trainer3Defeat, SakshamLabProto_EventScript_Tile3
-	msgbox SakshamLabProto_Text_Trainer3After, MSGBOX_AUTOCLOSE
+SakshamLabProto_EventScript_Knight::
+	trainerbattle_single TRAINER_BEN, SakshamLabProto_Text_KnightIntro, SakshamLabProto_Text_KnightDefeat, SakshamLabProto_EventScript_KnightTile
+	msgbox SakshamLabProto_Text_KnightAfter, MSGBOX_AUTOCLOSE
 	end
 
-SakshamLabProto_EventScript_Tile3::
-	bufferstring STR_VAR_2, SakshamLabProto_Text_LetterC
-	goto SakshamLabProto_EventScript_GotTile
-
-SakshamLabProto_EventScript_Trainer4::
-	trainerbattle_single TRAINER_VIVIAN, SakshamLabProto_Text_Trainer4Intro, SakshamLabProto_Text_Trainer4Defeat, SakshamLabProto_EventScript_Tile4
-	msgbox SakshamLabProto_Text_Trainer4After, MSGBOX_AUTOCLOSE
-	end
-
-SakshamLabProto_EventScript_Tile4::
-	bufferstring STR_VAR_2, SakshamLabProto_Text_LetterS
-	goto SakshamLabProto_EventScript_GotTile
-
-SakshamLabProto_EventScript_Trainer5::
-	trainerbattle_single TRAINER_ANGELO, SakshamLabProto_Text_Trainer5Intro, SakshamLabProto_Text_Trainer5Defeat, SakshamLabProto_EventScript_Tile5
-	msgbox SakshamLabProto_Text_Trainer5After, MSGBOX_AUTOCLOSE
-	end
-
-SakshamLabProto_EventScript_Tile5::
-	bufferstring STR_VAR_2, SakshamLabProto_Text_LetterH
+SakshamLabProto_EventScript_KnightTile::
+	bufferstring STR_VAR_2, SakshamLabProto_Text_TileHT
 	goto SakshamLabProto_EventScript_GotTile
 
 SakshamLabProto_EventScript_GotTile:
@@ -276,7 +325,7 @@ SakshamLabProto_EventScript_TileBoard::
 	releaseall
 	end
 
-@ SAKSHAM's door: type the word the tiles spell. Wrong sounds the alarm; retry freely.
+@ SAKSHAM's door: type the word the tiles spell (KNIGHT). Wrong sounds the alarm; retry freely.
 SakshamLabProto_EventScript_Door::
 	lockall
 	goto_if_set FLAG_LAB_DOOR_OPEN, SakshamLabProto_EventScript_DoorIsOpen
@@ -337,6 +386,11 @@ SakshamLabProto_EventScript_StayHere:
 
 @ ---------------------------------------------------------------- Text
 
+SakshamLabProto_Text_Intercom:
+	.string "SAKSHAM (intercom): Statistically\n"
+	.string "defending, my PAWNS will beat\p"
+	.string "you first.$"
+
 SakshamLabProto_Text_CrateSlides:
 	.string "(TBD) ACCESS GRANTED.\n"
 	.string "The crate slides aside.$"
@@ -396,14 +450,13 @@ SakshamLabProto_Text_WordleDone:
 	.string "(TBD) WORDLE.EXE: Solved.\n"
 	.string "The word was BLITZ.$"
 
-SakshamLabProto_Text_LabAide:
-	.string "(TBD) LAB AIDE: Rule one: no\n"
-	.string "drinks near the computers!\p"
-	.string "Toss every bottle you find\n"
-	.string "in the bin.$"
+SakshamLabProto_Text_Siddanth:
+	.string "SIDDANTH: Cops traced us from\n"
+	.string "EATONTOWN. They're onto us!\p"
+	.string "Toss every bottle in the bin!$"
 
-SakshamLabProto_Text_LabAideAfter:
-	.string "(TBD) LAB AIDE: You kept them\n"
+SakshamLabProto_Text_SiddanthAfter:
+	.string "(TBD) SIDDANTH: You kept them\n"
 	.string "all? SAKSHAM approves, I guess.$"
 
 SakshamLabProto_Text_StickyNote:
@@ -419,8 +472,9 @@ SakshamLabProto_Text_BottleKept:
 	.string "(TBD) {PLAYER} kept the bottle.$"
 
 SakshamLabProto_Text_BottleTeeters:
-	.string "(TBD) A bottle teeters on the\n"
-	.string "edge of the table!\p"
+	.string "A bottle teeters on the edge\n"
+	.string "of the table imported from\l"
+	.string "the POCONOS!\p"
 	.string "Dive for it?$"
 
 SakshamLabProto_Text_BottleCaught:
@@ -444,82 +498,81 @@ SakshamLabProto_Text_BottlesAllKept:
 	.string "(TBD) SAKSHAM (intercom): You\n"
 	.string "kept every bottle? Respect.$"
 
-SakshamLabProto_Text_LetterS:
-	.string "S$"
+SakshamLabProto_Text_TileKN:
+	.string "KN$"
 
-SakshamLabProto_Text_LetterE:
-	.string "E$"
+SakshamLabProto_Text_TileIG:
+	.string "IG$"
 
-SakshamLabProto_Text_LetterC:
-	.string "C$"
-
-SakshamLabProto_Text_LetterH:
-	.string "H$"
+SakshamLabProto_Text_TileHT:
+	.string "HT$"
 
 SakshamLabProto_Text_GotTile:
-	.string "(TBD) {PLAYER} won a letter tile:\n"
+	.string "(TBD) {PLAYER} won a tile:\n"
 	.string "{STR_VAR_2}!$"
 
 SakshamLabProto_Text_TilesSoFar:
 	.string "(TBD) TILES: {STR_VAR_1}$"
 
 SakshamLabProto_Text_TileBoard:
-	.string "(TBD) TILE BOARD: Beat the lab\n"
-	.string "crew to win letter tiles.\p"
+	.string "(TBD) TILE BOARD: Beat the ROOK,\n"
+	.string "BISHOP and KNIGHT for tiles.\p"
 	.string "TILES: {STR_VAR_1}$"
 
-SakshamLabProto_Text_Trainer1Intro:
-	.string "(TBD) Want a letter tile?\n"
+SakshamLabProto_Text_DuoIntro:
+	.string "(TBD) ALYSSA: SAKSHAM asked ME to\n"
+	.string "play WORD HUNT.\p"
+	.string "(TBD) NICOLE: Funny. He asked ME.\p"
+	.string "(TBD) ALYSSA: Then let's DUKE it out!$"
+
+SakshamLabProto_Text_AlyssaDefeat:
+	.string "(TBD) ALYSSA: Neither of us gets\n"
+	.string "the WORD HUNT date now.$"
+
+@ Both trainers' lines show on the battle screen at the end of a two-trainer battle.
+SakshamLabProto_Text_NicoleDefeat:
+	.string "(TBD) NICOLE: Hmph!$"
+
+SakshamLabProto_Text_NicoleAfter:
+	.string "(TBD) NICOLE: He was going to let\n"
+	.string "me win anyway.$"
+
+SakshamLabProto_Text_RookIntro:
+	.string "(TBD) ROOK: Want a letter tile?\n"
 	.string "Beat me first!$"
 
-SakshamLabProto_Text_Trainer1Defeat:
-	.string "(TBD) Fine, take it.$"
+SakshamLabProto_Text_RookDefeat:
+	.string "(TBD) ROOK: Fine, take it.$"
 
-SakshamLabProto_Text_Trainer1After:
-	.string "(TBD) Letters make words.\n"
-	.string "Words open doors.$"
+SakshamLabProto_Text_RookAfter:
+	.string "ROOK: SAKSHAM only talks to girls\n"
+	.string "when it's about WORD HUNT.$"
 
-SakshamLabProto_Text_Trainer2Intro:
-	.string "(TBD) SAKSHAM says no free\n"
-	.string "letters!$"
+SakshamLabProto_Text_BishopIntro:
+	.string "(TBD) BISHOP: SAKSHAM says no\n"
+	.string "free letters!$"
 
-SakshamLabProto_Text_Trainer2Defeat:
-	.string "(TBD) Ugh, checkmated.$"
+SakshamLabProto_Text_BishopDefeat:
+	.string "(TBD) BISHOP: Ugh, checkmated.$"
 
-SakshamLabProto_Text_Trainer2After:
-	.string "(TBD) Try unscrambling them.$"
+SakshamLabProto_Text_BishopAfter:
+	.string "BISHOP: He built a QUANTUM COMPUTER\n"
+	.string "but still can't compute “hi.”$"
 
-SakshamLabProto_Text_Trainer3Intro:
-	.string "(TBD) Spell your way past me!$"
+SakshamLabProto_Text_KnightIntro:
+	.string "(TBD) KNIGHT: Spell your way\n"
+	.string "past me!$"
 
-SakshamLabProto_Text_Trainer3Defeat:
-	.string "(TBD) Spelled it out…$"
+SakshamLabProto_Text_KnightDefeat:
+	.string "(TBD) KNIGHT: Spelled it out…$"
 
-SakshamLabProto_Text_Trainer3After:
-	.string "(TBD) SAKSHAM loves word games.$"
-
-SakshamLabProto_Text_Trainer4Intro:
-	.string "(TBD) My tile is the best one.$"
-
-SakshamLabProto_Text_Trainer4Defeat:
-	.string "(TBD) Take my tile…$"
-
-SakshamLabProto_Text_Trainer4After:
-	.string "(TBD) Five tiles, one word.$"
-
-SakshamLabProto_Text_Trainer5Intro:
-	.string "(TBD) Last tile! The door is\n"
-	.string "right behind me.$"
-
-SakshamLabProto_Text_Trainer5Defeat:
-	.string "(TBD) The keypad is yours.$"
-
-SakshamLabProto_Text_Trainer5After:
-	.string "(TBD) Unscramble the tiles.$"
+SakshamLabProto_Text_KnightAfter:
+	.string "KNIGHT: He calls this a lab. It's a\n"
+	.string "basement with RGB lights.$"
 
 SakshamLabProto_Text_DoorKeypad:
-	.string "(TBD) SAKSHAM'S DOOR: The\n"
-	.string "keypad wants a 5-letter word.\p"
+	.string "SAKSHAM'S DOOR: The keypad wants\n"
+	.string "a 6-letter word.\p"
 	.string "TILES: {STR_VAR_1}$"
 
 SakshamLabProto_Text_DoorAsk:

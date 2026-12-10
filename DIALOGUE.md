@@ -194,12 +194,17 @@ Real players never get the tester flag, so they face his full team.
 > GYM TESTER: Here's a Lv. 100 test  
 > team and 10 SUPER POTIONS.
 
-SAKSHAM LAB (PROTO) skips the LAPRAS and the test team. Every visit sends the
-party to the PC and gives a fresh Lv. 60 ICEBEARD (ICE HAMMER, CLOSE COMBAT,
-ICICLE CRASH, BULK UP) as the only Pokémon.
+SAKSHAM LAB (PROTO) and SAKSHAM: BEFORE SAKSHAM skip the LAPRAS and the test
+team. Every visit sends the party to the PC and gives a fresh Lv. 60 ICEBEARD
+(ICE HAMMER, CLOSE COMBAT, ICICLE CRASH, BULK UP) as the lead and a Lv. 60
+ALAKAZAM (PSYCHIC, SHADOW BALL, DAZZLING GLEAM, RECOVER), so ALYSSA and
+NICOLE's double battle has two Pokémon on the player's side.
 
 > (TBD) GYM TESTER: Your team is in  
-> the PC. Take this Lv. 60 ICEBEARD.
+> the PC. Take these Lv. 60 POKéMON:
+>
+> ICEBEARD and ALAKAZAM, for the  
+> lab's double battle.
 
 DEWFORD: BIRD RIDE resets MR. BRINEY and warps into his cottage, so the flight
 to DEWFORD replays on any save.
@@ -218,13 +223,27 @@ over Route 106 on the way to DEWFORD and clears on landing.
 
 **Location:** Standalone test map, reached only from the Gym Tester's SAKSHAM LAB (PROTO) option  
 **Script:** `data/maps/SakshamLabProto/scripts.inc`  
-**Trainer IDs:** `TRAINER_GRUNT_UNUSED` (RISHI), `TRAINER_KIRK`, `TRAINER_SHAWN`, `TRAINER_BEN`, `TRAINER_VIVIAN`, `TRAINER_ANGELO` (letter tiles), `TRAINER_WATTSON_1` (SAKSHAM)
+**Trainer IDs:** `TRAINER_GRUNT_UNUSED` (RISHI), `TRAINER_CINDY_2` (ALYSSA), `TRAINER_KAYLEE` (NICOLE), `TRAINER_KIRK` (ROOK), `TRAINER_SHAWN` (BISHOP), `TRAINER_BEN` (KNIGHT), `TRAINER_WATTSON_1` (SAKSHAM)
 
-A throwaway spike: apart from RISHI's, every line is a "(TBD)" placeholder, kept only in the script file above.
+A throwaway spike. The lines quoted below are approved or marked "(TBD)"; the
+other placeholders (WORDLE, crates, bottle prompts, chess intros, door alarm,
+SAKSHAM) are "(TBD)" lines kept only in the script file above.
 
-Route, bottom to top: WORDLE terminal → keep all three bottles → win the five
-letter tiles from the lab crew → type CHESS at SAKSHAM's door → SAKSHAM. A crate
-in each railing opens when its section is solved.
+Route, bottom to top: SAKSHAM's intercom → RISHI → WORDLE terminal (BLITZ) →
+gate 1 → keep all three bottles (gate 2) → ALYSSA and NICOLE's double battle
+right below gate 2 → win a two-letter tile from each chess piece → type KNIGHT
+at SAKSHAM's door → SAKSHAM. A crate in each railing opens when its section is
+solved.
+
+### Opening intercom
+
+Plays once, the moment the player first steps into the lab. The tester's SAKSHAM
+LAB option replays it. "Statistically defending" is intentional.
+
+> SAKSHAM (intercom): Statistically  
+> defending, my PAWNS will beat
+>
+> you first.
 
 ### RISHI VEMIREDDY (opening trainer)
 
@@ -247,6 +266,84 @@ Defeat:
 After the battle:
 > RISHI VEMIREDDY: I still have  
 > my 1600.
+
+### SIDDANTH (bottles room)
+
+SIDDANTH (the old LAB AIDE) gives the wrong rule on purpose: the right answer is
+to keep all three bottles. The bottles are hand-drawn liquor bottles
+(`OBJ_EVENT_GFX_LAB_BOTTLE`).
+
+> SIDDANTH: Cops traced us from  
+> EATONTOWN. They're onto us!
+>
+> Toss every bottle in the bin!
+
+Once every bottle is kept:
+
+> (TBD) SIDDANTH: You kept them  
+> all? SAKSHAM approves, I guess.
+
+Bottle 3, on the table edge (YES keeps it):
+
+> A bottle teeters on the edge  
+> of the table imported from  
+> the POCONOS!
+>
+> Dive for it?
+
+### ALYSSA and NICOLE (double battle)
+
+They stand on either side of the tile right below gate 2, facing each other.
+Stepping between them (or talking to either) starts a double battle: ALYSSA and
+NICOLE on one side, the player on the other. Their AI attacks each other and
+never the player's Pokémon; once one faints, the other only uses HONE CLAWS.
+ALYSSA: COOLTRAINER, Lv. 18 PURRLOIN. NICOLE: LASS, Lv. 18 GLAMEOW. Not yet
+approved.
+
+> (TBD) ALYSSA: SAKSHAM asked ME to  
+> play WORD HUNT.
+>
+> (TBD) NICOLE: Funny. He asked ME.
+>
+> (TBD) ALYSSA: Then let's DUKE it out!
+
+On the battle screen after the win (a two-trainer battle shows both):
+
+> (TBD) ALYSSA: Neither of us gets  
+> the WORD HUNT date now.
+
+> (TBD) NICOLE: Hmph!
+
+After the battle, and when talking to NICOLE (ALYSSA repeats her line above):
+
+> (TBD) NICOLE: He was going to let  
+> me win anyway.
+
+### Chess pieces (letter tiles)
+
+Each piece walks like its chess piece: ROOK slides along a row and back, BISHOP
+zig-zags along a diagonal and back, KNIGHT hops in L-shapes (two steps, one
+sideways) across and back. Each gives a two-letter tile: ROOK KN, BISHOP IG, KNIGHT HT.
+The tile board and the keypad show them scrambled (IG HT KN). Their battle names
+are still the reused slots' KIRK, SHAWN and BEN. After-battle lines:
+
+> ROOK: SAKSHAM only talks to girls  
+> when it's about WORD HUNT.
+
+> BISHOP: He built a QUANTUM COMPUTER  
+> but still can't compute “hi.”
+
+> KNIGHT: He calls this a lab. It's a  
+> basement with RGB lights.
+
+### SAKSHAM's door
+
+> SAKSHAM'S DOOR: The keypad wants  
+> a 6-letter word.
+>
+> TILES: {collected tiles, e.g. IG HT KN}
+
+The word is KNIGHT.
 
 ## Sid (gym 2)
 
