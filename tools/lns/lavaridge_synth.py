@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
-"""Late Night Soul: build Lavaridge Town as SAKSHAM's neon synth town.
+"""Late Night Soul: build SAKSHAM's neon synth district: Lavaridge Town, the part of Route 112
+next to it, and Jagged Pass.
 
 Writes the secondary tileset gTileset_LavaridgeSynth (data/tilesets/secondary/lavaridge_synth),
-Lavaridge Town's map.bin and border.bin, and the door animations
-graphics/door_anims/lavaridge_synth_house.png and lavaridge_synth_gym.png.
+Lavaridge Town's map.bin and border.bin, Route 112's map.bin, the door animations
+graphics/door_anims/lavaridge_synth_house.png and lavaridge_synth_gym.png, and Jagged Pass's
+tileset gTileset_JaggedSynth (data/tilesets/secondary/jagged_synth) and map.bin.
 Needs Pillow:
     ~/Projects/transcribe/.venv/bin/python tools/lns/lavaridge_synth.py
 
 Same method and colors as the Mauville synth city (saksham-town branch, mauville_synth.py).
 The vanilla Lavaridge tileset (data/tilesets/secondary/lavaridge) stays untouched; it is the input,
-and Mt. Chimney, Jagged Pass, Fiery Path and Magma Hideout keep using it.
-The town map comes from ORIG below, so a rerun overwrites Porymap edits to Lavaridge's map.bin:
-edit this file instead.
+and Mt. Chimney, Fiery Path and Magma Hideout keep using it.
+The town map comes from ORIG below, Route 112 and Jagged Pass from tools/lns/vanilla/, so a rerun
+overwrites Porymap edits to those three map.bin files: edit this file or the vanilla inputs instead.
 
 Connected maps draw with the current map's tileset. Route 112 therefore uses this tileset too.
-Every metatile it uses, plus the edges of Route 113 and Route 111 that show from Route 112, keeps
-its ID, tiles and palette colors here, so those maps look exactly as before. The town's look comes
+Every metatile vanilla Route 112 uses, plus the edges of Route 113 and Route 111 that show from
+Route 112, keeps its ID, tiles and palette colors here, so everything outside the district looks
+exactly as before; the district's cells on Route 112 take synth copies at new IDs. The town's look comes
 from four palette slots that nothing on Route 112 or its visible neighbors uses:
   slot 12 (SA): synth copy of primary palettes 0/1/5 (paths, signs, houses, gym).
   slot 11 (SG): synth copy of primary palette 2 (ground, trees, flowers, grass fringes).
@@ -25,8 +28,8 @@ from four palette slots that nothing on Route 112 or its visible neighbors uses:
                 move to colors 1-3 (tile copies).
 Metatiles get secondary copies that point at the same tiles with the new palette nibble, so they
 cost no tiles. Only remapped house, gym, path and rock tiles take tile slots.
-The hot springs are battery-acid green. A neon city wall fills the town's east column (column 19),
-with a gate where the path leaves for Route 112; Route 112 itself is not edited.
+The hot springs are battery-acid green. A neon city wall with gates closes the district off on
+Route 112 (see "synth district" and "city wall" below), so the colors change behind it.
 """
 import json, os, struct
 from PIL import Image
