@@ -281,6 +281,10 @@ static const u8 sDoorAnimPalettes_Pacifidlog[] = {9, 9, 9, 9, 9, 9, 9, 9};
 static const u8 sDoorAnimPalettes_SootopolisPeakedRoof[] = {6, 6, 6, 6, 6, 6, 6, 6};
 static const u8 sDoorAnimPalettes_Sootopolis[] = {6, 6, 6, 6, 6, 6, 6, 6};
 static const u8 sDoorAnimPalettes_Dewford[] = {0, 0, 5, 5, 5, 5, 5, 5};
+// Late Night Soul: gTileset_DewfordSky draws the eave above house doors in palette 7 (teal roofs)
+// and the strip above the gym door in palette 9 (blue gym roof).
+static const u8 sDoorAnimPalettes_DewfordSky[] = {7, 7, 5, 5, 5, 5, 5, 5};
+static const u8 sDoorAnimPalettes_DewfordSkyGym[] = {9, 9, 5, 5, 5, 5, 5, 5};
 static const u8 sDoorAnimPalettes_Slateport[] = {6, 6, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_Mauville[] = {7, 7, 7, 7, 7, 7, 7, 7};
 static const u8 sDoorAnimPalettes_Verdanturf[] = {6, 6, 5, 5, 5, 5, 5, 5};
@@ -371,6 +375,14 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_PokeCenter,
         .palettes = sDoorAnimPalettes_PokeCenter
+    },
+    {   // Late Night Soul: listed before the General entry so Dewford's blue gym roof wins
+        .metatileNum = METATILE_General_Door_Gym,
+        .tileset = &gTileset_DewfordSky,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Gym,
+        .palettes = sDoorAnimPalettes_DewfordSkyGym
     },
     {
         .metatileNum = METATILE_General_Door_Gym,
@@ -483,6 +495,14 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_Dewford,
         .palettes = sDoorAnimPalettes_Dewford
+    },
+    {
+        .metatileNum = METATILE_Dewford_Door,
+        .tileset = &gTileset_DewfordSky,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Dewford,
+        .palettes = sDoorAnimPalettes_DewfordSky
     },
     {
         .metatileNum = METATILE_General_Door_Contest,

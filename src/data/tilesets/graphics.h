@@ -110,6 +110,29 @@ const u16 gTilesetPalettes_Dewford[][16] =
     INCGFX_U16("data/tilesets/secondary/dewford/palettes/15.pal", ".gbapal"),
 };
 
+// Late Night Soul: Dewford sky island (see tools/lns/dewford_sky.py).
+const u32 gTilesetTiles_DewfordSky[] = INCGFX_U32("data/tilesets/secondary/dewford_sky/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_DewfordSky[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_Slateport[] = INCGFX_U32("data/tilesets/secondary/slateport/tiles.png", ".4bpp.fastSmol", "-num_tiles 504 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Slateport[][16] =

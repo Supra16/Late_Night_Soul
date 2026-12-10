@@ -14,6 +14,7 @@ extern const struct Tileset gTileset_BuildingFrlg;
 extern const struct Tileset gTileset_BrendansMaysHouse;
 extern const struct Tileset gTileset_NihaalGym;
 extern const struct Tileset gTileset_SidGym;
+extern const struct Tileset gTileset_DewfordSky;
 extern const struct Tileset gTileset_GenericBuilding1;
 extern const struct Tileset gTileset_General;
 extern const struct Tileset gTileset_GeneralWawa;

@@ -85,6 +85,19 @@ const struct Tileset gTileset_Dewford =
     .callback = InitTilesetAnim_Dewford,
 };
 
+// Late Night Soul: Dewford Town as SID's sky island (built by tools/lns/dewford_sky.py).
+// Routes 106 and 107 use it too, so connected maps draw with matching metatiles.
+const struct Tileset gTileset_DewfordSky =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DewfordSky,
+    .palettes = gTilesetPalettes_DewfordSky,
+    .metatiles = gMetatiles_DewfordSky,
+    .metatileAttributes = gMetatileAttributes_DewfordSky,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_Slateport =
 {
     .isCompressed = TRUE,
