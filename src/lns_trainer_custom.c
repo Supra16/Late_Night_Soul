@@ -8,6 +8,7 @@
 #include "lns_trainer_custom.h"
 #include "constants/abilities.h"
 #include "constants/flags.h"
+#include "constants/maps.h"
 #include "constants/opponents.h"
 #include "constants/species.h"
 
@@ -89,6 +90,15 @@ void LNS_TryShortenTestParty(struct Pokemon *party, u16 trainerNum)
 {
     u32 i;
 
+    // Saksham lab prototype: every trainer sends out only their first Pokémon,
+    // so test runs through the lab stay fast.
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SAKSHAM_LAB_PROTO)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SAKSHAM_LAB_PROTO))
+    {
+        for (i = 1; i < PARTY_SIZE; i++)
+            ZeroMonData(&party[i]);
+        return;
+    }
     if (trainerNum != TRAINER_BRAWLY_1 || !FlagGet(FLAG_GYM2_TESTER_TEAM_GIVEN))
         return;
     for (i = 0; i < PARTY_SIZE; i++)
