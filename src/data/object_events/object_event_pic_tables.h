@@ -1148,6 +1148,11 @@ static const struct SpriteFrameImage sPicTable_Yart[] = {
     overworld_frame(gObjectEventPic_Yart, 2, 2, 0),
 };
 
+// LNS: SAKSHAM LAB liquor bottle (16x16, one frame).
+static const struct SpriteFrameImage sPicTable_LabBottle[] = {
+    overworld_frame(gObjectEventPic_LabBottle, 2, 2, 0),
+};
+
 static const struct SpriteFrameImage sPicTable_PokeBall[] = {
     overworld_frame(gObjectEventPic_PokeBall, 2, 4, 0),
     overworld_frame(gObjectEventPic_PokeBall, 2, 4, 1),

@@ -598,6 +598,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Caroline,               OBJ_EVENT_PAL_TAG_CAROLINE}, // LNS
     {gObjectEventPal_IndoHuzz,               OBJ_EVENT_PAL_TAG_INDO_HUZZ}, // LNS
     {gObjectEventPal_Sid,                    OBJ_EVENT_PAL_TAG_SID}, // LNS
+    {gObjectEventPal_LabBottle,             OBJ_EVENT_PAL_TAG_LAB_BOTTLE}, // LNS
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else
     {}, // BUG: FindObjectEventPaletteIndexByTag looks for OBJ_EVENT_PAL_TAG_NONE and not 0x0.
