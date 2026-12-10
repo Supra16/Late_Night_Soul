@@ -114,7 +114,7 @@ Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford:
 	.string "We'll set sail for DEWFORD.$"
 
 Route104_MrBrineysHouse_Text_SetSailForDewford:
-	.string "(TBD) MR. BRINEY: To DEWFORD!\n"
+	.string "MR. BRINEY: To DEWFORD!\n"
 	.string "PEEKO, take us up!$"
 
 Route104_MrBrineysHouse_Text_DeclineDeliverySail:

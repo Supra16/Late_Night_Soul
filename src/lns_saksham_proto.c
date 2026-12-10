@@ -24,10 +24,10 @@ static const u8 sMarkRightSpot[] = _("+ ");
 static const u8 sMarkWrongSpot[] = _("? ");
 static const u8 sMarkNotInWord[] = _("- ");
 
-// The three chess trainers and the two-letter tile each one gives: ROOK (KIRK's slot) KN,
-// BISHOP (SHAWN's) IG, KNIGHT (BEN's) HT. The board lists them in a scrambled order,
+// The three chess robots and the two-letter tile each one gives: ROOK (TERRY's slot) KN,
+// BISHOP (LUCAS_2's) IG, KNIGHT (MIKE_1's) HT. The board lists them in a scrambled order,
 // IG HT KN, so the door word KNIGHT is an anagram of the tiles.
-static const u16 sTileTrainers[] = { TRAINER_SHAWN, TRAINER_BEN, TRAINER_KIRK };
+static const u16 sTileTrainers[] = { TRAINER_LUCAS_2, TRAINER_MIKE_1, TRAINER_TERRY };
 static const u8 sTileLetters[][2] = { { CHAR_I, CHAR_G }, { CHAR_H, CHAR_T }, { CHAR_K, CHAR_N } };
 
 // Uppercases the typed word in place and drops spaces. Returns its length.

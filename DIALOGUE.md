@@ -216,14 +216,20 @@ to DEWFORD replays on any save.
 MR. BRINEY's boat is his PEEKO, now a PELIPPER, on every trip. Fog rolls in
 over Route 106 on the way to DEWFORD and clears on landing.
 
-> (TBD) MR. BRINEY: To DEWFORD!  
+> MR. BRINEY: To DEWFORD!  
 > PEEKO, take us up!
 
 ## Saksham's lab (prototype)
 
-**Location:** Standalone test map, reached only from the Gym Tester's SAKSHAM LAB (PROTO) option  
+**Location:** Gym 4, behind LAVARIDGE TOWN's gym door (the lab's entrance mat leads back out to it). The Gym Tester's SAKSHAM LAB (PROTO) option also warps here.  
 **Script:** `data/maps/SakshamLabProto/scripts.inc`  
-**Trainer IDs:** `TRAINER_GRUNT_UNUSED` (RISHI), `TRAINER_CINDY_2` (ALYSSA), `TRAINER_KAYLEE` (NICOLE), `TRAINER_KIRK` (ROOK), `TRAINER_SHAWN` (BISHOP), `TRAINER_BEN` (KNIGHT), `TRAINER_WATTSON_1` (SAKSHAM)
+**Trainer IDs:** `TRAINER_GRUNT_UNUSED` (RISHI), `TRAINER_CINDY_2` (ALYSSA), `TRAINER_KAYLEE` (NICOLE), `TRAINER_TERRY` (ROOK), `TRAINER_LUCAS_2` (BISHOP), `TRAINER_MIKE_1` (KNIGHT), `TRAINER_FLANNERY_1` (SAKSHAM, LEADER)
+
+SAKSHAM automated his gym with AI agents: the chess pieces are robots
+(`OBJ_EVENT_GFX_LAB_ROBOT_2`, a dark boxy robot, for ROOK and KNIGHT;
+`OBJ_EVENT_GFX_LAB_ROBOT`, a white-and-violet android, for BISHOP; battle pic
+`TRAINER_PIC_LAB_ROBOT`). The named friends (RISHI, SIDDANTH, ALYSSA, NICOLE)
+stay human. SAKSHAM has his own overworld sprite and battle pic.
 
 A throwaway spike. The lines quoted below are approved or marked "(TBD)"; the
 other placeholders (WORDLE, crates, bottle prompts, chess intros, door alarm,
@@ -324,8 +330,9 @@ After the battle, and when talking to NICOLE (ALYSSA repeats her line above):
 Each piece walks like its chess piece: ROOK slides along a row and back, BISHOP
 zig-zags along a diagonal and back, KNIGHT hops in L-shapes (two steps, one
 sideways) across and back. Each gives a two-letter tile: ROOK KN, BISHOP IG, KNIGHT HT.
-The tile board and the keypad show them scrambled (IG HT KN). Their battle names
-are still the reused slots' KIRK, SHAWN and BEN. After-battle lines:
+The tile board and the keypad show them scrambled (IG HT KN). In battle they
+show as {PKMN} TRAINER ROOK, BISHOP and KNIGHT (an existing class; no ROBOT
+class yet), one Pokémon each: Lv. 17 ELECTRIKE, VOLTORB and ZIGZAGOON. After-battle lines:
 
 > ROOK: SAKSHAM only talks to girls  
 > when it's about WORD HUNT.
@@ -344,6 +351,13 @@ are still the reused slots' KIRK, SHAWN and BEN. After-battle lines:
 > TILES: {collected tiles, e.g. IG HT KN}
 
 The word is KNIGHT.
+
+### SAKSHAM
+
+LEADER SAKSHAM (gym 4) battles in Flannery's slot. Draft team: KLEFKI (Lv. 28),
+BEHEEYEM, DACHSBUN (Lv. 29), BISHARP, DUSKNOIR (Lv. 30), BOUFFALANT (Lv. 32).
+In the lab only his first Pokémon, KLEFKI, is sent out, for fast tests. No badge
+yet. His lines are "(TBD)" placeholders in the script file.
 
 ## Sid (gym 2)
 

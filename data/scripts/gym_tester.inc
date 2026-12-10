@@ -137,10 +137,10 @@ GymTester_EventScript_SakshamLab::
 	cleartrainerflag TRAINER_GRUNT_UNUSED  @ RISHI
 	cleartrainerflag TRAINER_CINDY_2       @ ALYSSA
 	cleartrainerflag TRAINER_KAYLEE        @ NICOLE
-	cleartrainerflag TRAINER_KIRK          @ ROOK
-	cleartrainerflag TRAINER_SHAWN         @ BISHOP
-	cleartrainerflag TRAINER_BEN           @ KNIGHT
-	cleartrainerflag TRAINER_WATTSON_1
+	cleartrainerflag TRAINER_TERRY         @ ROOK
+	cleartrainerflag TRAINER_LUCAS_2       @ BISHOP
+	cleartrainerflag TRAINER_MIKE_1        @ KNIGHT
+	cleartrainerflag TRAINER_FLANNERY_1    @ SAKSHAM
 	warp MAP_SAKSHAM_LAB_PROTO, 7, 36
 	waitstate
 	release
@@ -151,7 +151,7 @@ GymTester_EventScript_SakshamBeforeBoss::
 	call GymTester_EventScript_SakshamPrepare
 	setflag FLAG_LAB_DOOR_OPEN
 	setvar VAR_LAB_INTERCOM_PLAYED, 1  @ skip the entrance intercom up here
-	cleartrainerflag TRAINER_WATTSON_1
+	cleartrainerflag TRAINER_FLANNERY_1  @ SAKSHAM
 	@ Two steps below SAKSHAM (7,5), past the door at (7,9).
 	warp MAP_SAKSHAM_LAB_PROTO, 7, 7
 	waitstate

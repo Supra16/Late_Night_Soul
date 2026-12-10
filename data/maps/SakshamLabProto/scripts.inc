@@ -1,4 +1,5 @@
-@ Late Night Soul: SAKSHAM LAB prototype (throwaway spike, reached from the Gym Tester).
+@ Late Night Soul: SAKSHAM LAB prototype, gym 4. LAVARIDGE TOWN's gym door leads here
+@ (and the Gym Tester can warp here).
 @ One map, four sections from the entrance (bottom) to SAKSHAM (top), split by railings.
 @ Each railing has one crate "gate"; solving a section swaps that crate for floor:
 @   gate 1 (8,28)  WORDLE terminal              FLAG_LAB_WORDLE_SOLVED
@@ -277,11 +278,11 @@ SakshamLabProto_EventScript_DuoBattle:
 @ Battle a chess piece, win a two-letter tile (gym 2 flipped). The tiles are the
 @ trainers' own defeated flags: ROOK KN, BISHOP IG, KNIGHT HT. The board shows them
 @ scrambled (IG HT KN); unscrambled they spell KNIGHT. Each piece walks like its chess
-@ piece (MOVEMENT_TYPE_LNS_CHESS_*). Reused Mauville Gym trainer slots, with their own
-@ parties and battle names (KIRK, SHAWN, BEN).
+@ piece (MOVEMENT_TYPE_LNS_CHESS_*). They are SAKSHAM's robots, in never-placed trainer
+@ slots: ROOK is TRAINER_TERRY, BISHOP TRAINER_LUCAS_2, KNIGHT TRAINER_MIKE_1.
 
 SakshamLabProto_EventScript_Rook::
-	trainerbattle_single TRAINER_KIRK, SakshamLabProto_Text_RookIntro, SakshamLabProto_Text_RookDefeat, SakshamLabProto_EventScript_RookTile
+	trainerbattle_single TRAINER_TERRY, SakshamLabProto_Text_RookIntro, SakshamLabProto_Text_RookDefeat, SakshamLabProto_EventScript_RookTile
 	msgbox SakshamLabProto_Text_RookAfter, MSGBOX_AUTOCLOSE
 	end
 
@@ -290,7 +291,7 @@ SakshamLabProto_EventScript_RookTile::
 	goto SakshamLabProto_EventScript_GotTile
 
 SakshamLabProto_EventScript_Bishop::
-	trainerbattle_single TRAINER_SHAWN, SakshamLabProto_Text_BishopIntro, SakshamLabProto_Text_BishopDefeat, SakshamLabProto_EventScript_BishopTile
+	trainerbattle_single TRAINER_LUCAS_2, SakshamLabProto_Text_BishopIntro, SakshamLabProto_Text_BishopDefeat, SakshamLabProto_EventScript_BishopTile
 	msgbox SakshamLabProto_Text_BishopAfter, MSGBOX_AUTOCLOSE
 	end
 
@@ -299,7 +300,7 @@ SakshamLabProto_EventScript_BishopTile::
 	goto SakshamLabProto_EventScript_GotTile
 
 SakshamLabProto_EventScript_Knight::
-	trainerbattle_single TRAINER_BEN, SakshamLabProto_Text_KnightIntro, SakshamLabProto_Text_KnightDefeat, SakshamLabProto_EventScript_KnightTile
+	trainerbattle_single TRAINER_MIKE_1, SakshamLabProto_Text_KnightIntro, SakshamLabProto_Text_KnightDefeat, SakshamLabProto_EventScript_KnightTile
 	msgbox SakshamLabProto_Text_KnightAfter, MSGBOX_AUTOCLOSE
 	end
 
@@ -361,10 +362,11 @@ SakshamLabProto_EventScript_DoorIsOpen:
 	end
 
 @ ---------------------------------------------------------------- Part 4: SAKSHAM
-@ Placeholder battle: Wattson's leader slot and party. No badge.
+@ SAKSHAM is gym 4's leader, in Flannery's slot (TRAINER_FLANNERY_1). No badge yet.
+@ In this map only his first Pokémon is sent out (LNS_TryShortenTestParty).
 
 SakshamLabProto_EventScript_Saksham::
-	trainerbattle_single TRAINER_WATTSON_1, SakshamLabProto_Text_SakshamIntro, SakshamLabProto_Text_SakshamDefeat, SakshamLabProto_EventScript_SakshamDefeated
+	trainerbattle_single TRAINER_FLANNERY_1, SakshamLabProto_Text_SakshamIntro, SakshamLabProto_Text_SakshamDefeat, SakshamLabProto_EventScript_SakshamDefeated
 	goto SakshamLabProto_EventScript_ProtoOver
 
 SakshamLabProto_EventScript_SakshamDefeated::
