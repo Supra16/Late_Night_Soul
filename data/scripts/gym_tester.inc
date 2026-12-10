@@ -7,19 +7,23 @@ GymTester_EventScript_Tester::
 	faceplayer
 	msgbox GymTester_Text_Intro, MSGBOX_DEFAULT
 	dynmultipush GymTester_Text_Gym1Entrance, 3
+	dynmultipush GymTester_Text_Gym1BeforeNihaal, 8
 	dynmultipush GymTester_Text_Gym2Entrance, 0
 	dynmultipush GymTester_Text_Gym2BeforeSid, 1
 	dynmultipush GymTester_Text_Gym2SkyBird, 4
 	dynmultipush GymTester_Text_SakshamLab, 5
+	dynmultipush GymTester_Text_SakshamBeforeBoss, 9
 	dynmultipush GymTester_Text_SkyBirdRide, 7
 	dynmultipush GymTester_Text_Cancel, 2
 	dynmultistack 0, 0, FALSE, 6, FALSE, 0, NULL
 	switch VAR_RESULT
 	case 3, GymTester_EventScript_Gym1Entrance
+	case 8, GymTester_EventScript_Gym1BeforeNihaal
 	case 0, GymTester_EventScript_Gym2Entrance
 	case 1, GymTester_EventScript_Gym2BeforeSid
 	case 4, GymTester_EventScript_Gym2SkyBird
 	case 5, GymTester_EventScript_SakshamLab
+	case 9, GymTester_EventScript_SakshamBeforeBoss
 	case 7, GymTester_EventScript_SkyBirdRide
 	release
 	end
@@ -39,6 +43,24 @@ GymTester_EventScript_Gym1Entrance::
 	clearflag FLAG_UNUSED_0x02B  @ finale cutscene already played
 	cleartrainerflag TRAINER_NIHAAL
 	warp MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F, 7, 11
+	waitstate
+	release
+	end
+
+@ The three Pokémon are already beaten, so NIHAAL is ready to battle. The finale
+@ (BUZZWOLE and the second dog) still plays after his battle.
+GymTester_EventScript_Gym1BeforeNihaal::
+	call GymTester_EventScript_Gym2Prepare
+	setflag FLAG_UNUSED_0x022    @ Beedrill beaten
+	setflag FLAG_UNUSED_0x023    @ first dog beaten
+	setflag FLAG_UNUSED_0x024    @ second dog beaten
+	setflag FLAG_UNUSED_0x025    @ hides the finale pair until the cutscene
+	clearflag FLAG_UNUSED_0x026  @ gym finished
+	setflag FLAG_UNUSED_0x029    @ NIHAAL already shouted for help
+	clearflag FLAG_UNUSED_0x02B  @ finale cutscene already played
+	cleartrainerflag TRAINER_NIHAAL
+	@ Two steps below NIHAAL (5,3).
+	warp MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F, 5, 5
 	waitstate
 	release
 	end
@@ -122,6 +144,17 @@ GymTester_EventScript_SakshamLab::
 	release
 	end
 
+@ Straight to SAKSHAM's room with his door open; the lab before it stays as it was.
+GymTester_EventScript_SakshamBeforeBoss::
+	call GymTester_EventScript_SakshamPrepare
+	setflag FLAG_LAB_DOOR_OPEN
+	cleartrainerflag TRAINER_WATTSON_1
+	@ Two steps below SAKSHAM (7,5), past the door at (7,9).
+	warp MAP_SAKSHAM_LAB_PROTO, 7, 7
+	waitstate
+	release
+	end
+
 @ Sends the party to the PC (nothing is deleted) and gives a fresh Lv. 60 ICEBEARD on
 @ every visit, so each run starts from the same one-Pokémon team.
 GymTester_EventScript_SakshamPrepare::
@@ -199,6 +232,12 @@ GymTester_Text_GotIcebeard:
 
 GymTester_Text_Gym1Entrance:
 	.string "GYM 1: ENTRANCE$"
+
+GymTester_Text_Gym1BeforeNihaal:
+	.string "GYM 1: BEFORE NIHAAL$"
+
+GymTester_Text_SakshamBeforeBoss:
+	.string "SAKSHAM: BEFORE SAKSHAM$"
 
 GymTester_Text_Gym2Entrance:
 	.string "GYM 2: ENTRANCE$"

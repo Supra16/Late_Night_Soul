@@ -631,6 +631,8 @@ DewfordTown_Gym_EventScript_XatuGate3::
 	playse SE_PIN
 	applymovement 7, Common_Movement_ExclamationMark
 	waitmovement 0
+	applymovement 7, DewfordTown_Gym_Movement_MikaHops
+	waitmovement 0
 	msgbox DewfordTown_Gym_Text_Mika, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_GYM2_HIDE_MIKA
@@ -672,6 +674,13 @@ DewfordTown_Gym_Movement_WalkLeft10:
 	walk_left
 	walk_left
 	walk_left
+	step_end
+
+@ MIKA FREITOR (a Drilbur) hops three times before she speaks.
+DewfordTown_Gym_Movement_MikaHops:
+	jump_in_place_right
+	jump_in_place_right
+	jump_in_place_right
 	step_end
 
 DewfordTown_Gym_Movement_WalkRight7:
