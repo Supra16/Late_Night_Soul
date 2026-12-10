@@ -97,7 +97,8 @@ def read_blocks(lid, ref=None):
             for y in range(LAYOUTS[lid]['height'])]
 
 # Secondary metatiles Route 105 still needs untouched (it draws with this tileset, and so do maps beside it).
-KEEP_MTS = {m for row in read_blocks('LAYOUT_ROUTE105') for m, _, _ in row if m >= 512}
+R105 = read_blocks('LAYOUT_ROUTE105')
+KEEP_MTS = {m for row in R105 for m, _, _ in row if m >= 512}
 KEEP_MTS |= {struct.unpack('<H', open(f"{ROOT}/{LAYOUTS['LAYOUT_ROUTE105']['border_filepath']}", 'rb').read()[i:i + 2])[0] & 0x3FF
              for i in (0, 2, 4, 6)} - set(range(512))
 KEEP_MTS.add(0x225)   # METATILE_Dewford_Door: field_door.c animates it by ID
@@ -176,8 +177,6 @@ SIZE = {'R106': (80, 20), 'DEW': (W, H), 'R107': (60, 20)}
 CW, CH = 140, 40                   # canvas, tiles
 SLATEPORT_SIDE = 53                # Route 107 x >= this stay vanilla: Route 108 draws them with gTileset_Slateport
 TREES = {0x219, 0x239, 0x23A, 0x242, 0x243, 0x247, 0x287, 0x28E, 0x28F}
-# The navy half-sunk boulders are mostly a ring of dark water; in the sky they're drawn as Route 106's brown sea rock.
-AS_ROCK = {0x150: 0x175, 0x151: 0x176, 0x158: 0x17D, 0x159: 0x17E, 0x154: 0x175, 0x155: 0x176, 0x15C: 0x17D, 0x15D: 0x17E}
 BOULDERS = {0x150, 0x151, 0x154, 0x155, 0x158, 0x159, 0x15C, 0x15D, 0x175, 0x176, 0x17D, 0x17E}
 TUFTS = [(55, 15, 3, 2), (61, 15, 3, 2), (66, 16, 3, 2)]   # Route 106 cloud-tuft patches: x, y, w, h
 def east_land(m, x, y):            # the tree land east of Dewford's sky bay, cliffs and all
@@ -195,7 +194,7 @@ def ent_kind(e):
 
 def classify(m, x, y):
     """'.' sky, '#' cloud floor, 'M' raised cloud mound (trees, cliffs), 'R' rock over sky, 'L' rock over cloud floor,
-    'G' Granite Cave's rock (vanilla, on cloud), 'V' vanilla rock in the sky, 'S' vanilla (Slateport side)."""
+    'G' Granite Cave's rock (vanilla, on cloud), 'S' vanilla (Slateport side). Sea rocks are 'R'."""
     mid, coll, _ = VAN[m][y][x]
     if m == 'R107' and x >= SLATEPORT_SIDE:
         return 'S'
@@ -209,7 +208,7 @@ def classify(m, x, y):
         return 'M' if coll else '#'
     if ks & {'sand', 'shore'}:
         return 'L'
-    return 'G' if granite(m, x, y) else 'V'
+    return 'G' if granite(m, x, y) else 'R'
 
 KIND = [[None] * CW for _ in range(CH)]
 OWNER = [[None] * CW for _ in range(CH)]
@@ -320,15 +319,40 @@ def band_px(m, X, Y):
     return 'sea' if v > 0 else 'sky'
 # A rock cell can't layer cloud art, water and the rock, so each 8x8 quarter of it is all sea (animated water under
 # the rock) or no sea at all (the cloud bank fills in around the rock).
-def boulder_cells(m, x, y):
-    """The four cells of the 2x2 navy boulder (x, y) belongs to."""
-    mid = VAN[m][y][x][0]
-    x0, y0 = x - (mid in (0x151, 0x155, 0x159, 0x15D)), y - (mid in (0x158, 0x159, 0x15C, 0x15D))
-    return [(x0 + dx, y0 + dy) for dy in (0, 1) for dx in (0, 1)]
-# A boulder that reaches into the Slateport side stays a vanilla boulder in the sea.
-FORCE_SEA = {(ORIGIN['R107'][0] + SLATEPORT_SIDE - 1, ORIGIN['R107'][1] + y) for y in range(20)
-             if VAN['R107'][y][SLATEPORT_SIDE - 1][0] in AS_ROCK
-             and any(bx >= SLATEPORT_SIDE for bx, _ in boulder_cells('R107', SLATEPORT_SIDE - 1, y))}
+# Sea rocks in the sky become floating islets like Dewford's. A rock unit is a 2x2 rock or boulder (exactly Dewford's
+# islet) or, failing that, a connected clump of rock cells at most 3 rows tall (a bigger formation: a wider islet).
+TWO_BY_TWO = {(0x175, 0x176, 0x17D, 0x17E), (0x150, 0x151, 0x158, 0x159), (0x154, 0x155, 0x15C, 0x15D),
+              (0x150, 0x155, 0x158, 0x15D), (0x154, 0x151, 0x15C, 0x159)}
+SEA_ROCK_MTS = {0x150, 0x151, 0x154, 0x155, 0x158, 0x159, 0x15C, 0x15D, 0x172, 0x174, 0x175, 0x176, 0x17A, 0x17B,
+                0x17C, 0x17D, 0x17E, 0x182, 0x184, 0x071, 0x074, 0x079, 0x089, 0x0B4}
+def vmid(cx, cy):
+    m, x, y = OWNER[cy][cx]
+    return VAN[m][y][x][0]
+def sea_rock(cx, cy):
+    return 0 <= cx < CW and 0 <= cy < CH and KIND[cy][cx] == 'R' and vmid(cx, cy) in SEA_ROCK_MTS
+UNITS, _taken = [], set()
+for cy in range(CH):
+    for cx in range(CW):
+        two = [(cx + dx, cy + dy) for dy in (0, 1) for dx in (0, 1)]
+        if all(sea_rock(*c) and c not in _taken for c in two) and tuple(vmid(*c) for c in two) in TWO_BY_TWO:
+            UNITS.append(set(two)); _taken |= set(two)
+for cx, cy in CELLS:                            # row-major, so (cx, cy) is in the clump's top row
+    if sea_rock(cx, cy) and (cx, cy) not in _taken:
+        unit, todo = set(), [(cx, cy)]
+        while todo:
+            c = todo.pop()
+            if c in unit or c in _taken or not sea_rock(*c) or c[1] >= cy + 3:
+                continue
+            unit.add(c)
+            todo += [(c[0] + 1, c[1]), (c[0] - 1, c[1]), (c[0], c[1] + 1), (c[0], c[1] - 1)]
+        UNITS.append(unit); _taken |= unit
+# A rock that runs on into a vanilla neighbour (Route 105 above Route 106, the Slateport side of Route 107) stays a
+# vanilla rock in the sea, as its other part must.
+def into_vanilla(c):
+    m, x, y = OWNER[c[1]][c[0]]
+    return (m == 'R107' and x == SLATEPORT_SIDE - 1 and VAN[m][y][x + 1][0] != 0x170) \
+        or (m == 'R106' and y == 0 and x < len(R105[-1]) and R105[-1][x][0] != 0x170)
+FORCE_SEA = {c for u in UNITS if any(into_vanilla(c) for c in u) for c in u}
 SEA_Q = {}
 for cx, cy in CELLS:
     m = OWNER[cy][cx][0]
@@ -344,7 +368,7 @@ for cx, cy in CELLS:
     for Y in range(cy * 16, cy * 16 + 16):
         for X in range(cx * 16, cx * 16 + 16):
             cut = carved(X, Y)
-            if not cut and (k in SOLID_KINDS or (k not in 'SV' and lip(X, Y))):
+            if not cut and (k in SOLID_KINDS or (k != 'S' and lip(X, Y))):
                 solid[Y][X] = 1
                 continue
             sea_q = SEA_Q.get((cx, cy, (X % 16 >= 8) + 2 * (Y % 16 >= 8)))
@@ -355,7 +379,7 @@ for cx, cy in CELLS:
                     continue
                 if b == 'sea':
                     sea[Y][X] = 1
-            if wispg[Y][X] and not cut and k not in 'SV' and not sea_q:
+            if wispg[Y][X] and not cut and k != 'S' and not sea_q:
                 puff[Y][X] = 1
 
 def is_solid(X, Y, g):
@@ -654,15 +678,35 @@ plain_sky = metatile([add_tile((SKY,) * 64) | SKY_PAL << 12] * 4 + BLANK, attr(M
 
 # ---- Routes 106 and 107
 WATER_BOTTOM = PMTS[0x170][:4]
-def boulder_in_sky(m, x, y):
-    """Does any cell of this 2x2 navy boulder show sky or cloud? Then all four are drawn as the brown rock."""
-    ox, oy = ORIGIN[m]
-    return any(not all(SEA_Q.get((ox + bx, oy + by, q), True) for q in range(4)) for bx, by in boulder_cells(m, x, y))
+# Islet art: Dewford's 32x32 islet fitted to a unit of w x h cells. Its cap rows stay as they are, its rock body
+# stretches down to the unit's bottom edge, and across, its middle 16 px repeat (a wider cap, more drips). A 2x2 unit
+# is Dewford's islet exactly; cells of the unit's box that aren't rock stay clear.
+def islet_img(w, h):
+    W, H, r = 16 * w, 16 * h, PROPS['rock']
+    fx = lambda X: X if X < 16 else X - W + 32 if X >= W - 16 else 8 + (X - 16) % 16
+    fy = lambda Y: Y if Y < 11 else min(31, 11 + (Y - 11) * 20 // (H - 12))
+    return [[r[fy(Y)][fx(X)] for X in range(W)] for Y in range(H)]
+ISLET = {}
+for u in UNITS:
+    if all(SEA_Q[(cx, cy, q)] for cx, cy in u for q in range(4)):
+        continue                                # all out in the open sea: stays a vanilla rock
+    x0, y0 = min(c[0] for c in u), min(c[1] for c in u)
+    w, hh = max(c[0] for c in u) - x0 + 1, max(c[1] for c in u) - y0 + 1
+    img = islet_img(w, hh)
+    for Y in range(16 * hh):                    # outline it where a gap in the unit clips it: cap shade, dark rock
+        for X in range(16 * w):
+            if img[Y][X] and (x0 + X // 16, y0 + Y // 16) in u and any(
+                    0 <= X + dx < 16 * w and 0 <= Y + dy < 16 * hh and (x0 + (X + dx) // 16, y0 + (Y + dy) // 16) not in u
+                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                img[Y][X] = 13 if img[Y][X] in (12, 13) else 11
+    for cx, cy in u:
+        i, j = cx - x0, cy - y0
+        ISLET[(cx, cy)] = [row[i * 16:i * 16 + 16] for row in img[j * 16:j * 16 + 16]]
 def route_block(m, x, y):
     mid, coll, elev = VAN[m][y][x]
     cx, cy = ORIGIN[m][0] + x, ORIGIN[m][1] + y
     k = KIND[cy][cx]
-    if k in 'SVG':
+    if k in 'SG':
         return mid, coll, elev
     ents, at = mt_of(mid)
     beh, lt = at & 0xFF, at >> 12
@@ -672,12 +716,12 @@ def route_block(m, x, y):
     n_sea = sum(t.count(SEA) for t in quads)
     art_ents = [add_tile(t) | SKY_PAL << 12 for t in quads] if n_sea < 256 else BLANK
     if k == 'R':
-        if n_sea == 256 and not (mid in AS_ROCK and boulder_in_sky(m, x, y)):   # out in the open sea: untouched
+        piece = ISLET.get((cx, cy))
+        if piece is None and n_sea == 256:     # a rock out in the open sea: untouched
             return mid, coll, elev
         bottom = [WATER_BOTTOM[q] if SEA_Q[(cx, cy, q)] else art_ents[q] for q in range(4)]
-        if mid in AS_ROCK:
-            ents, lt = mt_of(AS_ROCK[mid])[0], mt_of(AS_ROCK[mid])[1] >> 12
-        return metatile(bottom + transplant(ents), attr(beh, lt)), coll, elev
+        top = overlay(piece, PROP_PAL) if piece else transplant(ents)
+        return metatile(bottom + top, attr(beh, lt)), coll, elev
     if k == 'L':
         assert not n_sea
         return metatile(art_ents + transplant(ents), attr(beh, lt)), coll, elev
