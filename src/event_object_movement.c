@@ -602,6 +602,9 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
 #ifdef BUGFIX
     {gObjectEventPal_Surya,                 OBJ_EVENT_PAL_TAG_SURYA},
     {gObjectEventPal_Nihaal,                OBJ_EVENT_PAL_TAG_NIHAAL},
+    {gObjectEventPal_Siddanth,               OBJ_EVENT_PAL_TAG_SIDDANTH}, // LNS
+    {gObjectEventPal_Nicole,                 OBJ_EVENT_PAL_TAG_NICOLE}, // LNS
+    {gObjectEventPal_Alyssa,                 OBJ_EVENT_PAL_TAG_ALYSSA}, // LNS
     {gObjectEventPal_LabRobot2,              OBJ_EVENT_PAL_TAG_LAB_ROBOT_2}, // LNS
     {gObjectEventPal_LabRobot,               OBJ_EVENT_PAL_TAG_LAB_ROBOT}, // LNS
     {gObjectEventPal_Saksham,                OBJ_EVENT_PAL_TAG_SAKSHAM}, // LNS

@@ -2183,7 +2183,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_CINDY_2 ===
 Name: ALYSSA
 Class: Cooltrainer
-Pic: Cooltrainer F
+Pic: Alyssa
 Gender: Female
 Music: Female
 Double Battle: No
@@ -8543,7 +8543,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_KAYLEE ===
 Name: NICOLE
 Class: Lass
-Pic: Lass
+Pic: Nicole
 Gender: Female
 Music: Female
 Double Battle: No
@@ -10834,7 +10834,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TERRY ===
 Name: ROOK
-Class: Pkmn Trainer 1
+Class: Robot
 Pic: Lab Robot
 Gender: Male
 Music: Intense
@@ -11713,7 +11713,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_LUCAS_2 ===
 Name: BISHOP
-Class: Pkmn Trainer 1
+Class: Robot
 Pic: Lab Robot
 Gender: Male
 Music: Intense
@@ -11726,7 +11726,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_MIKE_1 ===
 Name: KNIGHT
-Class: Pkmn Trainer 1
+Class: Robot
 Pic: Lab Robot
 Gender: Male
 Music: Intense

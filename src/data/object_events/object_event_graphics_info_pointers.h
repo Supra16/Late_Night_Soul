@@ -403,6 +403,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvi
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvilleOldMan2;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nihaal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Siddanth; // LNS
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nicole; // LNS
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Alyssa; // LNS
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LabRobot2; // LNS
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LabRobot; // LNS
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Saksham; // LNS
@@ -412,6 +415,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sid; // LNS
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_NIHAAL] =                   &gObjectEventGraphicsInfo_Nihaal,
+    [OBJ_EVENT_GFX_SIDDANTH] =                 &gObjectEventGraphicsInfo_Siddanth, // LNS
+    [OBJ_EVENT_GFX_NICOLE] =                   &gObjectEventGraphicsInfo_Nicole, // LNS
+    [OBJ_EVENT_GFX_ALYSSA] =                   &gObjectEventGraphicsInfo_Alyssa, // LNS
     [OBJ_EVENT_GFX_LAB_ROBOT_2] =              &gObjectEventGraphicsInfo_LabRobot2, // LNS
     [OBJ_EVENT_GFX_LAB_ROBOT] =                &gObjectEventGraphicsInfo_LabRobot, // LNS
     [OBJ_EVENT_GFX_SAKSHAM] =                  &gObjectEventGraphicsInfo_Saksham, // LNS

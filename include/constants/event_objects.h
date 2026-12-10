@@ -422,6 +422,9 @@ enum
     OBJ_EVENT_GFX_SAKSHAM,
     OBJ_EVENT_GFX_LAB_ROBOT,
     OBJ_EVENT_GFX_LAB_ROBOT_2,
+    OBJ_EVENT_GFX_ALYSSA,
+    OBJ_EVENT_GFX_NICOLE,
+    OBJ_EVENT_GFX_SIDDANTH,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -579,6 +582,9 @@ enum
 #define OBJ_EVENT_PAL_TAG_SS_ANNE                 0x1133
 #define OBJ_EVENT_PAL_TAG_SURYA                   0x1134
 #define OBJ_EVENT_PAL_TAG_NIHAAL                  0x1135
+#define OBJ_EVENT_PAL_TAG_SIDDANTH                0x1146  // LNS
+#define OBJ_EVENT_PAL_TAG_NICOLE                  0x1145  // LNS
+#define OBJ_EVENT_PAL_TAG_ALYSSA                  0x1144  // LNS
 #define OBJ_EVENT_PAL_TAG_LAB_ROBOT_2             0x1143  // LNS
 #define OBJ_EVENT_PAL_TAG_LAB_ROBOT               0x1142  // LNS
 #define OBJ_EVENT_PAL_TAG_SAKSHAM                 0x1141  // LNS
