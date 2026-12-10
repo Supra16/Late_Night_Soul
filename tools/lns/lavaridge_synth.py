@@ -53,11 +53,12 @@ SG_COLS = [T,                                            # identical to the Mauv
            '#FF8FE0', '#7A2A80', '#D0309F', '#2A0E3A',   # 5-8 fence wood -> neon magenta posts
            '#FFB3EC', '#FF2E9A', '#B0107A',              # 9-11 flowers -> hot pinks
            '#6334AD', '#3A3194', '#2E2780', '#221A5C']   # 12-15 grass -> indigo floor + grid
-SP_COLS = [T,
-           '#EFFFFF', '#A8F4FF', '#7DF9FF',              # 1-3 steam (animated tiles 288-295)
+SP_COLS = [T,                                            # battery-acid hot springs
+           '#F2FFE6', '#C8FF9A',                         # 1-2 steam (animated tiles 288-295)
+           '#B6FF6E',                                    # 3 acid highlight (glints added to the water)
            '#9580E0', '#6334AD', '#4E2394', '#2E1466',   # 4-7 pool rim stones -> violet
            '#1A0B3D',                                    # 8 outline
-           '#4CF2FF', '#B8FFFF',                         # 9-10 hot spring water -> glowing cyan
+           '#7CFF3A', '#3FBF1F',                         # 9-10 hot spring water -> toxic neon green, rim shade
            '#EDE0FF', '#B9A2F2', '#9580E0', '#7B5CD6',   # 11-14 sand -> the path's lavender ramp
            '#4E2394']                                    # 15 dark sand edge
 VAN6 = None  # slot 6 colors 9/11/12 stay vanilla (read below)
@@ -102,7 +103,23 @@ def region(lid, xs, ys):
     return {v[y * w + x] for y in ys for x in xs if 0 <= x < w and 0 <= y < hh}
 
 # ---------------------------------------------------------------- what must stay as it is
+# ---------------------------------------------------------------- transition band
+# The synth town fades into Route 112 over five columns: town columns 18-19 and Route 112
+# columns 0-2 (Route 112 rows 40-59 sit beside town rows 0-19). Vanilla Route 112 band cells:
+R112_BAND = """
+04c6 0603 0603  04c6 0603 0603  04c6 04c6 0603  04c6 04c6 04c6  04c6 0603 0603
+04c6 04c6 04c6  0416 04c6 04c6  3001 0416 04c6  3001 3001 0416  3119 3119 311a
+3129 3121 3121  3001 3128 3129  3001 3001 3001  300e 3001 3001  04c6 300e 300e
+04c6 04c6 04c6  04c6 04c6 0416  0416 0416 066b  066b 066c 067e  067e 0671 0671
+"""
+R112_BAND = [int(x, 16) for x in R112_BAND.split()]   # row-major, rows 40-59, columns 0-2
+R112_W, R112_ROW0, R112_NC = 40, 40, 3
+assert len(R112_BAND) == 20 * R112_NC
+BAND_TOWN_COLS = (18, 19)
+
 w, hh, v, border = grid('LAYOUT_ROUTE112')
+for i, val in enumerate(R112_BAND):   # protect what vanilla Route 112 uses, not this script's output
+    v[(R112_ROW0 + i // R112_NC) * R112_W + i % R112_NC] = val & 0x3FF
 PROTECT = set(v) | set(border)
 # What Route 112 shows of its neighbors (7 cells past its edges), drawn through this tileset:
 PROTECT |= region('LAYOUT_ROUTE113', range(60 - 7, 100), range(13, 20))   # up, offset -60
@@ -246,7 +263,137 @@ for m in TOWN_MTS:
     attrs[nid - 512] = attr_of(m)
     ID_MAP[m] = nid
 
-n_mts = max(len(SMTS), max(ID_MAP.values()) - 512 + 1)
+# ---------------------------------------------------------------- acid glints on the hot spring
+# A few water tiles (all color 9) get highlight pixels in color 3, so the pool shimmers.
+GLINT = {'dash': [(1, 2), (2, 2), (3, 2)], 'dot': [(5, 5), (6, 5), (5, 4)],
+         'bubble': [(3, 4), (2, 5), (4, 5), (3, 6)], None: []}
+GLINT_MTS = {0x31D: ('dash', None, None, 'bubble'), 0x2BB: (None, 'dot', 'dash', None)}
+def new_px(t): return PTILES[t] if t < 512 else tiles[t - 512]   # pixels in the tileset being built
+def new_tile(px):
+    """Slot for a tile with these pixels (reused when an identical one was already made)."""
+    key = ('px', tuple(px))
+    if key not in remapped:
+        slot = free_tiles.pop(0); tiles[slot] = list(px); remapped[key] = 512 + slot
+    return remapped[key]
+for m, pats in GLINT_MTS.items():
+    ents = mts[ID_MAP[m] - 512]
+    for q in range(4):
+        e = ents[q]; t = e & 0x3FF
+        if pats[q] and e >> 12 == SP and set(new_px(t)) == {9}:
+            px = list(new_px(t))
+            for x, y in GLINT[pats[q]]: px[y * 8 + x] = 3
+            ents[q] = (e & ~0x3FF) | new_tile(px)
+
+# ---------------------------------------------------------------- transition band
+# Every band cell blends its vanilla look (V) into its synth look (S). Synth coverage falls linearly
+# from 1 at town column 18 to 0 at Route 112 column 3, and a fixed blob-noise field decides which
+# pixels have turned. Metatiles with an empty top layer get the synth pixels as a masked overlay on
+# that top layer, over the vanilla bottom layer (pixel-level indigo patches and lavender flecks).
+# The rest (trees, cliff edges) switch per 8x8 quarter; trees turn at the tips first.
+# Collision, elevation and behavior stay. Overlay cells that were layer type NORMAL become COVERED
+# (both layers under the player, as the General tileset's flower-grass already is), since their top
+# layer now holds ground pixels that must not draw over sprites.
+import random
+BX0, BX1 = 18 * 16, 23 * 16          # band in town pixel coordinates (Route 112 column k = town column 20 + k)
+def coverage(X): return min(1.0, max(0.0, (BX1 - (X + 0.5)) / (BX1 - BX0)))
+rng = random.Random(0x5A45)          # fixed seed: reruns give the same band
+def lattice(step, w, h): return [[rng.random() for _ in range(w // step + 2)] for _ in range(h // step + 2)]
+NW, NH = BX1 - BX0, 20 * 16
+OCT = [(9, lattice(9, NW, NH), 0.7), (4, lattice(4, NW, NH), 0.3)]
+def raw_noise(x, y):
+    n = 0.0
+    for step, g, wt in OCT:
+        fx, fy = x / step, y / step; ix, iy = int(fx), int(fy); ax, ay = fx - ix, fy - iy
+        ax, ay = ax * ax * (3 - 2 * ax), ay * ay * (3 - 2 * ay)
+        top = g[iy][ix] * (1 - ax) + g[iy][ix + 1] * ax
+        bot = g[iy + 1][ix] * (1 - ax) + g[iy + 1][ix + 1] * ax
+        n += wt * (top * (1 - ay) + bot * ay)
+    return n
+_raw = {(x, y): raw_noise(x, y) for y in range(NH) for x in range(NW)}
+_rank = sorted(_raw, key=_raw.get)
+NOISE = {k: i / len(_rank) for i, k in enumerate(_rank)}      # uniform in [0, 1)
+def synth_px(X, Y): return NOISE[(X - BX0, Y)] < coverage(X)
+
+def drawn(t, hf, vf):
+    src = new_px(t); return [src[(7 - y if vf else y) * 8 + (7 - x if hf else x)] for y in range(8) for x in range(8)]
+def synth_ents(m):
+    out = []
+    for p, t, hf, vf, remap in new_entries(m):
+        if remap: t = remap_tile(t, remap)
+        out.append(t | hf << 10 | vf << 11 | p << 12)
+    return out
+
+# "City limits": a dashed neon line across the path at the town's edge, with a glowing stud in the
+# grass on each side of the path. Drawn in town column 19, pixel x 13-14 (overlay palettes SA/SG).
+LIMIT_X = (13, 14)
+def decorate(tx, ty, X, Y, pal, s_px, px):
+    """Add city-limits pixels to overlay pixels px (world pixel X, Y) of town cell (tx, ty)."""
+    if tx != 19: return
+    lx, ly = X - tx * 16, Y - ty * 16
+    if ty in (9, 10) and pal == SA and lx in LIMIT_X and s_px in (1, 2, 3, 4):
+        k = (Y // 3) % 3                                   # magenta, cyan, gap
+        if k < 2: px[:] = [12 if k == 0 else 9]
+    if (ty, pal) in ((8, SG), (11, SG)):
+        cy = 11 if ty == 8 else 4
+        d = (lx - 13.5) ** 2 + (ly - cy) ** 2
+        if d <= 1.0: px[:] = [1]                           # cyan core
+        elif d <= 3.3: px[:] = [2]                         # teal glow ring
+
+def blend(m, tx, ty):
+    """Entries and attribute for the band cell at town coordinates (tx, ty) holding vanilla m."""
+    V = mt_of(m); S = synth_ents(m); attr = attr_of(m)
+    X0, Y0 = tx * 16, ty * 16
+    tree = any(e >> 12 == 2 and e & 0x3FF for e in V[4:])
+    if tx < 20 and m in HOUSES | DOOR | PC_MART | GYM:
+        return S, attr        # buildings stay whole
+    if tx < 20 and ty < 17 and any(e >> 12 == 10 for e in V):
+        return S, attr        # upper cliffs face Route 112's trees, not its rock: stay synth
+    if all(e & 0x3FF == 0 for e in V[4:]):                # overlay on the empty top layer
+        top = []
+        for q in range(4):
+            e = S[q]; t, hf, vf, pal = e & 0x3FF, e >> 10 & 1, e >> 11 & 1, e >> 12
+            spx = drawn(t, hf, vf); out = []
+            for i in range(64):
+                X, Y = X0 + (q % 2) * 8 + i % 8, Y0 + (q // 2) * 8 + i // 8
+                px = [spx[i] if synth_px(X, Y) else 0]
+                decorate(tx, ty, X, Y, pal, spx[i], px)
+                out.append(px[0])
+            if not any(out): top.append(0)
+            elif out == spx and not (hf or vf): top.append(t | pal << 12)
+            else: top.append(new_tile(out) | pal << 12)
+        if attr >> 12 == 0: attr |= 1 << 12                # NORMAL -> COVERED, behavior kept
+        return V[:4] + top, attr
+    ents = list(V)                                         # per-quarter switch
+    if tree:                                               # whole tree: green, teal tips, or teal
+        r, c = NOISE[(X0 + 8 - BX0, Y0 + 8)], coverage(X0 + 8)
+        turn = range(4) if r < c - 0.2 else (0, 1) if r < c + 0.3 else ()
+    else:
+        turn = [q for q in range(4)
+                if NOISE[(X0 + (q % 2) * 8 + 4 - BX0, Y0 + (q // 2) * 8 + 4)] < coverage(X0 + (q % 2) * 8 + 4)]
+    for q in turn:
+        ents[q], ents[q + 4] = S[q], S[q + 4]
+    return ents, attr
+
+BAND_IDS = {}
+def band_id(ents, attr, m):
+    if ents == mt_of(m) and attr == attr_of(m): return m
+    if ents == synth_ents(m) and attr == attr_of(m): return ID_MAP.get(m, m)
+    key = (tuple(ents), attr)
+    if key not in BAND_IDS:
+        nid = free_ids.pop(0); mts[nid - 512] = list(ents); attrs[nid - 512] = attr; BAND_IDS[key] = nid
+    return BAND_IDS[key]
+TOWN_BAND = {}       # town cell index -> new ID
+for ty in range(20):
+    for tx in BAND_TOWN_COLS:
+        m = ORIG[ty * 20 + tx] & 0x3FF
+        TOWN_BAND[ty * 20 + tx] = band_id(*blend(m, tx, ty), m)
+ROUTE_BAND = {}      # Route 112 cell index -> new ID
+for i, val in enumerate(R112_BAND):
+    ry, rx = R112_ROW0 + i // R112_NC, i % R112_NC
+    m = val & 0x3FF
+    ROUTE_BAND[ry * R112_W + rx] = band_id(*blend(m, 20 + rx, ry - R112_ROW0), m)
+
+n_mts = max(len(SMTS), max(list(ID_MAP.values()) + list(BAND_IDS.values())) - 512 + 1)
 mts, attrs = mts[:n_mts], attrs[:n_mts]
 
 # ---------------------------------------------------------------- write tileset
@@ -270,8 +417,14 @@ open(f'{OUT}/metatiles.bin', 'wb').write(b''.join(struct.pack('<8H', *m) for m i
 open(f'{OUT}/metatile_attributes.bin', 'wb').write(b''.join(struct.pack('<H', a) for a in attrs))
 
 # ---------------------------------------------------------------- town map (collision/elevation kept)
-out = [(v & ~0x3FF) | ID_MAP.get(v & 0x3FF, v & 0x3FF) for v in ORIG]
+out = [(v & ~0x3FF) | TOWN_BAND.get(i, ID_MAP.get(v & 0x3FF, v & 0x3FF)) for i, v in enumerate(ORIG)]
 open(f'{TOWN}/map.bin', 'wb').write(struct.pack('<400H', *out))
+# Route 112: only the band cells change (collision/elevation bits kept from vanilla).
+rb = list(struct.unpack('<2400H', open(f'{ROOT}/data/layouts/Route112/map.bin', 'rb').read()))
+for i, val in enumerate(R112_BAND):
+    k = (R112_ROW0 + i // R112_NC) * R112_W + i % R112_NC
+    rb[k] = (val & ~0x3FF) | ROUTE_BAND[k]
+open(f'{ROOT}/data/layouts/Route112/map.bin', 'wb').write(struct.pack('<2400H', *rb))
 bout = [(v & ~0x3FF) | ID_MAP.get(v & 0x3FF, v & 0x3FF) for v in ORIG_BORDER]
 open(f'{TOWN}/border.bin', 'wb').write(struct.pack('<4H', *bout))
 
@@ -289,6 +442,7 @@ def recolor(src, dst, pick):
 recolor('general.png', 'lavaridge_synth_house.png', lambda blk: DOOR1)
 recolor('gym.png', 'lavaridge_synth_gym.png', lambda blk: GYM_ROOF if {13, 14} & set(blk) else GYM_MAP)
 
+print('band metatiles:', len(BAND_IDS))
 print('town metatiles changed:', len(ID_MAP), ' new IDs:', sum(1 for k, v in ID_MAP.items() if k != v))
 print('remapped tiles:', sum(1 for k, v in remapped.items() if v != k[0]), ' free tiles left:', len(free_tiles),
       'of', n_free_tiles, ' free IDs left:', len(free_ids), ' metatiles:', n_mts)
