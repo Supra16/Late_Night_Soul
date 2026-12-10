@@ -541,6 +541,42 @@ static const struct SpriteFrameImage sPicTable_Nihaal[] = {
     overworld_ascending_frames(gObjectEventPic_Nihaal, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_LabRobot2[] = {
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 0),
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 1),
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 2),
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 0),
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 0),
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 1),
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 1),
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 2),
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_LabRobot[] = {
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 0),
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 1),
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 2),
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 0),
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 0),
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 1),
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 1),
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 2),
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_Saksham[] = {
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 2),
+};
+
 static const struct SpriteFrameImage sPicTable_Caroline[] = {
     overworld_frame(gObjectEventPic_Caroline, 2, 4, 0),
     overworld_frame(gObjectEventPic_Caroline, 2, 4, 1),

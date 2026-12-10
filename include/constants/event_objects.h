@@ -419,6 +419,9 @@ enum
     OBJ_EVENT_GFX_CAROLINE,
     OBJ_EVENT_GFX_YART,
     OBJ_EVENT_GFX_LAB_BOTTLE,
+    OBJ_EVENT_GFX_SAKSHAM,
+    OBJ_EVENT_GFX_LAB_ROBOT,
+    OBJ_EVENT_GFX_LAB_ROBOT_2,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -576,6 +579,9 @@ enum
 #define OBJ_EVENT_PAL_TAG_SS_ANNE                 0x1133
 #define OBJ_EVENT_PAL_TAG_SURYA                   0x1134
 #define OBJ_EVENT_PAL_TAG_NIHAAL                  0x1135
+#define OBJ_EVENT_PAL_TAG_LAB_ROBOT_2             0x1143  // LNS
+#define OBJ_EVENT_PAL_TAG_LAB_ROBOT               0x1142  // LNS
+#define OBJ_EVENT_PAL_TAG_SAKSHAM                 0x1141  // LNS
 #define OBJ_EVENT_PAL_TAG_BULUSU                  0x1140  // LNS: PROF. RAMA BULUSU, Birch's sprite with brown skin
 #define OBJ_EVENT_PAL_TAG_CAROLINE                0x1138  // LNS
 #define OBJ_EVENT_PAL_TAG_INDO_HUZZ               0x1137  // LNS
