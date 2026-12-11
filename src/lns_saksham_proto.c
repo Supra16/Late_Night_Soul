@@ -13,7 +13,7 @@
 
 #define WORDLE_LENGTH 5
 
-static const u8 sWordleAnswer[] = _("UNCLE");
+static const u8 sWordleAnswer[] = _("MENSA");
 static const u8 sDoorWord[] = _("ALYSSA");
 
 // Wordle feedback, one token per letter: color, letter, mark.

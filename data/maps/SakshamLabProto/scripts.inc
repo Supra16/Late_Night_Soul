@@ -136,7 +136,7 @@ SakshamLabProto_EventScript_Rishi::
 	end
 
 @ ---------------------------------------------------------------- Part 1: WORDLE
-@ Answer: UNCLE. 6 guesses; a guess that isn't 5 letters doesn't count. After 6 misses
+@ Answer: MENSA. 6 guesses; a guess that isn't 5 letters doesn't count. After 6 misses
 @ the counter resets and the player can keep going.
 
 SakshamLabProto_EventScript_Wordle::
@@ -525,7 +525,7 @@ SakshamLabProto_Text_WordleOut:
 
 SakshamLabProto_Text_WordleDone:
 	.string "(TBD) WORDLE.EXE: Solved.\n"
-	.string "The word was UNCLE.$"
+	.string "The word was MENSA.$"
 
 SakshamLabProto_Text_Siddanth:
 	.string "SIDDANTH: Cops traced us from\n"

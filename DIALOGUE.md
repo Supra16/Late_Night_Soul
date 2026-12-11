@@ -257,7 +257,7 @@ A throwaway spike. The lines quoted below are approved or marked "(TBD)"; the
 other placeholders (WORDLE, crates, bottle prompts, chess intros, door alarm,
 SAKSHAM) are "(TBD)" lines kept only in the script file above.
 
-Route, bottom to top: SAKSHAM at the entrance → RISHI → WORDLE terminal (UNCLE) →
+Route, bottom to top: SAKSHAM at the entrance → RISHI → WORDLE terminal (MENSA) →
 gate 1 → SIDDANTH stops the player → keep all three bottles (gate 2) → win a
 two-letter tile from each chess piece → type ALYSSA at SAKSHAM's door → ALYSSA
 and NICOLE's double battle just inside the door → SAKSHAM. A crate in each
