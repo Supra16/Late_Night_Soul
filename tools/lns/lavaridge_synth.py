@@ -458,6 +458,9 @@ recolor('gym.png', 'lavaridge_synth_gym.png', lambda blk: GYM_ROOF if {13, 14} &
 # ash grass, cut grass) draw in synth colors with no script change. Slots 8-11 are recolored in place;
 # primary palettes 2 (trees, grass) and 3 (boulders) get synth copies in slots 12 and 7, and entries
 # using them point there. Primary metatiles on the map get secondary copies at appended IDs.
+# Rock colors 9-14, light to dark like vanilla's ramp (the town's SR order made the rock face
+# darker than its own highlights, which read as murky), with wide steps for clear ledges.
+J_ROCK = ['#FF9BE6', '#A587F0', '#7A5AD0', '#5638A6', '#33206E', '#140A33']
 J_COLS = {
     7: [T, '#EDE0FF', '#B9A2F2', '#9580E0', '#7B5CD6', '#6334AD',   # primary 3: greys -> lavender
         '#2E2780', '#3A3194', '#1A0B3D',                         # greens -> indigo, outline
@@ -468,10 +471,10 @@ J_COLS = {
         '#133A66', '#6334AD', '#3A3194', '#2E2780', '#221A5C'],     # greens -> SG's indigo floor
     10: [T, '#EDE0FF', '#B9A2F2', '#9580E0', '#7B5CD6', '#7B5CD6',  # mountain rock, as SR in the town
          '#000000', '#000000', '#000000',
-         '#FF6BD6', '#241447', '#33205E', '#46307A', '#170C33', '#0B061F', '#3A3194'],
+         *J_ROCK, '#3A3194'],
     11: [T, '#EDE0FF', '#B9A2F2', '#7B5CD6', '#4E2394', '#000000',  # ash trees and rock edges
          '#2E1466', '#000000', '#0B061F',
-         '#FF6BD6', '#241447', '#33205E', '#46307A', '#170C33', '#0B061F', '#2E1466'],
+         *J_ROCK, '#2E1466'],
     12: SG_COLS,                                                   # primary 2: trees, grass
 }
 J_PAL = {2: 12, 3: 7}
