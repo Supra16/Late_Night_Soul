@@ -8,7 +8,7 @@ EventTicket_Text_OldSeaMapTooFar:
 	.string "I'm afraid I can't help you…$"
 
 EventTicket_Text_BrineyHoldOnASecond:
-	.string "SCIOLY ADVISOR: Hold on a second!\p"
+	.string "SULLIVAN: Hold on a second!\p"
 	.string "What's the idea of turning down\n"
 	.string "someone that I owe so much to?$"
 
@@ -32,7 +32,7 @@ EventTicket_Text_OddTicketGetOnBoard:
 	.string "Get on board, youngster!$"
 
 FarawayIsland_Entrance_Text_SailorReturn:
-	.string "CAPT. SCIOLY ADVISOR can be so\n"
+	.string "CAPT. SULLIVAN can be so\n"
 	.string "maddeningly fickle…\p"
 	.string "Do you want to return to LILYCOVE?$"
 

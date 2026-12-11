@@ -646,49 +646,49 @@ DewfordTown_Text_HallSign:
 	.string "“Everyone's information exchange!”$"
 
 Route104_Text_LandedInDewfordDeliverLetter:
-	.string "SCIOLY ADVISOR: Ahoy!\n"
+	.string "SULLIVAN: Ahoy!\n"
 	.string "We've hit land in DEWFORD.\p"
 	.string "I suppose you're off to deliver that\n"
 	.string "LETTER to, who was it now, STEVEN!$"
 
 DewfordTown_Text_SetSailBackToPetalburg:
-	.string "SCIOLY ADVISOR: Have you delivered\n"
+	.string "SULLIVAN: Have you delivered\n"
 	.string "your LETTER?\p"
 	.string "Or were you meaning to sail back to\n"
 	.string "PETALBURG?$"
 
 DewfordTown_Text_PetalburgWereSettingSail2:
-	.string "SCIOLY ADVISOR: PETALBURG it is, then!\p"
+	.string "SULLIVAN: PETALBURG it is, then!\p"
 	.string "Anchors aweigh!\n"
 	.string "PEEKO, we're setting sail, my darling!$"
 
 DewfordTown_Text_GoDeliverIllBeWaiting:
-	.string "SCIOLY ADVISOR: Then you go on and\n"
+	.string "SULLIVAN: Then you go on and\n"
 	.string "deliver the LETTER. I'll be waiting.$"
 
 DewfordTown_Text_BrineyLandedInDewford:
-	.string "SCIOLY ADVISOR: Ahoy!\n"
+	.string "SULLIVAN: Ahoy!\n"
 	.string "We've hit land in DEWFORD!\p"
 	.string "You just go on and tell me whenever\n"
 	.string "you want to set sail again!$"
 
 DewfordTown_Text_WhereAreWeBound:
-	.string "SCIOLY ADVISOR: Ahoy!\n"
+	.string "SULLIVAN: Ahoy!\n"
 	.string "For you, I'll go out to sea anytime!\p"
 	.string "Now, my friend, where are we bound?$"
 
 DewfordTown_Text_PetalburgWereSettingSail:
-	.string "SCIOLY ADVISOR: PETALBURG, is it?\p"
+	.string "SULLIVAN: PETALBURG, is it?\p"
 	.string "Anchors aweigh!\n"
 	.string "PEEKO, we're setting sail, my darling!$"
 
 DewfordTown_Text_SlateportWereSettingSail:
-	.string "SCIOLY ADVISOR: SLATEPORT, is it?\p"
+	.string "SULLIVAN: SLATEPORT, is it?\p"
 	.string "Anchors aweigh!\n"
 	.string "PEEKO, we're setting sail, my darling!$"
 
 DewfordTown_Text_JustTellMeWhenYouNeedToSetSail:
-	.string "SCIOLY ADVISOR: You just tell me\n"
+	.string "SULLIVAN: You just tell me\n"
 	.string "whenever you need to set sail again!$"
 
 DewfordTown_Text_GettingItchToFish:

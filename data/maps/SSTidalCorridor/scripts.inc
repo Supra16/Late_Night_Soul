@@ -311,12 +311,12 @@ SSTidalCorridor_Text_HorizonSpreadsBeyondPorthole:
 	.string "the porthole.$"
 
 SSTidalCorridor_Text_BrineyWelcomeAboard:
-	.string "SCIOLY ADVISOR: Welcome aboard,\n"
+	.string "SULLIVAN: Welcome aboard,\n"
 	.string "{PLAYER}{KUN}!\p"
 	.string "They made me honorary captain of\n"
 	.string "the S.S. TIDAL!\p"
 	.string "You can call me\n"
-	.string "CAPTAIN SCIOLY ADVISOR now!\p"
+	.string "CAPTAIN SULLIVAN now!\p"
 	.string "You know, I retired once before,\n"
 	.string "but when I saw this majestic ship…\p"
 	.string "Let me just say, it stirred my sleeping\n"

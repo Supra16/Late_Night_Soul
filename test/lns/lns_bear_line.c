@@ -64,7 +64,7 @@ SINGLE_BATTLE_TEST("LNS: Beartic Mega Evolves on the turn the player chooses it,
         MESSAGE("Beartic used Celebrate!");
         MESSAGE("The opposing Wobbuffet used Celebrate!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, player);
-        MESSAGE("Beartic has Mega Evolved into Mega ICEBEARD!");
+        MESSAGE("Beartic has Mega Evolved into ICEBEARD!");
     } THEN {
         EXPECT_EQ(player->species, SPECIES_ICEBEARD);
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_BEARTIC);

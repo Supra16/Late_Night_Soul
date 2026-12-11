@@ -20,7 +20,7 @@ static const u8 LandmarkName_MagmaHideout[] = _("MAGMA HIDEOUT"); //Unused
 static const struct Landmark Landmark_FlowerShop = {COMPOUND_STRING("FLOWER SHOP"), FLAG_LANDMARK_FLOWER_SHOP};
 static const struct Landmark Landmark_PetalburgWoods = {COMPOUND_STRING("PETALBURG WOODS"), -1};
 // Late Night Soul: "COTTAGE" would overflow the 96 px POKéNAV map window.
-static const struct Landmark Landmark_MrBrineysCottage = {COMPOUND_STRING("SCIOLY ADVISOR'S HOME"), FLAG_LANDMARK_MR_BRINEY_HOUSE};
+static const struct Landmark Landmark_MrBrineysCottage = {COMPOUND_STRING("SULLIVAN'S HOME"), FLAG_LANDMARK_MR_BRINEY_HOUSE};
 static const struct Landmark Landmark_AbandonedShip = {COMPOUND_STRING("ABANDONED SHIP"), FLAG_LANDMARK_ABANDONED_SHIP};
 static const struct Landmark Landmark_SeashoreHouse = {COMPOUND_STRING("SEASHORE HOUSE"), FLAG_LANDMARK_SEASHORE_HOUSE};
 static const struct Landmark Landmark_SlateportBeach = {COMPOUND_STRING("SLATEPORT BEACH"), -1};

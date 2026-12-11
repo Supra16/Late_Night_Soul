@@ -477,40 +477,40 @@ Route109_EventScript_Elijah::
 	end
 
 DewfordTown_Text_BrineyLandedInSlateportDeliverGoods:
-	.string "SCIOLY ADVISOR: Ahoy!\n"
+	.string "SULLIVAN: Ahoy!\n"
 	.string "We've made land in SLATEPORT!\p"
 	.string "I suppose you're going to visit CAPT.\n"
 	.string "STERN and deliver the DEVON GOODS?$"
 
 Route109_Text_BrineySailToDewfordQuestion:
-	.string "SCIOLY ADVISOR: I thought you're\n"
+	.string "SULLIVAN: I thought you're\n"
 	.string "supposed to deliver the DEVON GOODS.\p"
 	.string "Would you like to sail back to\n"
 	.string "DEWFORD, then?$"
 
 Route109_Text_BrineyDewfordItIs:
-	.string "SCIOLY ADVISOR: DEWFORD it is, then!\p"
+	.string "SULLIVAN: DEWFORD it is, then!\p"
 	.string "Anchors aweigh!\n"
 	.string "PEEKO, we're setting sail, my darling!$"
 
 Route109_Text_BrineyDeliverDevonGoods:
-	.string "SCIOLY ADVISOR: Then you go on and\n"
+	.string "SULLIVAN: Then you go on and\n"
 	.string "deliver the DEVON GOODS.\l"
 	.string "I'll be waiting.$"
 
 DewfordTown_Text_BrineyLandedInSlateport:
-	.string "SCIOLY ADVISOR: Ahoy! We've made\n"
+	.string "SULLIVAN: Ahoy! We've made\n"
 	.string "land in SLATEPORT!\p"
 	.string "You just go on and tell me whenever\n"
 	.string "you want to set sail again!$"
 
 Route109_Text_BrineyWhereAreWeBound:
-	.string "SCIOLY ADVISOR: Ahoy!\n"
+	.string "SULLIVAN: Ahoy!\n"
 	.string "For you, I'll go out to sea anytime!\p"
 	.string "Now, my friend, where are we bound?$"
 
 Route109_Text_BrineyTellMeWhenYouNeedToSail:
-	.string "SCIOLY ADVISOR: You just tell me\n"
+	.string "SULLIVAN: You just tell me\n"
 	.string "whenever you need to set sail again!$"
 
 Route109_Text_ChillAtMyPapasSpot:

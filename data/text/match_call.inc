@@ -2334,7 +2334,7 @@ MatchCall_Text_BrendanRayquazaCall:
 
 MatchCall_Text_May1::
 	.string "MAY: Hi, {PLAYER}{KUN}!\p"
-	.string "SCIOLY ADVISOR retired as a SAILOR,\n"
+	.string "SULLIVAN retired as a SAILOR,\n"
 	.string "but I still see him out on the sea\l"
 	.string "with his pet PEEKO sometimes.\p"
 	.string "He must love the sea still.$"
@@ -2459,7 +2459,7 @@ MatchCall_Text_May15::
 
 MatchCall_Text_Brendan1::
 	.string "BRENDAN: Hey, {PLAYER}!\p"
-	.string "SCIOLY ADVISOR retired as a SAILOR,\n"
+	.string "SULLIVAN retired as a SAILOR,\n"
 	.string "but I still see him out on the sea\l"
 	.string "with his pet PEEKO sometimes.\p"
 	.string "I guess he must love\n"

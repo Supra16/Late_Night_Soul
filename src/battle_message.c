@@ -2833,6 +2833,13 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         if (stringPtr == NULL)
             stringPtr = gBattleStringsTable[stringID];
         break;
+    case STRINGID_MEGAEVOEVOLVED:
+        // Late Night Soul: ICEBEARD is Beartic's Mega but has its own name, so no "Mega " prefix.
+        if (gBattleMons[gBattlerAttacker].species == SPECIES_ICEBEARD)
+            stringPtr = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} has Mega Evolved into {B_BUFF1}!");
+        else
+            stringPtr = gBattleStringsTable[stringID];
+        break;
     default: // load a string from the table
         if (stringID >= STRINGID_COUNT)
         {
