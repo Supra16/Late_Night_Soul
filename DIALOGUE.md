@@ -254,8 +254,9 @@ in a pink jacket and jeans; SIDDANTH (`OBJ_EVENT_GFX_SIDDANTH`) a South Asian la
 assistant in a white coat.
 
 A throwaway spike. The lines quoted below are approved or marked "(TBD)"; the
-other placeholders (WORDLE, crates, bottle prompts, chess intros, door alarm,
-SAKSHAM) are "(TBD)" lines kept only in the script file above.
+WORDLE lines are approved and live only in the script file. The other
+placeholders (crates, bottle results, BISHOP and KNIGHT intros, door alarm,
+SAKSHAM's defeat and after lines) are "(TBD)" lines kept only in the script file above.
 
 Route, bottom to top: SAKSHAM at the entrance → RISHI → WORDLE terminal (MENSA) →
 gate 1 → SIDDANTH stops the player → keep all three bottles (gate 2) → win a
@@ -275,24 +276,24 @@ option replays it. "Statistically defending" is intentional.
 
 ### RISHI VEMIREDDY (opening trainer)
 
-SCIENTIST VEMIREDDY (battle name; trainer names cap at 10 letters) stands
+Shows as NPC VEMIREDDY in his lines and SCIENTIST RISHI on the battle screen. He stands
 beside the WORDLE terminal, so stepping up to it starts his battle. SAKSHAM
 exiled him from the quantum computing club SAKSHAM founded in high school.
 Team: Lv. 18 MAGNEMITE, Lv. 19 PORYGON. These lines are final.
 
-> RISHI VEMIREDDY: SAKSHAM  
-> exiled me from the QUANTUM  
+> NPC VEMIREDDY: SAKSHAM exiled  
+> me from the QUANTUM  
 > COMPUTING CLUB!
 >
 > Now I'm in a superposition:  
 > bitter AND battle-ready!
 
 Defeat:
-> RISHI VEMIREDDY: Exiled twice.  
+> NPC VEMIREDDY: Double dipped.  
 > First by SAKSHAM, now by you.
 
 After the battle:
-> RISHI VEMIREDDY: I still have  
+> NPC VEMIREDDY: I still have  
 > my 1600.
 
 ### SIDDANTH (bottles room)
@@ -303,15 +304,28 @@ them and says his rule (forced, once; the tester's GYM 4: ENTRANCE resets it).
 Talking to him repeats it until the bottles are solved. The bottles are hand-drawn liquor bottles
 (`OBJ_EVENT_GFX_LAB_BOTTLE`).
 
-> SIDDANTH: Cops traced us from  
-> EATONTOWN. They're onto us!
+> SKITTISH SIDDANTH: Cops traced  
+> us from EATONTOWN.  
+> They're onto us!
 >
 > Toss every bottle in the bin!
 
 Once every bottle is kept:
 
-> (TBD) SIDDANTH: You kept them  
+> SKITTISH SIDDANTH: You kept them  
 > all? SAKSHAM approves, I guess.
+
+Bottles 1 and 2 (NO keeps them):
+
+> A sealed bottle. Council rule  
+> says to toss it.
+>
+> Toss it in the bin?
+
+Tossing or smashing one resets all three:
+
+> SAKSHAM (intercom): You WASTED  
+> it?! Put it in the SPLITWISE!
 
 Bottle 3, on the table edge (YES keeps it):
 
@@ -336,19 +350,17 @@ approved.
 >
 > (TBD) NICOLE: Funny. He asked ME.
 >
-> (TBD) ALYSSA: Then let's DUKE it out!
+> ALYSSA: Fine, let's DUKE it out!
 
 On the battle screen after the win (a two-trainer battle shows both):
 
 > (TBD) ALYSSA: Neither of us gets  
 > the WORD HUNT date now.
 
-> (TBD) NICOLE: Hmph!
-
-After the battle, and when talking to NICOLE (ALYSSA repeats her line above):
-
-> (TBD) NICOLE: He was going to let  
+> NICOLE: He was going to let  
 > me win anyway.
+
+Talking to either afterwards repeats her line above.
 
 ### Chess pieces (letter tiles)
 
@@ -360,18 +372,24 @@ The tile board and the keypad show the collected tiles (all three: AY AS SL). In
 show as ROBOT ROOK, ROBOT BISHOP and ROBOT KNIGHT (trainer class ROBOT), one
 Pokémon each: Lv. 17 ELECTRIKE, VOLTORB and ZIGZAGOON.
 
-ROOK on the battle screen when beaten:
+The roasts sit where every player sees them: the intro before the battle and the
+line on the battle screen when beaten. Talking to a piece afterwards repeats its
+defeat line.
 
-> ROOK: SAKSHAM pays for YOUTUBE  
-> MUSIC. On purpose.
-
-After-battle lines:
+ROOK:
 
 > ROOK: SAKSHAM only talks to girls  
 > when it's about WORD HUNT.
 
+> ROOK: SAKSHAM pays for YOUTUBE  
+> MUSIC. On purpose.
+
+BISHOP (intro is "(TBD)"), beaten:
+
 > BISHOP: He built a QUANTUM COMPUTER  
 > but still can't compute “hi.”
+
+KNIGHT (intro is "(TBD)"), beaten:
 
 > KNIGHT: He calls this a lab. It's a  
 > basement with RGB lights.
@@ -390,7 +408,13 @@ The word is ALYSSA.
 LEADER SAKSHAM (gym 4) battles in Flannery's slot. Draft team: KLEFKI (Lv. 28),
 BEHEEYEM, DACHSBUN (Lv. 29), BISHARP, DUSKNOIR (Lv. 30), BOUFFALANT (Lv. 32).
 In the lab only his first Pokémon, KLEFKI, is sent out, for fast tests. No badge
-yet. His lines are "(TBD)" placeholders in the script file.
+yet. His defeat and after lines are "(TBD)" placeholders in the script file.
+
+> SAKSHAM: …You're wet right now,  
+> I see.
+>
+> I mean- you got through my  
+> whole lab?
 
 ## Sid (gym 2)
 

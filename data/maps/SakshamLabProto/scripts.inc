@@ -336,7 +336,7 @@ SakshamLabProto_EventScript_Nicole::
 
 SakshamLabProto_EventScript_NicoleAfter:
 	faceplayer
-	msgbox SakshamLabProto_Text_NicoleAfter, MSGBOX_DEFAULT
+	msgbox SakshamLabProto_Text_NicoleDefeat, MSGBOX_DEFAULT
 	release
 	end
 
@@ -347,7 +347,7 @@ SakshamLabProto_EventScript_DuoBattle:
 	setvar VAR_LAST_TALKED, LOCALID_LAB_ALYSSA
 	trainerbattle_two_trainers TRAINER_CINDY_2, SakshamLabProto_Text_AlyssaDefeat, TRAINER_KAYLEE, SakshamLabProto_Text_NicoleDefeat
 	setvar VAR_LAB_DUO_BEATEN, 1
-	msgbox SakshamLabProto_Text_NicoleAfter, MSGBOX_DEFAULT
+	msgbox SakshamLabProto_Text_NicoleDefeat, MSGBOX_DEFAULT
 	return
 
 @ ---------------------------------------------------------------- Part 3: chess tiles
@@ -359,7 +359,7 @@ SakshamLabProto_EventScript_DuoBattle:
 
 SakshamLabProto_EventScript_Rook::
 	trainerbattle_single TRAINER_TERRY, SakshamLabProto_Text_RookIntro, SakshamLabProto_Text_RookDefeat, SakshamLabProto_EventScript_RookTile
-	msgbox SakshamLabProto_Text_RookAfter, MSGBOX_AUTOCLOSE
+	msgbox SakshamLabProto_Text_RookDefeat, MSGBOX_AUTOCLOSE
 	end
 
 SakshamLabProto_EventScript_RookTile::
@@ -368,7 +368,7 @@ SakshamLabProto_EventScript_RookTile::
 
 SakshamLabProto_EventScript_Bishop::
 	trainerbattle_single TRAINER_LUCAS_2, SakshamLabProto_Text_BishopIntro, SakshamLabProto_Text_BishopDefeat, SakshamLabProto_EventScript_BishopTile
-	msgbox SakshamLabProto_Text_BishopAfter, MSGBOX_AUTOCLOSE
+	msgbox SakshamLabProto_Text_BishopDefeat, MSGBOX_AUTOCLOSE
 	end
 
 SakshamLabProto_EventScript_BishopTile::
@@ -377,7 +377,7 @@ SakshamLabProto_EventScript_BishopTile::
 
 SakshamLabProto_EventScript_Knight::
 	trainerbattle_single TRAINER_MIKE_1, SakshamLabProto_Text_KnightIntro, SakshamLabProto_Text_KnightDefeat, SakshamLabProto_EventScript_KnightTile
-	msgbox SakshamLabProto_Text_KnightAfter, MSGBOX_AUTOCLOSE
+	msgbox SakshamLabProto_Text_KnightDefeat, MSGBOX_AUTOCLOSE
 	end
 
 SakshamLabProto_EventScript_KnightTile::
@@ -486,54 +486,55 @@ SakshamLabProto_Text_Gate2:
 	.string "Sort out the bottles first.$"
 
 SakshamLabProto_Text_RishiIntro:
-	.string "RISHI VEMIREDDY: SAKSHAM\n"
-	.string "exiled me from the QUANTUM\l"
+	.string "NPC VEMIREDDY: SAKSHAM exiled\n"
+	.string "me from the QUANTUM\l"
 	.string "COMPUTING CLUB!\p"
 	.string "Now I'm in a superposition:\n"
 	.string "bitter AND battle-ready!$"
 
 SakshamLabProto_Text_RishiDefeat:
-	.string "RISHI VEMIREDDY: Exiled twice.\n"
+	.string "NPC VEMIREDDY: Double dipped.\n"
 	.string "First by SAKSHAM, now by you.$"
 
 SakshamLabProto_Text_RishiAfter:
-	.string "RISHI VEMIREDDY: I still have\n"
+	.string "NPC VEMIREDDY: I still have\n"
 	.string "my 1600.$"
 
 SakshamLabProto_Text_WordleIntro:
-	.string "(TBD) WORDLE.EXE: Guess the\n"
+	.string "WORDLE.EXE: Guess the\n"
 	.string "5-letter word in 6 tries.\p"
 	.string "GREEN + means right spot.\n"
 	.string "BLUE ? means wrong spot.\p"
 	.string "- means not in the word.$"
 
 SakshamLabProto_Text_WordleAsk:
-	.string "(TBD) Guesses used: {STR_VAR_3}/6.\n"
+	.string "Guesses used: {STR_VAR_3}/6.\n"
 	.string "Type a guess?$"
 
 SakshamLabProto_Text_WordleInvalid:
-	.string "(TBD) ERROR: A guess needs\n"
+	.string "ERROR: A guess needs\n"
 	.string "exactly 5 letters.$"
 
 SakshamLabProto_Text_WordleFeedback:
-	.string "(TBD) GUESS {STR_VAR_3}/6:\n"
+	.string "GUESS {STR_VAR_3}/6:\n"
 	.string "{STR_VAR_1}$"
 
 SakshamLabProto_Text_WordleOut:
-	.string "(TBD) Out of guesses!\n"
+	.string "Out of guesses!\n"
 	.string "WORDLE.EXE reboots…$"
 
 SakshamLabProto_Text_WordleDone:
-	.string "(TBD) WORDLE.EXE: Solved.\n"
+	.string "WORDLE.EXE: Solved.\n"
 	.string "The word was MENSA.$"
 
 SakshamLabProto_Text_Siddanth:
-	.string "SIDDANTH: Cops traced us from\n"
-	.string "EATONTOWN. They're onto us!\p"
+	.string "SKITTISH SIDDANTH: Cops traced\n"
+	.string "us from EATONTOWN.\l"
+	.string "They're onto us!\p"
 	.string "Toss every bottle in the bin!$"
 
 SakshamLabProto_Text_SiddanthAfter:
-	.string "(TBD) SIDDANTH: You kept them\n"
+	.string "SKITTISH SIDDANTH: You kept them\n"
 	.string "all? SAKSHAM approves, I guess.$"
 
 SakshamLabProto_Text_StickyNote:
@@ -541,8 +542,8 @@ SakshamLabProto_Text_StickyNote:
 	.string "NEVER WASTE A DRINK. -S$"
 
 SakshamLabProto_Text_BottleTossIt:
-	.string "(TBD) A sealed bottle. Lab\n"
-	.string "rules say to toss it.\p"
+	.string "A sealed bottle. Council rule\n"
+	.string "says to toss it.\p"
 	.string "Toss it in the bin?$"
 
 SakshamLabProto_Text_BottleKept:
@@ -566,8 +567,8 @@ SakshamLabProto_Text_BottleSmashed:
 	.string "the floor.$"
 
 SakshamLabProto_Text_BottleReset:
-	.string "(TBD) SAKSHAM (intercom): You\n"
-	.string "WASTED it?! Put it all back!\p"
+	.string "SAKSHAM (intercom): You WASTED\n"
+	.string "it?! Put it in the SPLITWISE!\p"
 	.string "Every bottle is back where\n"
 	.string "it started.$"
 
@@ -600,7 +601,7 @@ SakshamLabProto_Text_DuoIntro:
 	.string "(TBD) ALYSSA: SAKSHAM asked ME to\n"
 	.string "play WORD HUNT.\p"
 	.string "(TBD) NICOLE: Funny. He asked ME.\p"
-	.string "(TBD) ALYSSA: Then let's DUKE it out!$"
+	.string "ALYSSA: Fine, let's DUKE it out!$"
 
 SakshamLabProto_Text_AlyssaDefeat:
 	.string "(TBD) ALYSSA: Neither of us gets\n"
@@ -608,32 +609,22 @@ SakshamLabProto_Text_AlyssaDefeat:
 
 @ Both trainers' lines show on the battle screen at the end of a two-trainer battle.
 SakshamLabProto_Text_NicoleDefeat:
-	.string "(TBD) NICOLE: Hmph!$"
-
-SakshamLabProto_Text_NicoleAfter:
-	.string "(TBD) NICOLE: He was going to let\n"
+	.string "NICOLE: He was going to let\n"
 	.string "me win anyway.$"
 
 SakshamLabProto_Text_RookIntro:
-	.string "(TBD) ROOK: Want a letter tile?\n"
-	.string "Beat me first!$"
+	.string "ROOK: SAKSHAM only talks to girls\n"
+	.string "when it's about WORD HUNT.$"
 
 SakshamLabProto_Text_RookDefeat:
 	.string "ROOK: SAKSHAM pays for YOUTUBE\n"
 	.string "MUSIC. On purpose.$"
-
-SakshamLabProto_Text_RookAfter:
-	.string "ROOK: SAKSHAM only talks to girls\n"
-	.string "when it's about WORD HUNT.$"
 
 SakshamLabProto_Text_BishopIntro:
 	.string "(TBD) BISHOP: SAKSHAM says no\n"
 	.string "free letters!$"
 
 SakshamLabProto_Text_BishopDefeat:
-	.string "(TBD) BISHOP: Ugh, checkmated.$"
-
-SakshamLabProto_Text_BishopAfter:
 	.string "BISHOP: He built a QUANTUM COMPUTER\n"
 	.string "but still can't compute “hi.”$"
 
@@ -642,9 +633,6 @@ SakshamLabProto_Text_KnightIntro:
 	.string "past me!$"
 
 SakshamLabProto_Text_KnightDefeat:
-	.string "(TBD) KNIGHT: Spelled it out…$"
-
-SakshamLabProto_Text_KnightAfter:
 	.string "KNIGHT: He calls this a lab. It's a\n"
 	.string "basement with RGB lights.$"
 
@@ -668,10 +656,10 @@ SakshamLabProto_Text_DoorIsOpen:
 	.string "(TBD) SAKSHAM's door is open.$"
 
 SakshamLabProto_Text_SakshamIntro:
-	.string "(TBD) SAKSHAM: You got through\n"
-	.string "my whole lab?\p"
-	.string "I planned twelve moves ahead.\n"
-	.string "Let's see you plan thirteen.$"
+	.string "SAKSHAM: …You're wet right now,\n"
+	.string "I see.\p"
+	.string "I mean- you got through my\n"
+	.string "whole lab?$"
 
 SakshamLabProto_Text_SakshamDefeat:
 	.string "(TBD) Checkmate… for me.$"
