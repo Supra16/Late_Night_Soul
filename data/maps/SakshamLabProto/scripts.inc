@@ -474,7 +474,7 @@ SakshamLabProto_Text_CrateSlides:
 SakshamLabProto_Text_WelcomeNote:
 	.string "(TBD) A note on the table:\p"
 	.string "WELCOME TO MY LAB.\n"
-	.string "Crack every terminal. -SAKSHAM$"
+	.string "Crack every terminal. - SAKSHAM$"
 
 SakshamLabProto_Text_Gate1:
 	.string "(TBD) A crate blocks the way.\n"
@@ -538,7 +538,7 @@ SakshamLabProto_Text_SiddanthAfter:
 
 SakshamLabProto_Text_StickyNote:
 	.string "(TBD) A sticky note:\n"
-	.string "NEVER WASTE A DRINK. -S$"
+	.string "NEVER WASTE A DRINK. - S$"
 
 SakshamLabProto_Text_BottleTossIt:
 	.string "A sealed bottle. Council rule\n"
@@ -627,8 +627,8 @@ SakshamLabProto_Text_BishopIntro:
 	.string "free letters!$"
 
 SakshamLabProto_Text_BishopDefeat:
-	.string "BISHOP: He built a QUANTUM COMPUTER\n"
-	.string "but still can't compute “hi.”$"
+	.string "BISHOP: Your tiles spell a name.\n"
+	.string "Type it at his door.$"
 
 SakshamLabProto_Text_KnightIntro:
 	.string "(TBD) KNIGHT: SAKSHAM made me his\n"

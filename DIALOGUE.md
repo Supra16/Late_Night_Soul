@@ -388,10 +388,10 @@ ROOK:
 > ROOK: SAKSHAM pays for YOUTUBE  
 > MUSIC. On purpose.
 
-BISHOP (intro is "(TBD)"), beaten:
+BISHOP (intro is "(TBD)"), beaten. His line is the hint for the door:
 
-> BISHOP: He built a QUANTUM COMPUTER  
-> but still can't compute “hi.”
+> BISHOP: Your tiles spell a name.  
+> Type it at his door.
 
 KNIGHT (intro is "(TBD)"), beaten:
 
