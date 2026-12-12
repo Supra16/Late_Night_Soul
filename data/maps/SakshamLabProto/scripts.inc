@@ -604,8 +604,7 @@ SakshamLabProto_Text_DuoIntro:
 	.string "ALYSSA: Fine, let's DUKE it out!$"
 
 SakshamLabProto_Text_AlyssaDefeat:
-	.string "(TBD) ALYSSA: Neither of us gets\n"
-	.string "the WORD HUNT date now.$"
+	.string "ALYSSA: I'm transferring to NYU!$"
 
 @ Both trainers' lines show on the battle screen at the end of a two-trainer battle.
 SakshamLabProto_Text_NicoleDefeat:
@@ -629,8 +628,8 @@ SakshamLabProto_Text_BishopDefeat:
 	.string "but still can't compute “hi.”$"
 
 SakshamLabProto_Text_KnightIntro:
-	.string "(TBD) KNIGHT: Spell your way\n"
-	.string "past me!$"
+	.string "KNIGHT: SAKSHAM coded me to\n"
+	.string "move in L's. Fitting.$"
 
 SakshamLabProto_Text_KnightDefeat:
 	.string "KNIGHT: He calls this a lab. It's a\n"

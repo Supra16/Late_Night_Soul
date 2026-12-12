@@ -255,7 +255,7 @@ assistant in a white coat.
 
 A throwaway spike. The lines quoted below are approved or marked "(TBD)"; the
 WORDLE lines are approved and live only in the script file. The other
-placeholders (crates, bottle results, BISHOP and KNIGHT intros, door alarm,
+placeholders (crates, bottle results, BISHOP intro, door alarm,
 SAKSHAM's defeat and after lines) are "(TBD)" lines kept only in the script file above.
 
 Route, bottom to top: SAKSHAM at the entrance → RISHI → WORDLE terminal (MENSA) →
@@ -354,8 +354,7 @@ approved.
 
 On the battle screen after the win (a two-trainer battle shows both):
 
-> (TBD) ALYSSA: Neither of us gets  
-> the WORD HUNT date now.
+> ALYSSA: I'm transferring to NYU!
 
 > NICOLE: He was going to let  
 > me win anyway.
@@ -389,7 +388,10 @@ BISHOP (intro is "(TBD)"), beaten:
 > BISHOP: He built a QUANTUM COMPUTER  
 > but still can't compute “hi.”
 
-KNIGHT (intro is "(TBD)"), beaten:
+KNIGHT:
+
+> KNIGHT: SAKSHAM coded me to  
+> move in L's. Fitting.
 
 > KNIGHT: He calls this a lab. It's a  
 > basement with RGB lights.
