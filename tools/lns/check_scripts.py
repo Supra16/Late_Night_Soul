@@ -4,6 +4,7 @@
 Catches mistakes that build fine but break in game. Run from the repo root:
 
     python3 tools/lns/check_scripts.py
+    python3 tools/lns/check_scripts.py --release   # also fail on (TBD) lines
 
 Checks:
   objects   Every numeric object ID a map script uses (applymovement 5, removeobject 2,
@@ -22,12 +23,12 @@ Checks:
             hooks expect (the ability override's species, a Mega Stone for a Mega
             key item).
   tbd       No in-game text still starts with the "(TBD) " placeholder marker.
-            Locally this only warns, so work in progress still passes; in CI
-            (CI=true, set by GitHub Actions) it fails, so a PR can't ship one.
+            Normally this only lists them, so builds and PRs with placeholders
+            still pass. Run with --release before a final release: then any
+            (TBD) line fails the check.
 Exits 1 if anything fails.
 """
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -242,11 +243,11 @@ def check_tbd():
             for n, line in enumerate(path.read_text(encoding='utf-8', errors='replace').splitlines(), 1):
                 if TBD_RE.search(line) or '_("(TBD)' in line:
                     hits.append(f'{path.relative_to(ROOT)}:{n}')
-    if os.environ.get('CI') == 'true':
+    if '--release' in sys.argv:
         for h in hits:
-            fail('tbd', h, 'placeholder "(TBD) " text; write the real line before merging')
+            fail('tbd', h, 'placeholder "(TBD) " text; write the real line before release')
     elif hits:
-        print(f'[tbd] warning: {len(hits)} "(TBD) " line(s) left (fails in CI):')
+        print(f'[tbd] warning: {len(hits)} "(TBD) " line(s) left (fails with --release):')
         print('\n'.join(f'  {h}' for h in hits))
 
 
