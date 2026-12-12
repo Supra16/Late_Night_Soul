@@ -182,6 +182,11 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_INDO_HUZZ,
     TRAINER_PIC_CAROLINE,
     TRAINER_PIC_MIKA_FREITOR,
+    TRAINER_PIC_SAKSHAM,
+    TRAINER_PIC_LAB_ROBOT,
+    TRAINER_PIC_LAB_ANDROID,
+    TRAINER_PIC_ALYSSA,
+    TRAINER_PIC_NICOLE,
     TRAINER_PIC_COUNT,
 };
 
@@ -529,6 +534,7 @@ enum TrainerClassID
     TRAINER_CLASS_UPENN_HUZZ, // Late Night Soul: gym 2, gate 2 event trainer.
     TRAINER_CLASS_KIMONO_GIRL, // Late Night Soul: gym 2, gate 1 (Caroline).
     TRAINER_CLASS_MIKA,        // Late Night Soul: gym 2, gate 3; shows as "MIKA FREITOR".
+    TRAINER_CLASS_ROBOT,       // Late Night Soul: SAKSHAM LAB chess robots; shows as "ROBOT ROOK".
 
     TRAINER_CLASS_COUNT,
 };

@@ -1054,6 +1054,8 @@ enum __attribute__((packed)) Item
 
     // Late Night Soul: Sid's spare binoculars (gym 2 key item).
     ITEM_BINOCULARS = 874,
+    // Late Night Soul: Beartic's Mega Stone (Mega ICEBEARD).
+    ITEM_ICEBEARDITE = 875,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

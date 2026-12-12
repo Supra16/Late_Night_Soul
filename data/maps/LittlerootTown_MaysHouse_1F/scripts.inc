@@ -219,7 +219,7 @@ Demo_Text_SiaName:
 
 Demo_Text_SnowyChase:
 	.string "SNOWY: Woof!\p"
-	.string "Out of my way, I'm chasing NIGGAAL\n"
+	.string "Out of my way, I'm chasing NIHAAL\n"
 	.string "like I chased him out of LEADER\l"
 	.string "SURYA's house. I'll make sure he\l"
 	.string "never watches a WORLD CUP game again.$"

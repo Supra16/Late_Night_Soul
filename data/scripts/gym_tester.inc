@@ -7,16 +7,24 @@ GymTester_EventScript_Tester::
 	faceplayer
 	msgbox GymTester_Text_Intro, MSGBOX_DEFAULT
 	dynmultipush GymTester_Text_Gym1Entrance, 3
+	dynmultipush GymTester_Text_Gym1BeforeNihaal, 8
 	dynmultipush GymTester_Text_Gym2Entrance, 0
 	dynmultipush GymTester_Text_Gym2BeforeSid, 1
 	dynmultipush GymTester_Text_Gym2SkyBird, 4
+	dynmultipush GymTester_Text_SakshamLab, 5
+	dynmultipush GymTester_Text_SakshamBeforeBoss, 9
+	dynmultipush GymTester_Text_SkyBirdRide, 7
 	dynmultipush GymTester_Text_Cancel, 2
-	dynmultistack 0, 0, FALSE, 5, FALSE, 0, NULL
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, NULL
 	switch VAR_RESULT
 	case 3, GymTester_EventScript_Gym1Entrance
+	case 8, GymTester_EventScript_Gym1BeforeNihaal
 	case 0, GymTester_EventScript_Gym2Entrance
 	case 1, GymTester_EventScript_Gym2BeforeSid
 	case 4, GymTester_EventScript_Gym2SkyBird
+	case 5, GymTester_EventScript_SakshamLab
+	case 9, GymTester_EventScript_SakshamBeforeBoss
+	case 7, GymTester_EventScript_SkyBirdRide
 	release
 	end
 
@@ -35,6 +43,24 @@ GymTester_EventScript_Gym1Entrance::
 	clearflag FLAG_UNUSED_0x02B  @ finale cutscene already played
 	cleartrainerflag TRAINER_NIHAAL
 	warp MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F, 7, 11
+	waitstate
+	release
+	end
+
+@ The three Pokémon are already beaten, so NIHAAL is ready to battle. The finale
+@ (BUZZWOLE and the second dog) still plays after his battle.
+GymTester_EventScript_Gym1BeforeNihaal::
+	call GymTester_EventScript_Gym2Prepare
+	setflag FLAG_UNUSED_0x022    @ Beedrill beaten
+	setflag FLAG_UNUSED_0x023    @ first dog beaten
+	setflag FLAG_UNUSED_0x024    @ second dog beaten
+	setflag FLAG_UNUSED_0x025    @ hides the finale pair until the cutscene
+	clearflag FLAG_UNUSED_0x026  @ gym finished
+	setflag FLAG_UNUSED_0x029    @ NIHAAL already shouted for help
+	clearflag FLAG_UNUSED_0x02B  @ finale cutscene already played
+	cleartrainerflag TRAINER_NIHAAL
+	@ Two steps below NIHAAL (5,3).
+	warp MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F, 5, 5
 	waitstate
 	release
 	end
@@ -93,12 +119,120 @@ GymTester_EventScript_Gym2GiveBinoculars::
 	goto GymTester_EventScript_Gym2SkyBirdWarp
 	end
 
+@ ---------------------------------------------------------------- Gym 4 (SAKSHAM LAB)
+
+@ GYM 4: ENTRANCE. Portal to the SAKSHAM LAB spike (data/maps/SakshamLabProto). Resets
+@ every part so each visit replays from SAKSHAM's entrance scene. The player gets the
+@ lab test team.
+GymTester_EventScript_SakshamLab::
+	call GymTester_EventScript_SakshamPrepare
+	clearflag FLAG_LAB_WORDLE_SOLVED
+	clearflag FLAG_LAB_BOTTLE_1_KEPT
+	clearflag FLAG_LAB_BOTTLE_2_KEPT
+	clearflag FLAG_LAB_BOTTLE_3_KEPT
+	clearflag FLAG_LAB_BOTTLES_SOLVED
+	clearflag FLAG_LAB_DOOR_OPEN
+	setvar VAR_LAB_WORDLE_GUESSES, 0
+	setvar VAR_LAB_OPENING_PLAYED, 0       @ SAKSHAM's entrance scene replays
+	clearflag FLAG_LAB_SAKSHAM_INTRO_GONE  @ ...so his entrance object is back
+	setvar VAR_LAB_SIDDANTH_STOPPED, 0     @ SIDDANTH stops the player again
+	setvar VAR_LAB_DUO_BEATEN, 0
+	cleartrainerflag TRAINER_GRUNT_UNUSED  @ RISHI
+	cleartrainerflag TRAINER_CINDY_2       @ ALYSSA
+	cleartrainerflag TRAINER_KAYLEE        @ NICOLE
+	cleartrainerflag TRAINER_TERRY         @ ROOK
+	cleartrainerflag TRAINER_LUCAS_2       @ BISHOP
+	cleartrainerflag TRAINER_MIKE_1        @ KNIGHT
+	cleartrainerflag TRAINER_FLANNERY_1    @ SAKSHAM
+	warp MAP_SAKSHAM_LAB_PROTO, 7, 36
+	waitstate
+	release
+	end
+
+@ GYM 4: BEFORE SAKSHAM. Straight to SAKSHAM's room with his door open; the lab before
+@ it stays as it was.
+GymTester_EventScript_SakshamBeforeBoss::
+	call GymTester_EventScript_SakshamPrepare
+	setflag FLAG_LAB_DOOR_OPEN
+	setvar VAR_LAB_OPENING_PLAYED, 1     @ skip SAKSHAM's entrance scene
+	setflag FLAG_LAB_SAKSHAM_INTRO_GONE  @ ...and hide his entrance object
+	cleartrainerflag TRAINER_FLANNERY_1  @ SAKSHAM
+	@ Two steps below SAKSHAM (7,5), past the door at (7,9) and ALYSSA and NICOLE's tile (7,8).
+	warp MAP_SAKSHAM_LAB_PROTO, 7, 7
+	waitstate
+	release
+	end
+
+@ Sends the party to the PC (nothing is deleted) and gives a fresh Lv. 60 team on every
+@ visit, so each run starts the same. BEARTIC leads, holding the ICEBEARDITE: with the
+@ MEGA RING (given once) it Mega Evolves into ICEBEARD in battle. ALAKAZAM is there so
+@ ALYSSA and NICOLE's double battle has two Pokémon on the player's side; GLACIARR is
+@ there to check its sprites and summary.
+GymTester_EventScript_SakshamPrepare::
+	call GymTester_EventScript_GiveLabTeam
+	setflag FLAG_SYS_POKEMON_GET
+	msgbox GymTester_Text_GotLabTeam, MSGBOX_DEFAULT
+	special HealPlayerParty
+	return
+
+@ No messages here, so test/lns/lns_gym_tester.c can run it as is.
+GymTester_EventScript_GiveLabTeam::
+	callnative LNS_SendPartyToPC
+	givemon SPECIES_BEARTIC, 60, item=ITEM_ICEBEARDITE, move1=MOVE_ICE_HAMMER, move2=MOVE_CLOSE_COMBAT, move3=MOVE_ICICLE_CRASH, move4=MOVE_BULK_UP
+	givemon SPECIES_ALAKAZAM, 60, move1=MOVE_PSYCHIC, move2=MOVE_SHADOW_BALL, move3=MOVE_DAZZLING_GLEAM, move4=MOVE_RECOVER
+	givemon SPECIES_GLACIARR, 60
+	checkitem ITEM_MEGA_RING
+	call_if_eq VAR_RESULT, FALSE, GymTester_EventScript_GiveMegaRing
+	call GymTester_EventScript_GiveBikes
+	return
+
+@ Bikes for walking the synth district: the ACRO BIKE climbs Jagged Pass from LAVARIDGE,
+@ the MACH BIKE crosses GRANITE CAVE's cracked floors.
+GymTester_EventScript_GiveBikes::
+	checkitem ITEM_ACRO_BIKE
+	call_if_eq VAR_RESULT, FALSE, GymTester_EventScript_GiveAcroBike
+	checkitem ITEM_MACH_BIKE
+	call_if_eq VAR_RESULT, FALSE, GymTester_EventScript_GiveMachBike
+	return
+
+GymTester_EventScript_GiveAcroBike::
+	additem ITEM_ACRO_BIKE
+	return
+
+GymTester_EventScript_GiveMachBike::
+	additem ITEM_MACH_BIKE
+	return
+
+@ Mega Evolution needs the MEGA RING in the bag (CanMegaEvolve in src/battle_util.c).
+GymTester_EventScript_GiveMegaRing::
+	additem ITEM_MEGA_RING
+	return
+
+@ ---------------------------------------------------------------- DEWFORD arrival
+
+@ Inside MR. BRINEY's cottage. Talk to him and say YES: PEEKO (now a PELIPPER) flies
+@ you from Route 104 to DEWFORD, through a fog bank on Route 106. Resets the Briney
+@ state so the ride replays from Route 104 on any save.
+GymTester_EventScript_SkyBirdRide::
+	setflag FLAG_MR_BRINEY_SAILING_INTRO     @ skips the PEEKO intro
+	setflag FLAG_ENABLE_NORMAN_MATCH_CALL    @ skips DAD's POKéNAV call mid-flight
+	clearflag FLAG_HIDE_BRINEYS_HOUSE_MR_BRINEY
+	clearflag FLAG_HIDE_BRINEYS_HOUSE_PEEKO
+	clearflag FLAG_HIDE_ROUTE_104_MR_BRINEY_BOAT
+	setflag FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN
+	setflag FLAG_HIDE_MR_BRINEY_BOAT_DEWFORD_TOWN
+	setvar VAR_BOARD_BRINEY_BOAT_STATE, 0
+	warp MAP_ROUTE104_MR_BRINEYS_HOUSE, 5, 7
+	waitstate
+	release
+	end
+
 @ Gives the gym-2 test team once, then heals the party before every warp.
 GymTester_EventScript_Gym2Prepare::
 	call_if_unset FLAG_GYM2_TESTER_ONESHOT_GIVEN, GymTester_EventScript_GiveOneShot
 	goto_if_set FLAG_GYM2_TESTER_TEAM_GIVEN, GymTester_EventScript_Gym2Heal
 	@ Lv 100 so playtesters can breeze through the story. Counters for Sid's team: Fighting for Wonder Guard Slaking,
-	@ Dark/Ghost for Gholdengo, Rock/Electric for the birds.
+	@ Dark/Ghost for Drifblim (Knock Off also pops its Air Balloon), Rock/Electric for the birds.
 	givemon SPECIES_MAKUHITA, 100, move1=MOVE_ARM_THRUST, move2=MOVE_FAKE_OUT, move3=MOVE_KNOCK_OFF, move4=MOVE_BULK_UP
 	givemon SPECIES_GEODUDE, 100, move1=MOVE_ROCK_THROW, move2=MOVE_ROLLOUT, move3=MOVE_MAGNITUDE, move4=MOVE_DEFENSE_CURL
 	givemon SPECIES_ELECTRIKE, 100, move1=MOVE_SPARK, move2=MOVE_QUICK_ATTACK, move3=MOVE_BITE, move4=MOVE_HOWL
@@ -135,8 +269,22 @@ GymTester_Text_GotOneShot:
 	.string "GYM TESTER: This Lv. 100 LAPRAS\n"
 	.string "one-shots almost anything.$"
 
+GymTester_Text_GotLabTeam:
+	.string "GYM TESTER: Your team is in\n"
+	.string "the PC. Take these Lv. 60 POKéMON:\p"
+	.string "BEARTIC, ALAKAZAM and GLACIARR.\p"
+	.string "BEARTIC holds the ICEBEARDITE.\n"
+	.string "With your MEGA RING, it can\l"
+	.string "Mega Evolve into ICEBEARD.$"
+
 GymTester_Text_Gym1Entrance:
 	.string "GYM 1: ENTRANCE$"
+
+GymTester_Text_Gym1BeforeNihaal:
+	.string "GYM 1: BEFORE NIHAAL$"
+
+GymTester_Text_SakshamBeforeBoss:
+	.string "GYM 4: BEFORE SAKSHAM$"
 
 GymTester_Text_Gym2Entrance:
 	.string "GYM 2: ENTRANCE$"
@@ -146,6 +294,12 @@ GymTester_Text_Gym2BeforeSid:
 
 GymTester_Text_Gym2SkyBird:
 	.string "GYM 2: SKY BIRD$"
+
+GymTester_Text_SakshamLab:
+	.string "GYM 4: ENTRANCE$"
+
+GymTester_Text_SkyBirdRide:
+	.string "DEWFORD: BIRD RIDE$"
 
 GymTester_Text_Cancel:
 	.string "CANCEL$"

@@ -17,6 +17,7 @@
 #include "sound.h"
 #include "sprite.h"
 #include "task.h"
+#include "tilesets.h"
 #include "trig.h"
 #include "constants/abilities.h"
 #include "constants/event_objects.h"
@@ -159,6 +160,11 @@ bool32 SetUpFieldMove_Cut(void)
         gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
         gPostMenuFieldCallback = FieldCallback_CutTree;
         return TRUE;
+    }
+    else if (gMapHeader.mapLayout->secondaryTileset == &gTileset_DewfordSky)
+    {
+        // Late Night Soul: SID's sky island has cloud tufts, not grass, so there's nothing for Cut to mow.
+        return FALSE;
     }
     else
     {

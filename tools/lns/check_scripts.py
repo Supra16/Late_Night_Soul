@@ -4,6 +4,7 @@
 Catches mistakes that build fine but break in game. Run from the repo root:
 
     python3 tools/lns/check_scripts.py
+    python3 tools/lns/check_scripts.py --release   # also fail on (TBD) lines
 
 Checks:
   objects   Every numeric object ID a map script uses (applymovement 5, removeobject 2,
@@ -21,6 +22,10 @@ Checks:
   bosses    Every trainer in src/lns_trainer_custom.c still has the Pokémon its
             hooks expect (the ability override's species, a Mega Stone for a Mega
             key item).
+  tbd       No in-game text still starts with the "(TBD) " placeholder marker.
+            Normally this only lists them, so builds and PRs with placeholders
+            still pass. Run with --release before a final release: then any
+            (TBD) line fails the check.
 Exits 1 if anything fails.
 """
 import json
@@ -227,17 +232,37 @@ def check_bosses(trainers):
                  f'{tid} has a Mega key item, but no Pokémon in its party holds a Mega Stone')
 
 
+TBD_RE = re.compile(r'^\s*(\.string\s+|_\(|COMPOUND_STRING\()?"\(TBD\)')
+
+
+def check_tbd():
+    """Text lines (not comments) that still open with the (TBD) marker."""
+    hits = []
+    for pattern in ('data/**/*.inc', 'data/**/*.s', 'src/**/*.c', 'src/**/*.h'):
+        for path in ROOT.glob(pattern):
+            for n, line in enumerate(path.read_text(encoding='utf-8', errors='replace').splitlines(), 1):
+                if TBD_RE.search(line) or '_("(TBD)' in line:
+                    hits.append(f'{path.relative_to(ROOT)}:{n}')
+    if '--release' in sys.argv:
+        for h in hits:
+            fail('tbd', h, 'placeholder "(TBD) " text; write the real line before release')
+    elif hits:
+        print(f'[tbd] warning: {len(hits)} "(TBD) " line(s) left (fails with --release):')
+        print('\n'.join(f'  {h}' for h in hits))
+
+
 def main():
     trainers = parse_party(ROOT / 'src' / 'data' / 'trainers.party')
     check_maps()
     check_flags()
     check_names(trainers)
     check_bosses(trainers)
+    check_tbd()
     if errors:
         print('\n'.join(errors))
         print(f'\n{len(errors)} problem(s) found.')
         sys.exit(1)
-    print('LNS checks passed: objects, last-talked, flags, names, bosses.')
+    print('LNS checks passed: objects, last-talked, flags, names, bosses, tbd.')
 
 
 if __name__ == '__main__':

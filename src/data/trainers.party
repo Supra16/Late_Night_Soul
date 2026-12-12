@@ -2176,21 +2176,26 @@ Numel
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+/* Late Night Soul: ALYSSA, SAKSHAM LAB. Reuses the never-placed CINDY_2 slot. She and
+   NICOLE (KAYLEE's slot) battle the player together, and src/lns_trainer_custom.c
+   makes them attack each other. One Pokémon each: three single-target attacks for
+   the partner, and HONE CLAWS for once the partner faints (so the player is never hit). */
 === TRAINER_CINDY_2 ===
-Name: CINDY
-Class: Lady
-Pic: Lady
+Name: ALYSSA
+Class: Cooltrainer
+Pic: Alyssa
 Gender: Female
 Music: Female
-Items: Full Restore
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Zigzagoon @ Nugget
-Level: 11
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
-- Tail Whip
+Purrloin
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Scratch
+- Fury Swipes
+- Assurance
+- Hone Claws
 
 === TRAINER_BRIANNA ===
 Name: BRIANNA
@@ -4894,9 +4899,11 @@ Ability: Own Tempo
 - Quick Attack
 
 /* Late Night Soul: SID, gym 2. Reuses Brawly's slot (no new trainer flag).
-   Draft team pending review. AIRY Altaria Mega Evolves (Sid's "Mega Ring" is his
+   Draft team pending review. His Altaria Mega Evolves (Sid's "Mega Ring" is his
    BINOCULARS, see src/lns_trainer_custom.c). Sprites: Gemini art via tools/lns.
-   Slaking's Wonder Guard is applied by src/lns_trainer_custom.c. */
+   Slaking's Wonder Guard is applied by src/lns_trainer_custom.c.
+   Drifblim is the helium balloon: hit, its Air Balloon pops and Unburden doubles
+   its Speed (and Acrobatics' power). */
 === TRAINER_BRAWLY_1 ===
 Name: SID
 Class: Leader
@@ -4915,7 +4922,7 @@ Ability: Insomnia
 - Air Slash
 - Foresight
 
-AIRY (Altaria) @ Altarianite
+Altaria @ Altarianite
 Level: 18
 Ability: Natural Cure
 - Hyper Voice
@@ -4946,13 +4953,13 @@ Level: 19
 - Slack Off
 - Shadow Claw
 
-GILDED (Gholdengo)
+Drifblim @ Air Balloon
 Level: 20
-Ability: Good as Gold
-- Make It Rain
+Ability: Unburden
+- Acrobatics
 - Shadow Ball
-- Nasty Plot
-- Recover
+- Will-O-Wisp
+- Strength Sap
 
 === TRAINER_WATTSON_1 ===
 Name: WATTSON
@@ -4997,46 +5004,62 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Howl
 
 === TRAINER_FLANNERY_1 ===
-Name: FLANNERY
+Name: SAKSHAM
 Class: Leader
-Pic: Leader Flannery
-Gender: Female
-Music: Female
+Pic: Saksham
+Gender: Male
+Music: Male
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Numel
-Level: 24
+Klefki
+Level: 28
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Overheat
-- Take Down
-- Magnitude
-- Sunny Day
+- Draining Kiss
+- Metal Claw
+- Thunder Wave
+- Spikes
 
-Slugma
-Level: 24
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Overheat
-- Smog
-- Light Screen
-- Sunny Day
-
-Camerupt
-Level: 26
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Overheat
-- Tackle
-- Sunny Day
-- Attract
-
-Torkoal @ White Herb
+Beheeyem
 Level: 29
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Psybeam
+- Shadow Ball
+- Calm Mind
+- Recover
+
+Dachsbun
+Level: 29
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Play Rough
+- Crunch
+- Body Press
+- Howl
+
+Bisharp
+Level: 30
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Night Slash
+- Iron Head
+- Metal Claw
+- Swords Dance
+
+Dusknoir
+Level: 30
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Shadow Punch
+- Ice Punch
+- Will-O-Wisp
+- Pain Split
+
+Bouffalant @ Sitrus Berry
+Level: 32
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Overheat
-- Sunny Day
-- Body Slam
-- Attract
+- Head Charge
+- Wild Charge
+- Rock Slide
+- Revenge
 
 === TRAINER_NORMAN_1 ===
 Name: NORMAN
@@ -8515,22 +8538,24 @@ Seadra
 Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+/* Late Night Soul: NICOLE, SAKSHAM LAB. Reuses the never-placed KAYLEE slot; see ALYSSA
+   (CINDY_2) above. */
 === TRAINER_KAYLEE ===
-Name: KAYLEE
-Class: Swimmer F
-Pic: Swimmer F
+Name: NICOLE
+Class: Lass
+Pic: Nicole
 Gender: Female
-Music: Swimmer
+Music: Female
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Lanturn
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Pelipper
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Glameow
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Scratch
+- Fury Swipes
+- Bite
+- Hone Claws
 
 === TRAINER_LAUREL ===
 Name: LAUREL
@@ -10605,21 +10630,29 @@ Level: 35
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_GRUNT_UNUSED ===
-Name: GRUNT
-Class: Team Magma
-Pic: Aqua Grunt F
-Gender: Female
-Music: Aqua
+Name: RISHI
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Wailmer
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Magnemite
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Thunder Shock
+- Supersonic
+- Thunder Wave
+- Electro Ball
 
-Zubat
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Porygon
+Level: 19
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Tackle
+- Conversion
+- Psybeam
+- Agility
 
 === TRAINER_GRUNT_MT_PYRE_4 ===
 Name: GRUNT
@@ -10800,17 +10833,21 @@ Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TERRY ===
-Name: TERRY
-Class: Psychic
-Pic: Psychic F
-Gender: Female
+Name: ROOK
+Class: Robot
+Pic: Lab Robot
+Gender: Male
 Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Girafarig
-Level: 37
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Electrike
+Level: 17
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Quick Attack
+- Thunder Wave
+- Spark
+- Leer
 
 === TRAINER_NATE ===
 Name: NATE
@@ -11675,40 +11712,34 @@ Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_LUCAS_2 ===
-Name: LUCAS
-Class: Hiker
-Pic: Hiker
+Name: BISHOP
+Class: Robot
+Pic: Lab Android
 Gender: Male
-Music: Hiker
+Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Wailmer
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Splash
-- Water Gun
+Voltorb
+Level: 17
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_MIKE_1 ===
-Name: MIKE
-Class: Hiker
-Pic: Hiker
+Name: KNIGHT
+Class: Robot
+Pic: Lab Robot
 Gender: Male
-Music: Hiker
+Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Pelipper
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Gust
+Zigzagoon
+Level: 17
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Headbutt
+- Sand Attack
 - Growl
-
-Poochyena
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Bite
-- Scary Face
+- Thunderbolt
 
 === TRAINER_MIKE_2 ===
 Name: MIKE

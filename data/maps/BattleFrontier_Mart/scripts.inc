@@ -4,10 +4,10 @@ BattleFrontier_Mart_MapScripts::
 BattleFrontier_Mart_EventScript_Clerk::
 	lock
 	faceplayer
-	message gText_HowMayIServeYou
+	message gText_PotionKingWelcome
 	waitmessage
 	pokemart BattleFrontier_Mart_Pokemart
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	msgbox gText_PotionKingThanks, MSGBOX_DEFAULT
 	release
 	end
 

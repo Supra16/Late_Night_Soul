@@ -9,6 +9,7 @@ const u16 gMetatileAttributes_SecretBaseSecondary[] = INCBIN_U16("data/tilesets/
 const u16 gMetatiles_General[] = INCBIN_U16("data/tilesets/primary/general/metatiles.bin");
 const u16 gMetatileAttributes_General[] = INCBIN_U16("data/tilesets/primary/general/metatile_attributes.bin");
 
+
 const u16 gMetatiles_Petalburg[] = INCBIN_U16("data/tilesets/secondary/petalburg/metatiles.bin");
 const u16 gMetatileAttributes_Petalburg[] = INCBIN_U16("data/tilesets/secondary/petalburg/metatile_attributes.bin");
 
@@ -17,6 +18,8 @@ const u16 gMetatileAttributes_Rustboro[] = INCBIN_U16("data/tilesets/secondary/r
 
 const u16 gMetatiles_Dewford[] = INCBIN_U16("data/tilesets/secondary/dewford/metatiles.bin");
 const u16 gMetatileAttributes_Dewford[] = INCBIN_U16("data/tilesets/secondary/dewford/metatile_attributes.bin");
+const u16 gMetatiles_DewfordSky[] = INCBIN_U16("data/tilesets/secondary/dewford_sky/metatiles.bin");
+const u16 gMetatileAttributes_DewfordSky[] = INCBIN_U16("data/tilesets/secondary/dewford_sky/metatile_attributes.bin");
 
 const u16 gMetatiles_Slateport[] = INCBIN_U16("data/tilesets/secondary/slateport/metatiles.bin");
 const u16 gMetatileAttributes_Slateport[] = INCBIN_U16("data/tilesets/secondary/slateport/metatile_attributes.bin");
@@ -26,6 +29,10 @@ const u16 gMetatileAttributes_Mauville[] = INCBIN_U16("data/tilesets/secondary/m
 
 const u16 gMetatiles_Lavaridge[] = INCBIN_U16("data/tilesets/secondary/lavaridge/metatiles.bin");
 const u16 gMetatileAttributes_Lavaridge[] = INCBIN_U16("data/tilesets/secondary/lavaridge/metatile_attributes.bin");
+const u16 gMetatiles_LavaridgeSynth[] = INCBIN_U16("data/tilesets/secondary/lavaridge_synth/metatiles.bin");
+const u16 gMetatileAttributes_LavaridgeSynth[] = INCBIN_U16("data/tilesets/secondary/lavaridge_synth/metatile_attributes.bin");
+const u16 gMetatiles_JaggedSynth[] = INCBIN_U16("data/tilesets/secondary/jagged_synth/metatiles.bin");
+const u16 gMetatileAttributes_JaggedSynth[] = INCBIN_U16("data/tilesets/secondary/jagged_synth/metatile_attributes.bin");
 
 const u16 gMetatiles_Fallarbor[] = INCBIN_U16("data/tilesets/secondary/fallarbor/metatiles.bin");
 const u16 gMetatileAttributes_Fallarbor[] = INCBIN_U16("data/tilesets/secondary/fallarbor/metatile_attributes.bin");
@@ -95,6 +102,9 @@ const u16 gMetatileAttributes_PokemonDayCare[] = INCBIN_U16("data/tilesets/secon
 
 const u16 gMetatiles_Facility[] = INCBIN_U16("data/tilesets/secondary/facility/metatiles.bin");
 const u16 gMetatileAttributes_Facility[] = INCBIN_U16("data/tilesets/secondary/facility/metatile_attributes.bin");
+
+const u16 gMetatiles_SakshamLab[] = INCBIN_U16("data/tilesets/secondary/saksham_lab/metatiles.bin");
+const u16 gMetatileAttributes_SakshamLab[] = INCBIN_U16("data/tilesets/secondary/saksham_lab/metatile_attributes.bin");
 
 const u16 gMetatiles_BikeShop[] = INCBIN_U16("data/tilesets/secondary/bike_shop/metatiles.bin");
 const u16 gMetatileAttributes_BikeShop[] = INCBIN_U16("data/tilesets/secondary/bike_shop/metatile_attributes.bin");

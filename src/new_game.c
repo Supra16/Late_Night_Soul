@@ -240,6 +240,7 @@ void NewGameInitData(void)
     FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_BRENDAN);
     FlagSet(FLAG_HIDE_PLAYERS_HOUSE_DAD);
     FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM);
+#if !IS_FRLG
     FlagSet(FLAG_UNUSED_0x025); // Hide the gym's surprise Pokémon until the cutscene.
     FlagSet(FLAG_GYM2_HIDE_KIMONO_GIRL); // Gym 2 quiz event NPCs stay hidden until their gate is answered.
     FlagSet(FLAG_GYM2_HIDE_CHALLENGER);
@@ -247,6 +248,7 @@ void NewGameInitData(void)
     // Only show Nihaal in the player's house, not the rival's mirrored house.
     FlagSet(FLAG_UNUSED_0x020);
     FlagSet(FLAG_UNUSED_0x021);
+#endif
 #if IS_FRLG
         StringCopy(gSaveBlock1Ptr->rivalName, rivalName);
 #endif

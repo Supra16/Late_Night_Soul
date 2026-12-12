@@ -263,6 +263,7 @@ gStdScripts_End::
 	.include "data/maps/MauvilleCity_PokemonCenter_1F/scripts.inc"
 	.include "data/maps/MauvilleCity_PokemonCenter_2F/scripts.inc"
 	.include "data/maps/MauvilleCity_Mart/scripts.inc"
+	.include "data/maps/SakshamLabProto/scripts.inc"
 	.include "data/maps/RustboroCity_DevonCorp_1F/scripts.inc"
 	.include "data/maps/RustboroCity_DevonCorp_2F/scripts.inc"
 	.include "data/maps/RustboroCity_DevonCorp_3F/scripts.inc"
@@ -1371,12 +1372,20 @@ Common_EventScript_PlayerHandedOverTheItem::
 
 @ The below and surf.inc could be split into some text/notices.inc
 gText_PokemartSign::
-	.string "“Selected items for your convenience!”\n"
-	.string "POKéMON MART$"
+	.string "POTION KING\n"
+	.string "ITEMS FOR TRAINERS$"
 
 gText_PokemonCenterSign::
-	.string "“Rejuvenate your tired partners!”\n"
+	.string "WAWA\n"
 	.string "POKéMON CENTER$"
+
+gText_PotionKingWelcome::
+	.string "Welcome to Potion King!\n"
+	.string "What would you like to do today?$"
+
+gText_PotionKingThanks::
+	.string "Thanks for shopping at\n"
+	.string "Potion King! Come back soon!$"
 
 gText_MomOrDadMightLikeThisProgram::
 	.string "{STR_VAR_1} might like this program.\n"

@@ -1,6 +1,5 @@
 gText_WouldYouLikeToRestYourPkmn::
-	.string "Hello, and welcome to\n"
-	.string "the POKéMON CENTER.\p"
+	.string "Welcome to Wawa!\p"
 	.string "We restore your tired POKéMON\n"
 	.string "to full health.\p"
 	.string "Would you like to rest your POKéMON?$"
@@ -18,8 +17,7 @@ gText_WeHopeToSeeYouAgain::
 	.string "We hope to see you again!$"
 
 gText_WelcomeCutShort::
-	.string "Hello, and welcome to\n"
-	.string "the POKéMON CENTER.\p"
+	.string "Welcome to Wawa!\p"
 	.string "We restore your tired POKéMON\n"
 	.string "to full health.\p"
 	.string "Would you like to…$"

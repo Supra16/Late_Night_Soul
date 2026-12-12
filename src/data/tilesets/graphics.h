@@ -110,6 +110,29 @@ const u16 gTilesetPalettes_Dewford[][16] =
     INCGFX_U16("data/tilesets/secondary/dewford/palettes/15.pal", ".gbapal"),
 };
 
+// Late Night Soul: Dewford sky island (see tools/lns/dewford_sky.py).
+const u32 gTilesetTiles_DewfordSky[] = INCGFX_U32("data/tilesets/secondary/dewford_sky/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_DewfordSky[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_sky/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_Slateport[] = INCGFX_U32("data/tilesets/secondary/slateport/tiles.png", ".4bpp.fastSmol", "-num_tiles 504 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Slateport[][16] =
@@ -152,6 +175,50 @@ const u16 gTilesetPalettes_Mauville[][16] =
     INCGFX_U16("data/tilesets/secondary/mauville/palettes/13.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/mauville/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/mauville/palettes/15.pal", ".gbapal"),
+};
+
+// Late Night Soul: Lavaridge as SAKSHAM's neon synth town (see tools/lns/lavaridge_synth.py).
+const u32 gTilesetTiles_LavaridgeSynth[] = INCGFX_U32("data/tilesets/secondary/lavaridge_synth/tiles.png", ".4bpp.fastSmol", "-num_tiles 503 -Wnum_tiles");
+
+const u16 gTilesetPalettes_LavaridgeSynth[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/lavaridge_synth/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_synth/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_synth/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_synth/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_synth/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_synth/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_synth/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_synth/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_synth/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_synth/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_synth/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_synth/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_synth/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_synth/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_synth/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_synth/palettes/15.pal", ".gbapal"),
+};
+
+// Late Night Soul: Jagged Pass in synth colors on Lavaridge's tiles (see tools/lns/lavaridge_synth.py).
+const u16 gTilesetPalettes_JaggedSynth[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/15.pal", ".gbapal"),
 };
 
 const u32 gTilesetTiles_Lavaridge[] = INCGFX_U32("data/tilesets/secondary/lavaridge/tiles.png", ".4bpp.fastSmol", "-num_tiles 450 -Wnum_tiles");
@@ -681,6 +748,29 @@ const u16 gTilesetPalettes_Facility[][16] =
     INCGFX_U16("data/tilesets/secondary/facility/palettes/13.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/facility/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/facility/palettes/15.pal", ".gbapal"),
+};
+
+// Late Night Soul: SAKSHAM LAB synth recolor of facility (see data/tilesets/secondary/saksham_lab).
+const u32 gTilesetTiles_SakshamLab[] = INCGFX_U32("data/tilesets/secondary/saksham_lab/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_SakshamLab[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/saksham_lab/palettes/15.pal", ".gbapal"),
 };
 
 const u32 gTilesetTiles_BikeShop[] = INCGFX_U32("data/tilesets/secondary/bike_shop/tiles.png", ".4bpp.fastSmol");

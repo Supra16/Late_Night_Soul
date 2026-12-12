@@ -261,8 +261,9 @@ DewfordTown_Gym_EventScript_HandOverBinoculars::
 	return
 
 DewfordTown_Gym_EventScript_BrawlyRematch::
-	trainerbattle_rematch_double TRAINER_BRAWLY_1, DewfordTown_Gym_Text_BrawlyPreRematch, DewfordTown_Gym_Text_BrawlyRematchDefeat, DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons
-	msgbox DewfordTown_Gym_Text_BrawlyPostRematch, MSGBOX_AUTOCLOSE
+	@ Late Night Soul: the rematch reuses the first battle's lines.
+	trainerbattle_rematch_double TRAINER_BRAWLY_1, DewfordTown_Gym_Text_BrawlyIntro, DewfordTown_Gym_Text_BrawlyDefeat, DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons
+	msgbox DewfordTown_Gym_Text_BrawlyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 DewfordTown_Gym_EventScript_Takao::
@@ -471,7 +472,7 @@ DewfordTown_Gym_Text_BrawlyDefeat:
 	.string "SID: I've been PURE for 18 years.\p"
 	.string "How could I lose to an in-state\n"
 	.string "goon like you?!\p"
-	.string "(voice cracks)$"
+	.string "(voice squeaks)$"
 
 DewfordTown_Gym_Text_ReceivedKnuckleBadge:
 	.string "{PLAYER} received the SKY BADGE\n"
@@ -507,23 +508,8 @@ DewfordTown_Gym_Text_GymStatueCertified:
 	.string "SID'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 
-DewfordTown_Gym_Text_BrawlyPreRematch:
-	.string "(TBD) SID: Back again?\n"
-	.string "Guess you beat the krillion odds.\p"
-	.string "Show me how much higher\n"
-	.string "you've flown!$"
-
-DewfordTown_Gym_Text_BrawlyRematchDefeat:
-	.string "(TBD) Grounded again?!$"
-
-DewfordTown_Gym_Text_BrawlyPostRematch:
-	.string "(TBD) SID: The sky has no ceiling.\n"
-	.string "Guess neither do you.$"
-
 DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
-	.string "(TBD) SID: Back again?\n"
-	.string "Guess you beat the krillion odds.\p"
-	.string "Oh? You only have one POKéMON\n"
+	.string "SID: Oh? You only have one POKéMON\n"
 	.string "that can battle.\p"
 	.string "I'm sorry, but I'd like you to come back\n"
 	.string "with at least two POKéMON.$"
@@ -645,6 +631,8 @@ DewfordTown_Gym_EventScript_XatuGate3::
 	playse SE_PIN
 	applymovement 7, Common_Movement_ExclamationMark
 	waitmovement 0
+	applymovement 7, DewfordTown_Gym_Movement_MikaHops
+	waitmovement 0
 	msgbox DewfordTown_Gym_Text_Mika, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_GYM2_HIDE_MIKA
@@ -686,6 +674,13 @@ DewfordTown_Gym_Movement_WalkLeft10:
 	walk_left
 	walk_left
 	walk_left
+	step_end
+
+@ MIKA FREITOR (a Drilbur) hops three times before she speaks.
+DewfordTown_Gym_Movement_MikaHops:
+	jump_in_place_right
+	jump_in_place_right
+	jump_in_place_right
 	step_end
 
 DewfordTown_Gym_Movement_WalkRight7:
@@ -776,7 +771,7 @@ DewfordTown_Gym_Text_ChallengerIntro:
 	.string "Battle me!$"
 
 DewfordTown_Gym_Text_ChallengerDefeat:
-	.string "(TBD) INDO HUZZ: Fine…$"
+	.string "INDO HUZZ: I regret nothing.$"
 
 DewfordTown_Gym_Text_Mika:
 	.string "I'm MIKA FREITOR!\p"
@@ -784,8 +779,8 @@ DewfordTown_Gym_Text_Mika:
 	.string "and I'll dig right through you!$"
 
 DewfordTown_Gym_Text_MikaDefeat:
-	.string "(TBD) MIKA FREITOR: Back underground\n"
-	.string "I go…$"
+	.string "MIKA FREITOR: I'm gonna report\n"
+	.string "you to SID.$"
 
 DewfordTown_Gym_Text_CarolineDefeat:
 	.string "CAROLINE: You win today, but\n"

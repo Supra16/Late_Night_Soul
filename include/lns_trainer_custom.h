@@ -12,11 +12,19 @@ void LNS_TryApplyTrainerAbilityOverride(enum BattlerId battler);
 // (e.g. Sid's Binoculars). Returns NULL to use the default message.
 const u8 *LNS_GetMegaReactingString(enum BattlerId battler);
 
+// Saksham lab: ALYSSA and NICOLE attack each other, never the player. For their battlers
+// it picks the move and target (a single-target attack on the partner, or a self-targeting
+// move once the partner has fainted) and returns TRUE; otherwise FALSE and the AI decides.
+bool32 LNS_TryChooseInfightingMove(enum BattlerId battler, u32 *moveIndex, enum BattlerId *target);
+
 // Playtest shortcut: after the Gym Tester has been used, SID fields only his ace
 // (the Mega Altaria), so a test run reaches the post-battle scene fast.
 void LNS_TryShortenTestParty(struct Pokemon *party, u16 trainerNum);
 
 // Gym Tester: moves the last Pokémon in the player's party to the front.
 void LNS_MoveLastPartyMonToFront(void);
+
+// Gym Tester: moves the whole party to the PC (SAKSHAM LAB gives a fresh one-mon team).
+void LNS_SendPartyToPC(void);
 
 #endif // GUARD_LNS_TRAINER_CUSTOM_H

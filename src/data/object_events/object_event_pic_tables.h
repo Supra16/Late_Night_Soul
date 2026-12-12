@@ -541,16 +541,88 @@ static const struct SpriteFrameImage sPicTable_Nihaal[] = {
     overworld_ascending_frames(gObjectEventPic_Nihaal, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Siddanth[] = {
+    overworld_frame(gObjectEventPic_Siddanth, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Siddanth, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Siddanth, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Siddanth, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Siddanth, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Siddanth, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Siddanth, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Siddanth, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Siddanth, 2, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_Nicole[] = {
+    overworld_frame(gObjectEventPic_Nicole, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Nicole, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Nicole, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Nicole, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Nicole, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Nicole, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Nicole, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Nicole, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Nicole, 2, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_Alyssa[] = {
+    overworld_frame(gObjectEventPic_Alyssa, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Alyssa, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Alyssa, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Alyssa, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Alyssa, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Alyssa, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Alyssa, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Alyssa, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Alyssa, 2, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_LabRobot2[] = {
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 0),
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 1),
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 2),
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 0),
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 0),
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 1),
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 1),
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 2),
+    overworld_frame(gObjectEventPic_LabRobot2, 2, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_LabRobot[] = {
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 0),
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 1),
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 2),
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 0),
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 0),
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 1),
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 1),
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 2),
+    overworld_frame(gObjectEventPic_LabRobot, 2, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_Saksham[] = {
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Saksham, 2, 4, 2),
+};
+
 static const struct SpriteFrameImage sPicTable_Caroline[] = {
     overworld_frame(gObjectEventPic_Caroline, 2, 4, 0),
     overworld_frame(gObjectEventPic_Caroline, 2, 4, 1),
     overworld_frame(gObjectEventPic_Caroline, 2, 4, 2),
-    overworld_frame(gObjectEventPic_Caroline, 2, 4, 0),
-    overworld_frame(gObjectEventPic_Caroline, 2, 4, 0),
-    overworld_frame(gObjectEventPic_Caroline, 2, 4, 1),
-    overworld_frame(gObjectEventPic_Caroline, 2, 4, 1),
-    overworld_frame(gObjectEventPic_Caroline, 2, 4, 2),
-    overworld_frame(gObjectEventPic_Caroline, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Caroline, 2, 4, 8),
 };
 
 static const struct SpriteFrameImage sPicTable_IndoHuzz[] = {
@@ -1146,6 +1218,11 @@ static const struct SpriteFrameImage sPicTable_Brandon[] = {
 
 static const struct SpriteFrameImage sPicTable_Yart[] = {
     overworld_frame(gObjectEventPic_Yart, 2, 2, 0),
+};
+
+// LNS: SAKSHAM LAB liquor bottle (16x16, one frame).
+static const struct SpriteFrameImage sPicTable_LabBottle[] = {
+    overworld_frame(gObjectEventPic_LabBottle, 2, 2, 0),
 };
 
 static const struct SpriteFrameImage sPicTable_PokeBall[] = {

@@ -133,12 +133,40 @@ def background_mask(w, h, rows):
             return True
         if r > 170 and b > 170 and g < 110:  # magenta-ish
             return True
-        if r > 100 and b > 100 and g < 90 and abs(r - b) < 70:  # darker magenta/purple, e.g. a drawn ground line
+        if r > 100 and b > 100 and g < (50 if FLOOD else 90) and abs(r - b) < 70:  # darker magenta/purple, e.g. a drawn ground line
             return True
         if ref is not None and abs(r - ref[0]) + abs(g - ref[1]) + abs(b - ref[2]) < 60:
             return True
         return False
-    return [[is_bg(p) for p in row] for row in rows]
+    mask = [[is_bg(p) for p in row] for row in rows]
+    if FLOOD:
+        mask = flood_from_edges(w, h, rows, mask)
+    return mask
+
+
+FLOOD = False  # set by --flood
+
+
+def flood_from_edges(w, h, rows, mask):
+    """Keep only background pixels connected to the image border, plus pure magenta
+    anywhere (gaps between limbs). With --flood the darker-magenta rule also needs a
+    green channel under 50. Both stop purple clothing from being keyed out."""
+    out = [[False] * w for _ in range(h)]
+    stack = [(x, y) for x in range(w) for y in (0, h - 1)] + [(x, y) for y in range(h) for x in (0, w - 1)]
+    while stack:
+        x, y = stack.pop()
+        if out[y][x] or not mask[y][x]:
+            continue
+        out[y][x] = True
+        for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= nx < w and 0 <= ny < h and not out[ny][nx] and mask[ny][nx]:
+                stack.append((nx, ny))
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = rows[y][x]
+            if a < 128 or (r > 200 and b > 200 and g < 70):
+                out[y][x] = True
+    return out
 
 
 def bbox(mask, x0=0, x1=None, density=0.08):
@@ -317,7 +345,12 @@ def main():
     ap.add_argument('--preview')
     ap.add_argument('--scale', type=int, default=8)
     ap.add_argument('--flip-side', action='store_true', help='overworld: mirror the third pose (use when it faces right)')
+    ap.add_argument('--flood', action='store_true',
+                    help='only treat magenta-ish pixels as background when they touch the border '
+                         '(use when the character wears purple or pink)')
     a = ap.parse_args()
+    global FLOOD
+    FLOOD = a.flood
     if a.mode == 'upscale':
         upscale(a.src, a.dst, a.scale)
         print(f'wrote {a.dst}')
