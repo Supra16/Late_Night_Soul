@@ -421,8 +421,8 @@ yet. His battle-screen defeat line is a "(TBD)" placeholder in the script file.
 
 After the battle:
 
-> SAKSHAM: ROBLOX dropped.  
-> BOX PLUS MINUS dropped.
+> SAKSHAM: BOX PLUS MINUS dropped.  
+> ROBLOX dropped.
 >
 > You win.
 

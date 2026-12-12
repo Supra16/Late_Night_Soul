@@ -183,6 +183,24 @@ GymTester_EventScript_GiveLabTeam::
 	givemon SPECIES_GLACIARR, 60
 	checkitem ITEM_MEGA_RING
 	call_if_eq VAR_RESULT, FALSE, GymTester_EventScript_GiveMegaRing
+	call GymTester_EventScript_GiveBikes
+	return
+
+@ Bikes for walking the synth district: the ACRO BIKE climbs Jagged Pass from LAVARIDGE,
+@ the MACH BIKE crosses GRANITE CAVE's cracked floors.
+GymTester_EventScript_GiveBikes::
+	checkitem ITEM_ACRO_BIKE
+	call_if_eq VAR_RESULT, FALSE, GymTester_EventScript_GiveAcroBike
+	checkitem ITEM_MACH_BIKE
+	call_if_eq VAR_RESULT, FALSE, GymTester_EventScript_GiveMachBike
+	return
+
+GymTester_EventScript_GiveAcroBike::
+	additem ITEM_ACRO_BIKE
+	return
+
+GymTester_EventScript_GiveMachBike::
+	additem ITEM_MACH_BIKE
 	return
 
 @ Mega Evolution needs the MEGA RING in the bag (CanMegaEvolve in src/battle_util.c).

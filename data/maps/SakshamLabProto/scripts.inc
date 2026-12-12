@@ -667,8 +667,8 @@ SakshamLabProto_Text_SakshamDefeat:
 	.string "(TBD) Checkmate… for me.$"
 
 SakshamLabProto_Text_SakshamAfter:
-	.string "SAKSHAM: ROBLOX dropped.\n"
-	.string "BOX PLUS MINUS dropped.\p"
+	.string "SAKSHAM: BOX PLUS MINUS dropped.\n"
+	.string "ROBLOX dropped.\p"
 	.string "You win.$"
 
 SakshamLabProto_Text_ProtoOver:
