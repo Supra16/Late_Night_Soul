@@ -347,7 +347,6 @@ SakshamLabProto_EventScript_DuoBattle:
 	setvar VAR_LAST_TALKED, LOCALID_LAB_ALYSSA
 	trainerbattle_two_trainers TRAINER_CINDY_2, SakshamLabProto_Text_AlyssaDefeat, TRAINER_KAYLEE, SakshamLabProto_Text_NicoleDefeat
 	setvar VAR_LAB_DUO_BEATEN, 1
-	msgbox SakshamLabProto_Text_NicoleDefeat, MSGBOX_DEFAULT
 	return
 
 @ ---------------------------------------------------------------- Part 3: chess tiles
