@@ -166,6 +166,7 @@ void UpdatePalettesWithTime(u32);
 void CB2_Overworld(void);
 void SetMainCallback1(void (*cb)(void));
 void CB2_NewGame(void);
+extern bool8 gLnsQuickstart; // Title-screen SELECT: skip the opening chat and start in the bedroom.
 void CB2_WhiteOut(void);
 void CB2_LoadMap(void);
 void CB2_ReturnToFieldContestHall(void);
