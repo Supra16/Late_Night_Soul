@@ -21,9 +21,13 @@ Checks:
   bosses    Every trainer in src/lns_trainer_custom.c still has the Pokémon its
             hooks expect (the ability override's species, a Mega Stone for a Mega
             key item).
+  tbd       No in-game text still starts with the "(TBD) " placeholder marker.
+            Locally this only warns, so work in progress still passes; in CI
+            (CI=true, set by GitHub Actions) it fails, so a PR can't ship one.
 Exits 1 if anything fails.
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -227,17 +231,37 @@ def check_bosses(trainers):
                  f'{tid} has a Mega key item, but no Pokémon in its party holds a Mega Stone')
 
 
+TBD_RE = re.compile(r'^\s*(\.string\s+|_\(|COMPOUND_STRING\()?"\(TBD\)')
+
+
+def check_tbd():
+    """Text lines (not comments) that still open with the (TBD) marker."""
+    hits = []
+    for pattern in ('data/**/*.inc', 'data/**/*.s', 'src/**/*.c', 'src/**/*.h'):
+        for path in ROOT.glob(pattern):
+            for n, line in enumerate(path.read_text(encoding='utf-8', errors='replace').splitlines(), 1):
+                if TBD_RE.search(line) or '_("(TBD)' in line:
+                    hits.append(f'{path.relative_to(ROOT)}:{n}')
+    if os.environ.get('CI') == 'true':
+        for h in hits:
+            fail('tbd', h, 'placeholder "(TBD) " text; write the real line before merging')
+    elif hits:
+        print(f'[tbd] warning: {len(hits)} "(TBD) " line(s) left (fails in CI):')
+        print('\n'.join(f'  {h}' for h in hits))
+
+
 def main():
     trainers = parse_party(ROOT / 'src' / 'data' / 'trainers.party')
     check_maps()
     check_flags()
     check_names(trainers)
     check_bosses(trainers)
+    check_tbd()
     if errors:
         print('\n'.join(errors))
         print(f'\n{len(errors)} problem(s) found.')
         sys.exit(1)
-    print('LNS checks passed: objects, last-talked, flags, names, bosses.')
+    print('LNS checks passed: objects, last-talked, flags, names, bosses, tbd.')
 
 
 if __name__ == '__main__':

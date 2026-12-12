@@ -255,7 +255,7 @@ assistant in a white coat.
 
 A throwaway spike. The lines quoted below are approved. The WORDLE lines and the
 system text (crates, notes, bottle results, tiles, door prompts, prototype end)
-are approved and live only in the script file. BISHOP's intro is still "(TBD)".
+are approved and live only in the script file.
 
 Route, bottom to top: SAKSHAM at the entrance → RISHI → WORDLE terminal (MENSA) →
 gate 1 → SIDDANTH stops the player → keep all three bottles (gate 2) → win a
@@ -387,7 +387,13 @@ ROOK:
 > ROOK: SAKSHAM pays for YOUTUBE  
 > MUSIC. On purpose.
 
-BISHOP (intro is "(TBD)"), beaten. His line is the hint for the door:
+BISHOP:
+
+> BISHOP: I only charge
+> diagonally. SAKSHAM only
+> charges in the paint.
+
+Beaten. His line is the hint for the door:
 
 > BISHOP: Error 404.
 >

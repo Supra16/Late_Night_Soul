@@ -10627,8 +10627,8 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 15,
         .weight = 1100,
         .description = COMPOUND_STRING(
-            "Placeholder entry. It evolves\n"
-            "from CUBCHOO and into BEARTIC."),
+            "It evolves from CUBCHOO\n"
+            "and into BEARTIC."),
         .pokemonScale = 282,
         .pokemonOffset = 6,
         .trainerScale = 256,
@@ -10770,9 +10770,9 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 30,
         .weight = 3200,
         .description = COMPOUND_STRING(
-            "Placeholder entry. BEARTIC's\n"
-            "Mega Evolution. Its fists are\n"
-            "coated in ice harder than steel."),
+            "BEARTIC's Mega Evolution.\n"
+            "Its fists are coated in ice\n"
+            "harder than steel."),
         .pokemonScale = 256,
         .pokemonOffset = 2,
         .trainerScale = 432,

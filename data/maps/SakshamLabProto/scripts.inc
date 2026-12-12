@@ -623,8 +623,9 @@ SakshamLabProto_Text_RookDefeat:
 	.string "MUSIC. On purpose.$"
 
 SakshamLabProto_Text_BishopIntro:
-	.string "(TBD) BISHOP: SAKSHAM says no\n"
-	.string "free letters!$"
+	.string "BISHOP: I only charge\n"
+	.string "diagonally. SAKSHAM only\l"
+	.string "charges in the paint.$"
 
 SakshamLabProto_Text_BishopDefeat:
 	.string "BISHOP: Error 404.\p"
