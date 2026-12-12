@@ -606,7 +606,8 @@ SakshamLabProto_Text_DuoIntro:
 	.string "ALYSSA: Fine, let's DUKE it out!$"
 
 SakshamLabProto_Text_AlyssaDefeat:
-	.string "ALYSSA: I'm transferring to NYU!$"
+	.string "ALYSSA: Goodbye! I'm transferring\n"
+	.string "to NYU!$"
 
 @ Both trainers' lines show on the battle screen at the end of a two-trainer battle.
 SakshamLabProto_Text_NicoleDefeat:
@@ -658,17 +659,17 @@ SakshamLabProto_Text_DoorIsOpen:
 	.string "(TBD) SAKSHAM's door is open.$"
 
 SakshamLabProto_Text_SakshamIntro:
-	.string "SAKSHAM: …You're wet right now,\n"
-	.string "I see.\p"
-	.string "I mean- you got through my\n"
-	.string "whole lab?$"
+	.string "SAKSHAM: …You're wet, I see.\p"
+	.string "Don't be scared. Statistically\n"
+	.string "you could never win.$"
 
 SakshamLabProto_Text_SakshamDefeat:
 	.string "(TBD) Checkmate… for me.$"
 
 SakshamLabProto_Text_SakshamAfter:
-	.string "(TBD) SAKSHAM: Fine. You win\n"
-	.string "this game. Rematch later.$"
+	.string "SAKSHAM: ROBLOX dropped.\n"
+	.string "BOX PLUS MINUS dropped.\p"
+	.string "You win.$"
 
 SakshamLabProto_Text_ProtoOver:
 	.string "(TBD) This is the end of the\n"

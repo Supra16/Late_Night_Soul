@@ -358,7 +358,8 @@ ALYSSA: COOLTRAINER, Lv. 18 PURRLOIN. NICOLE: LASS, Lv. 18 GLAMEOW.
 
 On the battle screen after the win (a two-trainer battle shows both):
 
-> ALYSSA: I'm transferring to NYU!
+> ALYSSA: Goodbye! I'm transferring  
+> to NYU!
 
 > NICOLE: He was going to let  
 > me win anyway.
@@ -411,13 +412,19 @@ The word is ALYSSA.
 LEADER SAKSHAM (gym 4) battles in Flannery's slot. Draft team: KLEFKI (Lv. 28),
 BEHEEYEM, DACHSBUN (Lv. 29), BISHARP, DUSKNOIR (Lv. 30), BOUFFALANT (Lv. 32).
 In the lab only his first Pokémon, KLEFKI, is sent out, for fast tests. No badge
-yet. His defeat and after lines are "(TBD)" placeholders in the script file.
+yet. His battle-screen defeat line is a "(TBD)" placeholder in the script file.
 
-> SAKSHAM: …You're wet right now,  
-> I see.
+> SAKSHAM: …You're wet, I see.
 >
-> I mean- you got through my  
-> whole lab?
+> Don't be scared. Statistically  
+> you could never win.
+
+After the battle:
+
+> SAKSHAM: ROBLOX dropped.  
+> BOX PLUS MINUS dropped.
+>
+> You win.
 
 ## Sid (gym 2)
 
