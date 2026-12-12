@@ -10597,7 +10597,6 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
     },
 
     // Late Night Soul: GLACIARR, the middle stage between Cubchoo (Lv 20) and Beartic (Lv 37).
-    // Category and dex entry are still (TBD).
     [SPECIES_GLACIARR] =
     {
         .baseHP        = 80,
@@ -10624,11 +10623,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .speciesName = _("GLACIARR"),
         .cryId = CRY_BEARTIC,
         .natDexNum = NATIONAL_DEX_GLACIARR,
-        .categoryName = _("(TBD) Bear"),
+        .categoryName = _("Bear"),
         .height = 15,
         .weight = 1100,
         .description = COMPOUND_STRING(
-            "(TBD) Placeholder entry. It evolves\n"
+            "Placeholder entry. It evolves\n"
             "from CUBCHOO and into BEARTIC."),
         .pokemonScale = 282,
         .pokemonOffset = 6,
@@ -10744,7 +10743,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
     },
 
     // Late Night Soul: ICEBEARD, Beartic's Mega Evolution (holding the ICEBEARDITE).
-    // Beartic's stats +100. Category and dex entry are still (TBD).
+    // Beartic's stats +100.
     [SPECIES_ICEBEARD] =
     {
         .baseHP        = 95,
@@ -10767,11 +10766,11 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .speciesName = _("ICEBEARD"),
         .cryId = CRY_BEARTIC,
         .natDexNum = NATIONAL_DEX_BEARTIC,
-        .categoryName = _("(TBD) Bear"),
+        .categoryName = _("Bear"),
         .height = 30,
         .weight = 3200,
         .description = COMPOUND_STRING(
-            "(TBD) Placeholder entry. BEARTIC's\n"
+            "Placeholder entry. BEARTIC's\n"
             "Mega Evolution. Its fists are\n"
             "coated in ice harder than steel."),
         .pokemonScale = 256,

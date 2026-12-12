@@ -1299,7 +1299,7 @@ MatchCall_PersonalizedText58::
 	.string "…{PLAYER}, I have to go, bye!$"
 
 MatchCall_PersonalizedText59::
-	.string "(TBD) This is {STR_VAR_1}!\p"
+	.string "This is {STR_VAR_1}!\p"
 	.string "I went to DEWFORD's GYM again\n"
 	.string "for training.\p"
 	.string "SID, the GYM LEADER, seems\n"

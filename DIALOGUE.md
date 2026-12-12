@@ -215,7 +215,7 @@ The bear line (placeholder names and dex text): CUBCHOO evolves into GLACIARR
 at Lv. 20, GLACIARR into BEARTIC at Lv. 37. ICEBEARD is BEARTIC's Mega
 Evolution (Ice/Fighting, Iron Fist), triggered by the ICEBEARDITE Mega Stone and
 the MEGA RING. GLACIARR's and ICEBEARD's dex category and entry, and the
-ICEBEARDITE's description, are "(TBD)" placeholders in the source.
+ICEBEARDITE's description, live only in the source.
 
 DEWFORD: BIRD RIDE resets SULLIVAN (Emerald's MR. BRINEY) and warps into his cottage, so the flight
 to DEWFORD replays on any save.
@@ -253,10 +253,9 @@ goth girl; NICOLE (`OBJ_EVENT_GFX_NICOLE`, `TRAINER_PIC_NICOLE`) an East Asian g
 in a pink jacket and jeans; SIDDANTH (`OBJ_EVENT_GFX_SIDDANTH`) a South Asian lab
 assistant in a white coat.
 
-A throwaway spike. The lines quoted below are approved or marked "(TBD)"; the
-WORDLE lines are approved and live only in the script file. The other
-placeholders (crates, bottle results, BISHOP and KNIGHT intros, door alarm,
-SAKSHAM's defeat and after lines) are "(TBD)" lines kept only in the script file above.
+A throwaway spike. The lines quoted below are approved. The WORDLE lines and the
+system text (crates, notes, bottle results, tiles, door prompts, prototype end)
+are approved and live only in the script file. BISHOP's intro is still "(TBD)".
 
 Route, bottom to top: SAKSHAM at the entrance → RISHI → WORDLE terminal (MENSA) →
 gate 1 → SIDDANTH stops the player → keep all three bottles (gate 2) → win a
@@ -395,7 +394,13 @@ BISHOP (intro is "(TBD)"), beaten. His line is the hint for the door:
 > Your tiles spell a name.  
 > Type it at his door.
 
-KNIGHT (intro is "(TBD)"), beaten:
+KNIGHT:
+
+> KNIGHT: SAKSHAM made me his
+> wingman. I can't talk to girls
+> either.
+
+Beaten:
 
 > KNIGHT: SAKSHAM coded me to  
 > move in L's. Fitting.
@@ -414,7 +419,8 @@ The word is ALYSSA.
 LEADER SAKSHAM (gym 4) battles in Flannery's slot. Draft team: KLEFKI (Lv. 28),
 BEHEEYEM, DACHSBUN (Lv. 29), BISHARP, DUSKNOIR (Lv. 30), BOUFFALANT (Lv. 32).
 In the lab only his first Pokémon, KLEFKI, is sent out, for fast tests. No badge
-yet. His battle-screen defeat line is a "(TBD)" placeholder in the script file.
+yet. His battle-screen defeat line is "Checkmate… for me.", followed in the
+overworld by his after line.
 
 > SAKSHAM: …You're wet, I see.
 >
@@ -495,7 +501,7 @@ If the player has only one POKéMON that can battle (rematches are doubles):
 > with at least two POKéMON.
 
 A trainer's Match Call gossip about SID (was waves and BRUNO) now reads
-"(TBD) … Something about training above the clouds… I hear he turned down a
+"… Something about training above the clouds… I hear he turned down a
 krillion for his PATAGONIA jacket."
 
 ### BINOCULARS (key item)

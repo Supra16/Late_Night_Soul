@@ -6,7 +6,7 @@
 @   gate 2 (12,20) keep all three bottles       FLAG_LAB_BOTTLES_SOLVED
 @   gate 3 (7,9)   type ALYSSA at SAKSHAM's door FLAG_LAB_DOOR_OPEN
 @ Word scoring and tile buffering live in src/lns_saksham_proto.c.
-@ Lines starting with "(TBD) " are placeholders; the rest are approved (see DIALOGUE.md).
+@ Lines starting with "" are placeholders; the rest are approved (see DIALOGUE.md).
 
 .set LAB_METATILE_FLOOR, 0x2F0
 
@@ -128,7 +128,7 @@ SakshamLabProto_EventScript_Nothing::
 @ ---------------------------------------------------------------- RISHI (entrance)
 @ The lab's opening trainer. He stands beside the WORDLE terminal facing it, so stepping
 @ up to the terminal walks into his sight line. Reuses the never-placed TRAINER_GRUNT_UNUSED.
-@ His lines are final (no "(TBD) ").
+@ His lines are final (no "").
 
 SakshamLabProto_EventScript_Rishi::
 	trainerbattle_single TRAINER_GRUNT_UNUSED, SakshamLabProto_Text_RishiIntro, SakshamLabProto_Text_RishiDefeat
@@ -468,20 +468,20 @@ SakshamLabProto_Text_Opening:
 	.string "my PAWNS will beat you first.$"
 
 SakshamLabProto_Text_CrateSlides:
-	.string "(TBD) ACCESS GRANTED.\n"
+	.string "ACCESS GRANTED.\n"
 	.string "The crate slides aside.$"
 
 SakshamLabProto_Text_WelcomeNote:
-	.string "(TBD) A note on the table:\p"
+	.string "A note on the table:\p"
 	.string "WELCOME TO MY LAB.\n"
 	.string "Crack every terminal. - SAKSHAM$"
 
 SakshamLabProto_Text_Gate1:
-	.string "(TBD) A crate blocks the way.\n"
+	.string "A crate blocks the way.\n"
 	.string "The WORDLE terminal moves it.$"
 
 SakshamLabProto_Text_Gate2:
-	.string "(TBD) A crate blocks the way.\n"
+	.string "A crate blocks the way.\n"
 	.string "Sort out the bottles first.$"
 
 SakshamLabProto_Text_RishiIntro:
@@ -537,7 +537,7 @@ SakshamLabProto_Text_SiddanthAfter:
 	.string "all? SAKSHAM approves, I guess.$"
 
 SakshamLabProto_Text_StickyNote:
-	.string "(TBD) A sticky note:\n"
+	.string "A sticky note:\n"
 	.string "NEVER WASTE A DRINK. - S$"
 
 SakshamLabProto_Text_BottleTossIt:
@@ -546,7 +546,7 @@ SakshamLabProto_Text_BottleTossIt:
 	.string "Toss it in the bin?$"
 
 SakshamLabProto_Text_BottleKept:
-	.string "(TBD) {PLAYER} kept the bottle.$"
+	.string "{PLAYER} kept the bottle.$"
 
 SakshamLabProto_Text_BottleTeeters:
 	.string "A bottle teeters on the edge\n"
@@ -555,14 +555,14 @@ SakshamLabProto_Text_BottleTeeters:
 	.string "Dive for it?$"
 
 SakshamLabProto_Text_BottleCaught:
-	.string "(TBD) {PLAYER} dove and caught it!$"
+	.string "{PLAYER} dove and caught it!$"
 
 SakshamLabProto_Text_BottleTossed:
-	.string "(TBD) {PLAYER} tossed the bottle\n"
+	.string "{PLAYER} tossed the bottle\n"
 	.string "in the bin.$"
 
 SakshamLabProto_Text_BottleSmashed:
-	.string "(TBD) CRASH! It shattered on\n"
+	.string "CRASH! It shattered on\n"
 	.string "the floor.$"
 
 SakshamLabProto_Text_BottleReset:
@@ -572,7 +572,7 @@ SakshamLabProto_Text_BottleReset:
 	.string "it started.$"
 
 SakshamLabProto_Text_BottlesAllKept:
-	.string "(TBD) SAKSHAM (intercom): You\n"
+	.string "SAKSHAM (intercom): You\n"
 	.string "kept every bottle? Respect.$"
 
 SakshamLabProto_Text_TileSL:
@@ -585,14 +585,14 @@ SakshamLabProto_Text_TileAS:
 	.string "AS$"
 
 SakshamLabProto_Text_GotTile:
-	.string "(TBD) {PLAYER} won a tile:\n"
+	.string "{PLAYER} won a tile:\n"
 	.string "{STR_VAR_2}!$"
 
 SakshamLabProto_Text_TilesSoFar:
-	.string "(TBD) TILES: {STR_VAR_1}$"
+	.string "TILES: {STR_VAR_1}$"
 
 SakshamLabProto_Text_TileBoard:
-	.string "(TBD) TILE BOARD: Beat the ROOK,\n"
+	.string "TILE BOARD: Beat the ROOK,\n"
 	.string "BISHOP and KNIGHT for tiles.\p"
 	.string "TILES: {STR_VAR_1}$"
 
@@ -632,7 +632,7 @@ SakshamLabProto_Text_BishopDefeat:
 	.string "Type it at his door.$"
 
 SakshamLabProto_Text_KnightIntro:
-	.string "(TBD) KNIGHT: SAKSHAM made me his\n"
+	.string "KNIGHT: SAKSHAM made me his\n"
 	.string "wingman. I can't talk to girls\l"
 	.string "either.$"
 
@@ -646,18 +646,18 @@ SakshamLabProto_Text_DoorKeypad:
 	.string "TILES: {STR_VAR_1}$"
 
 SakshamLabProto_Text_DoorAsk:
-	.string "(TBD) Enter the word?$"
+	.string "Enter the word?$"
 
 SakshamLabProto_Text_DoorWrong:
-	.string "(TBD) WRONG WORD! The alarm\n"
+	.string "WRONG WORD! The alarm\n"
 	.string "blares: BWEEP! BWEEP!$"
 
 SakshamLabProto_Text_DoorRight:
-	.string "(TBD) ACCESS GRANTED.\n"
+	.string "ACCESS GRANTED.\n"
 	.string "SAKSHAM's door slides open.$"
 
 SakshamLabProto_Text_DoorIsOpen:
-	.string "(TBD) SAKSHAM's door is open.$"
+	.string "SAKSHAM's door is open.$"
 
 SakshamLabProto_Text_SakshamIntro:
 	.string "SAKSHAM: …You're wet, I see.\p"
@@ -665,7 +665,7 @@ SakshamLabProto_Text_SakshamIntro:
 	.string "you could never win.$"
 
 SakshamLabProto_Text_SakshamDefeat:
-	.string "(TBD) Checkmate… for me.$"
+	.string "Checkmate… for me.$"
 
 SakshamLabProto_Text_SakshamAfter:
 	.string "SAKSHAM: BOX PLUS MINUS dropped.\n"
@@ -673,8 +673,8 @@ SakshamLabProto_Text_SakshamAfter:
 	.string "You win.$"
 
 SakshamLabProto_Text_ProtoOver:
-	.string "(TBD) This is the end of the\n"
+	.string "This is the end of the\n"
 	.string "SAKSHAM LAB prototype.$"
 
 SakshamLabProto_Text_WarpHome:
-	.string "(TBD) Warp back to your bedroom?$"
+	.string "Warp back to your bedroom?$"
