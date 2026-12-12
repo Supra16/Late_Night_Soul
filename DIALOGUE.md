@@ -255,7 +255,7 @@ assistant in a white coat.
 
 A throwaway spike. The lines quoted below are approved or marked "(TBD)"; the
 WORDLE lines are approved and live only in the script file. The other
-placeholders (crates, bottle results, BISHOP intro, door alarm,
+placeholders (crates, bottle results, BISHOP and KNIGHT intros, door alarm,
 SAKSHAM's defeat and after lines) are "(TBD)" lines kept only in the script file above.
 
 Route, bottom to top: SAKSHAM at the entrance → RISHI → WORDLE terminal (MENSA) →
@@ -342,13 +342,17 @@ the first tile, facing each other. Stepping through the door between them (or
 talking to either) starts a double battle: ALYSSA and
 NICOLE on one side, the player on the other. Their AI attacks each other and
 never the player's Pokémon; once one faints, the other only uses HONE CLAWS.
-ALYSSA: COOLTRAINER, Lv. 18 PURRLOIN. NICOLE: LASS, Lv. 18 GLAMEOW. Not yet
-approved.
+ALYSSA: COOLTRAINER, Lv. 18 PURRLOIN. NICOLE: LASS, Lv. 18 GLAMEOW.
 
-> (TBD) ALYSSA: SAKSHAM asked ME to  
+> ALYSSA: SAKSHAM asked ME to  
 > play WORD HUNT.
 >
-> (TBD) NICOLE: Funny. He asked ME.
+> NICOLE: Funny. He asked ME.
+>
+> ALYSSA: He put his heart in  
+> the SPLITWISE. Split between us.
+>
+> NICOLE: Time to SETTLE UP.
 >
 > ALYSSA: Fine, let's DUKE it out!
 
@@ -388,13 +392,10 @@ BISHOP (intro is "(TBD)"), beaten:
 > BISHOP: He built a QUANTUM COMPUTER  
 > but still can't compute “hi.”
 
-KNIGHT:
+KNIGHT (intro is "(TBD)"), beaten:
 
 > KNIGHT: SAKSHAM coded me to  
 > move in L's. Fitting.
-
-> KNIGHT: He calls this a lab. It's a  
-> basement with RGB lights.
 
 ### SAKSHAM's door
 

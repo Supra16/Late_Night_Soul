@@ -597,9 +597,12 @@ SakshamLabProto_Text_TileBoard:
 	.string "TILES: {STR_VAR_1}$"
 
 SakshamLabProto_Text_DuoIntro:
-	.string "(TBD) ALYSSA: SAKSHAM asked ME to\n"
+	.string "ALYSSA: SAKSHAM asked ME to\n"
 	.string "play WORD HUNT.\p"
-	.string "(TBD) NICOLE: Funny. He asked ME.\p"
+	.string "NICOLE: Funny. He asked ME.\p"
+	.string "ALYSSA: He put his heart in\n"
+	.string "the SPLITWISE. Split between us.\p"
+	.string "NICOLE: Time to SETTLE UP.\p"
 	.string "ALYSSA: Fine, let's DUKE it out!$"
 
 SakshamLabProto_Text_AlyssaDefeat:
@@ -627,12 +630,13 @@ SakshamLabProto_Text_BishopDefeat:
 	.string "but still can't compute “hi.”$"
 
 SakshamLabProto_Text_KnightIntro:
-	.string "KNIGHT: SAKSHAM coded me to\n"
-	.string "move in L's. Fitting.$"
+	.string "(TBD) KNIGHT: SAKSHAM made me his\n"
+	.string "wingman. I can't talk to girls\l"
+	.string "either.$"
 
 SakshamLabProto_Text_KnightDefeat:
-	.string "KNIGHT: He calls this a lab. It's a\n"
-	.string "basement with RGB lights.$"
+	.string "KNIGHT: SAKSHAM coded me to\n"
+	.string "move in L's. Fitting.$"
 
 SakshamLabProto_Text_DoorKeypad:
 	.string "SAKSHAM'S DOOR: The keypad wants\n"
