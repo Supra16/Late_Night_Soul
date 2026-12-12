@@ -4,22 +4,13 @@ OldaleTown_Mart_MapScripts::
 OldaleTown_Mart_EventScript_Clerk::
 	lock
 	faceplayer
-	message OldaleTown_Mart_Text_Welcome
+	message gText_PotionKingWelcome
 	waitmessage
 	goto_if_set FLAG_ADVENTURE_STARTED, OldaleTown_Mart_ExpandedItems
 	pokemart OldaleTown_Mart_Pokemart_Basic
-	msgbox OldaleTown_Mart_Text_Thanks, MSGBOX_DEFAULT
+	msgbox gText_PotionKingThanks, MSGBOX_DEFAULT
 	release
 	end
-
-	.align 2
-OldaleTown_Mart_Text_Welcome:
-	.string "Welcome to Potion King!\n"
-	.string "What would you like to do today?$"
-
-OldaleTown_Mart_Text_Thanks:
-	.string "Thanks for shopping at\n"
-	.string "Potion King! Come back soon!$"
 
 	.align 2
 OldaleTown_Mart_Pokemart_Basic:
@@ -31,7 +22,7 @@ OldaleTown_Mart_Pokemart_Basic:
 
 OldaleTown_Mart_ExpandedItems::
 	pokemart OldaleTown_Mart_Pokemart_Expanded
-	msgbox OldaleTown_Mart_Text_Thanks, MSGBOX_DEFAULT
+	msgbox gText_PotionKingThanks, MSGBOX_DEFAULT
 	release
 	end
 

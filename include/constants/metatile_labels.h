@@ -269,6 +269,8 @@
 #define METATILE_General_Door_Gym              0x1CD
 #define METATILE_General_Door_PokeCenter       0x061
 #define METATILE_General_Door_PokeMart         0x041
+#define METATILE_General_Door_PotionKing       0x07F
+#define METATILE_General_Door_Wawa             0x042
 #define METATILE_General_Grass                 0x001
 #define METATILE_General_Grass_TreeLeft        0x1CE
 #define METATILE_General_Grass_TreeRight       0x1CF
@@ -299,8 +301,6 @@
 #define METATILE_General_YellowCaveIndent      0x1A8
 #define METATILE_General_YellowCaveOpen        0x1A9
 
-// gTileset_GeneralWawa
-#define METATILE_GeneralWawa_Door_PotionKing   0x05B
 
 // gTileset_GenericBuilding
 #define METATILE_GenericBuilding_TableEdge               0x2F1

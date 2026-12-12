@@ -29,14 +29,6 @@ OldaleTown_EventScript_TownSign::
 	msgbox OldaleTown_Text_TownSign, MSGBOX_SIGN
 	end
 
-OldaleTown_EventScript_WawaCenterSign::
-	msgbox OldaleTown_Text_WawaCenterSign, MSGBOX_SIGN
-	end
-
-OldaleTown_EventScript_PotionKingSign::
-	msgbox OldaleTown_Text_PotionKingSign, MSGBOX_SIGN
-	end
-
 OldaleTown_EventScript_NihaalGymDoor::
 	goto_if_set FLAG_UNUSED_0x02E, OldaleTown_EventScript_NihaalGymDoorUnlocked
 	msgbox OldaleTown_Text_NihaalGymDoorLocked, MSGBOX_SIGN
@@ -370,13 +362,7 @@ OldaleTown_Text_ThisIsPotionKing:
 	.string "Here, I'd like you to have this as\n"
 	.string "a promotional item.$"
 
-OldaleTown_Text_WawaCenterSign:
-	.string "WAWA\n"
-	.string "POKéMON CENTER$"
 
-OldaleTown_Text_PotionKingSign:
-	.string "POTION KING\n"
-	.string "ITEMS FOR TRAINERS$"
 
 OldaleTown_Text_PotionExplanation:
 	.string "A POTION from Potion King can be\n"

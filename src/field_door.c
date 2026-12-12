@@ -270,8 +270,8 @@ static const u8 sDoorAnimPalettes_PokeCenter[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_Gym[] = {5, 5, 5, 5, 5, 5, 5, 5};
 static const u8 sDoorAnimPalettes_LavaridgeSynth[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_PokeMart[] = {0, 0, 1, 1, 1, 1, 1, 1};
-static const u8 sDoorAnimPalettes_PotionKing[] = {4, 4, 4, 4, 4, 4, 4, 4};
-static const u8 sDoorAnimPalettes_Wawa[] = {3, 3, 3, 3, 3, 3, 3, 3};
+static const u8 sDoorAnimPalettes_PotionKing[] = {12, 12, 12, 12, 12, 12, 12, 12};
+static const u8 sDoorAnimPalettes_Wawa[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_Littleroot[] = {10, 10, 6, 6, 6, 6, 6, 6};
 static const u8 sDoorAnimPalettes_BirchsLab[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_RustboroTan[] = {11, 11, 11, 11, 11, 11, 11, 11};
@@ -423,16 +423,16 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .palettes = sDoorAnimPalettes_LavaridgeSynth
     },
     {
-        .metatileNum = METATILE_General_Door_PokeMart,
-        .tileset = &gTileset_GeneralWawa,
+        .metatileNum = METATILE_General_Door_Wawa,
+        .tileset = &gTileset_General,
         .sound = DOOR_SOUND_SLIDING,
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_Wawa,
         .palettes = sDoorAnimPalettes_Wawa
     },
     {
-        .metatileNum = METATILE_GeneralWawa_Door_PotionKing,
-        .tileset = &gTileset_GeneralWawa,
+        .metatileNum = METATILE_General_Door_PotionKing,
+        .tileset = &gTileset_General,
         .sound = DOOR_SOUND_SLIDING,
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_PotionKing,
