@@ -627,7 +627,8 @@ SakshamLabProto_Text_BishopIntro:
 	.string "free letters!$"
 
 SakshamLabProto_Text_BishopDefeat:
-	.string "BISHOP: Your tiles spell a name.\n"
+	.string "BISHOP: Error 404.\p"
+	.string "Your tiles spell a name.\n"
 	.string "Type it at his door.$"
 
 SakshamLabProto_Text_KnightIntro:

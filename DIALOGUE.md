@@ -390,7 +390,9 @@ ROOK:
 
 BISHOP (intro is "(TBD)"), beaten. His line is the hint for the door:
 
-> BISHOP: Your tiles spell a name.  
+> BISHOP: Error 404.
+>
+> Your tiles spell a name.  
 > Type it at his door.
 
 KNIGHT (intro is "(TBD)"), beaten:
