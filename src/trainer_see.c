@@ -20,6 +20,8 @@
 #include "constants/event_object_movement.h"
 #include "constants/field_effects.h"
 #include "constants/script_commands.h"
+#include "constants/map_event_ids.h"
+#include "constants/opponents.h"
 #include "constants/trainer_types.h"
 
 // this file's functions
@@ -517,6 +519,15 @@ static u8 CheckTrainer(u8 objectEventId)
 {
     const u8 *trainerBattlePtr;
     u8 numTrainers = 1;
+
+    const struct ObjectEvent *object = &gObjectEvents[objectEventId];
+    if (object->mapGroup == MAP_GROUP(MAP_MAUVILLE_CITY_GYM_CREW_QUARTERS)
+     && object->mapNum == MAP_NUM(MAP_MAUVILLE_CITY_GYM_CREW_QUARTERS)
+     && ((object->localId == LOCALID_FIRE_STATION_ANTRA
+       && (!HasTrainerBeenFought(TRAINER_ANANYA) || HasTrainerBeenFought(TRAINER_ANTRA)))
+      || (object->localId == LOCALID_FIRE_STATION_ADHYA
+       && (!HasTrainerBeenFought(TRAINER_ANTRA) || HasTrainerBeenFought(TRAINER_ADHYA)))))
+        return 0;
 
     u8 approachDistance = GetTrainerApproachDistance(&gObjectEvents[objectEventId]);
     if (approachDistance == 0)

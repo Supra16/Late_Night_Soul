@@ -5790,3 +5790,31 @@ u16 LateNightFindOriginalStarter(void)
     }
     return SPECIES_NONE;
 }
+
+void FireStation_PrepareAdhya(void)
+{
+    static const u8 nickname[POKEMON_NAME_LENGTH + 1] = _("Adhya");
+    struct Pokemon *adhya = &gParties[B_TRAINER_OPPONENT_A][0];
+
+    SetMonData(adhya, MON_DATA_NICKNAME, nickname);
+    SetMonMoveSlot(adhya, MOVE_YAWN, 0);
+    SetMonMoveSlot(adhya, MOVE_PROTECT, 1);
+    SetMonMoveSlot(adhya, MOVE_SUPER_FANG, 2);
+    SetMonMoveSlot(adhya, MOVE_BODY_SLAM, 3);
+}
+
+u16 FireStation_CheckBracePassword(void)
+{
+    static const u8 password[] = _("JAYSON");
+
+    for (u32 i = 0; i < sizeof(password) - 1; i++)
+    {
+        u8 letter = gStringVar2[i];
+        if (letter >= CHAR_a && letter <= CHAR_z)
+            letter -= CHAR_a - CHAR_A;
+        if (letter != password[i])
+            return FALSE;
+    }
+
+    return gStringVar2[sizeof(password) - 1] == EOS;
+}

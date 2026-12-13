@@ -1,5 +1,7 @@
 #include "global.h"
 #include "battle.h"
+#include "battle_setup.h"
+#include "constants/opponents.h"
 #include "battle_controllers.h"
 #include "battle_ai_main.h"
 #include "battle_anim.h"
@@ -30,6 +32,17 @@
 #include "constants/battle_palace.h"
 #include "constants/battle_move_effects.h"
 #include "constants/event_objects.h" // only for SHADOW_SIZE constants
+
+static const u32 sNipunMegaVenusaurFrontPic[] = INCGFX_U32("graphics/pokemon/venusaur/mega/nipun_front.png", ".4bpp.smol");
+
+static void ApplyNipunMegaVenusaurFrontPic(enum BattlerId battler, enum Species species, void *dest)
+{
+    if (species == SPECIES_VENUSAUR_MEGA
+     && (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+     && TRAINER_BATTLE_PARAM.opponentA == TRAINER_NIPUN
+     && !IsOnPlayerSide(battler))
+        DecompressDataWithHeaderWram(sNipunMegaVenusaurFrontPic, dest);
+}
 
 // this file's functions
 static u8 GetBattlePalaceMoveGroup(enum BattlerId battler, enum Move move);
@@ -656,6 +669,7 @@ void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
     HandleLoadSpecialPokePic(!IsOnPlayerSide(battler),
                              gMonSpritesGfxPtr->spritesGfx[position],
                              species, personalityValue);
+    ApplyNipunMegaVenusaurFrontPic(battler, species, gMonSpritesGfxPtr->spritesGfx[position]);
 
     paletteOffset = OBJ_PLTT_ID(battler);
 
@@ -944,6 +958,7 @@ void HandleSpeciesGfxDataChange(enum BattlerId battlerAtk, enum BattlerId battle
                                  gMonSpritesGfxPtr->spritesGfx[position],
                                  targetSpecies,
                                  personalityValue);
+        ApplyNipunMegaVenusaurFrontPic(battlerAtk, targetSpecies, gMonSpritesGfxPtr->spritesGfx[position]);
     }
     src = gMonSpritesGfxPtr->spritesGfx[position];
     dst = (void *)(OBJ_VRAM0 + gSprites[gBattlerSpriteIds[battlerAtk]].oam.tileNum * 32);

@@ -16944,3 +16944,76 @@ Double Battle: No
 Kyogre
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ANANYA ===
+Name: ANANYA
+Class: EX
+Pic: Ananya
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+Dodrio
+Level: 21
+- Pluck
+- Quick Attack
+- Tri Attack
+- Taunt
+
+=== TRAINER_ANTRA ===
+Name: ANTRA
+Class: EX
+Pic: Antra
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+Honchkrow
+Level: 22
+- Wing Attack
+- Night Slash
+- Haze
+- Sucker Punch
+
+=== TRAINER_NIPUN ===
+Name: NIPUN
+Class: Leader
+Pic: Nipun
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability / Ace Pokemon
+
+Guzzlord
+Level: 23
+- Crunch
+- Dragon Tail
+- Stomp
+
+Weezing-Galar
+Level: 24
+- Sludge
+- Strange Steam
+- Will-O-Wisp
+
+Yamper
+Level: 22
+- Spark
+- Nuzzle
+- Bite
+
+Nikki (Jynx)
+Level: 24
+- Ice Punch
+- Psybeam
+- Lovely Kiss
+- Draining Kiss
+
+Venusaur @ Venusaurite
+Level: 25
+- Giga Drain
+- Sludge Bomb
+- Leech Seed
+- Synthesis

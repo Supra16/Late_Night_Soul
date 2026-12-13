@@ -83,6 +83,11 @@
 #define FLAG_UNUSED_0x03D    0x3D // Unused Flag
 #define FLAG_UNUSED_0x03E    0x3E // Unused Flag
 #define FLAG_UNUSED_0x03F    0x3F // Unused Flag
+#define FLAG_GYM3_TESTER_TEAM_GIVEN FLAG_UNUSED_0x03F // Gym Tester handed out the gym-3 test team.
+#define FLAG_FIRE_STATION_BRACE_COLLECTED FLAG_UNUSED_0x03B
+#define FLAG_ITEM_MAUVILLE_BRAVE_BIRD FLAG_UNUSED_0x03C
+#define FLAG_HIDE_FIRE_STATION_ADHYA FLAG_UNUSED_0x03D
+#define FLAG_FIRE_STATION_ADHYA_REMATCH_WON FLAG_UNUSED_0x03E
 #define FLAG_UNUSED_0x040    0x40 // Unused Flag
 #define FLAG_UNUSED_0x041    0x41 // Unused Flag
 #define FLAG_UNUSED_0x042    0x42 // Unused Flag

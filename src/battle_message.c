@@ -2798,6 +2798,31 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
             }
         }
         break;
+    case STRINGID_AURAFLAREDTOLIFE:
+        if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+         && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MAUVILLE_CITY_GYM)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MAUVILLE_CITY_GYM)
+         && !FlagGet(FLAG_HIDE_FIRE_STATION_ADHYA)
+         && !IsOnPlayerSide(gBattlerAttacker)
+         && gBattleMons[gBattlerAttacker].species == SPECIES_RATICATE_ALOLA)
+            stringPtr = COMPOUND_STRING("Adhya is rearing to go!\nAdhya's Attack rose!");
+        else
+            stringPtr = gBattleStringsTable[stringID];
+        break;
+    case STRINGID_MEGAEVOREACTING:
+    case STRINGID_MEGAEVOEVOLVED:
+        if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+         && TRAINER_BATTLE_PARAM.opponentA == TRAINER_NIPUN
+         && !IsOnPlayerSide(gBattleScripting.battler))
+        {
+            if (stringID == STRINGID_MEGAEVOREACTING)
+                stringPtr = COMPOUND_STRING("NIPUN chiefed the MEGA YART!");
+            else
+                stringPtr = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} has Mega Evolved into Mega {B_BUFF1}!\pVENUSAUR: ZAAAAAAAAA");
+        }
+        else
+            stringPtr = gBattleStringsTable[stringID];
+        break;
     case STRINGID_TRAINERSLIDE:
         stringPtr = gBattleStruct->trainerSlideMsg;
         break;
@@ -2813,6 +2838,10 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         }
         break;
     }
+
+    if (stringPtr == sText_Trainer1WantsToBattle
+     && GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_CLASS_EX)
+        stringPtr = COMPOUND_STRING("{B_TRAINER1_NAME_WITH_CLASS} challenged you to a battle!\p");
 
     BattleStringExpandPlaceholdersToDisplayedString(stringPtr);
 }

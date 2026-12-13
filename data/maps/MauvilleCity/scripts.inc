@@ -1,8 +1,12 @@
 MauvilleCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, MauvilleCity_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, MauvilleCity_OnLoad
 	.byte 0
 
 MauvilleCity_OnTransition:
+	@ Temporarily clear the gym approach for Fire Station 46 playtesting.
+	setflag FLAG_HIDE_MAUVILLE_CITY_WALLY
+	setflag FLAG_HIDE_MAUVILLE_CITY_WALLYS_UNCLE
 	setflag FLAG_VISITED_MAUVILLE_CITY
 	clearflag FLAG_FORCE_MIRAGE_TOWER_VISIBLE
 	clearflag FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION
@@ -10,7 +14,121 @@ MauvilleCity_OnTransition:
 	clearflag FLAG_MAUVILLE_GYM_BARRIERS_STATE
 	setvar VAR_MAUVILLE_GYM_STATE, 0
 	call_if_set FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON, MauvilleCity_EventScript_MoveWattsonBackToGym
+	call_if_not_defeated TRAINER_NIPUN, MauvilleCity_QueueFireSmoke
 	end
+
+MauvilleCity_QueueFireSmoke:
+	setweather WEATHER_UNDERWATER
+	return
+
+MauvilleCity_OnLoad:
+	@ Apply the city-only artwork after loading so connecting maps use stock tiles.
+	setmetatile 5, 1, 0x322, TRUE
+	setmetatile 6, 1, 0x323, TRUE
+	setmetatile 7, 1, 0x324, TRUE
+	setmetatile 8, 1, 0x325, TRUE
+	setmetatile 9, 1, 0x326, TRUE
+	setmetatile 10, 1, 0x327, TRUE
+	setmetatile 5, 2, 0x328, TRUE
+	setmetatile 6, 2, 0x329, TRUE
+	setmetatile 7, 2, 0x32A, TRUE
+	setmetatile 8, 2, 0x32B, TRUE
+	setmetatile 9, 2, 0x32C, TRUE
+	setmetatile 10, 2, 0x32D, TRUE
+	setmetatile 5, 3, 0x32E, TRUE
+	setmetatile 6, 3, 0x32F, TRUE
+	setmetatile 7, 3, 0x330, TRUE
+	setmetatile 8, 3, 0x331, TRUE
+	setmetatile 9, 3, 0x332, TRUE
+	setmetatile 10, 3, 0x333, TRUE
+	setmetatile 5, 4, 0x334, TRUE
+	setmetatile 6, 4, 0x335, TRUE
+	setmetatile 7, 4, 0x336, TRUE
+	setmetatile 8, 4, 0x337, TRUE
+	setmetatile 9, 4, 0x338, TRUE
+	setmetatile 10, 4, 0x339, TRUE
+	setmetatile 5, 5, 0x33A, TRUE
+	setmetatile 6, 5, 0x33B, TRUE
+	setmetatile 7, 5, 0x33C, TRUE
+	setmetatile 8, 5, METATILE_MauvilleFireStation_Door | 0x400, FALSE
+	setmetatile 9, 5, 0x33E, TRUE
+	setmetatile 10, 5, 0x33F, TRUE
+	call MauvilleCity_ApplyAirstrip
+	call_if_not_defeated TRAINER_NIPUN, MauvilleCity_LightTownFires
+	end
+
+MauvilleCity_ApplyAirstrip:
+	setmetatile 26, 5, 0x340, FALSE
+	setmetatile 27, 5, 0x341, FALSE
+	setmetatile 28, 5, 0x342, FALSE
+	setmetatile 29, 5, 0x343, FALSE
+	setmetatile 30, 5, 0x344, FALSE
+	setmetatile 31, 5, 0x345, FALSE
+	setmetatile 32, 5, 0x346, FALSE
+	setmetatile 26, 6, 0x347, FALSE
+	setmetatile 27, 6, 0x348, FALSE
+	setmetatile 28, 6, 0x349, FALSE
+	setmetatile 29, 6, 0x34A, FALSE
+	setmetatile 30, 6, 0x34B, FALSE
+	setmetatile 31, 6, 0x34D, TRUE
+	setmetatile 32, 6, 0x34E, TRUE
+	setmetatile 27, 7, 0x34F, FALSE
+	setmetatile 30, 7, 0x354, FALSE
+	setmetatile 31, 7, 0x355, TRUE
+	setmetatile 32, 7, 0x356, TRUE
+	return
+
+MauvilleCity_LightTownFires:
+	setmetatile 6, 2, 0x357, TRUE
+	setmetatile 9, 2, 0x359, TRUE
+	setmetatile 21, 3, 0x35A, TRUE
+	setmetatile 24, 3, 0x35C, TRUE
+	setmetatile 35, 2, 0x35D, TRUE
+	setmetatile 37, 2, 0x35E, TRUE
+	setmetatile 23, 12, 0x35F, TRUE
+	setmetatile 24, 12, 0x360, TRUE
+	setmetatile 32, 12, 0x361, TRUE
+	setmetatile 34, 12, 0x362, TRUE
+	setmetatile 7, 11, 0x363, TRUE
+	setmetatile 10, 11, 0x364, TRUE
+	setmetatile 19, 12, 0x365, TRUE
+	setmetatile 20, 12, 0x366, TRUE
+	setmetatile 5, 2, 0x367, TRUE
+	setmetatile 8, 3, 0x368, TRUE
+	setmetatile 10, 3, 0x369, TRUE
+	setmetatile 5, 4, 0x36A, TRUE
+	setmetatile 10, 4, 0x36B, TRUE
+	setmetatile 22, 4, 0x36C, TRUE
+	setmetatile 24, 4, 0x36D, TRUE
+	setmetatile 34, 3, 0x36E, TRUE
+	setmetatile 37, 3, 0x36F, TRUE
+	setmetatile 36, 4, 0x370, TRUE
+	setmetatile 22, 12, 0x371, TRUE
+	setmetatile 25, 12, 0x372, TRUE
+	setmetatile 22, 13, 0x373, TRUE
+	setmetatile 25, 13, 0x374, TRUE
+	setmetatile 31, 12, 0x375, TRUE
+	setmetatile 33, 13, 0x376, TRUE
+	setmetatile 6, 11, 0x377, TRUE
+	setmetatile 8, 11, 0x378, TRUE
+	setmetatile 9, 11, 0x379, TRUE
+	setmetatile 6, 12, 0x37A, TRUE
+	setmetatile 10, 12, 0x37B, TRUE
+	setmetatile 18, 12, 0x37C, TRUE
+	setmetatile 21, 12, 0x37D, TRUE
+	setmetatile 20, 13, 0x37E, TRUE
+	setmetatile 7, 2, 0x37F, TRUE
+	setmetatile 22, 3, 0x380, TRUE
+	setmetatile 36, 2, 0x381, TRUE
+	setmetatile 23, 13, 0x382, TRUE
+	setmetatile 33, 12, 0x383, TRUE
+	setmetatile 4, 7, 0x384, TRUE
+	setmetatile 18, 10, 0x385, TRUE
+	setmetatile 30, 10, 0x386, TRUE
+	setmetatile 37, 7, 0x387, TRUE
+	setmetatile 20, 17, 0x388, TRUE
+	setmetatile 4, 10, 0x389, TRUE
+	return
 
 MauvilleCity_EventScript_MoveWattsonBackToGym::
 	clearflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
@@ -662,3 +780,7 @@ MauvilleCity_Text_ExplainTV:
 
 MauvilleCity_Text_BeenCheckingOutTV:
 	.string "Hi, have you been checking out TVs?$"
+
+MauvilleCity_EventScript_BraveBirdTM::
+	finditem ITEM_TM_BRAVE_BIRD
+	end

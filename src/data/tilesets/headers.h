@@ -107,6 +107,17 @@ const struct Tileset gTileset_Mauville =
     .callback = InitTilesetAnim_Mauville,
 };
 
+const struct Tileset gTileset_MauvilleFireStation =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MauvilleFireStation,
+    .palettes = gTilesetPalettes_MauvilleFireStation,
+    .metatiles = gMetatiles_MauvilleFireStation,
+    .metatileAttributes = gMetatileAttributes_MauvilleFireStation,
+    .callback = InitTilesetAnim_MauvilleFireStation,
+};
+
 const struct Tileset gTileset_Lavaridge =
 {
     .isCompressed = TRUE,

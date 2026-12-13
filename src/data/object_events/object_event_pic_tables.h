@@ -84,6 +84,9 @@ static const struct SpriteFrameImage sPicTable_Boy3[] = {
 static const struct SpriteFrameImage sPicTable_Girl3[] = {
     overworld_ascending_frames(gObjectEventPic_Girl3, 2, 4),
 };
+static const struct SpriteFrameImage sPicTable_Ananya[] = {
+    overworld_ascending_frames(gObjectEventPic_Ananya, 2, 4),
+};
 
 static const struct SpriteFrameImage sPicTable_RichBoy[] = {
     overworld_ascending_frames(gObjectEventPic_RichBoy, 2, 4),
@@ -107,6 +110,9 @@ static const struct SpriteFrameImage sPicTable_Man1[] = {
 
 static const struct SpriteFrameImage sPicTable_Woman2[] = {
     overworld_ascending_frames(gObjectEventPic_Woman2, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_Antra[] = {
+    overworld_ascending_frames(gObjectEventPic_Antra, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_ExpertM[] = {
@@ -539,6 +545,18 @@ static const struct SpriteFrameImage sPicTable_Drake[] = {
 
 static const struct SpriteFrameImage sPicTable_Nihaal[] = {
     overworld_ascending_frames(gObjectEventPic_Nihaal, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Nipun[] = {
+    overworld_frame(gObjectEventPic_Nipun, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Nipun, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Nipun, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Nipun, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Nipun, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Nipun, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Nipun, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Nipun, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Nipun, 2, 4, 2),
 };
 
 static const struct SpriteFrameImage sPicTable_Roxanne[] = {

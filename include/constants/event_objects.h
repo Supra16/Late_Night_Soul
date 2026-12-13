@@ -414,6 +414,9 @@ enum
     OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG,
     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
     OBJ_EVENT_GFX_NIHAAL,
+    OBJ_EVENT_GFX_NIPUN,
+    OBJ_EVENT_GFX_ANTRA,
+    OBJ_EVENT_GFX_ANANYA,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -571,6 +574,9 @@ enum
 #define OBJ_EVENT_PAL_TAG_SS_ANNE                 0x1133
 #define OBJ_EVENT_PAL_TAG_SURYA                   0x1134
 #define OBJ_EVENT_PAL_TAG_NIHAAL                  0x1135
+#define OBJ_EVENT_PAL_TAG_NIPUN                   0x1136
+#define OBJ_EVENT_PAL_TAG_ANTRA                   0x1138
+#define OBJ_EVENT_PAL_TAG_ANANYA                  0x1137
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

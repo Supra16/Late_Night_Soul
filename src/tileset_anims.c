@@ -29,6 +29,7 @@ static void TilesetAnim_Rustboro(u16);
 static void TilesetAnim_Dewford(u16);
 static void TilesetAnim_Slateport(u16);
 static void TilesetAnim_Mauville(u16);
+static void TilesetAnim_MauvilleFireStation(u16);
 static void TilesetAnim_Lavaridge(u16);
 static void TilesetAnim_EverGrande(u16);
 static void TilesetAnim_Pacifidlog(u16);
@@ -708,6 +709,12 @@ void InitTilesetAnim_Mauville(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_Mauville;
 }
 
+void InitTilesetAnim_MauvilleFireStation(void)
+{
+    InitTilesetAnim_Mauville();
+    sSecondaryTilesetAnimCallback = TilesetAnim_MauvilleFireStation;
+}
+
 void InitTilesetAnim_Lavaridge(void)
 {
     sSecondaryTilesetAnimCounter = 0;
@@ -889,6 +896,48 @@ static void TilesetAnim_Mauville(u16 timer)
         QueueAnimTiles_Mauville_Flowers(timer / 8, 7);
 }
 
+static const u16 sMauvilleRoofFlameFrame0[] = INCGFX_U16("data/tilesets/secondary/mauville_fire_station/anim/0.png", ".4bpp");
+static const u16 sMauvilleRoofFlameFrame1[] = INCGFX_U16("data/tilesets/secondary/mauville_fire_station/anim/1.png", ".4bpp");
+static const u16 sMauvilleRoofFlameFrame2[] = INCGFX_U16("data/tilesets/secondary/mauville_fire_station/anim/2.png", ".4bpp");
+
+static const u16 *const sMauvilleRoofFlameFrames[] =
+{
+    sMauvilleRoofFlameFrame0,
+    sMauvilleRoofFlameFrame1,
+    sMauvilleRoofFlameFrame2,
+};
+
+static const u16 sMauvilleSmokeFrame0[] = INCGFX_U16("data/tilesets/secondary/mauville_fire_station/anim/smoke-0.png", ".4bpp");
+static const u16 sMauvilleSmokeFrame1[] = INCGFX_U16("data/tilesets/secondary/mauville_fire_station/anim/smoke-1.png", ".4bpp");
+static const u16 sMauvilleSmokeFrame2[] = INCGFX_U16("data/tilesets/secondary/mauville_fire_station/anim/smoke-2.png", ".4bpp");
+
+static const u16 *const sMauvilleSmokeFrames[] =
+{
+    sMauvilleSmokeFrame0,
+    sMauvilleSmokeFrame1,
+    sMauvilleSmokeFrame2,
+};
+
+#define MAUVILLE_ROOF_FLAME_TILE_OFFSET 488
+#define MAUVILLE_SMOKE_TILE_OFFSET 484
+
+static void TilesetAnim_MauvilleFireStation(u16 timer)
+{
+    TilesetAnim_Mauville(timer);
+    if (timer % 12 == 0)
+    {
+        u16 frame = (timer / 12) % ARRAY_COUNT(sMauvilleRoofFlameFrames);
+        u16 *dest = (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + MAUVILLE_ROOF_FLAME_TILE_OFFSET));
+        AppendTilesetAnimToBuffer(sMauvilleRoofFlameFrames[frame], dest, 4 * TILE_SIZE_4BPP);
+    }
+    if (timer % 12 == 1)
+    {
+        u16 frame = (timer / 12) % ARRAY_COUNT(sMauvilleSmokeFrames);
+        u16 *dest = (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + MAUVILLE_SMOKE_TILE_OFFSET));
+        AppendTilesetAnimToBuffer(sMauvilleSmokeFrames[frame], dest, 4 * TILE_SIZE_4BPP);
+    }
+}
+
 static void TilesetAnim_Lavaridge(u16 timer)
 {
     if (timer % 16 == 0)
@@ -1063,8 +1112,27 @@ static void QueueAnimTiles_Slateport_Balloons(u16 timer)
     AppendTilesetAnimToBuffer(gTilesetAnims_Slateport_Balloons[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 224)), 4 * TILE_SIZE_4BPP);
 }
 
+static const u16 sFireStationSmokeFrame0[] = INCGFX_U16("data/tilesets/secondary/mauville_gym/anim/fire_station_smoke/0.png", ".4bpp");
+static const u16 sFireStationSmokeFrame1[] = INCGFX_U16("data/tilesets/secondary/mauville_gym/anim/fire_station_smoke/1.png", ".4bpp");
+static const u16 sFireStationSmokeFrame2[] = INCGFX_U16("data/tilesets/secondary/mauville_gym/anim/fire_station_smoke/2.png", ".4bpp");
+
+static const u16 *const sFireStationSmokeFrames[] =
+{
+    sFireStationSmokeFrame0,
+    sFireStationSmokeFrame1,
+    sFireStationSmokeFrame2,
+};
+
+#define FIRE_STATION_SMOKE_TILE_OFFSET 220
+
 static void TilesetAnim_MauvilleGym(u16 timer)
 {
+    if (timer % 16 == 0)
+    {
+        u16 frame = (timer / 16) % ARRAY_COUNT(sFireStationSmokeFrames);
+        u16 *dest = (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + FIRE_STATION_SMOKE_TILE_OFFSET));
+        AppendTilesetAnimToBuffer(sFireStationSmokeFrames[frame], dest, 4 * TILE_SIZE_4BPP);
+    }
     if (timer % 2 == 0)
         QueueAnimTiles_MauvilleGym_ElectricGates(timer / 2);
 }

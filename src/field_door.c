@@ -60,6 +60,7 @@ static const u8 sDoorAnimTiles_General[] = INCGFX_U8("graphics/door_anims/genera
 static const u16 sDoorNullPalette6[16] = {};
 static const u8 sDoorAnimTiles_PokeCenter[] = INCGFX_U8("graphics/door_anims/poke_center.png", ".4bpp");
 static const u8 sDoorAnimTiles_Gym[] = INCGFX_U8("graphics/door_anims/gym.png", ".4bpp");
+static const u8 sDoorAnimTiles_FireStation46[] = INCGFX_U8("graphics/door_anims/fire_station_46.png", ".4bpp");
 static const u8 sDoorAnimTiles_PokeMart[] = INCGFX_U8("graphics/door_anims/poke_mart.png", ".4bpp");
 static const u8 sDoorAnimTiles_PotionKing[] = INCGFX_U8("graphics/door_anims/potion_king.png", ".4bpp");
 static const u8 sDoorAnimTiles_Wawa[] = INCGFX_U8("graphics/door_anims/wawa.png", ".4bpp");
@@ -265,6 +266,7 @@ static const struct DoorSizeInfo sDoorSizeInfo[DOOR_SIZE_COUNT] =
 static const u8 sDoorAnimPalettes_General[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PokeCenter[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_Gym[] = {5, 5, 5, 5, 5, 5, 5, 5};
+static const u8 sDoorAnimPalettes_FireStation46[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_PokeMart[] = {0, 0, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PotionKing[] = {4, 4, 4, 4, 4, 4, 4, 4};
 static const u8 sDoorAnimPalettes_Wawa[] = {3, 3, 3, 3, 3, 3, 3, 3};
@@ -371,6 +373,14 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_PokeCenter,
         .palettes = sDoorAnimPalettes_PokeCenter
+    },
+    {
+        .metatileNum = METATILE_MauvilleFireStation_Door,
+        .tileset = &gTileset_MauvilleFireStation,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_FireStation46,
+        .palettes = sDoorAnimPalettes_FireStation46,
     },
     {
         .metatileNum = METATILE_General_Door_Gym,
@@ -1247,9 +1257,14 @@ static const struct DoorAnimFrame *GetLastDoorFrame(const struct DoorAnimFrame *
 
 static const struct DoorGraphics *GetDoorGraphics(const struct DoorGraphics *gfx, u16 metatileNum)
 {
+    const struct Tileset *secondary = gMapHeader.mapLayout->secondaryTileset;
+
     while (gfx->tiles != NULL)
     {
-        if (gfx->metatileNum == metatileNum && (gfx->tileset == gMapHeader.mapLayout->primaryTileset || gfx->tileset == gMapHeader.mapLayout->secondaryTileset))
+        if (gfx->metatileNum == metatileNum
+         && (gfx->tileset == gMapHeader.mapLayout->primaryTileset
+          || gfx->tileset == secondary
+          || (secondary == &gTileset_MauvilleFireStation && gfx->tileset == &gTileset_Mauville)))
             return gfx;
         gfx++;
     }

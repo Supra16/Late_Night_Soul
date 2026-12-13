@@ -52,6 +52,10 @@ alternative build setups, see the upstream [INSTALL.md](INSTALL.md).
 ## Current test demo
 
 - Choose New Game to see the group chat and start in the bedroom.
+- To playtest Gym 3, start a fresh New Game and talk to the Gym Tester in
+  either starting bedroom. Choose Outside to test the street and animated
+  door, Entrance for the apparatus bay, or Leader for Nipun. The tester gives a level-100
+  team and 10 Super Potions once, and heals the party before each warp.
 - Go downstairs to hear Mom's warning, then visit the professor's lab to
   choose a level-10 Cubchoo, Grubbin, or Sandile and receive Poké Balls.
 - The bottom-right house in Scenic Town is a prototype of Nihaal's gym.

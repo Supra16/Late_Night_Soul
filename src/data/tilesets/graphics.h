@@ -132,7 +132,7 @@ const u16 gTilesetPalettes_Slateport[][16] =
     INCGFX_U16("data/tilesets/secondary/slateport/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_Mauville[] = INCGFX_U32("data/tilesets/secondary/mauville/tiles.png", ".4bpp.fastSmol", "-num_tiles 503 -Wnum_tiles");
+const u32 gTilesetTiles_Mauville[] = INCGFX_U32("data/tilesets/secondary/mauville/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_Mauville[][16] =
 {
@@ -149,6 +149,28 @@ const u16 gTilesetPalettes_Mauville[][16] =
     INCGFX_U16("data/tilesets/secondary/mauville/palettes/10.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/mauville/palettes/11.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/mauville/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_MauvilleFireStation[] = INCGFX_U32("data/tilesets/secondary/mauville_fire_station/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_MauvilleFireStation[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville_fire_station/flames.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville_fire_station/facade.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/mauville/palettes/13.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/mauville/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/mauville/palettes/15.pal", ".gbapal"),
