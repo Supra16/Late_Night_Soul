@@ -22,6 +22,8 @@
 #include "gpu_regs.h"
 #include "trig.h"
 #include "graphics.h"
+#include "overworld.h"
+#include "string_util.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
@@ -48,7 +50,21 @@ static const u16 sLateNightTitleBitmap[] = INCBIN_U16("graphics/title_screen/lat
 
 static void CB2_LateNightTitleInput(void)
 {
-    if (JOY_NEW(A_BUTTON) || JOY_NEW(START_BUTTON))
+    if (QUICKSTART && JOY_NEW(SELECT_BUTTON))
+    {
+        // Playtest shortcut: a fresh game in the bedroom, next to the gym tester.
+        static const u8 sQuickstartName[] = _("PLAYER");
+        m4aMPlayAllStop();
+        SetGpuReg(REG_OFFSET_DISPCNT, 0);
+        gSaveBlock2Ptr->playerGender = MALE;
+        StringCopy_PlayerName(gSaveBlock2Ptr->playerName, sQuickstartName);
+        gLnsQuickstart = TRUE;
+        ResetSpriteData();
+        FreeAllSpritePalettes();
+        ResetTasks();
+        SetMainCallback2(CB2_NewGame);
+    }
+    else if (JOY_NEW(A_BUTTON) || JOY_NEW(START_BUTTON))
     {
         FadeOutBGM(4);
         SetMainCallback2(CB2_InitMainMenu);

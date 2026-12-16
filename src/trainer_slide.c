@@ -65,6 +65,11 @@ static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_
         {
             [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("How do you like my OLISE?\nHe's way better than YAMAL!{PAUSE_UNTIL_PRESS}"),
         },
+        // Late Night Soul, gym 2: SID's line just before his ALTARIA Mega Evolves.
+        [TRAINER_BRAWLY_1] =
+        {
+            [TRAINER_SLIDE_ATTACKER_MEGA_EVOLUTION] = COMPOUND_STRING("SID: Binoculars on!\nI can see everything from up here!{PAUSE_UNTIL_PRESS}"),
+        },
     },
 };
 

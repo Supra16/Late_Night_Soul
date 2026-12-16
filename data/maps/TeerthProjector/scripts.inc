@@ -4,16 +4,16 @@ TeerthProjector_MapScripts::
 	.byte 0
 
 TeerthProjector_OnTransition:
-	setflag FLAG_UNUSED_0x044
-	goto_if_set FLAG_UNUSED_0x040, TeerthProjector_TransitionDone
-	goto_if_unset FLAG_UNUSED_0x043, TeerthProjector_TransitionDone
-	clearflag FLAG_UNUSED_0x044
+	setflag FLAG_TEERTH_HIDE_MAGNETON
+	goto_if_set FLAG_TEERTH_PROJECTOR_FIXED, TeerthProjector_TransitionDone
+	goto_if_unset FLAG_TEERTH_ASHNA_DEFEATED, TeerthProjector_TransitionDone
+	clearflag FLAG_TEERTH_HIDE_MAGNETON
 TeerthProjector_TransitionDone:
 	end
 
 TeerthProjector_OnResume:
-	goto_if_set FLAG_UNUSED_0x040, TeerthProjector_ResumeDone
-	goto_if_unset FLAG_UNUSED_0x043, TeerthProjector_ResumeDone
+	goto_if_set FLAG_TEERTH_PROJECTOR_FIXED, TeerthProjector_ResumeDone
+	goto_if_unset FLAG_TEERTH_ASHNA_DEFEATED, TeerthProjector_ResumeDone
 	special StartTeerthMagnemiteChallenge
 TeerthProjector_ResumeDone:
 	end
@@ -28,13 +28,13 @@ TeerthProjector_EventScript_Exit::
 TeerthProjector_EventScript_Ashna::
 	lock
 	faceplayer
-	goto_if_set FLAG_UNUSED_0x040, TeerthProjector_EventScript_AshnaAfter
-	goto_if_set FLAG_UNUSED_0x043, TeerthProjector_EventScript_AshnaWarning
-	goto_if_unset FLAG_UNUSED_0x041, TeerthProjector_EventScript_NeedBall
+	goto_if_set FLAG_TEERTH_PROJECTOR_FIXED, TeerthProjector_EventScript_AshnaAfter
+	goto_if_set FLAG_TEERTH_ASHNA_DEFEATED, TeerthProjector_EventScript_AshnaWarning
+	goto_if_unset FLAG_TEERTH_GAME_BALL_RECEIVED, TeerthProjector_EventScript_NeedBall
 	msgbox TeerthProjector_Text_AshnaIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_TEERTH_PROJECTOR_ASHNA, TeerthProjector_Text_AshnaDefeat
-	setflag FLAG_UNUSED_0x043
-	clearflag FLAG_UNUSED_0x044
+	setflag FLAG_TEERTH_ASHNA_DEFEATED
+	clearflag FLAG_TEERTH_HIDE_MAGNETON
 	addobject LOCALID_TEERTH_MAGNEMITE
 	msgbox TeerthProjector_Text_MagnemiteWarning, MSGBOX_DEFAULT
 	special StartTeerthMagnemiteChallenge
@@ -57,8 +57,8 @@ TeerthProjector_EventScript_Magnemite::
 
 TeerthProjector_EventScript_ScentSwitch::
 	lockall
-	goto_if_set FLAG_UNUSED_0x040, TeerthProjector_EventScript_SwitchDone
-	goto_if_unset FLAG_UNUSED_0x043, TeerthProjector_EventScript_SwitchInactive
+	goto_if_set FLAG_TEERTH_PROJECTOR_FIXED, TeerthProjector_EventScript_SwitchDone
+	goto_if_unset FLAG_TEERTH_ASHNA_DEFEATED, TeerthProjector_EventScript_SwitchInactive
 	special StopTeerthMagnemiteChallenge
 	msgbox TeerthProjector_Text_ScentSwitch, MSGBOX_DEFAULT
 	setweather WEATHER_FOG_HORIZONTAL
@@ -68,8 +68,8 @@ TeerthProjector_EventScript_ScentSwitch::
 	doweather
 	delay 90
 	fadescreenswapbuffers FADE_TO_BLACK
-	setflag FLAG_UNUSED_0x040
-	setflag FLAG_UNUSED_0x044
+	setflag FLAG_TEERTH_PROJECTOR_FIXED
+	setflag FLAG_TEERTH_HIDE_MAGNETON
 	removeobject LOCALID_TEERTH_MAGNEMITE
 	removeobject 1
 	getplayerxy VAR_0x8004, VAR_0x8005
@@ -126,14 +126,14 @@ TeerthProjector_EventScript_AshnaAfter:
 	end
 
 TeerthProjector_EventScript_GiveKeys:
-	goto_if_set FLAG_UNUSED_0x04F, TeerthProjector_EventScript_AshnaDone
+	goto_if_set FLAG_TEERTH_CAR_KEYS_RECEIVED, TeerthProjector_EventScript_AshnaDone
 	checkitem ITEM_TEERTH_CAR_KEYS
 	goto_if_eq VAR_RESULT, TRUE, TeerthProjector_EventScript_AshnaHasKeys
 	msgbox TeerthProjector_Text_AshnaGiveKeys, MSGBOX_DEFAULT
 	giveitem ITEM_TEERTH_CAR_KEYS
 	goto_if_eq VAR_RESULT, FALSE, TeerthProjector_EventScript_AshnaBagFull
 TeerthProjector_EventScript_AshnaHasKeys:
-	setflag FLAG_UNUSED_0x04F
+	setflag FLAG_TEERTH_CAR_KEYS_RECEIVED
 	msgbox TeerthProjector_Text_AshnaAfter, MSGBOX_DEFAULT
 	return
 
@@ -146,7 +146,7 @@ TeerthProjector_EventScript_AshnaBagFull:
 
 TeerthProjector_EventScript_Projector::
 	lockall
-	goto_if_set FLAG_UNUSED_0x040, TeerthProjector_EventScript_ProjectorAfter
+	goto_if_set FLAG_TEERTH_PROJECTOR_FIXED, TeerthProjector_EventScript_ProjectorAfter
 	msgbox TeerthProjector_Text_ProjectorBroken, MSGBOX_DEFAULT
 	releaseall
 	end

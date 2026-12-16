@@ -184,7 +184,7 @@ static const u8 sText_SpaceTimes[] = _(" time(s)");
 
 static const u8 sText_Wallace[] = _("WALLACE");
 static const u8 sText_Steven[] = _("STEVEN");
-static const u8 sText_Brawly[] = _("BRAWLY");
+static const u8 sText_Brawly[] = _("SID");
 static const u8 sText_Winona[] = _("WINONA");
 static const u8 sText_Phoebe[] = _("PHOEBE");
 static const u8 sText_Glacia[] = _("GLACIA");
@@ -5773,10 +5773,12 @@ u16 LateNightFindOriginalStarter(void)
 {
     for (u32 i = 0; i < PARTY_SIZE; i++)
     {
-        switch (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES))
+        switch (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES))
         {
         case SPECIES_CUBCHOO:
         case SPECIES_BEARTIC:
+        case SPECIES_GLACIARR:
+        case SPECIES_ICEBEARD:
             return SPECIES_CUBCHOO;
         case SPECIES_GRUBBIN:
         case SPECIES_CHARJABUG:
@@ -5818,4 +5820,12 @@ void LateNightUpdateMewtwoMoves(void)
             }
         }
     }
+}
+
+// Late Night Soul: name a scripted wild Pokémon so battle text uses its name
+// ("Wild SNOWY appeared!"). Call it after setwildbattle and before dowildbattle,
+// with the name in STR_VAR_1 and the enemy party slot (0 or 1) in VAR_0x8004.
+void LNS_NameWildMon(struct ScriptContext *ctx)
+{
+    SetMonData(&gParties[B_TRAINER_OPPONENT_A][gSpecialVar_0x8004], MON_DATA_NICKNAME, gStringVar1);
 }

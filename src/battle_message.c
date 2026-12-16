@@ -4,6 +4,7 @@
 #include "battle_ai_record.h"
 #include "battle_controllers.h"
 #include "battle_message.h"
+#include "lns_trainer_custom.h"
 #include "battle_setup.h"
 #include "battle_special.h"
 #include "battle_z_move.h"
@@ -90,6 +91,8 @@ static const u8 sText_OpponentMon1Appeared[] = _("{B_OPPONENT_MON1_NAME} appeare
 static const u8 sText_WildPkmnAppeared[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!\p");
 static const u8 sText_LegendaryPkmnAppeared[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!\p");
 static const u8 sText_WildPkmnAppearedPause[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!{PAUSE 127}");
+static const u8 sText_NamedPkmnAppeared[] = _("{B_OPPONENT_MON1_NAME} appeared!\p");
+static const u8 sText_TwoNamedPkmnAppeared[] = _("{B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME} appeared!\p");
 static const u8 sText_TwoWildPkmnAppeared[] = _("Oh! A wild {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME} appeared!\p");
 static const u8 sText_GhostAppearedCantId[] = _("The GHOST appeared!\pDarn!\nThe GHOST can't be ID'd!\p");
 static const u8 sText_TheGhostAppeared[] = _("The GHOST appeared!\p");
@@ -191,7 +194,6 @@ static const u8 sText_TerrainReturnedToNormal[] = _("The terrain returned to nor
 
 const u8 *const gBattleStringsTable[STRINGID_COUNT] =
 {
-    [STRINGID_NIHAAL_GYM_ANKLES]                    = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX} is feeling sluggish!\nIt's slowing down!"),
     [STRINGID_PEG_LIMP] = COMPOUND_STRING("That was rough!\n{B_SCR_NAME_WITH_PREFIX} has a limp!"),
     [STRINGID_TEERTH_FAINT_1] = COMPOUND_STRING("TEERTH: Seriously? Come on!\pGIRL: It's okay, baby. Have another gummy."),
     [STRINGID_TEERTH_FAINT_2] = COMPOUND_STRING("TEERTH: Hey, that'sh not fair!\pGIRL: Calm down, Teerth. Have another gummy."),
@@ -395,7 +397,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_WILDPKMNFLED]                         = COMPOUND_STRING("{PLAY_SE SE_FLEE}The wild {B_BUFF1} fled!"),
     [STRINGID_NORUNNINGFROMTRAINERS]                = COMPOUND_STRING("No! There's no running from a Trainer battle!\p"),
     [STRINGID_CANTESCAPE]                           = COMPOUND_STRING("You can't escape!\p"),
-    [STRINGID_DONTLEAVEBIRCH]                       = COMPOUND_STRING("PROF. BIRCH: Don't leave me like this!\p"), //no decapitalize until it is everywhere
+    [STRINGID_DONTLEAVEBIRCH]                       = COMPOUND_STRING("PROF. RAMA BULUSU:\nDon't leave me like this!\p"), //no decapitalize until it is everywhere
     [STRINGID_BUTNOTHINGHAPPENED]                   = COMPOUND_STRING("But nothing happened!"),
     [STRINGID_BUTITFAILED]                          = COMPOUND_STRING("But it failed!"),
     [STRINGID_ITHURTCONFUSION]                      = COMPOUND_STRING("It hurt itself in its confusion!"),
@@ -2428,6 +2430,22 @@ static const struct BattleWindowText *const sBattleTextOnWindowsInfo[] =
 
 static const u8 sRecordedBattleTextSpeeds[] = {8, 4, 1, 0};
 
+// Late Night Soul: scripted "wild" battles can be pets (gym 1 dogs) that got a
+// nickname via LNS_NameWildMon. A wild opponent whose nickname differs from its
+// species name is one of those, so battle text drops the "wild" wording for it.
+static bool32 LNS_IsNamedWildMon(enum BattlerId battler)
+{
+    u8 nickname[POKEMON_NAME_LENGTH + 1];
+    struct Pokemon *mon;
+
+    if (IsOnPlayerSide(battler) || (gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+        return FALSE;
+    mon = GetBattlerMon(battler);
+    GetMonData(mon, MON_DATA_NICKNAME, nickname);
+    StringGet_Nickname(nickname);
+    return StringCompare(nickname, GetSpeciesName(GetMonData(mon, MON_DATA_SPECIES))) != 0;
+}
+
 void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
 {
     s32 i;
@@ -2517,7 +2535,15 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
             else if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
                 stringPtr = sText_LegendaryPkmnAppeared;
             else if (IsDoubleBattle() && IsValidForBattle(GetBattlerMon(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT))))
-                stringPtr = sText_TwoWildPkmnAppeared;
+            {
+                if (LNS_IsNamedWildMon(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT))
+                 || LNS_IsNamedWildMon(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT)))
+                    stringPtr = sText_TwoNamedPkmnAppeared;
+                else
+                    stringPtr = sText_TwoWildPkmnAppeared;
+            }
+            else if (LNS_IsNamedWildMon(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)))
+                stringPtr = sText_NamedPkmnAppeared;
             else if (gBattleTypeFlags & BATTLE_TYPE_CATCH_TUTORIAL)
                 stringPtr = sText_WildPkmnAppearedPause;
             else
@@ -2806,6 +2832,19 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
     case STRINGID_TRAINERSLIDE:
         stringPtr = gBattleStruct->trainerSlideMsg;
         break;
+    case STRINGID_MEGAEVOREACTING:
+        // Late Night Soul: bosses can name their own key item (e.g. Sid's Binoculars).
+        stringPtr = LNS_GetMegaReactingString(gBattlerAttacker);
+        if (stringPtr == NULL)
+            stringPtr = gBattleStringsTable[stringID];
+        break;
+    case STRINGID_MEGAEVOEVOLVED:
+        // Late Night Soul: ICEBEARD is Beartic's Mega but has its own name, so no "Mega " prefix.
+        if (gBattleMons[gBattlerAttacker].species == SPECIES_ICEBEARD)
+            stringPtr = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} has Mega Evolved into {B_BUFF1}!");
+        else
+            stringPtr = gBattleStringsTable[stringID];
+        break;
     default: // load a string from the table
         if (stringID >= STRINGID_COUNT)
         {
@@ -2881,7 +2920,7 @@ static void GetBattlerNick(enum BattlerId battler, u8 *dst)
 }
 
 #define HANDLE_NICKNAME_STRING_CASE(battler)                            \
-    if (!IsOnPlayerSide(battler))                                       \
+    if (!IsOnPlayerSide(battler) && !LNS_IsNamedWildMon(battler))       \
     {                                                                   \
         if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)                     \
             toCpy = sText_FoePkmnPrefix;                                \
@@ -2898,7 +2937,7 @@ static void GetBattlerNick(enum BattlerId battler, u8 *dst)
     toCpy = text;
 
 #define HANDLE_NICKNAME_STRING_LOWERCASE(battler)                       \
-    if (!IsOnPlayerSide(battler))                       \
+    if (!IsOnPlayerSide(battler) && !LNS_IsNamedWildMon(battler))       \
     {                                                                   \
         if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)                     \
             toCpy = sText_FoePkmnPrefixLower;                           \
@@ -3381,7 +3420,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 }
                 break;
             case B_TXT_26: // ?
-                if (!IsOnPlayerSide(gBattleScripting.battler))
+                if (!IsOnPlayerSide(gBattleScripting.battler) && !LNS_IsNamedWildMon(gBattleScripting.battler))
                 {
                     if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
                         toCpy = sText_FoePkmnPrefix;
@@ -3763,7 +3802,7 @@ void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
             break;
         case B_BUFF_MON_NICK_WITH_PREFIX: // poke nick with prefix
         case B_BUFF_MON_NICK_WITH_PREFIX_LOWER: // poke nick with lowercase prefix
-            if (!IsOnPlayerSide(src[srcID + 1]))
+            if (!IsOnPlayerSide(src[srcID + 1]) && !LNS_IsNamedWildMon(src[srcID + 1]))
             {
                 if (src[srcID] == B_BUFF_MON_NICK_WITH_PREFIX_LOWER)
                 {

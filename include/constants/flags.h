@@ -100,6 +100,31 @@
 #define FLAG_UNUSED_0x04E    0x4E // Unused Flag
 #define FLAG_UNUSED_0x04F    0x4F // Unused Flag
 
+// Late Night Soul: 0x040-0x04F are reserved for gym 2 (Sid).
+#define FLAG_GYM2_TESTER_TEAM_GIVEN    FLAG_UNUSED_0x040 // Gym Tester NPC handed out the gym-2 test team.
+#define FLAG_GYM2_GATE_1_OPEN          FLAG_UNUSED_0x041 // Xatu quiz gate 1 answered correctly.
+#define FLAG_GYM2_GATE_2_OPEN          FLAG_UNUSED_0x042 // Xatu quiz gate 2 answered correctly.
+#define FLAG_GYM2_GATE_3_OPEN          FLAG_UNUSED_0x043 // Xatu quiz gate 3 answered correctly.
+#define FLAG_GYM2_HIDE_KIMONO_GIRL     FLAG_UNUSED_0x044 // Set at New Game; cleared only during the gate 1 event.
+#define FLAG_GYM2_HIDE_CHALLENGER      FLAG_UNUSED_0x045 // Set at New Game; cleared only during the gate 2 event.
+#define FLAG_GYM2_HIDE_MIKA            FLAG_UNUSED_0x046 // Set at New Game; cleared only during the gate 3 event.
+#define FLAG_GYM2_XATU_INTRO_DONE      FLAG_UNUSED_0x047 // Gate 1 XATU said its entrance line and walked to its gate.
+#define FLAG_GYM2_BINOCULARS_RECEIVED  FLAG_UNUSED_0x048 // SID gave the player the BINOCULARS.
+#define FLAG_GYM2_BRIDGE_REVEALED      FLAG_UNUSED_0x049 // The BINOCULARS revealed the hidden SKY BRIDGE (permanent).
+#define FLAG_GYM2_HIDE_LUGIA           FLAG_UNUSED_0x04A // LUGIA is hidden; recomputed on every gym transition.
+#define FLAG_GYM2_LUGIA_GONE           FLAG_UNUSED_0x04B // LUGIA was caught or defeated, so it never returns.
+#define FLAG_GYM2_TESTER_ONESHOT_GIVEN FLAG_UNUSED_0x04C // Gym Tester handed out the one-shot LAPRAS lead.
+
+// Late Night Soul: 0x031-0x03F are reserved for the SAKSHAM LAB prototype (throwaway spike).
+// The three letter tiles are the chess trainers' own defeated flags (KIRK, SHAWN, BEN).
+#define FLAG_LAB_WORDLE_SOLVED      FLAG_UNUSED_0x031 // Wordle terminal solved; gate 1 open.
+#define FLAG_LAB_SAKSHAM_INTRO_GONE FLAG_UNUSED_0x032 // Hides SAKSHAM's entrance-scene object once he has run off.
+#define FLAG_LAB_BOTTLE_1_KEPT      FLAG_UNUSED_0x033 // Bottle 1 kept (also hides its object).
+#define FLAG_LAB_BOTTLE_2_KEPT      FLAG_UNUSED_0x034 // Bottle 2 kept (also hides its object).
+#define FLAG_LAB_BOTTLE_3_KEPT      FLAG_UNUSED_0x035 // Bottle 3 caught (also hides its object).
+#define FLAG_LAB_BOTTLES_SOLVED     FLAG_UNUSED_0x036 // Every bottle kept; gate 2 open.
+#define FLAG_LAB_DOOR_OPEN          FLAG_UNUSED_0x037 // ALYSSA entered at SAKSHAM's door; gate 3 open.
+
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50
 #define FLAG_SET_WALL_CLOCK                      0x51
@@ -128,7 +153,7 @@
 #define FLAG_MOSSDEEP_GYM_SWITCH_3           0x66 //
 #define FLAG_MOSSDEEP_GYM_SWITCH_4           0x67 //
 
-#define FLAG_TEERTH_RETURN_TO_MAUVILLE       0x68
+#define FLAG_UNUSED_0x068                    0x68  // Unused Flag
 
 #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0x69
 #define FLAG_RECEIVED_HM_STRENGTH            0x6A
@@ -692,34 +717,37 @@
 #define FLAG_UNUSED_0x27D  0x27D // Unused Flag
 #define FLAG_UNUSED_0x27E  0x27E // Unused Flag
 #define FLAG_UNUSED_0x27F  0x27F // Unused Flag
-#define FLAG_UNUSED_0x280  0x280 // Unused Flag
-#define FLAG_UNUSED_0x281  0x281 // Unused Flag
-#define FLAG_UNUSED_0x282  0x282 // Unused Flag
-#define FLAG_UNUSED_0x283  0x283 // Unused Flag
-#define FLAG_UNUSED_0x284  0x284 // Unused Flag
-#define FLAG_UNUSED_0x285  0x285 // Unused Flag
-#define FLAG_UNUSED_0x286  0x286 // Unused Flag
-#define FLAG_UNUSED_0x287  0x287 // Unused Flag
-#define FLAG_UNUSED_0x288  0x288 // Unused Flag
-#define FLAG_UNUSED_0x289  0x289 // Unused Flag
-#define FLAG_UNUSED_0x28A  0x28A // Unused Flag
-#define FLAG_UNUSED_0x28B  0x28B // Unused Flag
-#define FLAG_UNUSED_0x28C  0x28C // Unused Flag
-#define FLAG_UNUSED_0x28D  0x28D // Unused Flag
-#define FLAG_UNUSED_0x28E  0x28E // Unused Flag
-#define FLAG_UNUSED_0x28F  0x28F // Unused Flag
-#define FLAG_UNUSED_0x290  0x290 // Unused Flag
-#define FLAG_UNUSED_0x291  0x291 // Unused Flag
-#define FLAG_UNUSED_0x292  0x292 // Unused Flag
-#define FLAG_UNUSED_0x293  0x293 // Unused Flag
-#define FLAG_UNUSED_0x294  0x294 // Unused Flag
-#define FLAG_UNUSED_0x295  0x295 // Unused Flag
-#define FLAG_UNUSED_0x296  0x296 // Unused Flag
-#define FLAG_UNUSED_0x297  0x297 // Unused Flag
-#define FLAG_UNUSED_0x298  0x298 // Unused Flag
-#define FLAG_UNUSED_0x299  0x299 // Unused Flag
-#define FLAG_UNUSED_0x29A  0x29A // Unused Flag
-#define FLAG_UNUSED_0x29B  0x29B // Unused Flag
+// Late Night Soul: 0x280-0x29F are reserved for Teerth's gym.
+// Do not alias the old 0x034-0x04F IDs here: main uses them for the lab and Sid.
+#define FLAG_TEERTH_GUMMIES_RECEIVED_LEGACY  0x280
+#define FLAG_TEERTH_HIDE_LEADER              0x281
+#define FLAG_TEERTH_HIDE_PARTNER             0x282
+#define FLAG_TEERTH_DEFEATED                 0x283
+#define FLAG_TEERTH_HIDE_THEATER_GIRL        0x284
+#define FLAG_TEERTH_HIDE_PARKING_TRAINER_1   0x285
+#define FLAG_TEERTH_HIDE_PARKING_TRAINER_2   0x286
+#define FLAG_TEERTH_HIDE_MEW                 0x287
+#define FLAG_TEERTH_MEW_DEFEATED             0x288
+#define FLAG_TEERTH_PROJECTOR_FIXED          0x289
+#define FLAG_TEERTH_GAME_BALL_RECEIVED       0x28A
+#define FLAG_TEERTH_HIRSH_DEFEATED           0x28B
+#define FLAG_TEERTH_ASHNA_DEFEATED           0x28C
+#define FLAG_TEERTH_HIDE_MAGNETON            0x28D
+#define FLAG_TEERTH_USHER_SCENE_DONE         0x28E
+#define FLAG_TEERTH_PROJECTIONIST_SHOUT_DONE 0x28F
+#define FLAG_TEERTH_STEEB_DISTRACTED         0x290
+#define FLAG_TEERTH_ALCREMIE_CLEARED         0x291
+#define FLAG_TEERTH_PIZZA_PREPARED           0x292
+#define FLAG_TEERTH_HIDE_ALCREMIE            0x293
+#define FLAG_TEERTH_HIDE_PIZZA_WORKER        0x294
+#define FLAG_TEERTH_NEED_UNIBROW             0x295
+#define FLAG_TEERTH_UNIBROW_DRAWN            0x296
+#define FLAG_TEERTH_GUMMIES_RECEIVED         0x297
+#define FLAG_TEERTH_CAR_KEYS_RECEIVED        0x298
+#define FLAG_TEERTH_THEATER_ALERT_DONE       0x299
+#define FLAG_TEERTH_MEWTWO_GIFT_RECEIVED     0x29A
+#define FLAG_TEERTH_RETURN_TO_MAUVILLE       0x29B
+// Reserved for future Teerth quest steps.
 #define FLAG_UNUSED_0x29C  0x29C // Unused Flag
 #define FLAG_UNUSED_0x29D  0x29D // Unused Flag
 #define FLAG_UNUSED_0x29E  0x29E // Unused Flag

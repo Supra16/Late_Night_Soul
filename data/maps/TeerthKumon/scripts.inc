@@ -11,9 +11,9 @@ TeerthKumon_EventScript_Exit::
 TeerthKumon_EventScript_Hirsh::
 	lock
 	faceplayer
-	goto_if_set FLAG_UNUSED_0x042, TeerthKumon_EventScript_HirshCompleted
-	goto_if_set FLAG_UNUSED_0x04E, TeerthKumon_EventScript_HirshRematch
-	goto_if_set FLAG_UNUSED_0x04D, TeerthKumon_EventScript_HirshDisguise
+	goto_if_set FLAG_TEERTH_HIRSH_DEFEATED, TeerthKumon_EventScript_HirshCompleted
+	goto_if_set FLAG_TEERTH_GUMMIES_RECEIVED, TeerthKumon_EventScript_HirshRematch
+	goto_if_set FLAG_TEERTH_UNIBROW_DRAWN, TeerthKumon_EventScript_HirshDisguise
 TeerthKumon_EventScript_AskIdentity:
 	message TeerthKumon_Text_AskIdentity
 	waitmessage
@@ -36,7 +36,7 @@ TeerthKumon_EventScript_ClaimGoku:
 TeerthKumon_EventScript_ClaimTeerth:
 	msgbox TeerthKumon_Text_NoUnibrow, MSGBOX_DEFAULT
 	msgbox TeerthKumon_Text_MarkerThought, MSGBOX_DEFAULT
-	setflag FLAG_UNUSED_0x04C
+	setflag FLAG_TEERTH_NEED_UNIBROW
 	release
 	end
 
@@ -47,8 +47,8 @@ TeerthKumon_EventScript_HirshExit:
 
 TeerthKumon_EventScript_HirshDisguise:
 	msgbox TeerthKumon_Text_Disguise, MSGBOX_DEFAULT
-	setflag FLAG_UNUSED_0x034
-	setflag FLAG_UNUSED_0x04E
+	setflag FLAG_TEERTH_GUMMIES_RECEIVED_LEGACY
+	setflag FLAG_TEERTH_GUMMIES_RECEIVED
 	msgbox TeerthKumon_Text_Realization, MSGBOX_DEFAULT
 	goto TeerthKumon_EventScript_HirshBattle
 
@@ -56,7 +56,7 @@ TeerthKumon_EventScript_HirshRematch:
 	msgbox TeerthKumon_Text_Rematch, MSGBOX_DEFAULT
 TeerthKumon_EventScript_HirshBattle:
 	trainerbattle_no_intro TRAINER_TEERTH_KUMON_HIRSH, TeerthKumon_Text_HirshDefeated
-	setflag FLAG_UNUSED_0x042
+	setflag FLAG_TEERTH_HIRSH_DEFEATED
 	release
 	end
 
@@ -67,19 +67,19 @@ TeerthKumon_EventScript_HirshDone:
 
 @ Saves that completed the older Kumon task can still obtain the new quest item.
 TeerthKumon_EventScript_HirshCompleted:
-	goto_if_set FLAG_UNUSED_0x04E, TeerthKumon_EventScript_HirshDone
+	goto_if_set FLAG_TEERTH_GUMMIES_RECEIVED, TeerthKumon_EventScript_HirshDone
 	msgbox TeerthKumon_Text_PreviousTaskGummies, MSGBOX_DEFAULT
-	setflag FLAG_UNUSED_0x034
-	setflag FLAG_UNUSED_0x04E
+	setflag FLAG_TEERTH_GUMMIES_RECEIVED_LEGACY
+	setflag FLAG_TEERTH_GUMMIES_RECEIVED
 	release
 	end
 
 TeerthKumon_EventScript_Marker::
 	lockall
-	goto_if_set FLAG_UNUSED_0x04D, TeerthKumon_EventScript_MarkerUsed
-	goto_if_unset FLAG_UNUSED_0x04C, TeerthKumon_EventScript_MarkerNoticed
+	goto_if_set FLAG_TEERTH_UNIBROW_DRAWN, TeerthKumon_EventScript_MarkerUsed
+	goto_if_unset FLAG_TEERTH_NEED_UNIBROW, TeerthKumon_EventScript_MarkerNoticed
 	msgbox TeerthKumon_Text_FoundMarker, MSGBOX_DEFAULT
-	setflag FLAG_UNUSED_0x04D
+	setflag FLAG_TEERTH_UNIBROW_DRAWN
 	releaseall
 	end
 

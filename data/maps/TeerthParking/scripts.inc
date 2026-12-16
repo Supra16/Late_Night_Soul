@@ -4,12 +4,12 @@ TeerthParking_MapScripts::
 	.byte 0
 
 TeerthParking_OnTransition:
-	setflag FLAG_UNUSED_0x035
-	setflag FLAG_UNUSED_0x036
-	setflag FLAG_UNUSED_0x038
-	setflag FLAG_UNUSED_0x039
-	setflag FLAG_UNUSED_0x03A
-	setflag FLAG_UNUSED_0x03B
+	setflag FLAG_TEERTH_HIDE_LEADER
+	setflag FLAG_TEERTH_HIDE_PARTNER
+	setflag FLAG_TEERTH_HIDE_THEATER_GIRL
+	setflag FLAG_TEERTH_HIDE_PARKING_TRAINER_1
+	setflag FLAG_TEERTH_HIDE_PARKING_TRAINER_2
+	setflag FLAG_TEERTH_HIDE_MEW
 	end
 
 TeerthParking_OnFrame:
@@ -18,15 +18,15 @@ TeerthParking_OnFrame:
 
 TeerthParking_EventScript_PizzaExitScene:
 	setvar VAR_TEMP_1, 1
-	goto_if_unset FLAG_UNUSED_0x041, TeerthParking_EventScript_SceneEnd
-	goto_if_set FLAG_UNUSED_0x054, TeerthParking_EventScript_SceneEnd
-	goto_if_set FLAG_UNUSED_0x04F, TeerthParking_EventScript_SceneEnd
+	goto_if_unset FLAG_TEERTH_GAME_BALL_RECEIVED, TeerthParking_EventScript_SceneEnd
+	goto_if_set FLAG_TEERTH_THEATER_ALERT_DONE, TeerthParking_EventScript_SceneEnd
+	goto_if_set FLAG_TEERTH_CAR_KEYS_RECEIVED, TeerthParking_EventScript_SceneEnd
 	getplayerxy VAR_0x8004, VAR_0x8005
 	goto_if_ne VAR_0x8004, 23, TeerthParking_EventScript_SceneEnd
 	goto_if_ne VAR_0x8005, 9, TeerthParking_EventScript_SceneEnd
 	lockall
 	fadescreen FADE_TO_BLACK
-	clearflag FLAG_UNUSED_0x038
+	clearflag FLAG_TEERTH_HIDE_THEATER_GIRL
 	addobject 14
 	applymovement OBJ_EVENT_ID_PLAYER, TeerthParking_Movement_FaceLeft
 	waitmovement 0
@@ -36,8 +36,8 @@ TeerthParking_EventScript_PizzaExitScene:
 	applymovement 14, TeerthParking_Movement_GirlToTheater
 	waitmovement 0
 	removeobject 14
-	setflag FLAG_UNUSED_0x038
-	setflag FLAG_UNUSED_0x054
+	setflag FLAG_TEERTH_HIDE_THEATER_GIRL
+	setflag FLAG_TEERTH_THEATER_ALERT_DONE
 	releaseall
 TeerthParking_EventScript_SceneEnd:
 	end
@@ -85,7 +85,7 @@ TeerthParking_EventScript_ReturnToMauville:
 TeerthParking_EventScript_Guide::
 	lock
 	faceplayer
-	goto_if_set FLAG_UNUSED_0x037, TeerthParking_EventScript_GuideVictory
+	goto_if_set FLAG_TEERTH_DEFEATED, TeerthParking_EventScript_GuideVictory
 	msgbox TeerthParking_Text_Guide, MSGBOX_DEFAULT
 	release
 	end
@@ -119,11 +119,11 @@ TeerthParking_EventScript_EnterKumon::
 
 TeerthParking_EventScript_BossCar::
 	lockall
-	goto_if_set FLAG_UNUSED_0x037, TeerthParking_EventScript_BossDone
-	goto_if_unset FLAG_UNUSED_0x040, TeerthParking_EventScript_BossLocked
-	goto_if_unset FLAG_UNUSED_0x041, TeerthParking_EventScript_BossLocked
-	goto_if_unset FLAG_UNUSED_0x042, TeerthParking_EventScript_BossLocked
-	goto_if_unset FLAG_UNUSED_0x04F, TeerthParking_EventScript_BossLocked
+	goto_if_set FLAG_TEERTH_DEFEATED, TeerthParking_EventScript_BossDone
+	goto_if_unset FLAG_TEERTH_PROJECTOR_FIXED, TeerthParking_EventScript_BossLocked
+	goto_if_unset FLAG_TEERTH_GAME_BALL_RECEIVED, TeerthParking_EventScript_BossLocked
+	goto_if_unset FLAG_TEERTH_HIRSH_DEFEATED, TeerthParking_EventScript_BossLocked
+	goto_if_unset FLAG_TEERTH_CAR_KEYS_RECEIVED, TeerthParking_EventScript_BossLocked
 	msgbox TeerthParking_Text_Interrupted, MSGBOX_DEFAULT
 	fadescreenswapbuffers FADE_TO_BLACK
 	delay 45
@@ -137,14 +137,14 @@ TeerthParking_EventScript_MoveBossAside:
 	setobjectxyperm LOCALID_TEERTH_BOSS, 27, 16
 	setobjectxyperm LOCALID_TEERTH_PARTNER, 28, 16
 TeerthParking_EventScript_RevealBoss:
-	clearflag FLAG_UNUSED_0x035
-	clearflag FLAG_UNUSED_0x036
+	clearflag FLAG_TEERTH_HIDE_LEADER
+	clearflag FLAG_TEERTH_HIDE_PARTNER
 	addobject LOCALID_TEERTH_BOSS
 	addobject LOCALID_TEERTH_PARTNER
 	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox TeerthParking_Text_BossIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_TEERTH, TeerthParking_Text_BossDefeat
-	setflag FLAG_UNUSED_0x037
+	setflag FLAG_TEERTH_DEFEATED
 	call TeerthParking_EventScript_GiveLeashBadge
 	releaseall
 	end
@@ -162,8 +162,8 @@ TeerthParking_EventScript_GiveLeashBadge:
 
 TeerthParking_EventScript_BossLocked::
 	msgbox TeerthParking_Text_BossLocked, MSGBOX_DEFAULT
-	goto_if_unset FLAG_UNUSED_0x054, TeerthParking_EventScript_BossLockedEnd
-	goto_if_set FLAG_UNUSED_0x04F, TeerthParking_EventScript_BossLockedEnd
+	goto_if_unset FLAG_TEERTH_THEATER_ALERT_DONE, TeerthParking_EventScript_BossLockedEnd
+	goto_if_set FLAG_TEERTH_CAR_KEYS_RECEIVED, TeerthParking_EventScript_BossLockedEnd
 	msgbox TeerthParking_Text_CheckTheater, MSGBOX_DEFAULT
 TeerthParking_EventScript_BossLockedEnd:
 	releaseall
@@ -177,7 +177,7 @@ TeerthParking_EventScript_BossDone::
 
 TeerthParking_EventScript_MythTruck::
 	lockall
-	goto_if_set FLAG_UNUSED_0x03C, TeerthParking_EventScript_MewAlreadyDefeated
+	goto_if_set FLAG_TEERTH_MEW_DEFEATED, TeerthParking_EventScript_MewAlreadyDefeated
 	msgbox TeerthParking_Text_MythTruck, MSGBOX_DEFAULT
 	closemessage
 	setobjectxyperm LOCALID_TEERTH_MYTH_MEW, 30, 28
@@ -186,7 +186,7 @@ TeerthParking_EventScript_MythTruck::
 	goto_if_ne VAR_0x8005, 28, TeerthParking_EventScript_RevealMew
 	setobjectxyperm LOCALID_TEERTH_MYTH_MEW, 34, 28
 TeerthParking_EventScript_RevealMew::
-	clearflag FLAG_UNUSED_0x03B
+	clearflag FLAG_TEERTH_HIDE_MEW
 	addobject LOCALID_TEERTH_MYTH_MEW
 	playmoncry SPECIES_MEW, CRY_MODE_NORMAL
 	waitmoncry
@@ -196,10 +196,10 @@ TeerthParking_EventScript_RevealMew::
 	dowildbattle
 	clearflag FLAG_TEMP_6
 	specialvar VAR_RESULT, GetBattleOutcome
-	setflag FLAG_UNUSED_0x03B
+	setflag FLAG_TEERTH_HIDE_MEW
 	removeobject LOCALID_TEERTH_MYTH_MEW
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, TeerthParking_EventScript_MewDone
-	setflag FLAG_UNUSED_0x03C
+	setflag FLAG_TEERTH_MEW_DEFEATED
 	msgbox TeerthParking_Text_MewDefeated, MSGBOX_DEFAULT
 TeerthParking_EventScript_MewDone::
 	releaseall

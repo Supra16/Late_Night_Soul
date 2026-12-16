@@ -78,6 +78,7 @@
 #include "constants/trainers.h"
 #include "constants/weather.h"
 #include "cable_club.h"
+#include "lns_trainer_custom.h"
 
 extern const struct BgTemplate gBattleBgTemplates[];
 extern const struct WindowTemplate *const gBattleWindowTemplates[];
@@ -415,6 +416,11 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_RUIN_MANIAC_FRLG] =     { _("RUIN MANIAC"), 12 },
     [TRAINER_CLASS_LADY_FRLG] =            { _("LADY"), 50 },
     [TRAINER_CLASS_PAINTER_FRLG] =         { _("PAINTER"), 4 },
+    // Late Night Soul: shown with her name as "5/10 UPENN INDO HUZZ".
+    [TRAINER_CLASS_UPENN_HUZZ] =           { _("5/10 UPENN"), 20 },
+    [TRAINER_CLASS_KIMONO_GIRL] =          { _("KIMONO GIRL"), 20 },
+    [TRAINER_CLASS_MIKA] =                 { _("MIKA"), 20 },
+    [TRAINER_CLASS_ROBOT] =                { _("ROBOT"), 15 },
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =
@@ -533,7 +539,7 @@ static void CB2_InitBattleInternal(void)
     {
         gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2 + 1);
         ScanlineEffect_Clear();
-        if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
+        if (!ShouldSkipBattleIntroSlide())
         {
             for (i = 0; i < DISPLAY_HEIGHT / 2; i++)
             {
@@ -572,7 +578,7 @@ static void CB2_InitBattleInternal(void)
     LoadBattleTextboxAndBackground();
     ResetSpriteData();
     ResetTasks();
-    if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
+    if (!ShouldSkipBattleIntroSlide())
         DrawBattleEntryBackground();
     FreeAllSpritePalettes();
     gReservedSpritePaletteCount = MAX_BATTLERS_COUNT;
@@ -2375,7 +2381,7 @@ void SpriteCB_WildMon(struct Sprite *sprite)
 {
     sprite->callback = SpriteCB_MoveWildMonToRight;
     StartSpriteAnimIfDifferent(sprite, 0);
-    if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
+    if (!ShouldSkipBattleIntroSlide())
     {
         if (WILD_DOUBLE_BATTLE)
             BeginNormalPaletteFade((0x10000 << sprite->sBattler) | (0x10000 << GetPartnerBattler(sprite->sBattler)), 0, 10, 10, RGB(8, 8, 8));
@@ -2388,7 +2394,7 @@ static void SpriteCB_MoveWildMonToRight(struct Sprite *sprite)
 {
     if ((gIntroSlideFlags & 1) == 0)
     {
-        if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
+        if (!ShouldSkipBattleIntroSlide())
             sprite->x2 += 2;
         else
             sprite->x2 = 0;
@@ -2408,7 +2414,7 @@ static void SpriteCB_WildMonShowHealthbox(struct Sprite *sprite)
         SetHealthboxSpriteVisible(gHealthboxSpriteIds[sprite->sBattler]);
         sprite->callback = SpriteCB_WildMonAnimate;
         StartSpriteAnimIfDifferent(sprite, 0);
-        if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
+        if (!ShouldSkipBattleIntroSlide())
         {
             if (WILD_DOUBLE_BATTLE)
                 BeginNormalPaletteFade((0x10000 << sprite->sBattler) | (0x10000 << GetPartnerBattler(sprite->sBattler)), 0, 10, 0, RGB(8, 8, 8));
@@ -3043,6 +3049,7 @@ void SwitchInClearSetData(enum BattlerId battler, struct Volatiles *volatilesCop
             gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
     }
     #endif // TESTING
+    LNS_TryApplyTrainerAbilityOverride(battler);
 
     Ai_UpdateSwitchInData(battler);
 }
@@ -3153,6 +3160,7 @@ static void DoBattleIntro(void)
                         gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
                 }
                 #endif
+                LNS_TryApplyTrainerAbilityOverride(battler);
             }
 
             // Draw sprite.
@@ -3453,6 +3461,8 @@ static void TryDoEventsBeforeFirstTurn(void)
             }
         }
         #endif // TESTING
+        for (enum BattlerId battler = 0; battler < gBattlersCount; ++battler)
+            LNS_TryApplyTrainerAbilityOverride(battler);
 
         gBattleStruct->speedTieBreaks = RandomUniform(RNG_SPEED_TIE, 0, Factorial(MAX_BATTLERS_COUNT) - 1);
         gBattleTurnCounter = 0;

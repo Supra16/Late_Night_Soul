@@ -8,9 +8,9 @@ TeerthCinema_OnFrame:
 
 TeerthCinema_EventScript_EntranceScene::
 	setvar VAR_TEMP_1, 1
-	goto_if_set FLAG_UNUSED_0x045, TeerthCinema_EventScript_SceneEnd
-	goto_if_set FLAG_UNUSED_0x040, TeerthCinema_EventScript_SceneEnd
-	goto_if_unset FLAG_UNUSED_0x041, TeerthCinema_EventScript_SceneEnd
+	goto_if_set FLAG_TEERTH_USHER_SCENE_DONE, TeerthCinema_EventScript_SceneEnd
+	goto_if_set FLAG_TEERTH_PROJECTOR_FIXED, TeerthCinema_EventScript_SceneEnd
+	goto_if_unset FLAG_TEERTH_GAME_BALL_RECEIVED, TeerthCinema_EventScript_SceneEnd
 	getplayerxy VAR_TEMP_3, VAR_TEMP_4
 	goto_if_lt VAR_TEMP_3, 14, TeerthCinema_EventScript_SceneEnd
 	goto_if_gt VAR_TEMP_3, 16, TeerthCinema_EventScript_SceneEnd
@@ -23,7 +23,7 @@ TeerthCinema_EventScript_EntranceScene::
 	msgbox TeerthCinema_Text_EntranceScene, MSGBOX_DEFAULT
 	applymovement 1, TeerthCinema_Movement_UsherReturn
 	waitmovement 0
-	setflag FLAG_UNUSED_0x045
+	setflag FLAG_TEERTH_USHER_SCENE_DONE
 	releaseall
 	end
 
@@ -48,12 +48,12 @@ TeerthCinema_Movement_StepBack:
 	step_end
 
 TeerthCinema_EventScript_ProjectionistShout::
-	goto_if_set FLAG_UNUSED_0x046, TeerthCinema_EventScript_SceneEnd
-	goto_if_set FLAG_UNUSED_0x040, TeerthCinema_EventScript_SceneEnd
-	goto_if_unset FLAG_UNUSED_0x041, TeerthCinema_EventScript_SceneEnd
+	goto_if_set FLAG_TEERTH_PROJECTIONIST_SHOUT_DONE, TeerthCinema_EventScript_SceneEnd
+	goto_if_set FLAG_TEERTH_PROJECTOR_FIXED, TeerthCinema_EventScript_SceneEnd
+	goto_if_unset FLAG_TEERTH_GAME_BALL_RECEIVED, TeerthCinema_EventScript_SceneEnd
 	lockall
 	msgbox TeerthCinema_Text_ProjectionistShout, MSGBOX_DEFAULT
-	setflag FLAG_UNUSED_0x046
+	setflag FLAG_TEERTH_PROJECTIONIST_SHOUT_DONE
 	releaseall
 	end
 
@@ -76,9 +76,9 @@ TeerthCinema_Text_NoMovies:
 
 TeerthCinema_EventScript_Hallway::
 	lockall
-	goto_if_set FLAG_UNUSED_0x040, TeerthCinema_EventScript_EnterProjector
-	goto_if_set FLAG_UNUSED_0x043, TeerthCinema_EventScript_EnterProjector
-	goto_if_unset FLAG_UNUSED_0x041, TeerthCinema_EventScript_HallwayNeedBall
+	goto_if_set FLAG_TEERTH_PROJECTOR_FIXED, TeerthCinema_EventScript_EnterProjector
+	goto_if_set FLAG_TEERTH_ASHNA_DEFEATED, TeerthCinema_EventScript_EnterProjector
+	goto_if_unset FLAG_TEERTH_GAME_BALL_RECEIVED, TeerthCinema_EventScript_HallwayNeedBall
 TeerthCinema_EventScript_EnterProjector:
 	warp MAP_TEERTH_PROJECTOR, 5, 15
 	waitstate
@@ -136,8 +136,8 @@ TeerthCinema_Text_ConcessionsWorker:
 TeerthCinema_EventScript_Usher::
 	lock
 	faceplayer
-	goto_if_set FLAG_UNUSED_0x040, TeerthCinema_EventScript_UsherAfter
-	goto_if_unset FLAG_UNUSED_0x041, TeerthCinema_EventScript_UsherBefore
+	goto_if_set FLAG_TEERTH_PROJECTOR_FIXED, TeerthCinema_EventScript_UsherAfter
+	goto_if_unset FLAG_TEERTH_GAME_BALL_RECEIVED, TeerthCinema_EventScript_UsherBefore
 	msgbox TeerthCinema_Text_Usher, MSGBOX_DEFAULT
 	release
 	end
@@ -155,8 +155,8 @@ TeerthCinema_EventScript_UsherAfter:
 TeerthCinema_EventScript_Projectionist::
 	lockall
 	faceplayer
-	goto_if_set FLAG_UNUSED_0x040, TeerthCinema_EventScript_ProjectionistAfter
-	goto_if_unset FLAG_UNUSED_0x041, TeerthCinema_EventScript_ProjectionistNeedBall
+	goto_if_set FLAG_TEERTH_PROJECTOR_FIXED, TeerthCinema_EventScript_ProjectionistAfter
+	goto_if_unset FLAG_TEERTH_GAME_BALL_RECEIVED, TeerthCinema_EventScript_ProjectionistNeedBall
 	msgbox TeerthCinema_Text_Projectionist, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -174,8 +174,8 @@ TeerthCinema_EventScript_ProjectionistNeedBall:
 TeerthCinema_EventScript_Patron::
 	lock
 	faceplayer
-	goto_if_set FLAG_UNUSED_0x040, TeerthCinema_EventScript_PatronAfter
-	goto_if_unset FLAG_UNUSED_0x041, TeerthCinema_EventScript_PatronBefore
+	goto_if_set FLAG_TEERTH_PROJECTOR_FIXED, TeerthCinema_EventScript_PatronAfter
+	goto_if_unset FLAG_TEERTH_GAME_BALL_RECEIVED, TeerthCinema_EventScript_PatronBefore
 	msgbox TeerthCinema_Text_Patron, MSGBOX_DEFAULT
 	release
 	end
@@ -200,7 +200,7 @@ TeerthCinema_EventScript_Screen::
 
 TeerthCinema_EventScript_Projector::
 	lockall
-	goto_if_set FLAG_UNUSED_0x040, TeerthCinema_EventScript_ProjectorAfter
+	goto_if_set FLAG_TEERTH_PROJECTOR_FIXED, TeerthCinema_EventScript_ProjectorAfter
 	msgbox TeerthCinema_Text_FindAshna, MSGBOX_DEFAULT
 	releaseall
 	end

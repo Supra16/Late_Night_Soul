@@ -60,10 +60,17 @@ Demo_EventScript_GymBeedrill::
 	release
 	end
 
-Demo_EventScript_GymHerdier::
+Demo_EventScript_GymSnowy::
 	lock
 	faceplayer
-	setwildbattle SPECIES_HERDIER, 8
+	playmoncry SPECIES_LILLIPUP, CRY_MODE_NORMAL
+	msgbox Demo_Text_SnowyChase, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	setwildbattle SPECIES_LILLIPUP, 8
+	bufferstring STR_VAR_1, Demo_Text_SnowyName
+	setvar VAR_0x8004, 0
+	callnative LNS_NameWildMon
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, Demo_EventScript_GymWildNotDefeated
@@ -73,10 +80,13 @@ Demo_EventScript_GymHerdier::
 	release
 	end
 
-Demo_EventScript_GymRockruff::
+Demo_EventScript_GymLila::
 	lock
 	faceplayer
-	setwildbattle SPECIES_ROCKRUFF, 7
+	setwildbattle SPECIES_GROWLITHE, 7
+	bufferstring STR_VAR_1, Demo_Text_LilaName
+	setvar VAR_0x8004, 0
+	callnative LNS_NameWildMon
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, Demo_EventScript_GymWildNotDefeated
@@ -111,7 +121,10 @@ Demo_EventScript_NihaalAfterBattle::
 	special HasEnoughMonsForDoubleBattle
 	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, Demo_EventScript_NeedTwoMons
 	setflag FLAG_TEMP_5
-	setwildbattle SPECIES_BUZZWOLE, 7, ITEM_NONE, SPECIES_STOUTLAND, 7, ITEM_NONE
+	setwildbattle SPECIES_BUZZWOLE, 7, ITEM_NONE, SPECIES_GROWLITHE, 7, ITEM_NONE
+	bufferstring STR_VAR_1, Demo_Text_SiaName
+	setvar VAR_0x8004, 1
+	callnative LNS_NameWildMon
 	dowildbattle
 	clearflag FLAG_TEMP_5
 	specialvar VAR_RESULT, GetBattleOutcome
@@ -194,6 +207,22 @@ Demo_Text_Crash:
 Demo_Text_BetaEnding:
 	.string "Thanks for playing the beta!\p"
 	.string "Stay tuned for the full release.$"
+
+Demo_Text_SnowyName:
+	.string "SNOWY$"
+
+Demo_Text_LilaName:
+	.string "LILA$"
+
+Demo_Text_SiaName:
+	.string "SIA$"
+
+Demo_Text_SnowyChase:
+	.string "SNOWY: Woof!\p"
+	.string "Out of my way, I'm chasing NIHAAL\n"
+	.string "like I chased him out of LEADER\l"
+	.string "SURYA's house. I'll make sure he\l"
+	.string "never watches a WORLD CUP game again.$"
 
 Demo_Text_NeedTwoMons:
 	.string "NIHAAL: Something is coming!\n"
@@ -566,7 +595,7 @@ RivalsHouse_1F_Text_MayWhoAreYou:
 	.string "I have this dream of becoming friends\l"
 	.string "with POKéMON all over the world.\p"
 	.string "I… I heard about you, {PLAYER}{KUN}, from\n"
-	.string "my dad, PROF. BIRCH.\p"
+	.string "my dad, PROF. RAMA BULUSU.\p"
 	.string "I was hoping that you would be nice,\n"
 	.string "{PLAYER}{KUN}, and that we could be friends.\p"
 	.string "Oh, this is silly, isn't it?\n"
@@ -584,9 +613,10 @@ RivalsHouse_1F_Text_BrendanWhoAreYou:
 	.string "Oh, you're {PLAYER}, aren't you?\n"
 	.string "Moved in next door, right?\p"
 	.string "I didn't know that you're a girl.\p"
-	.string "Dad, PROF. BIRCH, said that our new\n"
-	.string "next-door neighbor is a GYM LEADER's\l"
-	.string "kid, so I assumed you'd be a guy.\p"
+	.string "Dad, PROF. RAMA BULUSU, said that\n"
+	.string "our new next-door neighbor is a\l"
+	.string "GYM LEADER's kid, so I assumed\l"
+	.string "you'd be a guy.\p"
 	.string "My name's BRENDAN.\n"
 	.string "So, hi, neighbor!\p"
 	.string "Huh? Hey, {PLAYER}, don't you have\n"

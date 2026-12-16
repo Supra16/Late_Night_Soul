@@ -4,18 +4,18 @@ TeerthPizza_MapScripts::
 	.byte 0
 
 TeerthPizza_OnTransition:
-	goto_if_set FLAG_UNUSED_0x047, TeerthPizza_HideWorker
-	goto_if_unset FLAG_UNUSED_0x041, TeerthPizza_CheckAlcremie
+	goto_if_set FLAG_TEERTH_STEEB_DISTRACTED, TeerthPizza_HideWorker
+	goto_if_unset FLAG_TEERTH_GAME_BALL_RECEIVED, TeerthPizza_CheckAlcremie
 TeerthPizza_HideWorker:
-	setflag FLAG_UNUSED_0x04B
+	setflag FLAG_TEERTH_HIDE_PIZZA_WORKER
 TeerthPizza_CheckAlcremie:
-	goto_if_unset FLAG_UNUSED_0x048, TeerthPizza_TransitionDone
+	goto_if_unset FLAG_TEERTH_ALCREMIE_CLEARED, TeerthPizza_TransitionDone
 	setobjectxyperm 3, 14, 6
 TeerthPizza_TransitionDone:
 	end
 
 TeerthPizza_OnResume:
-	goto_if_unset FLAG_UNUSED_0x049, TeerthPizza_ResumeDone
+	goto_if_unset FLAG_TEERTH_PIZZA_PREPARED, TeerthPizza_ResumeDone
 	setmetatile 2, 9, 0x277, TRUE
 TeerthPizza_ResumeDone:
 	end
@@ -30,10 +30,10 @@ TeerthPizza_EventScript_Exit::
 TeerthPizza_EventScript_Steeb::
 	lockall
 	faceplayer
-	goto_if_set FLAG_UNUSED_0x041, TeerthPizza_EventScript_SteebDone
-	goto_if_set FLAG_UNUSED_0x049, TeerthPizza_EventScript_SteebPizza
-	goto_if_set FLAG_UNUSED_0x047, TeerthPizza_EventScript_SteebWaiting
-	goto_if_unset FLAG_UNUSED_0x04E, TeerthPizza_EventScript_SteebNoGummies
+	goto_if_set FLAG_TEERTH_GAME_BALL_RECEIVED, TeerthPizza_EventScript_SteebDone
+	goto_if_set FLAG_TEERTH_PIZZA_PREPARED, TeerthPizza_EventScript_SteebPizza
+	goto_if_set FLAG_TEERTH_STEEB_DISTRACTED, TeerthPizza_EventScript_SteebWaiting
+	goto_if_unset FLAG_TEERTH_GUMMIES_RECEIVED, TeerthPizza_EventScript_SteebNoGummies
 	msgbox TeerthPizza_Text_SteebIntro, MSGBOX_DEFAULT
 	msgbox TeerthPizza_Text_SmokeBreak, MSGBOX_DEFAULT
 	applymovement 1, TeerthPizza_Movement_ChefLeaveFirst
@@ -41,9 +41,9 @@ TeerthPizza_EventScript_Steeb::
 	msgbox TeerthPizza_Text_SteebShout, MSGBOX_DEFAULT
 	applymovement 1, TeerthPizza_Movement_ChefLeaveRest
 	waitmovement 0
-	setflag FLAG_UNUSED_0x04B
+	setflag FLAG_TEERTH_HIDE_PIZZA_WORKER
 	removeobject 1
-	setflag FLAG_UNUSED_0x047
+	setflag FLAG_TEERTH_STEEB_DISTRACTED
 	msgbox TeerthPizza_Text_PlayerIdea, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -61,7 +61,7 @@ TeerthPizza_EventScript_SteebWaiting:
 
 TeerthPizza_EventScript_SteebPizza:
 	msgbox TeerthPizza_Text_SteebPizza, MSGBOX_DEFAULT
-	setflag FLAG_UNUSED_0x041
+	setflag FLAG_TEERTH_GAME_BALL_RECEIVED
 	releaseall
 	end
 
@@ -98,7 +98,7 @@ TeerthPizza_EventScript_Chef::
 TeerthPizza_EventScript_Alcremie::
 	lock
 	faceplayer
-	goto_if_set FLAG_UNUSED_0x048, TeerthPizza_EventScript_AlcremieCalm
+	goto_if_set FLAG_TEERTH_ALCREMIE_CLEARED, TeerthPizza_EventScript_AlcremieCalm
 	msgbox TeerthPizza_Text_Alcremie, MSGBOX_DEFAULT
 	setwildbattle SPECIES_ALCREMIE, 20
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -111,7 +111,7 @@ TeerthPizza_EventScript_Alcremie::
 	end
 
 TeerthPizza_EventScript_AlcremieCaught:
-	setflag FLAG_UNUSED_0x04A
+	setflag FLAG_TEERTH_HIDE_ALCREMIE
 	removeobject 3
 	goto TeerthPizza_EventScript_AlcremieCleared
 TeerthPizza_EventScript_AlcremieWon:
@@ -119,7 +119,7 @@ TeerthPizza_EventScript_AlcremieWon:
 	waitmovement 0
 	setobjectxyperm 3, 14, 6
 TeerthPizza_EventScript_AlcremieCleared:
-	setflag FLAG_UNUSED_0x048
+	setflag FLAG_TEERTH_ALCREMIE_CLEARED
 	goto TeerthPizza_EventScript_PizzaSequence
 
 TeerthPizza_Movement_AlcremieAside:
@@ -129,7 +129,7 @@ TeerthPizza_Movement_AlcremieAside:
 
 TeerthPizza_EventScript_PizzaSequence:
 	msgbox TeerthPizza_Text_AddGummies, MSGBOX_DEFAULT
-	setflag FLAG_UNUSED_0x049
+	setflag FLAG_TEERTH_PIZZA_PREPARED
 	closemessage
 	fadescreen FADE_TO_BLACK
 	special LateNightEnding_HideRoom
@@ -152,16 +152,16 @@ TeerthPizza_Movement_SteebFaceTable:
 	step_end
 
 TeerthPizza_EventScript_AlcremieCalm:
-	goto_if_unset FLAG_UNUSED_0x049, TeerthPizza_EventScript_PizzaSequence
+	goto_if_unset FLAG_TEERTH_PIZZA_PREPARED, TeerthPizza_EventScript_PizzaSequence
 	msgbox TeerthPizza_Text_AlcremieCalm, MSGBOX_DEFAULT
 	release
 	end
 
 TeerthPizza_EventScript_Pizza::
 	lockall
-	goto_if_unset FLAG_UNUSED_0x047, TeerthPizza_EventScript_PizzaInactive
-	goto_if_unset FLAG_UNUSED_0x048, TeerthPizza_EventScript_PizzaGuarded
-	goto_if_set FLAG_UNUSED_0x049, TeerthPizza_EventScript_PizzaReady
+	goto_if_unset FLAG_TEERTH_STEEB_DISTRACTED, TeerthPizza_EventScript_PizzaInactive
+	goto_if_unset FLAG_TEERTH_ALCREMIE_CLEARED, TeerthPizza_EventScript_PizzaGuarded
+	goto_if_set FLAG_TEERTH_PIZZA_PREPARED, TeerthPizza_EventScript_PizzaReady
 	goto TeerthPizza_EventScript_PizzaSequence
 
 TeerthPizza_EventScript_PizzaInactive:

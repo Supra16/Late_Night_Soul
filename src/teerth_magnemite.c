@@ -120,7 +120,7 @@ static void Task_MagnemiteChallenge(u8 taskId)
 
     if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_TEERTH_PROJECTOR)
      || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_TEERTH_PROJECTOR)
-     || FlagGet(FLAG_UNUSED_0x040))
+     || FlagGet(FLAG_TEERTH_PROJECTOR_FIXED))
     {
         EndChallenge(taskId);
         return;

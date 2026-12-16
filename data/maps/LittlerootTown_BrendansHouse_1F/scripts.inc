@@ -1,7 +1,7 @@
 LateNight_EventScript_MauvilleScientist::
 	lock
 	faceplayer
-	goto_if_set FLAG_UNUSED_0x055, LateNight_EventScript_MauvilleWarp
+	goto_if_set FLAG_TEERTH_MEWTWO_GIFT_RECEIVED, LateNight_EventScript_MauvilleWarp
 	msgbox LateNight_Text_MauvilleScientist, MSGBOX_DEFAULT
 	givemon SPECIES_MEWTWO, 100, move1=MOVE_PSYCHIC, move2=MOVE_RECOVER, move3=MOVE_BARRIER, move4=MOVE_AMNESIA
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, LateNight_EventScript_MauvilleGiftDone
@@ -11,7 +11,7 @@ LateNight_EventScript_MauvilleScientist::
 	end
 
 LateNight_EventScript_MauvilleGiftDone:
-	setflag FLAG_UNUSED_0x055
+	setflag FLAG_TEERTH_MEWTWO_GIFT_RECEIVED
 	msgbox LateNight_Text_MauvilleGift, MSGBOX_DEFAULT
 LateNight_EventScript_MauvilleWarp:
 	special LateNightUpdateMewtwoMoves
@@ -31,14 +31,14 @@ LateNight_EventScript_TeleportMauville:
 
 LateNight_EventScript_TeleportTeerth:
 	msgbox LateNight_Text_TeerthWarp, MSGBOX_DEFAULT
-	setflag FLAG_UNUSED_0x040
-	setflag FLAG_UNUSED_0x041
-	setflag FLAG_UNUSED_0x042
-	setflag FLAG_UNUSED_0x043
-	setflag FLAG_UNUSED_0x044
-	setflag FLAG_UNUSED_0x04E
-	setflag FLAG_UNUSED_0x04F
-	setflag FLAG_UNUSED_0x054
+	setflag FLAG_TEERTH_PROJECTOR_FIXED
+	setflag FLAG_TEERTH_GAME_BALL_RECEIVED
+	setflag FLAG_TEERTH_HIRSH_DEFEATED
+	setflag FLAG_TEERTH_ASHNA_DEFEATED
+	setflag FLAG_TEERTH_HIDE_MAGNETON
+	setflag FLAG_TEERTH_GUMMIES_RECEIVED
+	setflag FLAG_TEERTH_CAR_KEYS_RECEIVED
+	setflag FLAG_TEERTH_THEATER_ALERT_DONE
 	settrainerflag TRAINER_TEERTH_PROJECTOR_ASHNA
 	settrainerflag TRAINER_TEERTH_KUMON_HIRSH
 	checkitem ITEM_TEERTH_CAR_KEYS
@@ -485,7 +485,7 @@ PlayersHouse_1F_Text_ItsOverWeMissedHim:
 PlayersHouse_1F_Text_GoIntroduceYourselfNextDoor:
 	.string "Oh, yes.\n"
 	.string "One of DAD's friends lives in town.\p"
-	.string "PROF. BIRCH is his name.\p"
+	.string "PROF. RAMA BULUSU is his name.\p"
 	.string "He lives right next door, so you should\n"
 	.string "go over and introduce yourself.$"
 
@@ -494,7 +494,7 @@ PlayersHouse_1F_Text_SeeYouHoney:
 
 PlayersHouse_1F_Text_DidYouMeetProfBirch:
 	.string "MOM: Did you introduce yourself to\n"
-	.string "PROF. BIRCH?$"
+	.string "PROF. RAMA BULUSU?$"
 
 PlayersHouse_1F_Text_YouShouldRestABit:
 	.string "MOM: How are you doing, {PLAYER}?\n"
@@ -557,7 +557,7 @@ PlayersHouse_1F_Text_TicketFromBrineyCameForYou:
 	.string "But your old man hasn't given up yet!\p"
 	.string "Oh, yes, I have something for you.\n"
 	.string "This came to you from someone named\l"
-	.string "MR. BRINEY.$"
+	.string "SULLIVAN.$"
 
 PlayersHouse_1F_Text_PortsInSlateportLilycove:
 	.string "DAD: Hm, a TICKET for a ferry?\p"

@@ -92,7 +92,11 @@
 #define MOVEMENT_TYPE_APPROACH_PLAYER_OWE              0x57
 #define MOVEMENT_TYPE_DESPAWN_OWE                      0x58
 #define MOVEMENT_TYPE_NIHAAL_GYM_CHASE                 0x59
-#define NUM_MOVEMENT_TYPES                             0x5A
+#define MOVEMENT_TYPE_LNS_SKY_PATROL                   0x5A // Late Night Soul: flies left/right over anything.
+#define MOVEMENT_TYPE_LNS_CHESS_ROOK                   0x5B // Late Night Soul: SAKSHAM LAB chess trainers (routes in event_object_movement.c).
+#define MOVEMENT_TYPE_LNS_CHESS_BISHOP                 0x5C
+#define MOVEMENT_TYPE_LNS_CHESS_KNIGHT                 0x5D
+#define NUM_MOVEMENT_TYPES                             0x5E
 
 #define MOVEMENT_ACTION_FACE_DOWN                       0x0
 #define MOVEMENT_ACTION_FACE_UP                         0x1

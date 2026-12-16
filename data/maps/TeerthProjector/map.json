@@ -40,7 +40,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TeerthProjector_EventScript_Magnemite",
-      "flag": "FLAG_UNUSED_0x044"
+      "flag": "FLAG_TEERTH_HIDE_MAGNETON"
     }
   ],
   "warp_events": [

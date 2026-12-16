@@ -18,6 +18,7 @@
 #include "debug.h"
 #include "event_data.h"
 #include "item.h"
+#include "lns_trainer_custom.h"
 #include "math_util.h"
 #include "pokemon.h"
 #include "random.h"
@@ -588,6 +589,13 @@ u32 BattleAI_ChooseMoveIndex(enum BattlerId battler)
     DecideTerastal(battler);
 
     struct ChosenAction chosen = ChooseMoveOrAction(battler);
+    u32 lnsMoveIndex;
+    enum BattlerId lnsTarget;
+    if (LNS_TryChooseInfightingMove(battler, &lnsMoveIndex, &lnsTarget)) // Late Night Soul: ALYSSA and NICOLE
+    {
+        chosen.moveIndex = lnsMoveIndex;
+        chosen.target = lnsTarget;
+    }
     gAiBattleData->chosenTarget[battler] = chosen.target;
 
     if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_NONE)

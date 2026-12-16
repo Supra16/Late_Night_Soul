@@ -139,7 +139,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TeerthParking_EventScript_Mew",
-      "flag": "FLAG_UNUSED_0x03B"
+      "flag": "FLAG_TEERTH_HIDE_MEW"
     },
     {
       "local_id": "LOCALID_TEERTH_BOSS",
@@ -153,7 +153,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TeerthParking_EventScript_BossCar",
-      "flag": "FLAG_UNUSED_0x035"
+      "flag": "FLAG_TEERTH_HIDE_LEADER"
     },
     {
       "local_id": "LOCALID_TEERTH_PARTNER",
@@ -167,7 +167,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TeerthParking_EventScript_BossCar",
-      "flag": "FLAG_UNUSED_0x036"
+      "flag": "FLAG_TEERTH_HIDE_PARTNER"
     },
     {
       "local_id": "LOCALID_TEERTH_DRIVING_BROWN",
@@ -208,7 +208,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TeerthParking_EventScript_TheaterGirl",
-      "flag": "FLAG_UNUSED_0x038"
+      "flag": "FLAG_TEERTH_HIDE_THEATER_GIRL"
     }
   ],
   "warp_events": [

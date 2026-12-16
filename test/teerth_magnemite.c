@@ -1,6 +1,7 @@
 #include "global.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "fieldmap.h"
 #include "script.h"
 #include "sprite.h"
 #include "task.h"
@@ -33,7 +34,10 @@ TEST("Teerth Magnemite creates an electric blast after 120 active frames")
     u8 i, monSprite, playerSprite;
     u8 oldGroup = gSaveBlock1Ptr->location.mapGroup;
     u8 oldNum = gSaveBlock1Ptr->location.mapNum;
-    bool8 oldFinished = FlagGet(FLAG_UNUSED_0x040);
+    bool8 oldFinished = FlagGet(FLAG_TEERTH_PROJECTOR_FIXED);
+    u8 oldPlayerSprite = gPlayerAvatar.spriteId;
+    struct BackupMapLayout oldMap = gBackupMapLayout;
+    u16 map[32 * 20] = {0};
 
     ResetTasks();
     ResetSpriteData();
@@ -57,7 +61,14 @@ TEST("Teerth Magnemite creates an electric blast after 120 active frames")
     gObjectEvents[i].mapGroup = MAP_GROUP(MAP_TEERTH_PROJECTOR);
     gObjectEvents[i].mapNum = MAP_NUM(MAP_TEERTH_PROJECTOR);
     gObjectEvents[i].spriteId = monSprite;
-    FlagClear(FLAG_UNUSED_0x040);
+    // The beam checks map collisions and borders. Give it an actual open
+    // interior instead of depending on whichever map a previous test left.
+    gBackupMapLayout.width = 32;
+    gBackupMapLayout.height = 20;
+    gBackupMapLayout.map = map;
+    gObjectEvents[i].currentCoords.x = MAP_OFFSET + 1;
+    gObjectEvents[i].currentCoords.y = MAP_OFFSET + 1;
+    FlagClear(FLAG_TEERTH_PROJECTOR_FIXED);
 
     StartTeerthMagnemiteChallenge();
     for (u16 frame = 0; frame < 120; frame++)
@@ -70,6 +81,8 @@ TEST("Teerth Magnemite creates an electric blast after 120 active frames")
     DestroySprite(&gSprites[playerSprite]);
     gSaveBlock1Ptr->location.mapGroup = oldGroup;
     gSaveBlock1Ptr->location.mapNum = oldNum;
+    gBackupMapLayout = oldMap;
+    gPlayerAvatar.spriteId = oldPlayerSprite;
     if (oldFinished)
-        FlagSet(FLAG_UNUSED_0x040);
+        FlagSet(FLAG_TEERTH_PROJECTOR_FIXED);
 }

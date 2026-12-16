@@ -747,6 +747,23 @@ static void Task_AccessPokemonBoxLink(u8 taskId)
     DestroyTask(taskId);
 }
 
+static void Task_UseBinoculars(u8 taskId)
+{
+    // Late Night Soul: only SID's sky gym has anything to see.
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_DEWFORD_TOWN_GYM)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DEWFORD_TOWN_GYM))
+        ScriptContext_SetupScript(DewfordTown_Gym_EventScript_UseBinoculars);
+    else
+        ScriptContext_SetupScript(EventScript_BinocularsNothing);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_Binoculars(u8 taskId)
+{
+    sItemUseOnFieldCB = Task_UseBinoculars;
+    SetUpItemUseOnFieldCallback(taskId);
+}
+
 void ItemUseOutOfBattle_CoinCase(u8 taskId)
 {
     ConvertIntToDecimalStringN(gStringVar1, GetCoins(), STR_CONV_MODE_LEFT_ALIGN, 4);

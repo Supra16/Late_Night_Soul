@@ -19,6 +19,7 @@
 #include "pokemon.h"
 #include "random.h"
 #include "battle_controllers.h"
+#include "lns_trainer_custom.h"
 #include "battle_interface.h"
 #include "text.h"
 #include "sound.h"
@@ -3269,6 +3270,7 @@ static void Cmd_switchindataupdate(void)
             gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
     }
     #endif
+    LNS_TryApplyTrainerAbilityOverride(battler);
 
     if (GetBattlerPartyState(battler)->isKnockedOff)
     {
@@ -8176,8 +8178,8 @@ static void SetBallThrowShakes(void)
         return;
     }
     odds = ComputeBallShakeOdds(odds);
-    // Four successful shakes at this threshold yield about an 80% catch rate.
-    if (odds < 61981)
+    // Late Night Soul: four successful shakes at this threshold yield about an 80% catch rate.
+    if (B_LNS_CATCH_SHAKE_FLOOR && odds < 61981)
         odds = 61981;
     for (shakes = 0; shakes < maxShakes; shakes++)
     {
