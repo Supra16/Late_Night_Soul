@@ -21,6 +21,21 @@ const u8 gQuestionMarksItemName[] = _("????????");
 
 const struct ItemInfo gItemsInfo[] =
 {
+    [ITEM_TEERTH_CAR_KEYS] =
+    {
+        .name = ITEM_NAME("Teerth's Keys"),
+        .pluralName = ITEM_PLURAL_NAME("Teerth's Keys"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "The keys to\n"
+            "TEERTH's car."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_KeyToRoom1,
+        .iconPalette = gItemIconPalette_Key,
+    },
     [ITEM_NONE] =
     {
         .name = gQuestionMarksItemName,

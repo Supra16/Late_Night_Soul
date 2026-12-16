@@ -61,6 +61,10 @@ static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_
 {
     [DIFFICULTY_NORMAL] =
     {
+        [TRAINER_TEERTH] =
+        {
+            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("How do you like my OLISE?\nHe's way better than YAMAL!{PAUSE_UNTIL_PRESS}"),
+        },
     },
 };
 

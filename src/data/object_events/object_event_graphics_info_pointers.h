@@ -390,6 +390,11 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SSAnne;
 // Begin Pokémon event objects
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokeBall;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Yart;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TeerthCar;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TeerthDrivingBrown;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TeerthDrivingRed;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TeerthVan;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TeerthMinivan;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Follower;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BallLight;
 
@@ -402,9 +407,13 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvi
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvilleOldMan2;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nihaal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Teerth;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TeerthPartner;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_NIHAAL] =                   &gObjectEventGraphicsInfo_Nihaal,
+    [OBJ_EVENT_GFX_TEERTH] =                   &gObjectEventGraphicsInfo_Teerth,
+    [OBJ_EVENT_GFX_TEERTH_PARTNER] =           &gObjectEventGraphicsInfo_TeerthPartner,
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
     [OBJ_EVENT_GFX_BRENDAN_MACH_BIKE] =        &gObjectEventGraphicsInfo_BrendanMachBike,
     [OBJ_EVENT_GFX_BRENDAN_SURFING] =          &gObjectEventGraphicsInfo_BrendanSurfing,
@@ -466,6 +475,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_NURSE] =                    &gObjectEventGraphicsInfo_Nurse,
     [OBJ_EVENT_GFX_ITEM_BALL] =                &gObjectEventGraphicsInfo_PokeBall,
     [OBJ_EVENT_GFX_YART] =                     &gObjectEventGraphicsInfo_Yart,
+    [OBJ_EVENT_GFX_TEERTH_CAR] =               &gObjectEventGraphicsInfo_TeerthCar,
+    [OBJ_EVENT_GFX_TEERTH_DRIVING_BROWN] =     &gObjectEventGraphicsInfo_TeerthDrivingBrown,
+    [OBJ_EVENT_GFX_TEERTH_DRIVING_RED] =       &gObjectEventGraphicsInfo_TeerthDrivingRed,
+    [OBJ_EVENT_GFX_TEERTH_VAN] =               &gObjectEventGraphicsInfo_TeerthVan,
+    [OBJ_EVENT_GFX_TEERTH_MINIVAN] =           &gObjectEventGraphicsInfo_TeerthMinivan,
     [OBJ_EVENT_GFX_BERRY_TREE] =               &gObjectEventGraphicsInfo_BerryTree,
     [OBJ_EVENT_GFX_BERRY_TREE_EARLY_STAGES] =  &gObjectEventGraphicsInfo_BerryTreeEarlyStages,
     [OBJ_EVENT_GFX_BERRY_TREE_LATE_STAGES] =   &gObjectEventGraphicsInfo_BerryTreeLateStages,

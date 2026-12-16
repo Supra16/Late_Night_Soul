@@ -128,6 +128,8 @@ const u32 gTrainerFrontPic_LeaderRoxanne[] = INCGFX_U32("graphics/trainers/front
 const u16 gTrainerPalette_LeaderRoxanne[] = INCGFX_U16("graphics/trainers/front_pics/leader_roxanne.png", ".gbapal");
 const u32 gTrainerFrontPic_Nihaal[] = INCGFX_U32("graphics/trainers/front_pics/nihaal.png", ".4bpp.smol");
 const u16 gTrainerPalette_Nihaal[] = INCGFX_U16("graphics/trainers/front_pics/nihaal.png", ".gbapal");
+const u32 gTrainerFrontPic_TeerthAndPartner[] = INCGFX_U32("graphics/trainers/front_pics/teerth_and_partner.png", ".4bpp.smol");
+const u16 gTrainerPalette_TeerthAndPartner[] = INCGFX_U16("graphics/trainers/front_pics/teerth_and_partner.png", ".gbapal");
 
 const u32 gTrainerFrontPic_LeaderBrawly[] = INCGFX_U32("graphics/trainers/front_pics/leader_brawly.png", ".4bpp.smol");
 const u16 gTrainerPalette_LeaderBrawly[] = INCGFX_U16("graphics/trainers/front_pics/leader_brawly.png", ".gbapal");
@@ -807,6 +809,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_NIHAAL] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Nihaal, gTrainerPalette_Nihaal),
+    },
+    [TRAINER_PIC_TEERTH_AND_PARTNER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_TeerthAndPartner, gTrainerPalette_TeerthAndPartner),
     },
     [TRAINER_PIC_LEADER_BRAWLY] =
     {

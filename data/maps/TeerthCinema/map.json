@@ -1,0 +1,89 @@
+{
+  "id": "MAP_TEERTH_CINEMA",
+  "name": "TeerthCinema",
+  "layout": "LAYOUT_TEERTH_CINEMA",
+  "music": "MUS_CONTEST_LOBBY",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_LITTLEROOT_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "x": 15, "y": 13, "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0, "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthCinema_EventScript_Usher", "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MAN_4",
+      "x": 23, "y": 9, "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0, "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthCinema_EventScript_Projectionist", "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 7, "y": 13, "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0, "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthCinema_EventScript_Patron", "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "x": 12, "y": 7, "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0, "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthCinema_EventScript_ConcessionsWorker", "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MAN_4",
+      "x": 18, "y": 7, "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0, "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthCinema_EventScript_ConcessionsWorker", "flag": "0"
+    }
+  ],
+  "warp_events": [
+    { "x": 14, "y": 16, "elevation": 3, "dest_map": "MAP_TEERTH_PARKING", "dest_warp_id": "2" },
+    { "x": 15, "y": 16, "elevation": 3, "dest_map": "MAP_TEERTH_PARKING", "dest_warp_id": "2" },
+    { "x": 26, "y": 5, "elevation": 3, "dest_map": "MAP_TEERTH_PROJECTOR", "dest_warp_id": "0" },
+    { "x": 16, "y": 16, "elevation": 3, "dest_map": "MAP_TEERTH_PARKING", "dest_warp_id": "2" }
+  ],
+  "coord_events": [
+    { "type": "trigger", "x": 22, "y": 11, "elevation": 3, "var": "VAR_TEMP_0", "var_value": "0", "script": "TeerthCinema_EventScript_ProjectionistShout" },
+    { "type": "trigger", "x": 23, "y": 11, "elevation": 3, "var": "VAR_TEMP_0", "var_value": "0", "script": "TeerthCinema_EventScript_ProjectionistShout" },
+    { "type": "trigger", "x": 24, "y": 11, "elevation": 3, "var": "VAR_TEMP_0", "var_value": "0", "script": "TeerthCinema_EventScript_ProjectionistShout" },
+    { "type": "trigger", "x": 23, "y": 12, "elevation": 3, "var": "VAR_TEMP_0", "var_value": "0", "script": "TeerthCinema_EventScript_ProjectionistShout" },
+    { "type": "trigger", "x": 24, "y": 12, "elevation": 3, "var": "VAR_TEMP_0", "var_value": "0", "script": "TeerthCinema_EventScript_ProjectionistShout" },
+    { "type": "trigger", "x": 25, "y": 12, "elevation": 3, "var": "VAR_TEMP_0", "var_value": "0", "script": "TeerthCinema_EventScript_ProjectionistShout" },
+    { "type": "trigger", "x": 26, "y": 3, "elevation": 3, "var": "VAR_TEMP_0", "var_value": "0", "script": "TeerthCinema_EventScript_Hallway" },
+    { "type": "trigger", "x": 25, "y": 3, "elevation": 3, "var": "VAR_TEMP_0", "var_value": "0", "script": "TeerthCinema_EventScript_Hallway" },
+    { "type": "trigger", "x": 26, "y": 5, "elevation": 3, "var": "VAR_TEMP_0", "var_value": "0", "script": "TeerthCinema_EventScript_Hallway" },
+    { "type": "trigger", "x": 14, "y": 16, "elevation": 3, "var": "VAR_TEMP_0", "var_value": "0", "script": "TeerthCinema_EventScript_Exit" },
+    { "type": "trigger", "x": 15, "y": 16, "elevation": 3, "var": "VAR_TEMP_0", "var_value": "0", "script": "TeerthCinema_EventScript_Exit" },
+    { "type": "trigger", "x": 16, "y": 16, "elevation": 3, "var": "VAR_TEMP_0", "var_value": "0", "script": "TeerthCinema_EventScript_Exit" }
+  ],
+  "bg_events": [
+    { "type": "sign", "x": 4, "y": 4, "elevation": 3, "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY", "script": "TeerthCinema_EventScript_ClosedHallway" },
+    { "type": "sign", "x": 12, "y": 10, "elevation": 3, "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH", "script": "TeerthCinema_EventScript_ConcessionsCounter" },
+    { "type": "sign", "x": 18, "y": 10, "elevation": 3, "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH", "script": "TeerthCinema_EventScript_ConcessionsCounter" }
+  ]
+}

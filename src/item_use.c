@@ -1122,6 +1122,10 @@ void ItemUseOutOfBattle_EvolutionStone(u8 taskId)
 
 static u32 GetBallThrowableState(void)
 {
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_TEERTH_PARKING)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_TEERTH_PARKING)
+     && FlagGet(FLAG_TEMP_6))
+        return BALL_THROW_UNABLE_DISABLED_FLAG;
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F)
      && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F))
         return BALL_THROW_UNABLE_DISABLED_FLAG;

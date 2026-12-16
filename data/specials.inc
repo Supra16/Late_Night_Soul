@@ -640,3 +640,6 @@ gSpecials::
 	def_special LateNightOpening_RevealRoom
 	def_special LateNightEnding_HideRoom
 	def_special LateNightFindOriginalStarter
+	def_special LateNightUpdateMewtwoMoves
+	def_special StartTeerthMagnemiteChallenge
+	def_special StopTeerthMagnemiteChallenge

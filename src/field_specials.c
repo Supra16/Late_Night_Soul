@@ -5790,3 +5790,32 @@ u16 LateNightFindOriginalStarter(void)
     }
     return SPECIES_NONE;
 }
+
+// Refresh the old test gift without replacing the player's Pokemon or stats.
+void LateNightUpdateMewtwoMoves(void)
+{
+    u32 i, slot;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gPlayerParty[i];
+        bool32 knowsPsychic = FALSE;
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_MEWTWO
+         || GetMonData(mon, MON_DATA_LEVEL) != 100
+         || GetMonData(mon, MON_DATA_IS_EGG))
+            continue;
+        for (slot = 0; slot < MAX_MON_MOVES; slot++)
+        {
+            if (GetMonData(mon, MON_DATA_MOVE1 + slot) == MOVE_PSYCHIC)
+                knowsPsychic = TRUE;
+        }
+        for (slot = 0; slot < MAX_MON_MOVES; slot++)
+        {
+            if (GetMonData(mon, MON_DATA_MOVE1 + slot) == MOVE_MIST)
+            {
+                // Avoid duplicate Psychic slots on the old default moveset.
+                SetMonMoveSlot(mon, knowsPsychic ? MOVE_BARRIER : MOVE_PSYCHIC, slot);
+                knowsPsychic = TRUE;
+            }
+        }
+    }
+}

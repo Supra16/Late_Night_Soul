@@ -1,0 +1,356 @@
+{
+  "id": "MAP_TEERTH_PARKING",
+  "name": "TeerthParking",
+  "layout": "LAYOUT_TEERTH_PARKING",
+  "music": "MUS_OLDALE",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_LITTLEROOT_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_TEERTH_GUIDE",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 16,
+      "y": 34,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthParking_EventScript_Guide",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TEERTH_CAR_1",
+      "graphics_id": "OBJ_EVENT_GFX_TEERTH_VAN",
+      "x": 10,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthParking_EventScript_ParkedCar",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TEERTH_CAR_2",
+      "graphics_id": "OBJ_EVENT_GFX_TEERTH_CAR",
+      "x": 10,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthParking_EventScript_ParkedCar",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TEERTH_PARKED_CAR_1",
+      "graphics_id": "OBJ_EVENT_GFX_TEERTH_MINIVAN",
+      "x": 10,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthParking_EventScript_ParkedCar",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TEERTH_CAR_3",
+      "graphics_id": "OBJ_EVENT_GFX_TEERTH_MINIVAN",
+      "x": 25,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthParking_EventScript_ParkedCar",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TEERTH_CAR_BOSS",
+      "graphics_id": "OBJ_EVENT_GFX_TEERTH_VAN",
+      "x": 25,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthParking_EventScript_BossCar",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TEERTH_PARKED_CAR_2",
+      "graphics_id": "OBJ_EVENT_GFX_TEERTH_CAR",
+      "x": 25,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthParking_EventScript_ParkedCar",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TEERTH_MYTH_TRUCK",
+      "graphics_id": "OBJ_EVENT_GFX_TRUCK",
+      "x": 32,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthParking_EventScript_MythTruck",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TEERTH_MYTH_MEW",
+      "graphics_id": "OBJ_EVENT_GFX_MEW",
+      "x": 30,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthParking_EventScript_Mew",
+      "flag": "FLAG_UNUSED_0x03B"
+    },
+    {
+      "local_id": "LOCALID_TEERTH_BOSS",
+      "graphics_id": "OBJ_EVENT_GFX_TEERTH",
+      "x": 27,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthParking_EventScript_BossCar",
+      "flag": "FLAG_UNUSED_0x035"
+    },
+    {
+      "local_id": "LOCALID_TEERTH_PARTNER",
+      "graphics_id": "OBJ_EVENT_GFX_TEERTH_PARTNER",
+      "x": 28,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthParking_EventScript_BossCar",
+      "flag": "FLAG_UNUSED_0x036"
+    },
+    {
+      "local_id": "LOCALID_TEERTH_DRIVING_BROWN",
+      "graphics_id": "OBJ_EVENT_GFX_TEERTH_DRIVING_BROWN",
+      "x": 8,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthParking_EventScript_ParkedCar",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TEERTH_DRIVING_RED",
+      "graphics_id": "OBJ_EVENT_GFX_TEERTH_DRIVING_RED",
+      "x": 19,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthParking_EventScript_ParkedCar",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "x": 22,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TeerthParking_EventScript_TheaterGirl",
+      "flag": "FLAG_UNUSED_0x038"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 17,
+      "y": 37,
+      "elevation": 3,
+      "dest_map": "MAP_LITTLEROOT_TOWN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 37,
+      "elevation": 3,
+      "dest_map": "MAP_LITTLEROOT_TOWN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_TEERTH_CINEMA",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 23,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_TEERTH_PIZZA",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 32,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_TEERTH_KUMON",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "TeerthParking_EventScript_EnterCinema"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "TeerthParking_EventScript_EnterPizza"
+    },
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "TeerthParking_EventScript_EnterKumon"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 37,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "TeerthParking_EventScript_Exit"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 37,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "TeerthParking_EventScript_Exit"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 15,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "TeerthParking_EventScript_ParkedCar"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 17,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "TeerthParking_EventScript_ParkedCar"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 25,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "TeerthParking_EventScript_ParkedCar"
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 13,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "TeerthParking_EventScript_ParkedCar"
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 15,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "TeerthParking_EventScript_BossCar"
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 27,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "TeerthParking_EventScript_ParkedCar"
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 28,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "TeerthParking_EventScript_MythTruck"
+    }
+  ]
+}

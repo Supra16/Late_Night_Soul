@@ -1,8 +1,88 @@
+LateNight_EventScript_MauvilleScientist::
+	lock
+	faceplayer
+	goto_if_set FLAG_UNUSED_0x055, LateNight_EventScript_MauvilleWarp
+	msgbox LateNight_Text_MauvilleScientist, MSGBOX_DEFAULT
+	givemon SPECIES_MEWTWO, 100, move1=MOVE_PSYCHIC, move2=MOVE_RECOVER, move3=MOVE_BARRIER, move4=MOVE_AMNESIA
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, LateNight_EventScript_MauvilleGiftDone
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, LateNight_EventScript_MauvilleGiftDone
+	msgbox LateNight_Text_MauvilleNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+LateNight_EventScript_MauvilleGiftDone:
+	setflag FLAG_UNUSED_0x055
+	msgbox LateNight_Text_MauvilleGift, MSGBOX_DEFAULT
+LateNight_EventScript_MauvilleWarp:
+	special LateNightUpdateMewtwoMoves
+	msgbox LateNight_Text_ChooseTeleport, MSGBOX_DEFAULT
+	multichoice 0, 0, MULTI_LATE_NIGHT_TELEPORT, FALSE
+	goto_if_eq VAR_RESULT, 0, LateNight_EventScript_TeleportMauville
+	goto_if_eq VAR_RESULT, 1, LateNight_EventScript_TeleportTeerth
+	release
+	end
+
+LateNight_EventScript_TeleportMauville:
+	msgbox LateNight_Text_MauvilleWarp, MSGBOX_DEFAULT
+	warp MAP_MAUVILLE_CITY, 20, 10
+	waitstate
+	release
+	end
+
+LateNight_EventScript_TeleportTeerth:
+	msgbox LateNight_Text_TeerthWarp, MSGBOX_DEFAULT
+	setflag FLAG_UNUSED_0x040
+	setflag FLAG_UNUSED_0x041
+	setflag FLAG_UNUSED_0x042
+	setflag FLAG_UNUSED_0x043
+	setflag FLAG_UNUSED_0x044
+	setflag FLAG_UNUSED_0x04E
+	setflag FLAG_UNUSED_0x04F
+	setflag FLAG_UNUSED_0x054
+	settrainerflag TRAINER_TEERTH_PROJECTOR_ASHNA
+	settrainerflag TRAINER_TEERTH_KUMON_HIRSH
+	checkitem ITEM_TEERTH_CAR_KEYS
+	goto_if_eq VAR_RESULT, TRUE, LateNight_EventScript_TeerthWarpReady
+	additem ITEM_TEERTH_CAR_KEYS
+LateNight_EventScript_TeerthWarpReady:
+	setflag FLAG_TEERTH_RETURN_TO_MAUVILLE
+	special HealPlayerParty
+	warp MAP_TEERTH_PARKING, 23, 15
+	waitstate
+	applymovement OBJ_EVENT_ID_PLAYER, LateNight_Movement_FaceTeerthCar
+	waitmovement 0
+	release
+	end
+
+LateNight_Movement_FaceTeerthCar:
+	face_right
+	step_end
+
+LateNight_Text_MauvilleScientist:
+	.string "SCIENTIST: I have a powerful partner\n"
+	.string "for your trip to MAUVILLE CITY!$"
+LateNight_Text_MauvilleGift:
+	.string "{PLAYER} received a Lv. 100 MEWTWO!$"
+LateNight_Text_MauvilleNoRoom:
+	.string "There's no room for MEWTWO. Make\n"
+	.string "some space, then come back.$"
+LateNight_Text_MauvilleWarp:
+	.string "SCIENTIST: Off to MAUVILLE CITY!$"
+
+LateNight_Text_ChooseTeleport:
+	.string "SCIENTIST: Where would you like to\n"
+	.string "go? The car shortcut completes\l"
+	.string "TEERTH's errands for you.$"
+LateNight_Text_TeerthWarp:
+	.string "SCIENTIST: Your team's healed, and\n"
+	.string "TEERTH's prerequisites are met!\p"
+	.string "Talk to the red car to battle him.$"
+
 LateNight_EventScript_SecretFridge::
 	lockall
 	goto_if_set FLAG_UNUSED_0x030, LateNight_EventScript_SecretFridgeEmpty
 	msgbox LateNight_Text_SecretFridge, MSGBOX_DEFAULT
-	givemon SPECIES_MEWTWO, 100
+	givemon SPECIES_MEWTWO, 100, move1=MOVE_PSYCHIC, move2=MOVE_RECOVER, move3=MOVE_BARRIER, move4=MOVE_AMNESIA
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, LateNight_EventScript_SecretMewtwoParty
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, LateNight_EventScript_SecretMewtwoPC
 	msgbox LateNight_Text_SecretMewtwoNoRoom, MSGBOX_DEFAULT

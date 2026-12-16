@@ -14,6 +14,15 @@ extern const struct Tileset gTileset_NihaalGym;
 extern const struct Tileset gTileset_GenericBuilding1;
 extern const struct Tileset gTileset_General;
 extern const struct Tileset gTileset_Petalburg;
+extern const struct Tileset gTileset_TeerthParking;
+extern const struct Tileset gTileset_TeerthCinema;
+extern const struct Tileset gTileset_TeerthProjector;
+extern const struct Tileset gTileset_TeerthPizza;
+extern const struct Tileset gTileset_MauvilleStreetsPrimary;
+extern const struct Tileset gTileset_MauvilleStreetsSecondary;
+
+extern const struct Tileset gTileset_TeerthParkingRedesignPrimary;
+extern const struct Tileset gTileset_TeerthParkingRedesignSecondary;
 extern const struct Tileset gTileset_Rustboro;
 extern const struct Tileset gTileset_Fallarbor;
 extern const struct Tileset gTileset_Mauville;

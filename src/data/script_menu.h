@@ -1,4 +1,11 @@
 // multichoice lists
+static const struct MenuAction MultichoiceList_TeerthKumonIdentity[] =
+{
+    {COMPOUND_STRING("TEERTH")},
+    {COMPOUND_STRING("MAHIKA")},
+    {COMPOUND_STRING("GOKU")},
+};
+
 static const struct MenuAction MultichoiceList_BrineyOnDewford[] =
 {
     {COMPOUND_STRING("PETALBURG")},
@@ -1133,8 +1140,17 @@ struct MultichoiceListStruct
     u8 count;
 };
 
+static const struct MenuAction sMultichoiceList_LateNightTeleport[] =
+{
+    {COMPOUND_STRING("MAUVILLE CITY")},
+    {COMPOUND_STRING("TEERTH'S CAR")},
+    {gText_Cancel2},
+};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
+    [MULTI_TEERTH_KUMON_IDENTITY]       = MULTICHOICE(MultichoiceList_TeerthKumonIdentity),
+    [MULTI_LATE_NIGHT_TELEPORT]         = MULTICHOICE(sMultichoiceList_LateNightTeleport),
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
     [MULTI_PC]                         = MULTICHOICE(MultichoiceList_Exit),
     [MULTI_ENTERINFO]                  = MULTICHOICE(MultichoiceList_EnterInfo),

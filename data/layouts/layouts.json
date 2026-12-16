@@ -9323,6 +9323,61 @@
       "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_TEERTH_PARKING",
+      "name": "TeerthParking_Layout",
+      "width": 36,
+      "height": 50,
+      "primary_tileset": "gTileset_TeerthParkingRedesignPrimary",
+      "secondary_tileset": "gTileset_TeerthParkingRedesignSecondary",
+      "border_filepath": "data/layouts/TeerthParking/border.bin",
+      "blockdata_filepath": "data/layouts/TeerthParking/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TEERTH_CINEMA",
+      "name": "TeerthCinema_Layout",
+      "width": 31,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TeerthCinema",
+      "border_filepath": "data/layouts/TeerthCinema/border.bin",
+      "blockdata_filepath": "data/layouts/TeerthCinema/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TEERTH_PIZZA",
+      "name": "TeerthPizza_Layout",
+      "width": 17,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TeerthPizza",
+      "border_filepath": "data/layouts/TeerthPizza/border.bin",
+      "blockdata_filepath": "data/layouts/TeerthPizza/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TEERTH_KUMON",
+      "name": "TeerthKumon_Layout",
+      "width": 12,
+      "height": 11,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PokemonSchool",
+      "border_filepath": "data/layouts/TeerthKumon/border.bin",
+      "blockdata_filepath": "data/layouts/TeerthKumon/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TEERTH_PROJECTOR",
+      "name": "TeerthProjector_Layout",
+      "width": 20,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TeerthProjector",
+      "border_filepath": "data/layouts/TeerthProjector/border.bin",
+      "blockdata_filepath": "data/layouts/TeerthProjector/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

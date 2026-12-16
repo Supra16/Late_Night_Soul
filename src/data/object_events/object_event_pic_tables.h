@@ -541,6 +541,14 @@ static const struct SpriteFrameImage sPicTable_Nihaal[] = {
     overworld_ascending_frames(gObjectEventPic_Nihaal, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Teerth[] = {
+    overworld_ascending_frames(gObjectEventPic_Teerth, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_TeerthPartner[] = {
+    overworld_ascending_frames(gObjectEventPic_TeerthPartner, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_Roxanne[] = {
     overworld_frame(gObjectEventPic_Roxanne, 2, 4, 0),
     overworld_frame(gObjectEventPic_Roxanne, 2, 4, 1),
@@ -1110,6 +1118,26 @@ static const struct SpriteFrameImage sPicTable_Brandon[] = {
 
 static const struct SpriteFrameImage sPicTable_Yart[] = {
     overworld_frame(gObjectEventPic_Yart, 2, 2, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_TeerthCar[] = {
+    obj_frame_tiles(gObjectEventPic_TeerthCar),
+};
+
+static const struct SpriteFrameImage sPicTable_TeerthDrivingBrown[] = {
+    obj_frame_tiles(gObjectEventPic_TeerthDrivingBrown),
+};
+
+static const struct SpriteFrameImage sPicTable_TeerthDrivingRed[] = {
+    obj_frame_tiles(gObjectEventPic_TeerthDrivingRed),
+};
+
+static const struct SpriteFrameImage sPicTable_TeerthVan[] = {
+    obj_frame_tiles(gObjectEventPic_TeerthVan),
+};
+
+static const struct SpriteFrameImage sPicTable_TeerthMinivan[] = {
+    obj_frame_tiles(gObjectEventPic_TeerthMinivan),
 };
 
 static const struct SpriteFrameImage sPicTable_PokeBall[] = {

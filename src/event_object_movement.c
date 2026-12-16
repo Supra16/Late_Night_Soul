@@ -587,9 +587,13 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPaletteEmotes,             OBJ_EVENT_PAL_TAG_EMOTES},
     {gObjectEventPaletteNeonLight,          OBJ_EVENT_PAL_TAG_NEON_LIGHT},
     {gObjectEventPal_Yart,                  OBJ_EVENT_PAL_TAG_YART},
+    {gObjectEventPal_TeerthCar,             OBJ_EVENT_PAL_TAG_TEERTH_CAR},
+    {gObjectEventPal_TeerthDrivingBrown,    OBJ_EVENT_PAL_TAG_TEERTH_DRIVING_BROWN},
 #ifdef BUGFIX
     {gObjectEventPal_Surya,                 OBJ_EVENT_PAL_TAG_SURYA},
     {gObjectEventPal_Nihaal,                OBJ_EVENT_PAL_TAG_NIHAAL},
+    {gObjectEventPal_Teerth,                OBJ_EVENT_PAL_TAG_TEERTH},
+    {gObjectEventPal_TeerthPartner,         OBJ_EVENT_PAL_TAG_TEERTH_PARTNER},
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else
     {}, // BUG: FindObjectEventPaletteIndexByTag looks for OBJ_EVENT_PAL_TAG_NONE and not 0x0.
@@ -2876,6 +2880,19 @@ void TrySpawnLightSprites(s16 camX, s16 camY)
     }
 }
 
+// The parking lot's large vehicles must persist even when their anchor tiles
+// leave the usual object-event spawn rectangle.
+static bool8 IsTeerthParkingVehicle(u16 graphicsId)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_TEERTH_PARKING)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_TEERTH_PARKING)
+         && (graphicsId == OBJ_EVENT_GFX_TEERTH_CAR || graphicsId == OBJ_EVENT_GFX_TEERTH_VAN
+         || graphicsId == OBJ_EVENT_GFX_TEERTH_MINIVAN
+         || graphicsId == OBJ_EVENT_GFX_TEERTH_DRIVING_BROWN
+         || graphicsId == OBJ_EVENT_GFX_TEERTH_DRIVING_RED
+         || graphicsId == OBJ_EVENT_GFX_TRUCK);
+}
+
 void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
 {
     u8 i;
@@ -2901,7 +2918,9 @@ void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
             s16 npcX = template->x + MAP_OFFSET;
             s16 npcY = template->y + MAP_OFFSET;
 
-            if (top <= npcY && bottom >= npcY && left <= npcX && right >= npcX && !FlagGet(template->flagId))
+            if (!FlagGet(template->flagId)
+             && (IsTeerthParkingVehicle(template->graphicsId)
+              || (top <= npcY && bottom >= npcY && left <= npcX && right >= npcX)))
             {
                 if (template->graphicsId == OBJ_EVENT_GFX_LIGHT_SPRITE)
                     SpawnLightSprite(npcX, npcY, cameraX, cameraY, template->trainerRange_berryTreeId); // light sprite instead
@@ -2937,6 +2956,10 @@ void RemoveObjectEventsOutsideView(void)
             if (objectEvent->localId == OBJ_EVENT_ID_NPC_FOLLOWER || objectEvent->localId == OBJ_EVENT_ID_FOLLOWER)
                 continue;
             if (IsOWEDespawnExempt(objectEvent))
+                continue;
+            if (objectEvent->mapGroup == MAP_GROUP(MAP_TEERTH_PARKING)
+             && objectEvent->mapNum == MAP_NUM(MAP_TEERTH_PARKING)
+             && IsTeerthParkingVehicle(objectEvent->graphicsId))
                 continue;
 
             RemoveObjectEventIfOutsideView(objectEvent);

@@ -244,6 +244,13 @@ BattleScript_DecreaseStatChangeMessage::
 	tryadrenalineorb
 	return
 
+BattleScript_PegStatChangeMessage::
+	printstring STRINGID_PEG_LIMP
+	waitmessage B_WAIT_TIME_LONG
+	trydefiantrattled
+	tryadrenalineorb
+	return
+
 BattleScript_DecreaseStatChangeMessageMinStat::
 	printfromtable gStatDownStringIds
 	waitmessage B_WAIT_TIME_LONG
@@ -2707,6 +2714,38 @@ BattleScript_EffectCamouflage::
 	printstring STRINGID_PKMNCHANGEDTYPE
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
+
+BattleScript_TeerthFaint1::
+	call BattleScript_TeerthSlideIn
+	printstring STRINGID_TEERTH_FAINT_1
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_TeerthSlideOut
+BattleScript_TeerthFaint2::
+	call BattleScript_TeerthSlideIn
+	printstring STRINGID_TEERTH_FAINT_2
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_TeerthSlideOut
+BattleScript_TeerthFaint4::
+	call BattleScript_TeerthSlideIn
+	printstring STRINGID_TEERTH_FAINT_4
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_TeerthSlideOut
+BattleScript_TeerthFaint5::
+	call BattleScript_TeerthSlideIn
+	printstring STRINGID_TEERTH_FAINT_5
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_TeerthSlideOut
+
+BattleScript_TeerthSlideIn:
+	trainerslidein BS_OPPONENT1
+	waitstate
+	return
+
+BattleScript_TeerthSlideOut:
+	trainerslideout BS_OPPONENT1
+	waitstate
+	handletrainerslidemsg BS_OPPONENT1, RESTORE_BATTLER_SLIDE_CONTROL
+	return
 
 BattleScript_FaintBattler::
 	tryillusionoff BS_FAINTED
