@@ -13118,7 +13118,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("TM52"),
         .price = 3000,
-        .description = COMPOUND_STRING("A daring dive that\nalso hurts the user."),
+        .description = COMPOUND_STRING("A daring dive with\nrecoil damage."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
