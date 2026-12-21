@@ -269,6 +269,8 @@
 #define METATILE_General_Door_Gym              0x1CD
 #define METATILE_General_Door_PokeCenter       0x061
 #define METATILE_General_Door_PokeMart         0x041
+#define METATILE_General_Door_PotionKing       0x07F
+#define METATILE_General_Door_Wawa             0x042
 #define METATILE_General_Grass                 0x001
 #define METATILE_General_Grass_TreeLeft        0x1CE
 #define METATILE_General_Grass_TreeRight       0x1CF
@@ -298,9 +300,6 @@
 #define METATILE_General_TallGrass_TreeUp      0x025
 #define METATILE_General_YellowCaveIndent      0x1A8
 #define METATILE_General_YellowCaveOpen        0x1A9
-
-// gTileset_GeneralWawa
-#define METATILE_GeneralWawa_Door_PotionKing   0x05B
 
 // gTileset_GenericBuilding
 #define METATILE_GenericBuilding_TableEdge               0x2F1
@@ -333,6 +332,10 @@
 #define METATILE_Lavaridge_LavaField            0x271
 #define METATILE_Lavaridge_NormalGrass          0x206
 #define METATILE_Lavaridge_RockWall             0x274
+
+// gTileset_LavaridgeSynth (Late Night Soul: copies made by tools/lns/lavaridge_synth.py)
+#define METATILE_LavaridgeSynth_Door      0x232
+#define METATILE_LavaridgeSynth_Door_Gym  0x2A2
 
 // gTileset_LavenderTown
 #define METATILE_LavenderTown_Door  0x2A2
@@ -371,6 +374,7 @@
 #define METATILE_Mauville_Door                0x2AC
 #define METATILE_MauvilleFireStation_Door     0x33D
 #define METATILE_MauvilleFireStation_Door_PotionKing 0x38F
+#define METATILE_MauvilleFireStation_Door_HaltersCycles 0x215
 #define METATILE_MauvilleFireStation_Door_Wawa 0x311
 #define METATILE_Mauville_Door_BattleTent     0x3D4
 #define METATILE_Mauville_Door_CyclingRoad    0x289

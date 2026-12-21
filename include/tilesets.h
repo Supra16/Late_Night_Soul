@@ -3,8 +3,6 @@
 
 extern const u32 gTilesetTiles_General[];
 extern const u16 gTilesetPalettes_General[][16];
-extern const u32 gTilesetTiles_GeneralWawa[];
-extern const u16 gTilesetPalettes_GeneralWawa[][16];
 
 extern const struct Tileset *const gTilesetPointer_SecretBase;
 extern const struct Tileset *const gTilesetPointer_SecretBaseRedCave;
@@ -13,13 +11,16 @@ extern const struct Tileset gTileset_Building;
 extern const struct Tileset gTileset_BuildingFrlg;
 extern const struct Tileset gTileset_BrendansMaysHouse;
 extern const struct Tileset gTileset_NihaalGym;
+extern const struct Tileset gTileset_SidGym;
+extern const struct Tileset gTileset_DewfordSky;
 extern const struct Tileset gTileset_GenericBuilding1;
 extern const struct Tileset gTileset_General;
-extern const struct Tileset gTileset_GeneralWawa;
 extern const struct Tileset gTileset_Petalburg;
 extern const struct Tileset gTileset_Rustboro;
 extern const struct Tileset gTileset_Fallarbor;
 extern const struct Tileset gTileset_Mauville;
+extern const struct Tileset gTileset_LavaridgeSynth;
+extern const struct Tileset gTileset_JaggedSynth;
 extern const struct Tileset gTileset_MauvilleFireStation;
 extern const struct Tileset gTileset_MauvilleRoute110;
 extern const struct Tileset gTileset_MauvilleRoute111;
@@ -37,7 +38,6 @@ extern const struct Tileset gTileset_PokemonCenter;
 extern const struct Tileset gTileset_InsideShip;
 extern const struct Tileset gTileset_Fallarbor;
 extern const struct Tileset gTileset_Shop;
-extern const struct Tileset gTileset_PokemonCenterWawa;
 extern const struct Tileset gTileset_Dewford;
 extern const struct Tileset gTileset_BattleFrontier;
 extern const struct Tileset gTileset_BattleFrontierOutsideWest;

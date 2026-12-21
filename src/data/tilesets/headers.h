@@ -41,17 +41,6 @@ const struct Tileset gTileset_General =
     .callback = InitTilesetAnim_General,
 };
 
-const struct Tileset gTileset_GeneralWawa =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_GeneralWawa,
-    .palettes = gTilesetPalettes_GeneralWawa,
-    .metatiles = gMetatiles_GeneralWawa,
-    .metatileAttributes = gMetatileAttributes_GeneralWawa,
-    .callback = InitTilesetAnim_General,
-};
-
 const struct Tileset gTileset_Petalburg =
 {
     .isCompressed = TRUE,
@@ -83,6 +72,19 @@ const struct Tileset gTileset_Dewford =
     .metatiles = gMetatiles_Dewford,
     .metatileAttributes = gMetatileAttributes_Dewford,
     .callback = InitTilesetAnim_Dewford,
+};
+
+// Late Night Soul: SID's sky island: Dewford Town plus the island's land and sky on Routes 106/107
+// (built by tools/lns/dewford_sky.py). Route 105 uses it too, so connected maps draw with matching metatiles.
+const struct Tileset gTileset_DewfordSky =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DewfordSky,
+    .palettes = gTilesetPalettes_DewfordSky,
+    .metatiles = gMetatiles_DewfordSky,
+    .metatileAttributes = gMetatileAttributes_DewfordSky,
+    .callback = NULL,
 };
 
 const struct Tileset gTileset_Slateport =
@@ -126,6 +128,35 @@ const struct Tileset gTileset_Lavaridge =
     .palettes = gTilesetPalettes_Lavaridge,
     .metatiles = gMetatiles_Lavaridge,
     .metatileAttributes = gMetatileAttributes_Lavaridge,
+    .callback = InitTilesetAnim_Lavaridge,
+};
+
+// Late Night Soul: Lavaridge Town as SAKSHAM's neon synth town (built by tools/lns/lavaridge_synth.py).
+// Route 112 uses it too, so the connected maps draw with matching metatiles: the district's part of
+// Route 112 uses synth copies at new IDs, while every vanilla Route 112 metatile keeps its tiles and
+// palette colors here, so the rest of the route looks as before. The hot spring steam still animates.
+const struct Tileset gTileset_LavaridgeSynth =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_LavaridgeSynth,
+    .palettes = gTilesetPalettes_LavaridgeSynth,
+    .metatiles = gMetatiles_LavaridgeSynth,
+    .metatileAttributes = gMetatileAttributes_LavaridgeSynth,
+    .callback = InitTilesetAnim_Lavaridge,
+};
+
+// Late Night Soul: Jagged Pass, the trail down into the synth district (built by tools/lns/lavaridge_synth.py).
+// Vanilla Lavaridge's tiles and metatile IDs with synth palettes; it connects to no map, so nothing
+// else draws with it. Mt. Chimney, Fiery Path and Magma Hideout keep gTileset_Lavaridge.
+const struct Tileset gTileset_JaggedSynth =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Lavaridge,
+    .palettes = gTilesetPalettes_JaggedSynth,
+    .metatiles = gMetatiles_JaggedSynth,
+    .metatileAttributes = gMetatileAttributes_JaggedSynth,
     .callback = InitTilesetAnim_Lavaridge,
 };
 
@@ -261,17 +292,6 @@ const struct Tileset gTileset_PokemonCenter =
     .callback = NULL,
 };
 
-const struct Tileset gTileset_PokemonCenterWawa =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_PokemonCenter,
-    .palettes = gTilesetPalettes_PokemonCenterWawa,
-    .metatiles = gMetatiles_PokemonCenter,
-    .metatileAttributes = gMetatileAttributes_PokemonCenter,
-    .callback = NULL,
-};
-
 const struct Tileset gTileset_Cave =
 {
     .isCompressed = TRUE,
@@ -390,6 +410,18 @@ const struct Tileset gTileset_Facility =
     .palettes = gTilesetPalettes_Facility,
     .metatiles = gMetatiles_Facility,
     .metatileAttributes = gMetatileAttributes_Facility,
+    .callback = NULL,
+};
+
+// Late Night Soul: the SAKSHAM LAB's own copy of gTileset_Facility, recolored neon synth.
+const struct Tileset gTileset_SakshamLab =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SakshamLab,
+    .palettes = gTilesetPalettes_SakshamLab,
+    .metatiles = gMetatiles_SakshamLab,
+    .metatileAttributes = gMetatileAttributes_SakshamLab,
     .callback = NULL,
 };
 
@@ -533,6 +565,17 @@ const struct Tileset gTileset_NihaalGym =
     .palettes = gTilesetPalettes_NihaalGym,
     .metatiles = gMetatiles_NihaalGym,
     .metatileAttributes = gMetatileAttributes_NihaalGym,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SidGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SidGym,
+    .palettes = gTilesetPalettes_SidGym,
+    .metatiles = gMetatiles_SidGym,
+    .metatileAttributes = gMetatileAttributes_SidGym,
     .callback = NULL,
 };
 

@@ -55,6 +55,7 @@ MauvilleCity_OnLoad:
 	setmetatile 10, 5, 0x33F, TRUE
 	call MauvilleCity_ApplyStorefronts
 	call MauvilleCity_ApplyAirstrip
+	call MauvilleCity_ApplyHalterAndKalshi
 	call_if_not_defeated TRAINER_NIPUN, MauvilleCity_LightTownFires
 	end
 
@@ -122,14 +123,40 @@ MauvilleCity_ApplyAirstrip:
 	setmetatile 32, 7, 0x356, TRUE
 	return
 
+MauvilleCity_ApplyHalterAndKalshi:
+	setmetatileinrange 34, 2, 34, 2, 0x200 | 0x400, FALSE, 0
+	setmetatileinrange 35, 2, 35, 2, 0x201 | 0x400, FALSE, 0
+	setmetatileinrange 36, 2, 36, 2, 0x203 | 0x400, FALSE, 0
+	setmetatileinrange 37, 2, 37, 2, 0x205 | 0x400, FALSE, 0
+	setmetatileinrange 38, 2, 38, 2, 0x207 | 0x400, FALSE, 0
+	setmetatileinrange 34, 3, 34, 3, 0x208 | 0x400, FALSE, 0
+	setmetatileinrange 35, 3, 35, 3, 0x20a | 0x400, FALSE, 0
+	setmetatileinrange 36, 3, 36, 3, 0x20b | 0x400, FALSE, 0
+	setmetatileinrange 37, 3, 37, 3, 0x20c | 0x400, FALSE, 0
+	setmetatileinrange 38, 3, 38, 3, 0x20e | 0x400, FALSE, 0
+	setmetatileinrange 34, 4, 34, 4, 0x20f | 0x400, FALSE, 0
+	setmetatileinrange 35, 4, 35, 4, 0x210 | 0x400, FALSE, 0
+	setmetatileinrange 36, 4, 36, 4, 0x211 | 0x400, FALSE, 0
+	setmetatileinrange 37, 4, 37, 4, 0x212 | 0x400, FALSE, 0
+	setmetatileinrange 38, 4, 38, 4, 0x213 | 0x400, FALSE, 0
+	setmetatileinrange 34, 5, 34, 5, 0x214 | 0x400, FALSE, 0
+	setmetatileinrange 35, 5, 35, 5, METATILE_MauvilleFireStation_Door_HaltersCycles | 0x400, FALSE, 0
+	setmetatileinrange 36, 5, 36, 5, 0x216 | 0x400, FALSE, 0
+	setmetatileinrange 37, 5, 37, 5, 0x217 | 0x400, FALSE, 0
+	setmetatileinrange 38, 5, 38, 5, 0x218 | 0x400, FALSE, 0
+	setmetatileinrange 36, 6, 36, 6, 0x219 | 0x400, FALSE, 3
+	setmetatileinrange 37, 6, 37, 6, 0x21a | 0x400, FALSE, 3
+	setmetatileinrange 38, 6, 38, 6, 0x21b | 0x400, FALSE, 3
+	setmetatileinrange 7, 11, 7, 11, 0x21c | 0x400, FALSE, 0
+	setmetatileinrange 8, 11, 8, 11, 0x21e | 0x400, FALSE, 0
+	setmetatileinrange 9, 11, 9, 11, 0x221 | 0x400, FALSE, 0
+	return
+
 MauvilleCity_LightTownFires:
 	setmetatile 6, 2, 0x357, TRUE
 	setmetatile 9, 2, 0x359, TRUE
-	setmetatile 35, 2, 0x35D, TRUE
-	setmetatile 37, 2, 0x35E, TRUE
 	setmetatile 32, 12, 0x361, TRUE
 	setmetatile 34, 12, 0x362, TRUE
-	setmetatile 7, 11, 0x363, TRUE
 	setmetatile 10, 11, 0x364, TRUE
 	setmetatile 19, 12, 0x365, TRUE
 	setmetatile 20, 12, 0x366, TRUE
@@ -138,21 +165,15 @@ MauvilleCity_LightTownFires:
 	setmetatile 10, 3, 0x369, TRUE
 	setmetatile 5, 4, 0x36A, TRUE
 	setmetatile 10, 4, 0x36B, TRUE
-	setmetatile 34, 3, 0x36E, TRUE
-	setmetatile 37, 3, 0x36F, TRUE
-	setmetatile 36, 4, 0x370, TRUE
 	setmetatile 31, 12, 0x375, TRUE
 	setmetatile 33, 13, 0x376, TRUE
 	setmetatile 6, 11, 0x377, TRUE
-	setmetatile 8, 11, 0x378, TRUE
-	setmetatile 9, 11, 0x379, TRUE
 	setmetatile 6, 12, 0x37A, TRUE
 	setmetatile 10, 12, 0x37B, TRUE
 	setmetatile 18, 12, 0x37C, TRUE
 	setmetatile 21, 12, 0x37D, TRUE
 	setmetatile 20, 13, 0x37E, TRUE
 	setmetatile 7, 2, 0x37F, TRUE
-	setmetatile 36, 2, 0x381, TRUE
 	setmetatile 33, 12, 0x383, TRUE
 	setmetatile 4, 7, 0x384, TRUE
 	setmetatile 18, 10, 0x385, TRUE
@@ -166,6 +187,14 @@ MauvilleCity_LightTownFires:
 	setmetatile 23, 12, 0x395, TRUE
 	setmetatile 25, 12, 0x396, TRUE
 	setmetatile 23, 13, 0x397, TRUE
+	setmetatile 35, 2, 0x202 | 0x400, FALSE
+	setmetatile 36, 2, 0x204 | 0x400, FALSE
+	setmetatile 37, 2, 0x206 | 0x400, FALSE
+	setmetatile 34, 3, 0x209 | 0x400, FALSE
+	setmetatile 37, 3, 0x20d | 0x400, FALSE
+	setmetatile 7, 11, 0x21d | 0x400, FALSE
+	setmetatile 8, 11, 0x220 | 0x400, FALSE
+	setmetatile 9, 11, 0x222 | 0x400, FALSE
 	return
 
 MauvilleCity_EventScript_MoveWattsonBackToGym::
@@ -842,11 +871,11 @@ MauvilleCity_Text_GymSign:
 MauvilleCity_Text_BikeShopSign:
 	.string "“Ride in gravel and shake up your\n"
 	.string "soul!”\l"
-	.string "RYDEL'S CYCLES$"
+	.string "HALTER'S CYCLES$"
 
 MauvilleCity_Text_GameCornerSign:
 	.string "“The play spot for all!”\n"
-	.string "MAUVILLE GAME CORNER$"
+	.string "KALSHI GAME CORNER$"
 
 MauvilleCity_Text_ExplainTV:
 	.string "Hi, do you check out TV at all?\p"

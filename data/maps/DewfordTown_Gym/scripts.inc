@@ -1,6 +1,67 @@
 DewfordTown_Gym_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, DewfordTown_Gym_OnTransition
+	map_script MAP_SCRIPT_ON_TRANSITION, DewfordTown_Gym_OnTransitionLNS
+	map_script MAP_SCRIPT_ON_LOAD, DewfordTown_Gym_OnLoadLNS
 	.byte 0
+
+@ Late Night Soul: once the BINOCULARS have revealed the SKY BRIDGE, rebuild it on every load.
+DewfordTown_Gym_OnLoadLNS:
+	call_if_set FLAG_GYM2_BRIDGE_REVEALED, DewfordTown_Gym_EventScript_DrawSkyBridge
+	end
+
+@ LUGIA hovers in the hidden sky past the platform's far edge, out of view from
+@ the gym. It only exists once the BINOCULARS revealed the SKY BRIDGE, and never
+@ again after it was caught or defeated. Lv. 50 makes it a come-back-later catch.
+DewfordTown_Gym_EventScript_UpdateLugiaFlag:
+	setflag FLAG_GYM2_HIDE_LUGIA
+	goto_if_unset FLAG_GYM2_BRIDGE_REVEALED, Common_EventScript_NopReturn
+	goto_if_set FLAG_GYM2_LUGIA_GONE, Common_EventScript_NopReturn
+	clearflag FLAG_GYM2_HIDE_LUGIA
+	return
+
+@ Late Night Soul: on the first visit, gate 1's XATU waits in the entrance
+@ corridor. The first step past the door plays its line, then it walks to its gate.
+DewfordTown_Gym_OnTransitionLNS:
+	call DewfordTown_Gym_EventScript_UpdateLugiaFlag
+	goto_if_set FLAG_GYM2_XATU_INTRO_DONE, DewfordTown_Gym_EventScript_NoXatuIntro
+	goto_if_set FLAG_GYM2_GATE_1_OPEN, DewfordTown_Gym_EventScript_NoXatuIntro
+	setobjectxyperm 2, 8, 16
+	setvar VAR_TEMP_1, 1
+DewfordTown_Gym_EventScript_NoXatuIntro:
+	end
+
+DewfordTown_Gym_EventScript_XatuIntro::
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	playmoncry SPECIES_XATU, CRY_MODE_NORMAL
+	msgbox DewfordTown_Gym_Text_XatuIntro, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	applymovement 2, DewfordTown_Gym_Movement_XatuToGate1
+	waitmovement 0
+	@ Pin it at the gate so it doesn't respawn in the corridor if it scrolls off-screen.
+	setobjectxyperm 2, 13, 12
+	setflag FLAG_GYM2_XATU_INTRO_DONE
+	setvar VAR_TEMP_1, 0
+	releaseall
+	end
+
+DewfordTown_Gym_Movement_XatuStartled:
+	jump_in_place_down
+	step_end
+
+DewfordTown_Gym_Movement_XatuToGate1:
+	walk_up
+	walk_up
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	face_down
+	step_end
 
 DewfordTown_Gym_OnTransition:
 	call DewfordTown_Gym_EventScript_SetFlashLevel
@@ -136,24 +197,24 @@ DewfordTown_Gym_EventScript_Brawly::
 	trainerbattle_single TRAINER_BRAWLY_1, DewfordTown_Gym_Text_BrawlyIntro, DewfordTown_Gym_Text_BrawlyDefeat, DewfordTown_Gym_EventScript_BrawlyDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, DewfordTown_Gym_EventScript_BrawlyRematch
-	goto_if_unset FLAG_RECEIVED_TM_BULK_UP, DewfordTown_Gym_EventScript_GiveBulkUp2
+	goto_if_unset FLAG_GYM2_BINOCULARS_RECEIVED, DewfordTown_Gym_EventScript_GiveBinoculars2
 	msgbox DewfordTown_Gym_Text_BrawlyPostBattle, MSGBOX_DEFAULT
 	release
 	end
 
 DewfordTown_Gym_EventScript_BrawlyDefeated::
-	call DewfordTown_Gym_EventScript_AnimateFlashFullBrightness
+	@ Late Night Soul: no flash animation; the sky gym is always lit.
+	msgbox DewfordTown_Gym_Text_HaveYourBadge, MSGBOX_DEFAULT
 	message DewfordTown_Gym_Text_ReceivedKnuckleBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis, MSGBOX_DEFAULT
 	setflag FLAG_DEFEATED_DEWFORD_GYM
 	setflag FLAG_BADGE02_GET
 	addvar VAR_PETALBURG_GYM_STATE, 1
 	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
 	setvar VAR_0x8008, 2
 	call Common_EventScript_SetGymTrainers
-	call DewfordTown_Gym_EventScript_GiveBulkUp
+	call DewfordTown_Gym_EventScript_GiveBinoculars
 	closemessage
 	delay 30
 	playfanfare MUS_REGISTER_MATCH_CALL
@@ -167,24 +228,42 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
 	release
 	end
 
-DewfordTown_Gym_EventScript_GiveBulkUp::
-	giveitem ITEM_TM_BULK_UP
-	goto_if_eq VAR_RESULT, 0, Common_EventScript_BagIsFull
-	msgbox DewfordTown_Gym_Text_ExplainBulkUp, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_BULK_UP
+@ Late Night Soul: SID's spare BINOCULARS, a key item.
+@ SID's handoff line (with the item fanfare) replaces the generic "Obtained…";
+@ the standard "put … in the KEY ITEMS POCKET" line follows.
+DewfordTown_Gym_EventScript_GiveBinoculars::
+	msgbox DewfordTown_Gym_Text_GiveBinoculars, MSGBOX_DEFAULT
+	checkitemspace ITEM_BINOCULARS
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	call DewfordTown_Gym_EventScript_HandOverBinoculars
 	return
 
-DewfordTown_Gym_EventScript_GiveBulkUp2:
-	giveitem ITEM_TM_BULK_UP
-	goto_if_eq VAR_RESULT, 0, Common_EventScript_ShowBagIsFull
-	msgbox DewfordTown_Gym_Text_ExplainBulkUp, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_BULK_UP
+DewfordTown_Gym_EventScript_GiveBinoculars2:
+	msgbox DewfordTown_Gym_Text_GiveBinoculars, MSGBOX_DEFAULT
+	checkitemspace ITEM_BINOCULARS
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	call DewfordTown_Gym_EventScript_HandOverBinoculars
+	closemessage
 	release
 	end
 
+DewfordTown_Gym_EventScript_HandOverBinoculars::
+	additem ITEM_BINOCULARS
+	playfanfare MUS_OBTAIN_ITEM
+	message DewfordTown_Gym_Text_HandedBinoculars
+	waitmessage
+	waitfanfare
+	waitbuttonpress
+	bufferitemname STR_VAR_2, ITEM_BINOCULARS
+	bufferstdstring STR_VAR_3, STDSTRING_KEYITEMS
+	msgbox gText_PutItemInPocket, MSGBOX_DEFAULT
+	setflag FLAG_GYM2_BINOCULARS_RECEIVED
+	return
+
 DewfordTown_Gym_EventScript_BrawlyRematch::
-	trainerbattle_rematch_double TRAINER_BRAWLY_1, DewfordTown_Gym_Text_BrawlyPreRematch, DewfordTown_Gym_Text_BrawlyRematchDefeat, DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons
-	msgbox DewfordTown_Gym_Text_BrawlyPostRematch, MSGBOX_AUTOCLOSE
+	@ Late Night Soul: the rematch reuses the first battle's lines.
+	trainerbattle_rematch_double TRAINER_BRAWLY_1, DewfordTown_Gym_Text_BrawlyIntro, DewfordTown_Gym_Text_BrawlyDefeat, DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons
+	msgbox DewfordTown_Gym_Text_BrawlyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 DewfordTown_Gym_EventScript_Takao::
@@ -285,7 +364,7 @@ DewfordTown_Gym_EventScript_GymStatue::
 DewfordTown_Gym_Text_GymGuideAdvice:
 	.string "Hey, how's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
-	.string "DEWFORD's GYM LEADER BRAWLY commands\n"
+	.string "DEWFORD's GYM LEADER SID commands\n"
 	.string "FIGHTING-type POKéMON.\p"
 	.string "Going against him with NORMAL-type\n"
 	.string "POKéMON is asking for trouble.\p"
@@ -314,7 +393,7 @@ DewfordTown_Gym_Text_TakaoPostBattle:
 	.string "Your technique is commendable!$"
 
 DewfordTown_Gym_Text_JocelynIntro:
-	.string "There's no need for BRAWLY to be\n"
+	.string "There's no need for SID to be\n"
 	.string "involved!\p"
 	.string "I'll crush you!$"
 
@@ -341,7 +420,7 @@ DewfordTown_Gym_Text_LauraPostBattle:
 	.string "I battle in the dark to make my heart\n"
 	.string "stronger.\p"
 	.string "But because it's so dark, I can never\n"
-	.string "see BRAWLY's face…$"
+	.string "see SID's face…$"
 
 DewfordTown_Gym_Text_LilithIntro:
 	.string "Ufufu…\n"
@@ -379,81 +458,459 @@ DewfordTown_Gym_Text_CristianPostBattle:
 	.string "You win!\n"
 	.string "Go after that BADGE!$"
 
+@ Late Night Soul: "(TBD) " marks a placeholder line nobody has written for
+@ real yet, so playtesters can spot it. Replace the whole line, marker included.
 DewfordTown_Gym_Text_BrawlyIntro:
-	.string "I'm BRAWLY!\n"
-	.string "DEWFORD's GYM LEADER!\p"
-	.string "I've been churned in the rough waves\n"
-	.string "of these parts, and I've grown tough\l"
-	.string "in the pitch-black cave!\p"
-	.string "So you wanted to challenge me?\n"
-	.string "Let me see what you're made of!$"
+	.string "SID: You made it past my XATU!\p"
+	.string "Tell you what. I'll give you the\n"
+	.string "GYM BADGE for ¥1,000,000.\p"
+	.string "…\p"
+	.string "But based on your outfit… nvm.\n"
+	.string "Let's just battle.$"
 
 DewfordTown_Gym_Text_BrawlyDefeat:
-	.string "Whoah, wow! You made a much bigger\n"
-	.string "splash than I expected!\p"
-	.string "You swamped me!\p"
-	.string "Okay, you've got me.\n"
-	.string "Take this GYM BADGE!$"
+	.string "SID: I've been PURE for 18 years.\p"
+	.string "How could I lose to an in-state\n"
+	.string "goon like you?!\p"
+	.string "(voice squeaks)$"
 
 DewfordTown_Gym_Text_ReceivedKnuckleBadge:
-	.string "{PLAYER} received the KNUCKLE BADGE\n"
-	.string "from BRAWLY.$"
+	.string "{PLAYER} received the SKY BADGE\n"
+	.string "from SID.$"
 
-DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
-	.string "The KNUCKLE BADGE makes all POKéMON\n"
-	.string "up to Level 30, even those you get in\l"
-	.string "trades, obey without question.\p"
-	.string "And, you'll be able to use the HM move\n"
-	.string "FLASH outside of battle.\p"
-	.string "If you'd like, use this TECHNICAL\n"
-	.string "MACHINE, too.$"
+DewfordTown_Gym_Text_HaveYourBadge:
+	.string "SID: Have your badge.$"
 
-DewfordTown_Gym_Text_ExplainBulkUp:
-	.string "That TM08 contains BULK UP.\p"
-	.string "It's a move that raises both ATTACK\n"
-	.string "and DEFENSE stats.\p"
-	.string "… … … … … …$"
+DewfordTown_Gym_Text_GiveBinoculars:
+	.string "SID: Come back when you've sold\n"
+	.string "your sou… Mhm.\p"
+	.string "When you've secured a place\n"
+	.string "as an ELITE.\p"
+	.string "Until then, stay seedy.$"
+
+DewfordTown_Gym_Text_HandedBinoculars:
+	.string "SID handed over his\n"
+	.string "PATAGONIA BINOCULARS.$"
 
 DewfordTown_Gym_Text_RegisteredBrawly:
-	.string "Registered GYM LEADER BRAWLY\n"
+	.string "Registered GYM LEADER SID\n"
 	.string "in the POKéNAV.$"
 
 DewfordTown_Gym_Text_BrawlyPostBattle:
-	.string "I can see your talent becoming a giant\n"
-	.string "wave to cause a storm of astonishment\l"
-	.string "among TRAINERS one day!$"
+	.string "SID: I wish PATAGONIA made\n"
+	.string "glasses too.$"
 
 DewfordTown_Gym_Text_GymStatue:
 	.string "DEWFORD TOWN POKéMON GYM$"
 
 DewfordTown_Gym_Text_GymStatueCertified:
 	.string "DEWFORD TOWN POKéMON GYM\p"
-	.string "BRAWLY'S CERTIFIED TRAINERS:\n"
+	.string "SID'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 
-DewfordTown_Gym_Text_BrawlyPreRematch:
-	.string "BRAWLY: A wave may draw back, but it\n"
-	.string "always returns to the shore.\p"
-	.string "A giant wave of a talent like you…\n"
-	.string "I knew you would return!\p"
-	.string "Show me how much higher\n"
-	.string "you've gone!$"
-
-DewfordTown_Gym_Text_BrawlyRematchDefeat:
-	.string "Wow!\n"
-	.string "Swamped again!$"
-
-DewfordTown_Gym_Text_BrawlyPostRematch:
-	.string "BRAWLY: Battling is vast and it's deep.\n"
-	.string "You can't see the bottom.\l"
-	.string "It's just like the sea of HOENN!$"
-
 DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
-	.string "BRAWLY: A wave may draw back, but it\n"
-	.string "always returns to the shore.\p"
-	.string "A giant wave of a talent like you…\n"
-	.string "I knew you would return!\p"
-	.string "Oh? You only have one POKéMON\n"
+	.string "SID: Oh? You only have one POKéMON\n"
 	.string "that can battle.\p"
 	.string "I'm sorry, but I'd like you to come back\n"
 	.string "with at least two POKéMON.$"
+
+@ ---------------------------------------------------------------- Late Night Soul: Xatu quiz gates
+@ Questions come from the design doc (Sid section). A right answer sets the gate
+@ flag (hiding that XATU for good), removes it, then plays the gate's event.
+@ A wrong answer warps the player back to the entrance and resets the whole gym:
+@ every gate closes and every gate trainer must be fought again.
+@ B closes the menu without penalty.
+@ Object local IDs (map.json order): 1 Sid, 2-4 XATU, 5 Kimono Girl,
+@ 6 Challenger, 7 Mika (Drilbur), 8-12 sky birds, 13 LUGIA.
+
+DewfordTown_Gym_EventScript_XatuGate1::
+	lock
+	faceplayer
+	msgbox DewfordTown_Gym_Text_XatuQuestion1, MSGBOX_DEFAULT
+	dynmultipush DewfordTown_Gym_Text_AnswerRed, 0
+	dynmultipush DewfordTown_Gym_Text_AnswerBlue, 1
+	dynmultipush DewfordTown_Gym_Text_AnswerYellow, 3
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, NULL
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, DewfordTown_Gym_EventScript_XatuCancel
+	goto_if_ne VAR_RESULT, 3, DewfordTown_Gym_EventScript_XatuWrong
+	setflag FLAG_GYM2_GATE_1_OPEN
+	call DewfordTown_Gym_EventScript_XatuCorrect
+	removeobject 2
+	@ Event: Kimono Girl Caroline walks in from off-screen and battles.
+	clearflag FLAG_GYM2_HIDE_KIMONO_GIRL
+	addobject 5
+	applymovement 5, DewfordTown_Gym_Movement_WalkRight10
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+	playse SE_PIN
+	applymovement 5, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox DewfordTown_Gym_Text_KimonoGirl, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_GYM2_HIDE_KIMONO_GIRL
+	call DewfordTown_Gym_EventScript_CarolineBattle
+	applymovement 5, DewfordTown_Gym_Movement_WalkLeft10
+	waitmovement 0
+	removeobject 5
+	release
+	end
+
+DewfordTown_Gym_EventScript_CarolineBattle::
+	@ The battle setup moves the "last talked" object, which is the XATU that
+	@ just teleported away; point it at the trainer instead.
+	setvar VAR_LAST_TALKED, 5
+	trainerbattle_no_intro TRAINER_JOCELYN, DewfordTown_Gym_Text_CarolineDefeat
+	return
+
+DewfordTown_Gym_EventScript_XatuGate2::
+	lock
+	faceplayer
+	msgbox DewfordTown_Gym_Text_XatuQuestion2, MSGBOX_DEFAULT
+	dynmultipush DewfordTown_Gym_Text_Answer0, 0
+	dynmultipush DewfordTown_Gym_Text_Answer5, 1
+	dynmultipush DewfordTown_Gym_Text_Answer50, 2
+	dynmultistack 0, 0, FALSE, 3, FALSE, 0, NULL
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, DewfordTown_Gym_EventScript_XatuCancel
+	goto_if_ne VAR_RESULT, 1, DewfordTown_Gym_EventScript_XatuWrong
+	setflag FLAG_GYM2_GATE_2_OPEN
+	call DewfordTown_Gym_EventScript_XatuCorrect
+	removeobject 3
+	@ Event: 5/10 UPENN INDO HUZZ walks in from off-screen and battles. Each
+	@ hide flag is set again before the battle, so a loss doesn't leave her
+	@ standing on the cloud.
+	clearflag FLAG_GYM2_HIDE_CHALLENGER
+	addobject 6
+	applymovement 6, DewfordTown_Gym_Movement_WalkLeft10
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	playse SE_PIN
+	applymovement 6, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox DewfordTown_Gym_Text_ChallengerIntro, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_GYM2_HIDE_CHALLENGER
+	call DewfordTown_Gym_EventScript_ChallengerBattle
+	applymovement 6, DewfordTown_Gym_Movement_WalkRight10
+	waitmovement 0
+	removeobject 6
+	release
+	end
+
+DewfordTown_Gym_EventScript_ChallengerBattle::
+	@ The battle setup moves the "last talked" object, which is the XATU that
+	@ just teleported away; point it at the trainer instead.
+	setvar VAR_LAST_TALKED, 6
+	trainerbattle_no_intro TRAINER_TAKAO, DewfordTown_Gym_Text_ChallengerDefeat
+	return
+
+DewfordTown_Gym_EventScript_XatuGate3::
+	lock
+	@ Gate 3 sits right under SID's platform: his voice carries down.
+	msgbox DewfordTown_Gym_Text_SidSqueakEcho, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	applymovement 4, DewfordTown_Gym_Movement_XatuStartled
+	waitmovement 0
+	faceplayer
+	msgbox DewfordTown_Gym_Text_XatuQuestion3, MSGBOX_DEFAULT
+	dynmultipush DewfordTown_Gym_Text_AnswerRohan, 0
+	dynmultipush DewfordTown_Gym_Text_AnswerAtharva, 1
+	dynmultipush DewfordTown_Gym_Text_AnswerMika, 2
+	dynmultistack 0, 0, FALSE, 3, FALSE, 0, NULL
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, DewfordTown_Gym_EventScript_XatuCancel
+	goto_if_ne VAR_RESULT, 2, DewfordTown_Gym_EventScript_XatuWrong
+	setflag FLAG_GYM2_GATE_3_OPEN
+	call DewfordTown_Gym_EventScript_XatuCorrect
+	removeobject 4
+	@ Event: MIKA FREITOR (she is the Drilbur) walks in from off-screen and battles.
+	clearflag FLAG_GYM2_HIDE_MIKA
+	addobject 7
+	applymovement 7, DewfordTown_Gym_Movement_WalkRight7
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+	playse SE_PIN
+	applymovement 7, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement 7, DewfordTown_Gym_Movement_MikaHops
+	waitmovement 0
+	msgbox DewfordTown_Gym_Text_Mika, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_GYM2_HIDE_MIKA
+	call DewfordTown_Gym_EventScript_MikaBattle
+	applymovement 7, DewfordTown_Gym_Movement_WalkLeft7
+	waitmovement 0
+	removeobject 7
+	release
+	end
+
+DewfordTown_Gym_EventScript_MikaBattle::
+	@ The battle setup moves the "last talked" object, which is the XATU that
+	@ just teleported away; point it at the trainer instead.
+	setvar VAR_LAST_TALKED, 7
+	trainerbattle_no_intro TRAINER_LAURA, DewfordTown_Gym_Text_MikaDefeat
+	return
+
+DewfordTown_Gym_Movement_WalkRight10:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+DewfordTown_Gym_Movement_WalkLeft10:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+@ MIKA FREITOR (a Drilbur) hops three times before she speaks.
+DewfordTown_Gym_Movement_MikaHops:
+	jump_in_place_right
+	jump_in_place_right
+	jump_in_place_right
+	step_end
+
+DewfordTown_Gym_Movement_WalkRight7:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+DewfordTown_Gym_Movement_WalkLeft7:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+DewfordTown_Gym_EventScript_XatuCorrect::
+	msgbox DewfordTown_Gym_Text_XatuCorrect, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_TELEPORT
+	return
+
+DewfordTown_Gym_EventScript_XatuWrong::
+	msgbox DewfordTown_Gym_Text_XatuWrong, MSGBOX_DEFAULT
+	closemessage
+	@ Full reset: every XATU comes back and every gate trainer must be fought again.
+	clearflag FLAG_GYM2_GATE_1_OPEN
+	clearflag FLAG_GYM2_GATE_2_OPEN
+	clearflag FLAG_GYM2_GATE_3_OPEN
+	setflag FLAG_GYM2_HIDE_KIMONO_GIRL
+	setflag FLAG_GYM2_HIDE_CHALLENGER
+	setflag FLAG_GYM2_HIDE_MIKA
+	cleartrainerflag TRAINER_JOCELYN
+	cleartrainerflag TRAINER_TAKAO
+	cleartrainerflag TRAINER_LAURA
+	playse SE_WARP_IN
+	warp MAP_DEWFORD_TOWN_GYM, 7, 20
+	waitstate
+	release
+	end
+
+DewfordTown_Gym_EventScript_XatuCancel::
+	release
+	end
+
+DewfordTown_Gym_Text_XatuQuestion1:
+	.string "The XATU's eyes glow…\p"
+	.string "What color does SID like the most?$"
+
+DewfordTown_Gym_Text_XatuQuestion2:
+	.string "How many guys did SID's UPENN\n"
+	.string "HUZZ make out with?$"
+
+DewfordTown_Gym_Text_XatuQuestion3:
+	.string "Who does SID spend the most time\n"
+	.string "with?$"
+
+DewfordTown_Gym_Text_SidSqueakEcho:
+	.string "SID (from above): Ooh, is\n"
+	.string "someone at the last gate?!\p"
+	.string "The XATU covers its ears!$"
+
+DewfordTown_Gym_Text_XatuIntro:
+	.string "... only one in a krillion answers\n"
+	.string "may pass.$"
+
+DewfordTown_Gym_Text_XatuCorrect:
+	.string "Correct! The XATU teleports away.$"
+
+DewfordTown_Gym_Text_XatuWrong:
+	.string "Wrong! The XATU sends you back\n"
+	.string "to the bottom of the clouds!\p"
+	.string "Come back when you can average\n"
+	.string "a 400 krillion.$"
+
+DewfordTown_Gym_Text_KimonoGirl:
+	.string "CAROLINE: I'm SID's\n"
+	.string "Chinese ting hehe$"
+
+DewfordTown_Gym_Text_ChallengerIntro:
+	.string "INDO HUZZ: Five?!\n"
+	.string "Battle me!$"
+
+DewfordTown_Gym_Text_ChallengerDefeat:
+	.string "INDO HUZZ: I regret nothing.$"
+
+DewfordTown_Gym_Text_Mika:
+	.string "I'm MIKA FREITOR!\p"
+	.string "SID likes ruminating with me most,\n"
+	.string "and I'll dig right through you!$"
+
+DewfordTown_Gym_Text_MikaDefeat:
+	.string "MIKA FREITOR: I'm gonna report\n"
+	.string "you to SID.$"
+
+DewfordTown_Gym_Text_CarolineDefeat:
+	.string "CAROLINE: You win today, but\n"
+	.string "SID will EXcommunicate you.$"
+
+DewfordTown_Gym_Text_AnswerRed:
+	.string "RED$"
+DewfordTown_Gym_Text_AnswerBlue:
+	.string "BLUE$"
+DewfordTown_Gym_Text_AnswerYellow:
+	.string "YELLOW$"
+DewfordTown_Gym_Text_Answer0:
+	.string "0$"
+DewfordTown_Gym_Text_Answer5:
+	.string "5$"
+DewfordTown_Gym_Text_Answer50:
+	.string "50$"
+DewfordTown_Gym_Text_AnswerRohan:
+	.string "ROHAN ATHREYA$"
+DewfordTown_Gym_Text_AnswerAtharva:
+	.string "ATHARVA KULKARNI$"
+DewfordTown_Gym_Text_AnswerMika:
+	.string "MIKA FREITOR$"
+
+@ ---------------------------------------------------------------- BINOCULARS / SKY BRIDGE / LUGIA
+
+@ Using the BINOCULARS in this gym (see ItemUseOutOfBattle_Binoculars). The first use
+@ reveals a SKY BRIDGE off the cloud path below the gym's last gate. It leads to a
+@ platform that is void until then. The reveal is permanent (FLAG_GYM2_BRIDGE_REVEALED
+@ redraws it on every map load).
+DewfordTown_Gym_EventScript_UseBinoculars::
+	lockall
+	msgbox DewfordTown_Gym_Text_LookedThroughBinoculars, MSGBOX_DEFAULT
+	goto_if_set FLAG_GYM2_BRIDGE_REVEALED, DewfordTown_Gym_EventScript_BinocularsNothingNew
+	closemessage
+	delay 20
+	playse SE_PIN
+	call DewfordTown_Gym_EventScript_DrawSkyBridge
+	special DrawWholeMapView
+	setflag FLAG_GYM2_BRIDGE_REVEALED
+	msgbox DewfordTown_Gym_Text_FoundSkyBridge, MSGBOX_DEFAULT
+	call DewfordTown_Gym_EventScript_UpdateLugiaFlag
+	goto_if_set FLAG_GYM2_HIDE_LUGIA, DewfordTown_Gym_EventScript_BinocularsDone
+	addobject 13
+DewfordTown_Gym_EventScript_BinocularsDone::
+	releaseall
+	end
+
+DewfordTown_Gym_EventScript_BinocularsNothingNew::
+	msgbox DewfordTown_Gym_Text_NothingNewInView, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ Bridge: (12,15)-(12,16). Platform: floor (10,17)-(14,19), front edge (10,20)-(14,20).
+@ 0x202 is the cloud floor and 0x203 the blocked cloud edge, copied from the existing rows.
+@ The gym map is wider than the gym: columns 16-29 are open sky until the
+@ BINOCULARS reveal a cloud bridge east from gate 1's room (row 13) to a large
+@ platform (columns 20-26, rows 9-13). 0x202 is cloud floor, 0x203 its lower edge.
+DewfordTown_Gym_EventScript_DrawSkyBridge::
+	setmetatileinrange 14, 13, 19, 13, 0x202, FALSE
+	setmetatileinrange 14, 14, 19, 14, 0x203, TRUE
+	setmetatileinrange 20, 9, 26, 13, 0x202, FALSE
+	setmetatileinrange 20, 14, 26, 14, 0x203, TRUE
+	return
+
+@ LUGIA hovers over the sky tile (28,11), two tiles past the platform's east edge.
+@ Stepping onto the edge tile (26,11) makes it swoop to (27,11), next to the player.
+DewfordTown_Gym_EventScript_LugiaTrigger::
+	goto_if_set FLAG_GYM2_HIDE_LUGIA, DewfordTown_Gym_EventScript_NoLugia
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	playse SE_THUNDERSTORM_STOP
+	applymovement 13, DewfordTown_Gym_Movement_LugiaSwoop
+	waitmovement 0
+	waitse
+	playmoncry SPECIES_LUGIA, CRY_MODE_ENCOUNTER
+	waitmoncry
+	delay 20
+	setvar VAR_LAST_TALKED, 13
+	seteventmon SPECIES_LUGIA, 50
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special BattleSetup_StartLegendaryBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, DewfordTown_Gym_EventScript_DefeatedLugia
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, DewfordTown_Gym_EventScript_RanFromLugia
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, DewfordTown_Gym_EventScript_RanFromLugia
+	@ Caught.
+	setflag FLAG_GYM2_LUGIA_GONE
+	setflag FLAG_GYM2_HIDE_LUGIA
+	removeobject 13
+	releaseall
+	end
+
+DewfordTown_Gym_EventScript_NoLugia::
+	end
+
+DewfordTown_Gym_EventScript_DefeatedLugia::
+	setflag FLAG_GYM2_LUGIA_GONE
+	setflag FLAG_GYM2_HIDE_LUGIA
+	setvar VAR_0x8004, SPECIES_LUGIA
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject 13
+	fadescreenswapbuffers FADE_FROM_BLACK
+	bufferspeciesname STR_VAR_1, VAR_0x8004
+	msgbox gText_LegendaryFlewAway, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ It can be fought again: back to its hover spot.
+DewfordTown_Gym_EventScript_RanFromLugia::
+	setobjectxyperm 13, 28, 11
+	setobjectxy 13, 28, 11
+	turnobject 13, DIR_WEST
+	releaseall
+	end
+
+DewfordTown_Gym_Movement_LugiaSwoop:
+	walk_fast_left
+	face_left
+	step_end
+
+DewfordTown_Gym_Text_LookedThroughBinoculars:
+	.string "{PLAYER} looked through the\n"
+	.string "BINOCULARS…$"
+
+DewfordTown_Gym_Text_FoundSkyBridge:
+	.string "A hidden SKY BRIDGE appeared in\n"
+	.string "the clouds!$"
+
+DewfordTown_Gym_Text_NothingNewInView:
+	.string "There's nothing new in view.$"

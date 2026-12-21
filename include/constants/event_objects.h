@@ -414,6 +414,17 @@ enum
     OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG,
     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
     OBJ_EVENT_GFX_NIHAAL,
+    OBJ_EVENT_GFX_SID,
+    OBJ_EVENT_GFX_INDO_HUZZ,
+    OBJ_EVENT_GFX_CAROLINE,
+    OBJ_EVENT_GFX_YART,
+    OBJ_EVENT_GFX_LAB_BOTTLE,
+    OBJ_EVENT_GFX_SAKSHAM,
+    OBJ_EVENT_GFX_LAB_ROBOT,
+    OBJ_EVENT_GFX_LAB_ROBOT_2,
+    OBJ_EVENT_GFX_ALYSSA,
+    OBJ_EVENT_GFX_NICOLE,
+    OBJ_EVENT_GFX_SIDDANTH,
     OBJ_EVENT_GFX_NIPUN,
     OBJ_EVENT_GFX_ANTRA,
     OBJ_EVENT_GFX_ANANYA,
@@ -574,9 +585,21 @@ enum
 #define OBJ_EVENT_PAL_TAG_SS_ANNE                 0x1133
 #define OBJ_EVENT_PAL_TAG_SURYA                   0x1134
 #define OBJ_EVENT_PAL_TAG_NIHAAL                  0x1135
-#define OBJ_EVENT_PAL_TAG_NIPUN                   0x1136
-#define OBJ_EVENT_PAL_TAG_ANTRA                   0x1138
-#define OBJ_EVENT_PAL_TAG_ANANYA                  0x1137
+#define OBJ_EVENT_PAL_TAG_SIDDANTH                0x1146  // LNS
+#define OBJ_EVENT_PAL_TAG_NICOLE                  0x1145  // LNS
+#define OBJ_EVENT_PAL_TAG_ALYSSA                  0x1144  // LNS
+#define OBJ_EVENT_PAL_TAG_LAB_ROBOT_2             0x1143  // LNS
+#define OBJ_EVENT_PAL_TAG_LAB_ROBOT               0x1142  // LNS
+#define OBJ_EVENT_PAL_TAG_SAKSHAM                 0x1141  // LNS
+#define OBJ_EVENT_PAL_TAG_BULUSU                  0x1140  // LNS: PROF. RAMA BULUSU, Birch's sprite with brown skin
+#define OBJ_EVENT_PAL_TAG_CAROLINE                0x1138  // LNS
+#define OBJ_EVENT_PAL_TAG_INDO_HUZZ               0x1137  // LNS
+#define OBJ_EVENT_PAL_TAG_SID                     0x1136  // LNS
+#define OBJ_EVENT_PAL_TAG_YART                    0x1139  // LNS (0x1136 is SID)
+#define OBJ_EVENT_PAL_TAG_LAB_BOTTLE              0x113A  // LNS: SAKSHAM LAB liquor bottle
+#define OBJ_EVENT_PAL_TAG_NIPUN                   0x1147
+#define OBJ_EVENT_PAL_TAG_ANTRA                   0x1149
+#define OBJ_EVENT_PAL_TAG_ANANYA                  0x1148
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

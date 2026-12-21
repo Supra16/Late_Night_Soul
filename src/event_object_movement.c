@@ -258,11 +258,17 @@ static void (*const sCameraObjectFuncs[])(struct Sprite *) = {
 #include "data/object_events/object_event_graphics.h"
 
 static void MovementType_NihaalGymChase(struct Sprite *sprite);
+static void MovementType_LnsSkyPatrol(struct Sprite *sprite);
+static void MovementType_LnsChessPiece(struct Sprite *sprite);
 
 // movement type callbacks
 static void (*const sMovementTypeCallbacks[])(struct Sprite *) =
 {
     [MOVEMENT_TYPE_NIHAAL_GYM_CHASE] = MovementType_NihaalGymChase,
+    [MOVEMENT_TYPE_LNS_SKY_PATROL] = MovementType_LnsSkyPatrol,
+    [MOVEMENT_TYPE_LNS_CHESS_ROOK] = MovementType_LnsChessPiece,
+    [MOVEMENT_TYPE_LNS_CHESS_BISHOP] = MovementType_LnsChessPiece,
+    [MOVEMENT_TYPE_LNS_CHESS_KNIGHT] = MovementType_LnsChessPiece,
     [MOVEMENT_TYPE_NONE] = MovementType_None,
     [MOVEMENT_TYPE_LOOK_AROUND] = MovementType_LookAround,
     [MOVEMENT_TYPE_WANDER_AROUND] = MovementType_WanderAround,
@@ -355,6 +361,7 @@ static void (*const sMovementTypeCallbacks[])(struct Sprite *) =
 };
 
 static const bool8 sMovementTypeHasRange[NUM_MOVEMENT_TYPES] = {
+    [MOVEMENT_TYPE_LNS_SKY_PATROL] = TRUE,
     [MOVEMENT_TYPE_WANDER_AROUND] = TRUE,
     [MOVEMENT_TYPE_WANDER_UP_AND_DOWN] = TRUE,
     [MOVEMENT_TYPE_WANDER_DOWN_AND_UP] = TRUE,
@@ -399,6 +406,10 @@ static const bool8 sMovementTypeHasRange[NUM_MOVEMENT_TYPES] = {
 };
 
 const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
+    [MOVEMENT_TYPE_LNS_SKY_PATROL] = DIR_EAST,
+    [MOVEMENT_TYPE_LNS_CHESS_ROOK] = DIR_EAST,
+    [MOVEMENT_TYPE_LNS_CHESS_BISHOP] = DIR_NORTH,
+    [MOVEMENT_TYPE_LNS_CHESS_KNIGHT] = DIR_NORTH,
     [MOVEMENT_TYPE_NONE] = DIR_SOUTH,
     [MOVEMENT_TYPE_LOOK_AROUND] = DIR_SOUTH,
     [MOVEMENT_TYPE_WANDER_AROUND] = DIR_SOUTH,
@@ -586,9 +597,21 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPaletteLight2,             OBJ_EVENT_PAL_TAG_LIGHT_2},
     {gObjectEventPaletteEmotes,             OBJ_EVENT_PAL_TAG_EMOTES},
     {gObjectEventPaletteNeonLight,          OBJ_EVENT_PAL_TAG_NEON_LIGHT},
+    {gObjectEventPal_Yart,                  OBJ_EVENT_PAL_TAG_YART},
+    {gObjectEventPal_LabBottle,             OBJ_EVENT_PAL_TAG_LAB_BOTTLE}, // LNS
 #ifdef BUGFIX
     {gObjectEventPal_Surya,                 OBJ_EVENT_PAL_TAG_SURYA},
     {gObjectEventPal_Nihaal,                OBJ_EVENT_PAL_TAG_NIHAAL},
+    {gObjectEventPal_Siddanth,               OBJ_EVENT_PAL_TAG_SIDDANTH}, // LNS
+    {gObjectEventPal_Nicole,                 OBJ_EVENT_PAL_TAG_NICOLE}, // LNS
+    {gObjectEventPal_Alyssa,                 OBJ_EVENT_PAL_TAG_ALYSSA}, // LNS
+    {gObjectEventPal_LabRobot2,              OBJ_EVENT_PAL_TAG_LAB_ROBOT_2}, // LNS
+    {gObjectEventPal_LabRobot,               OBJ_EVENT_PAL_TAG_LAB_ROBOT}, // LNS
+    {gObjectEventPal_Saksham,                OBJ_EVENT_PAL_TAG_SAKSHAM}, // LNS
+    {gObjectEventPal_Bulusu,                OBJ_EVENT_PAL_TAG_BULUSU},
+    {gObjectEventPal_Caroline,               OBJ_EVENT_PAL_TAG_CAROLINE}, // LNS
+    {gObjectEventPal_IndoHuzz,               OBJ_EVENT_PAL_TAG_INDO_HUZZ}, // LNS
+    {gObjectEventPal_Sid,                    OBJ_EVENT_PAL_TAG_SID}, // LNS
     {gObjectEventPal_Nipun,                OBJ_EVENT_PAL_TAG_NIPUN},
     {gObjectEventPal_Antra,                OBJ_EVENT_PAL_TAG_ANTRA},
     {gObjectEventPal_Ananya,                OBJ_EVENT_PAL_TAG_ANANYA},
@@ -5100,6 +5123,185 @@ static u8 NihaalGymChase_Callback(struct ObjectEvent *objectEvent, struct Sprite
 static void MovementType_NihaalGymChase(struct Sprite *sprite)
 {
     UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, NihaalGymChase_Callback);
+}
+
+// Late Night Soul: decorative flyers (e.g. birds in Sid's sky gym). Patrols back and
+// forth horizontally, up to movement_range_x tiles either side of its start, without
+// collision checks, so it can cross sky tiles that block walking. Place its lane over
+// open sky so it never flies through the player.
+static u8 LnsSkyPatrol_Callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    enum Direction direction;
+    s16 x = objectEvent->currentCoords.x;
+    s16 home = objectEvent->initialCoords.x;
+    s16 range = objectEvent->range.rangeX;
+
+    switch (sprite->sTypeFuncId)
+    {
+    case 0:
+        ClearObjectEventMovement(objectEvent, sprite);
+        sprite->sTypeFuncId = 1;
+        return TRUE;
+    case 1:
+        direction = objectEvent->movementDirection;
+        if (direction != DIR_EAST && direction != DIR_WEST)
+            direction = DIR_EAST;
+        if (direction == DIR_EAST && x >= home + range)
+            direction = DIR_WEST;
+        else if (direction == DIR_WEST && x <= home - range)
+            direction = DIR_EAST;
+        SetObjectEventDirection(objectEvent, direction);
+        ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkNormalMovementAction(direction));
+        objectEvent->singleMovementActive = TRUE;
+        sprite->sTypeFuncId = 2;
+        return TRUE;
+    case 2:
+        if (ObjectEventExecSingleMovementAction(objectEvent, sprite))
+        {
+            objectEvent->singleMovementActive = FALSE;
+            sprite->sTypeFuncId = 1;
+        }
+        return FALSE;
+    }
+    return FALSE;
+}
+
+static void MovementType_LnsSkyPatrol(struct Sprite *sprite)
+{
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, LnsSkyPatrol_Callback);
+}
+
+// Late Night Soul: the SAKSHAM LAB chess trainers. Each walks a fixed loop of one-tile
+// waypoints (offsets from its start tile) and pauses after every chess move:
+// ROOK slides along a row and back, BISHOP zig-zags along a diagonal and back,
+// KNIGHT hops in L-shapes (two steps, then one sideways) across and back.
+// A blocked step walks in place without advancing, so the piece never drifts. A piece
+// pulled off its loop (it walked up to battle the player) walks back to its next waypoint.
+struct LnsChessStep
+{
+    s8 x;
+    s8 y;
+    bool8 pause;
+};
+
+static const struct LnsChessStep sLnsChessRook[] =
+{
+    {1, 0}, {2, 0}, {3, 0}, {4, 0}, {5, 0}, {6, 0}, {7, 0, TRUE},
+    {6, 0}, {5, 0}, {4, 0}, {3, 0}, {2, 0}, {1, 0}, {0, 0, TRUE},
+};
+
+static const struct LnsChessStep sLnsChessBishop[] =
+{
+    {1, 0}, {1, -1}, {2, -1}, {2, -2}, {3, -2}, {3, -3, TRUE},
+    {3, -2}, {2, -2}, {2, -1}, {1, -1}, {1, 0}, {0, 0, TRUE},
+};
+
+// Three L-hops to the right (up 2 right 1, down 2 right 1, up 2 right 1), then three back.
+static const struct LnsChessStep sLnsChessKnight[] =
+{
+    {0, -1}, {0, -2}, {1, -2, TRUE},
+    {1, -1}, {1, 0},  {2, 0, TRUE},
+    {2, -1}, {2, -2}, {3, -2, TRUE},
+    {3, -1}, {3, 0},  {2, 0, TRUE},
+    {2, -1}, {2, -2}, {1, -2, TRUE},
+    {1, -1}, {1, 0},  {0, 0, TRUE},
+};
+
+#define LNS_CHESS_PAUSE_FRAMES 40
+
+static bool32 LnsChessTryDirection(struct ObjectEvent *objectEvent, s16 delta, enum Direction positive, enum Direction negative, enum Direction *direction)
+{
+    if (delta == 0)
+        return FALSE;
+    *direction = (delta > 0) ? positive : negative;
+    return GetCollisionInDirection(objectEvent, *direction) == COLLISION_NONE;
+}
+
+static u8 LnsChessPiece_Callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    const struct LnsChessStep *route;
+    u32 count;
+    s16 dx, dy;
+    enum Direction direction = objectEvent->facingDirection;
+    bool32 canMove;
+
+    switch (objectEvent->movementType)
+    {
+    case MOVEMENT_TYPE_LNS_CHESS_ROOK:
+        route = sLnsChessRook;
+        count = ARRAY_COUNT(sLnsChessRook);
+        break;
+    case MOVEMENT_TYPE_LNS_CHESS_BISHOP:
+        route = sLnsChessBishop;
+        count = ARRAY_COUNT(sLnsChessBishop);
+        break;
+    default:
+        route = sLnsChessKnight;
+        count = ARRAY_COUNT(sLnsChessKnight);
+        break;
+    }
+
+    switch (sprite->sTypeFuncId)
+    {
+    case 0:
+        ClearObjectEventMovement(objectEvent, sprite);
+        if (objectEvent->directionSequenceIndex >= count)
+            objectEvent->directionSequenceIndex = 0;
+        sprite->sTypeFuncId = 1;
+        return TRUE;
+    case 1:
+        dx = objectEvent->initialCoords.x + route[objectEvent->directionSequenceIndex].x - objectEvent->currentCoords.x;
+        dy = objectEvent->initialCoords.y + route[objectEvent->directionSequenceIndex].y - objectEvent->currentCoords.y;
+        if (dx == 0 && dy == 0)
+        {
+            bool32 pause = route[objectEvent->directionSequenceIndex].pause;
+
+            objectEvent->directionSequenceIndex = (objectEvent->directionSequenceIndex + 1) % count;
+            if (pause)
+            {
+                SetMovementDelay(sprite, LNS_CHESS_PAUSE_FRAMES);
+                sprite->sTypeFuncId = 3;
+                return FALSE;
+            }
+            dx = objectEvent->initialCoords.x + route[objectEvent->directionSequenceIndex].x - objectEvent->currentCoords.x;
+            dy = objectEvent->initialCoords.y + route[objectEvent->directionSequenceIndex].y - objectEvent->currentCoords.y;
+        }
+        // On the loop only one of dx/dy is nonzero. Off it, try across first, then along.
+        canMove = LnsChessTryDirection(objectEvent, dx, DIR_EAST, DIR_WEST, &direction);
+        if (!canMove)
+        {
+            enum Direction blocked = direction;
+
+            canMove = LnsChessTryDirection(objectEvent, dy, DIR_SOUTH, DIR_NORTH, &direction);
+            if (!canMove && dx != 0)
+                direction = blocked;
+        }
+        SetObjectEventDirection(objectEvent, direction);
+        if (canMove)
+            ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkNormalMovementAction(direction));
+        else
+            ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkInPlaceNormalMovementAction(direction));
+        objectEvent->singleMovementActive = TRUE;
+        sprite->sTypeFuncId = 2;
+        return TRUE;
+    case 2:
+        if (ObjectEventExecSingleMovementAction(objectEvent, sprite))
+        {
+            objectEvent->singleMovementActive = FALSE;
+            sprite->sTypeFuncId = 1;
+        }
+        return FALSE;
+    case 3:
+        if (WaitForMovementDelay(sprite))
+            sprite->sTypeFuncId = 1;
+        return FALSE;
+    }
+    return FALSE;
+}
+
+static void MovementType_LnsChessPiece(struct Sprite *sprite)
+{
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, LnsChessPiece_Callback);
 }
 
 bool8 MovementType_WalkSequence_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)

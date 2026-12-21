@@ -9,20 +9,12 @@ OldaleTown_PokemonCenter_1F_OnTransition:
 	end
 
 OldaleTown_PokemonCenter_1F_EventScript_Nurse::
-	call OldaleTown_PokemonCenter_1F_EventScript_WawaWelcome
 	setvar VAR_0x800B, LOCALID_OLDALE_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
 	waitbuttonpress
 	release
 	end
-
-OldaleTown_PokemonCenter_1F_EventScript_WawaWelcome::
-	lock
-	faceplayer
-	msgbox OldaleTown_PokemonCenter_1F_Text_WawaWelcome, MSGBOX_DEFAULT
-	release
-	return
 
 OldaleTown_PokemonCenter_1F_EventScript_Gentleman::
 	msgbox OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC, MSGBOX_NPC
@@ -67,9 +59,3 @@ OldaleTown_PokemonCenter_1F_Text_TradedInWirelessClub:
 	.string "Wawa's second floor was built\n"
 	.string "recently.\p"
 	.string "I traded POKéMON right away.$"
-
-OldaleTown_PokemonCenter_1F_Text_WawaWelcome:
-	.string "Welcome to Wawa!\n"
-	.string "Let us get your POKéMON back\n"
-	.string "in shape.$"
-

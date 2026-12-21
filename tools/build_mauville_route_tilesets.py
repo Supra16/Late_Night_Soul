@@ -18,6 +18,7 @@ PADDING = 7
 TILE_BYTES = 32
 TILE_COUNT = 512
 METATILE_MASK = 0x3FF
+CITY_PALETTE_SLOTS = {6, 9, 11, 12}
 
 
 def halfwords(path):
@@ -31,10 +32,25 @@ def graphics(folder, temp):
     return output.read_bytes().ljust(TILE_COUNT * TILE_BYTES, b"\0")
 
 
+def tile_orientations(pixels):
+    horizontal = bytes(
+        ((value << 4) & 0xF0) | (value >> 4)
+        for row in range(0, TILE_BYTES, 4)
+        for value in pixels[row:row + 4][::-1]
+    )
+    for data, flags in ((pixels, 0), (horizontal, 0x400)):
+        yield data, flags
+        yield b"".join(data[row:row + 4] for row in range(TILE_BYTES - 4, -1, -4)), flags | 0x800
+
+
 def palette(folder, index):
-    if folder == CITY and index in (6, 11, 12):
-        name = {6: "storefronts", 11: "flames", 12: "facade"}[index]
-        path = CITY / f"{name}.pal"
+    if folder == CITY and index in CITY_PALETTE_SLOTS:
+        path = {
+            6: CITY / "storefronts.pal",
+            9: STOCK / "palettes/06.pal",
+            11: CITY / "flames.pal",
+            12: CITY / "facade.pal",
+        }[index]
     else:
         path = STOCK / f"palettes/{index:02}.pal"
     return [tuple(map(int, line.split())) for line in path.read_text().splitlines()[3:]]
@@ -88,7 +104,7 @@ def city_tiles(layout, labels):
             apply(clean, int(x), int(y), tile, blocked, int(elevation))
     burning[:] = clean
     fire_script = script.split("MauvilleCity_LightTownFires:", 1)[1].split("\treturn", 1)[0]
-    for x, y, tile, blocked in re.findall(r"setmetatile (\d+), (\d+), (\w+), (TRUE|FALSE)", fire_script):
+    for x, y, tile, blocked in re.findall(r"setmetatile (\d+), (\d+), (.+), (TRUE|FALSE)", fire_script):
         apply(burning, int(x), int(y), tile, blocked)
     return clean, burning
 
@@ -124,32 +140,41 @@ def build_route(number, layouts, maps, labels, clean, burning, stock_gfx, city_g
         used_metatiles.update(value & METATILE_MASK for value in map_cells(layouts["LAYOUT_ROUTE111_NO_MIRAGE_TOWER"])[1])
         used_metatiles.update(value for name, value in labels.items() if name.startswith("METATILE_Mauville_MirageTower_"))
 
-    city_direction = None
+    patches = []
     for connection in route["connections"]:
-        if connection["map"] == "MAP_MAUVILLE_CITY":
-            city_direction = connection["direction"]
         if connection["map"] not in maps:
             continue
         connected_layout = layouts[maps[connection["map"]]["layout"]]
         indices, values = map_cells(connected_layout, connection["direction"])
-        used_metatiles.update(values[index] & METATILE_MASK for index in indices)
+        for index in indices:
+            value = values[index]
+            if connected_layout is city_layout and (clean[index] != value or burning[index] != value):
+                patches.append((index, clean[index], burning[index]))
+            else:
+                used_metatiles.add(value & METATILE_MASK)
 
     refs = set()
     for metatile in used_metatiles:
         base = primary_meta if metatile < TILE_COUNT else stock_meta
         offset = (metatile % TILE_COUNT) * 8
         refs.update(base[offset:offset + 8])
-    reserved_tiles = set(range(96, 160)) | set(range(496, TILE_COUNT))
+    reserved_tiles = set(range(496, TILE_COUNT))
     reserved_tiles.update((value & METATILE_MASK) - TILE_COUNT for value in refs if value & TILE_COUNT)
+    flower_groups = {(tile - 96) // 4 for tile in reserved_tiles if 96 <= tile < 160}
+    flower_tiles = {96 + group * 4 + i for group in flower_groups for i in range(4)}
+    reserved_tiles.update(flower_tiles)
     used_palettes = {value >> 12 for value in refs}
     palettes = [palette(STOCK, i) for i in range(16)]
     palette_slots = list(range(16))
 
-    indices, city_stock = map_cells(city_layout, city_direction)
-    patches = [(i, clean[i], burning[i]) for i in indices if clean[i] != city_stock[i] or burning[i] != city_stock[i]]
     custom_ids = {v & METATILE_MASK for _, base, fire in patches for v in (base, fire) if v & TILE_COUNT}
     city_refs = {entry for metatile in custom_ids for entry in city_meta[(metatile - TILE_COUNT) * 8:(metatile - TILE_COUNT) * 8 + 8]}
-    for index in sorted({value >> 12 for value in city_refs} & {6, 11, 12}):
+    city_palettes = {value >> 12 for value in city_refs}
+    used_palettes.update(city_palettes - CITY_PALETTE_SLOTS)
+    if 9 in city_palettes:
+        palette_slots[9] = 6
+        used_palettes.add(6)
+    for index in sorted(city_palettes & (CITY_PALETTE_SLOTS - {9})):
         slot = index if index not in used_palettes else next(i for i in range(6, 13) if i not in used_palettes)
         palettes[slot] = palette(CITY, index)
         palette_slots[index] = slot
@@ -162,7 +187,7 @@ def build_route(number, layouts, maps, labels, clean, burning, stock_gfx, city_g
         animation_slots.append(slot)
         for index in range(4):
             reserved_tiles.add(slot + index)
-            tile_slots[first + index] = slot + index
+            tile_slots[first + index] = (slot + index, 0)
             offset = (first + index) * TILE_BYTES
             tiles[slot + index] = city_gfx[offset:offset + TILE_BYTES]
 
@@ -170,27 +195,36 @@ def build_route(number, layouts, maps, labels, clean, burning, stock_gfx, city_g
     free_metatiles = iter(i for i in range(TILE_COUNT, 1022) if i not in used_metatiles)
     route_meta = list(stock_meta)
     translations = {}
-    animated_tiles = set(range(96, 160))
+    animated_tiles = flower_tiles.copy()
     for slot in animation_slots:
         animated_tiles.update(range(slot, slot + 4))
-    tile_cache = {
-        value: index for index, value in enumerate(tiles)
-        if index in reserved_tiles and index not in animated_tiles and index < 496
-    }
+    tile_cache = {}
+
+    def cache_tile(index):
+        for pixels, flip in tile_orientations(tiles[index]):
+            tile_cache.setdefault(pixels, (index, flip))
+
+    for index in sorted(reserved_tiles - animated_tiles):
+        if index < 496:
+            cache_tile(index)
 
     def translate_entry(value):
         index = value & METATILE_MASK
+        flip = value & 0xC00
         if index & TILE_COUNT:
             source = index - TILE_COUNT
             if source not in tile_slots:
                 offset = source * TILE_BYTES
                 pixels = city_gfx[offset:offset + TILE_BYTES]
                 if pixels not in tile_cache:
-                    tile_cache[pixels] = next(free_tiles)
-                    tiles[tile_cache[pixels]] = pixels
+                    slot = next(free_tiles)
+                    tiles[slot] = pixels
+                    cache_tile(slot)
                 tile_slots[source] = tile_cache[pixels]
-            index = TILE_COUNT + tile_slots[source]
-        return index | (value & 0xC00) | (palette_slots[value >> 12] << 12)
+            slot, slot_flip = tile_slots[source]
+            index = TILE_COUNT + slot
+            flip ^= slot_flip
+        return index | flip | (palette_slots[value >> 12] << 12)
 
     def translate(value):
         index = value & METATILE_MASK
@@ -213,7 +247,7 @@ def build_route(number, layouts, maps, labels, clean, burning, stock_gfx, city_g
     colors = [r >> 3 | (g >> 3) << 5 | (b >> 3) << 10 for colors in palettes for r, g, b in colors]
     (output / "palettes.bin").write_bytes(struct.pack("<256H", *colors))
     (output / "city_border.bin").write_bytes(b"".join(struct.pack("<3H", *record) for record in records + [(65535, 0, 0)]))
-    return animation_slots
+    return (*animation_slots, sum(1 << group for group in flower_groups))
 
 
 def main():
@@ -235,6 +269,7 @@ def main():
             slots = build_route(route, layouts, maps, labels, clean, burning, stock_gfx, city_gfx)
             animation_defines.append(f"#define MAUVILLE_ROUTE_{route}_FLAME_TILE {slots[0]}\n")
             animation_defines.append(f"#define MAUVILLE_ROUTE_{route}_SMOKE_TILE {slots[1]}\n")
+            animation_defines.append(f"#define MAUVILLE_ROUTE_{route}_FLOWER_GROUPS 0x{slots[2]:04X}\n")
         Path("src/data/tilesets/mauville_route_animation.h").write_text(
             "// Generated by tools/build_mauville_route_tilesets.py.\n" + "".join(animation_defines)
         )

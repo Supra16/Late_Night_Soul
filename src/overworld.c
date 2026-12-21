@@ -1981,6 +1981,8 @@ void LateNightOpening_RevealRoom(void)
     SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON);
 }
 
+bool8 gLnsQuickstart;
+
 void CB2_NewGame(void)
 {
     FieldClearVBlankHBlankCallbacks();
@@ -1991,8 +1993,15 @@ void CB2_NewGame(void)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
+    if (gLnsQuickstart)
+    {
+        // Test start: mark the opening chat as seen and fade straight into the bedroom.
+        gLnsQuickstart = FALSE;
+        FlagSet(FLAG_UNUSED_0x02C);
+        gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+    }
     // The opening chat is displayed on black before revealing the bedroom.
-    if (gSaveBlock2Ptr->playerGender == MALE)
+    else if (gSaveBlock2Ptr->playerGender == MALE)
         gFieldCallback = FieldCB_LateNightOpening;
     else
         gFieldCallback = FieldCB_WarpExitFadeFromBlack;

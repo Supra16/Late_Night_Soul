@@ -60,6 +60,9 @@ static const u8 sDoorAnimTiles_General[] = INCGFX_U8("graphics/door_anims/genera
 static const u16 sDoorNullPalette6[16] = {};
 static const u8 sDoorAnimTiles_PokeCenter[] = INCGFX_U8("graphics/door_anims/poke_center.png", ".4bpp");
 static const u8 sDoorAnimTiles_Gym[] = INCGFX_U8("graphics/door_anims/gym.png", ".4bpp");
+// Late Night Soul: written by tools/lns/lavaridge_synth.py with the same remaps as the map tiles.
+static const u8 sDoorAnimTiles_LavaridgeSynthHouse[] = INCGFX_U8("graphics/door_anims/lavaridge_synth_house.png", ".4bpp");
+static const u8 sDoorAnimTiles_LavaridgeSynthGym[] = INCGFX_U8("graphics/door_anims/lavaridge_synth_gym.png", ".4bpp");
 static const u8 sDoorAnimTiles_MauvilleWawa[] = INCGFX_U8("graphics/door_anims/mauville_wawa.png", ".4bpp");
 static const u8 sDoorAnimTiles_MauvillePotionKing[] = INCGFX_U8("graphics/door_anims/mauville_potion_king.png", ".4bpp");
 static const u8 sDoorAnimTiles_FireStation46[] = INCGFX_U8("graphics/door_anims/fire_station_46.png", ".4bpp");
@@ -268,11 +271,12 @@ static const struct DoorSizeInfo sDoorSizeInfo[DOOR_SIZE_COUNT] =
 static const u8 sDoorAnimPalettes_General[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PokeCenter[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_Gym[] = {5, 5, 5, 5, 5, 5, 5, 5};
+static const u8 sDoorAnimPalettes_LavaridgeSynth[] = {12, 12, 12, 12, 12, 12, 12, 12};
+static const u8 sDoorAnimPalettes_PokeMart[] = {0, 0, 1, 1, 1, 1, 1, 1};
+static const u8 sDoorAnimPalettes_PotionKing[] = {12, 12, 12, 12, 12, 12, 12, 12};
+static const u8 sDoorAnimPalettes_Wawa[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_MauvilleStorefront[] = { 6, 6, 6, 6, 6, 6, 6, 6 };
 static const u8 sDoorAnimPalettes_FireStation46[] = {12, 12, 12, 12, 12, 12, 12, 12};
-static const u8 sDoorAnimPalettes_PokeMart[] = {0, 0, 1, 1, 1, 1, 1, 1};
-static const u8 sDoorAnimPalettes_PotionKing[] = {4, 4, 4, 4, 4, 4, 4, 4};
-static const u8 sDoorAnimPalettes_Wawa[] = {3, 3, 3, 3, 3, 3, 3, 3};
 static const u8 sDoorAnimPalettes_Littleroot[] = {10, 10, 6, 6, 6, 6, 6, 6};
 static const u8 sDoorAnimPalettes_BirchsLab[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_RustboroTan[] = {11, 11, 11, 11, 11, 11, 11, 11};
@@ -286,6 +290,10 @@ static const u8 sDoorAnimPalettes_Pacifidlog[] = {9, 9, 9, 9, 9, 9, 9, 9};
 static const u8 sDoorAnimPalettes_SootopolisPeakedRoof[] = {6, 6, 6, 6, 6, 6, 6, 6};
 static const u8 sDoorAnimPalettes_Sootopolis[] = {6, 6, 6, 6, 6, 6, 6, 6};
 static const u8 sDoorAnimPalettes_Dewford[] = {0, 0, 5, 5, 5, 5, 5, 5};
+// Late Night Soul: gTileset_DewfordSky draws the eave above house doors in palette 7 (teal roofs)
+// and the strip above the gym door in palette 9 (blue gym roof).
+static const u8 sDoorAnimPalettes_DewfordSky[] = {7, 7, 5, 5, 5, 5, 5, 5};
+static const u8 sDoorAnimPalettes_DewfordSkyGym[] = {9, 9, 5, 5, 5, 5, 5, 5};
 static const u8 sDoorAnimPalettes_Slateport[] = {6, 6, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_Mauville[] = {7, 7, 7, 7, 7, 7, 7, 7};
 static const u8 sDoorAnimPalettes_Verdanturf[] = {6, 6, 5, 5, 5, 5, 5, 5};
@@ -377,6 +385,14 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_PokeCenter,
         .palettes = sDoorAnimPalettes_PokeCenter
     },
+    {   // Late Night Soul: listed before the General entry so Dewford's blue gym roof wins
+        .metatileNum = METATILE_General_Door_Gym,
+        .tileset = &gTileset_DewfordSky,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Gym,
+        .palettes = sDoorAnimPalettes_DewfordSkyGym
+    },
     {
         .metatileNum = METATILE_MauvilleFireStation_Door_Wawa,
         .tileset = &gTileset_MauvilleFireStation,
@@ -417,17 +433,35 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_PokeMart,
         .palettes = sDoorAnimPalettes_PokeMart
     },
+    // Late Night Soul: Lavaridge Town's house and gym doors are synth copies in gTileset_LavaridgeSynth.
+    // Its PC and Mart doors are still the General ones above.
     {
-        .metatileNum = METATILE_General_Door_PokeMart,
-        .tileset = &gTileset_GeneralWawa,
+        .metatileNum = METATILE_LavaridgeSynth_Door,
+        .tileset = &gTileset_LavaridgeSynth,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_LavaridgeSynthHouse,
+        .palettes = sDoorAnimPalettes_LavaridgeSynth
+    },
+    {
+        .metatileNum = METATILE_LavaridgeSynth_Door_Gym,
+        .tileset = &gTileset_LavaridgeSynth,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_LavaridgeSynthGym,
+        .palettes = sDoorAnimPalettes_LavaridgeSynth
+    },
+    {
+        .metatileNum = METATILE_General_Door_Wawa,
+        .tileset = &gTileset_General,
         .sound = DOOR_SOUND_SLIDING,
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_Wawa,
         .palettes = sDoorAnimPalettes_Wawa
     },
     {
-        .metatileNum = METATILE_GeneralWawa_Door_PotionKing,
-        .tileset = &gTileset_GeneralWawa,
+        .metatileNum = METATILE_General_Door_PotionKing,
+        .tileset = &gTileset_General,
         .sound = DOOR_SOUND_SLIDING,
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_PotionKing,
@@ -490,6 +524,14 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .palettes = sDoorAnimPalettes_Mauville
     },
     {
+        .metatileNum = METATILE_MauvilleFireStation_Door_HaltersCycles,
+        .tileset = &gTileset_MauvilleFireStation,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Mauville,
+        .palettes = sDoorAnimPalettes_Mauville
+    },
+    {
         .metatileNum = METATILE_Mauville_Door_Verdanturf,
         .tileset = &gTileset_Mauville,
         .sound = DOOR_SOUND_NORMAL,
@@ -512,6 +554,14 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_Dewford,
         .palettes = sDoorAnimPalettes_Dewford
+    },
+    {
+        .metatileNum = METATILE_Dewford_Door,
+        .tileset = &gTileset_DewfordSky,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Dewford,
+        .palettes = sDoorAnimPalettes_DewfordSky
     },
     {
         .metatileNum = METATILE_General_Door_Contest,

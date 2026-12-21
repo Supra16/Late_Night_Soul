@@ -83,7 +83,6 @@
 #define FLAG_UNUSED_0x03D    0x3D // Unused Flag
 #define FLAG_UNUSED_0x03E    0x3E // Unused Flag
 #define FLAG_UNUSED_0x03F    0x3F // Unused Flag
-#define FLAG_GYM3_TESTER_TEAM_GIVEN FLAG_UNUSED_0x03F // Gym Tester handed out the gym-3 test team.
 #define FLAG_FIRE_STATION_BRACE_COLLECTED FLAG_UNUSED_0x03B
 #define FLAG_ITEM_MAUVILLE_BRAVE_BIRD FLAG_UNUSED_0x03C
 #define FLAG_HIDE_FIRE_STATION_ADHYA FLAG_UNUSED_0x03D
@@ -104,6 +103,31 @@
 #define FLAG_UNUSED_0x04D    0x4D // Unused Flag
 #define FLAG_UNUSED_0x04E    0x4E // Unused Flag
 #define FLAG_UNUSED_0x04F    0x4F // Unused Flag
+
+// Late Night Soul: 0x040-0x04F are reserved for gym 2 (Sid).
+#define FLAG_GYM2_TESTER_TEAM_GIVEN    FLAG_UNUSED_0x040 // Gym Tester NPC handed out the gym-2 test team.
+#define FLAG_GYM2_GATE_1_OPEN          FLAG_UNUSED_0x041 // Xatu quiz gate 1 answered correctly.
+#define FLAG_GYM2_GATE_2_OPEN          FLAG_UNUSED_0x042 // Xatu quiz gate 2 answered correctly.
+#define FLAG_GYM2_GATE_3_OPEN          FLAG_UNUSED_0x043 // Xatu quiz gate 3 answered correctly.
+#define FLAG_GYM2_HIDE_KIMONO_GIRL     FLAG_UNUSED_0x044 // Set at New Game; cleared only during the gate 1 event.
+#define FLAG_GYM2_HIDE_CHALLENGER      FLAG_UNUSED_0x045 // Set at New Game; cleared only during the gate 2 event.
+#define FLAG_GYM2_HIDE_MIKA            FLAG_UNUSED_0x046 // Set at New Game; cleared only during the gate 3 event.
+#define FLAG_GYM2_XATU_INTRO_DONE      FLAG_UNUSED_0x047 // Gate 1 XATU said its entrance line and walked to its gate.
+#define FLAG_GYM2_BINOCULARS_RECEIVED  FLAG_UNUSED_0x048 // SID gave the player the BINOCULARS.
+#define FLAG_GYM2_BRIDGE_REVEALED      FLAG_UNUSED_0x049 // The BINOCULARS revealed the hidden SKY BRIDGE (permanent).
+#define FLAG_GYM2_HIDE_LUGIA           FLAG_UNUSED_0x04A // LUGIA is hidden; recomputed on every gym transition.
+#define FLAG_GYM2_LUGIA_GONE           FLAG_UNUSED_0x04B // LUGIA was caught or defeated, so it never returns.
+#define FLAG_GYM2_TESTER_ONESHOT_GIVEN FLAG_UNUSED_0x04C // Gym Tester handed out the one-shot LAPRAS lead.
+
+// Late Night Soul: 0x031-0x03A are reserved for the SAKSHAM LAB prototype (throwaway spike).
+// The three letter tiles are the chess trainers' own defeated flags (KIRK, SHAWN, BEN).
+#define FLAG_LAB_WORDLE_SOLVED      FLAG_UNUSED_0x031 // Wordle terminal solved; gate 1 open.
+#define FLAG_LAB_SAKSHAM_INTRO_GONE FLAG_UNUSED_0x032 // Hides SAKSHAM's entrance-scene object once he has run off.
+#define FLAG_LAB_BOTTLE_1_KEPT      FLAG_UNUSED_0x033 // Bottle 1 kept (also hides its object).
+#define FLAG_LAB_BOTTLE_2_KEPT      FLAG_UNUSED_0x034 // Bottle 2 kept (also hides its object).
+#define FLAG_LAB_BOTTLE_3_KEPT      FLAG_UNUSED_0x035 // Bottle 3 caught (also hides its object).
+#define FLAG_LAB_BOTTLES_SOLVED     FLAG_UNUSED_0x036 // Every bottle kept; gate 2 open.
+#define FLAG_LAB_DOOR_OPEN          FLAG_UNUSED_0x037 // ALYSSA entered at SAKSHAM's door; gate 3 open.
 
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50

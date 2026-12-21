@@ -13105,9 +13105,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("TM51"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Fights up close, but\n"
+            "Fights up close but\n"
             "lowers the user's\n"
-            "Defense and Sp. Def."),
+            "defensive stats."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -16150,6 +16150,40 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .iconPic = gItemIcon_PokeshiDoll,
         .iconPalette = gItemIconPalette_PokeshiDoll,
+    },
+    // Late Night Soul: gym 2 key item. Reveals the hidden SKY BRIDGE in Sid's gym.
+    [ITEM_BINOCULARS] =
+    {
+        .name = ITEM_NAME("Patagonia Binoculars"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "SID's spare pair.\n"
+            "The sky is full of\n"
+            "opportunity."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_Binoculars,
+        .iconPic = gItemIcon_DevonScope,
+        .iconPalette = gItemIconPalette_DevonScope,
+    },
+
+    // Late Night Soul: Beartic's Mega Stone. Reuses Abomasite's icon.
+    [ITEM_ICEBEARDITE] =
+    {
+        .name = ITEM_NAME("ICEBEARDITE"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "Beartic's\n"
+            "Mega Stone."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_Abomasite,
+        .iconPalette = gItemIconPalette_Abomasite,
     },
 };
 

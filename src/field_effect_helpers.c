@@ -10,6 +10,7 @@
 #include "palette.h"
 #include "sound.h"
 #include "sprite.h"
+#include "tilesets.h"
 #include "trig.h"
 #include "wild_encounter_ow.h"
 #include "constants/event_objects.h"
@@ -431,6 +432,27 @@ void UpdateShadowFieldEffect(struct Sprite *sprite)
 #define sCurrentMap  data[5]
 #define sObjectMoved data[7]
 
+// Late Night Soul: on SID's sky island (maps on gTileset_DewfordSky) the tall grass is cloud tufts, so the rustle
+// sprite swaps general_1's greens for cloud colors.
+static const u16 sCloudTuftPalette[] = INCGFX_U16("graphics/field_effects/palettes/cloud_tuft.pal", ".gbapal");
+
+static void UseCloudTuftPalette(struct Sprite *sprite)
+{
+    const struct SpritePalette palette = {sCloudTuftPalette, FLDEFF_PAL_TAG_CLOUD_TUFT};
+    u8 grassPaletteNum = sprite->oam.paletteNum;
+    u8 paletteNum = IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_CLOUD_TUFT);
+
+    if (paletteNum == 0xFF)
+    {
+        paletteNum = LoadSpritePalette(&palette);
+        if (paletteNum == 0xFF)
+            return;
+        UpdateSpritePaletteWithWeather(paletteNum, FALSE);
+    }
+    sprite->oam.paletteNum = paletteNum;
+    FieldEffectFreePaletteIfUnused(grassPaletteNum);
+}
+
 u32 FldEff_TallGrass(void)
 {
     u8 spriteId;
@@ -452,6 +474,8 @@ u32 FldEff_TallGrass(void)
 
         if (gFieldEffectArguments[7])
             SeekSpriteAnim(sprite, 4); // Skip to end of anim
+        if (gMapHeader.mapLayout->secondaryTileset == &gTileset_DewfordSky)
+            UseCloudTuftPalette(sprite);
     }
     return 0;
 }

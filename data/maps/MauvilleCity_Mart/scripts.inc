@@ -4,10 +4,10 @@ MauvilleCity_Mart_MapScripts::
 MauvilleCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
-	message MauvilleCity_Mart_Text_PotionKingWelcome
+	message gText_PotionKingWelcome
 	waitmessage
 	pokemart MauvilleCity_Mart_Pokemart
-	msgbox MauvilleCity_Mart_Text_PotionKingThanks, MSGBOX_DEFAULT
+	msgbox gText_PotionKingThanks, MSGBOX_DEFAULT
 	release
 	end
 
@@ -48,11 +48,3 @@ MauvilleCity_Mart_Text_DecisionsDetermineBattle:
 	.string "instead…\p"
 	.string "The TRAINER's decisions determine how\n"
 	.string "battles turn out, I think.$"
-
-
-MauvilleCity_Mart_Text_PotionKingWelcome:
-	.string "Welcome to Potion King!\n"
-	.string "What would you like to do today?$"
-
-MauvilleCity_Mart_Text_PotionKingThanks:
-	.string "Thanks for shopping at Potion King!$"
