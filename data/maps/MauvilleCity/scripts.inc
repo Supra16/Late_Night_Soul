@@ -55,7 +55,7 @@ MauvilleCity_OnLoad:
 	setmetatile 10, 5, 0x33F, TRUE
 	call MauvilleCity_ApplyStorefronts
 	call MauvilleCity_ApplyAirstrip
-	call MauvilleCity_ApplyHalterAndKalshi
+	call MauvilleCity_ApplyHalterAndAcepyr
 	call_if_not_defeated TRAINER_NIPUN, MauvilleCity_LightTownFires
 	end
 
@@ -123,7 +123,7 @@ MauvilleCity_ApplyAirstrip:
 	setmetatile 32, 7, 0x356, TRUE
 	return
 
-MauvilleCity_ApplyHalterAndKalshi:
+MauvilleCity_ApplyHalterAndAcepyr:
 	setmetatileinrange 34, 2, 34, 2, 0x200 | 0x400, FALSE, 0
 	setmetatileinrange 35, 2, 35, 2, 0x201 | 0x400, FALSE, 0
 	setmetatileinrange 36, 2, 36, 2, 0x203 | 0x400, FALSE, 0
@@ -784,20 +784,20 @@ MauvilleCity_Text_WattsonNeedFavorTakeKey:
 	.string "That's a good thing, wahahahaha!\p"
 	.string "Fine! I've decided!\n"
 	.string "I need a favor, {PLAYER}{KUN}!\p"
-	.string "MAUVILLE CITY has an underground\n"
-	.string "sector called NEW MAUVILLE.\p"
+	.string "Under Embry-Riddle Town is a power\n"
+	.string "plant called New Embry-Riddle.\p"
 	.string "{PLAYER}{KUN}, I'd like you to go there and\n"
 	.string "switch off the GENERATOR.\p"
 	.string "The GENERATOR has been running a bit\n"
 	.string "haywire. It's getting unsafe.\p"
 	.string "Here, this is the KEY to get into\n"
-	.string "NEW MAUVILLE.$"
+	.string "New Embry-Riddle.$"
 
 MauvilleCity_Text_WattsonWontBeChallenge:
 	.string "WATTSON: Don't you worry about it.\n"
 	.string "It won't be a challenge to you.\p"
-	.string "The entrance to NEW MAUVILLE is just\n"
-	.string "a short SURF away from ROUTE 110.\p"
+	.string "New Embry-Riddle is just a short\n"
+	.string "SURF away from ROUTE 110.\p"
 	.string "That's it, then, you have my trust!\n"
 	.string "Wahahahaha!$"
 
@@ -860,13 +860,13 @@ MauvilleCity_Text_RichBoyAfterFire:
 	.string "before the tires melted.$"
 
 MauvilleCity_Text_CitySign:
-	.string "MAUVILLE CITY\n"
-	.string "“The bright and shiny city of fun!”$"
+	.string "Embry-Riddle Town\n"
+	.string "“The bright and shiny town of fun!”$"
 
 MauvilleCity_Text_GymSign:
-	.string "MAUVILLE CITY POKéMON GYM\n"
-	.string "LEADER: WATTSON\l"
-	.string "“The cheerfully electrifying man!”$"
+	.string "Embry-Riddle Town POKéMON GYM\n"
+	.string "FIRE STATION 46\l"
+	.string "LEADER: NIPUN$"
 
 MauvilleCity_Text_BikeShopSign:
 	.string "“Ride in gravel and shake up your\n"
@@ -874,8 +874,8 @@ MauvilleCity_Text_BikeShopSign:
 	.string "HALTER'S CYCLES$"
 
 MauvilleCity_Text_GameCornerSign:
-	.string "“The play spot for all!”\n"
-	.string "KALSHI GAME CORNER$"
+	.string "ACEPYR\n"
+	.string "“The play spot for all!”$"
 
 MauvilleCity_Text_ExplainTV:
 	.string "Hi, do you check out TV at all?\p"

@@ -15,7 +15,7 @@ MauvilleCity_GameCorner_MapScripts::
 MauvilleCity_GameCorner_EventScript_CoinsClerk::
 	lock
 	faceplayer
-	msgbox MauvilleCity_GameCorner_Text_ThisIsMauvilleGameCorner, MSGBOX_DEFAULT
+	msgbox MauvilleCity_GameCorner_Text_WelcomeToAcepyr, MSGBOX_DEFAULT
 	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NeedCoinCase
 	message MauvilleCity_GameCorner_Text_WereYouLookingForCoins
@@ -372,8 +372,8 @@ MauvilleCity_GameCorner_EventScript_Woman2::
 	msgbox MauvilleCity_GameCorner_Text_CoinsAreNeededToPlay, MSGBOX_NPC
 	end
 
-MauvilleCity_GameCorner_EventScript_Gentleman::
-	msgbox MauvilleCity_GameCorner_Text_RouletteOnlyLuck, MSGBOX_NPC
+MauvilleCity_GameCorner_EventScript_AcepyrFounder::
+	msgbox MauvilleCity_GameCorner_Text_AcepyrFounder, MSGBOX_NPC
 	end
 
 MauvilleCity_GameCorner_EventScript_Girl::
@@ -626,8 +626,9 @@ MauvilleCity_GameCorner_EventScript_NoCoinCase::
 	releaseall
 	end
 
-MauvilleCity_GameCorner_Text_ThisIsMauvilleGameCorner:
-	.string "This is MAUVILLE GAME CORNER.$"
+MauvilleCity_GameCorner_Text_WelcomeToAcepyr:
+	.string "Welcome to ACEPYR! Need COINS\n"
+	.string "for the tables or the SLOTS?$"
 
 MauvilleCity_GameCorner_Text_NeedCoinCaseForCoins:
 	.string "Okay, you wanted some COINS for\n"
@@ -657,7 +658,7 @@ MauvilleCity_GameCorner_Text_DontNeedCoinsThen:
 	.string "Good luck on your adventure!$"
 
 MauvilleCity_GameCorner_Text_ExchangeCoinsForPrizes:
-	.string "Welcome.\p"
+	.string "This is the ACEPYR prize counter.\p"
 	.string "You can exchange your COINS for\n"
 	.string "prizes here.$"
 
@@ -712,11 +713,11 @@ MauvilleCity_GameCorner_Text_DontBeNegative:
 	.string "You can have this!$"
 
 MauvilleCity_GameCorner_Text_CantWinJackpot:
-	.string "There's a prize I want, but I can't win\n"
-	.string "the jackpot.$"
+	.string "I've had my eye on an ACEPYR\n"
+	.string "prize all day. Still no jackpot.$"
 
 MauvilleCity_GameCorner_Text_NeedCoinCaseGoNextDoor:
-	.string "Hey, kid, if you want to play here,\n"
+	.string "Hey, kid, to play at ACEPYR,\n"
 	.string "you need a COIN CASE.\p"
 	.string "I think the young lady next door\n"
 	.string "had one. Go see her!$"
@@ -727,28 +728,30 @@ MauvilleCity_GameCorner_Text_LuckOnlyLastSoLongTakeCoins:
 	.string "Here, take some COINS!$"
 
 MauvilleCity_GameCorner_Text_MauvilleSomethingForEveryone:
-	.string "MAUVILLE has something for\n"
-	.string "everyone.\p"
-	.string "For me, it's the GAME CORNER.$"
+	.string "The founder calls it a prediction\n"
+	.string "market. I just like the roulette.$"
 
 MauvilleCity_GameCorner_Text_RouletteTablesDifferentRates:
-	.string "The ROULETTE tables have different\n"
-	.string "rates.\p"
+	.string "ACEPYR's ROULETTE tables have\n"
+	.string "different rates.\p"
 	.string "Check your COINS if you're going to\n"
 	.string "pick a table.$"
 
 MauvilleCity_GameCorner_Text_EasyToLoseTrackOfTime:
-	.string "It's easy to lose track of time in here. \n"
+	.string "I came to ACEPYR on my break.\n"
 	.string "I should get back to work.$"
 
 MauvilleCity_GameCorner_Text_CoinsAreNeededToPlay:
-	.string "COINS are needed to play here\n"
-	.string "in the GAME CORNER.$"
+	.string "You need COINS to play at ACEPYR.\p"
+	.string "The clerk up front can help you.$"
 
-MauvilleCity_GameCorner_Text_RouletteOnlyLuck:
-	.string "This ROULETTE thing…\n"
-	.string "It's rather demanding.\p"
-	.string "Win or lose, it's only by luck.$"
+MauvilleCity_GameCorner_Text_AcepyrFounder:
+	.string "KOREAN NYU FOUNDER BRO\p"
+	.string "The great Nihaal helped us found\n"
+	.string "this gambling corner to bring\l"
+	.string "blockchain to prediction markets!\p"
+	.string "It works like… actually, it's too\n"
+	.string "complicated for you to understand.$"
 
 MauvilleCity_GameCorner_Text_UpTo3CoinsCanBeUsed:
 	.string "Up to three COINS can be used to play\n"
