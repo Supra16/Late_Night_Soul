@@ -30,7 +30,7 @@ FireStation_EventScript_Adhya::
 	lock
 	faceplayer
 	msgbox FireStation_Text_AdhyaIntro, MSGBOX_DEFAULT
-	setwildbattle SPECIES_RATICATE_ALOLA, 23, ITEM_FOCUS_SASH
+	setwildbattle SPECIES_RATICATE_ALOLA, 23, ITEM_PREGNANCY_TEST
 	special FireStation_PrepareAdhya
 	dowildbattle
 	specialvar VAR_RESULT, GetBattleOutcome
@@ -114,7 +114,7 @@ FireStation_Text_AnanyaIntro:
 	.string "Let's battle while we wait.$"
 
 FireStation_Text_AnanyaDefeat:
-	.string "Okay, you win.$"
+	.string "its ananya ROY not CHADHA.$"
 
 FireStation_Text_AnanyaAfter:
 	.string "ANANYA: ANTRA's by the bunks.$"

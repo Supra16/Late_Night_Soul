@@ -1585,3 +1585,47 @@ const struct Tileset gTileset_HallOfFame =
 };
 
 #endif // IS_FRLG
+
+const struct Tileset gTileset_MauvilleRoute110 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MauvilleRoute110,
+    .palettes = (const u16 (*)[16])gTilesetPalettes_MauvilleRoute110,
+    .metatiles = gMetatiles_MauvilleRoute110,
+    .metatileAttributes = gMetatileAttributes_MauvilleRoute110,
+    .callback = InitTilesetAnim_MauvilleFireStation,
+};
+
+const struct Tileset gTileset_MauvilleRoute111 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MauvilleRoute111,
+    .palettes = (const u16 (*)[16])gTilesetPalettes_MauvilleRoute111,
+    .metatiles = gMetatiles_MauvilleRoute111,
+    .metatileAttributes = gMetatileAttributes_MauvilleRoute111,
+    .callback = InitTilesetAnim_MauvilleFireStation,
+};
+
+const struct Tileset gTileset_MauvilleRoute117 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MauvilleRoute117,
+    .palettes = (const u16 (*)[16])gTilesetPalettes_MauvilleRoute117,
+    .metatiles = gMetatiles_MauvilleRoute117,
+    .metatileAttributes = gMetatileAttributes_MauvilleRoute117,
+    .callback = InitTilesetAnim_MauvilleFireStation,
+};
+
+const struct Tileset gTileset_MauvilleRoute118 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MauvilleRoute118,
+    .palettes = (const u16 (*)[16])gTilesetPalettes_MauvilleRoute118,
+    .metatiles = gMetatiles_MauvilleRoute118,
+    .metatileAttributes = gMetatileAttributes_MauvilleRoute118,
+    .callback = InitTilesetAnim_MauvilleFireStation,
+};

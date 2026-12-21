@@ -219,7 +219,7 @@
       "dest_warp_id": "0"
     },
     {
-      "x": 23,
+      "x": 24,
       "y": 14,
       "elevation": 0,
       "dest_map": "MAP_MAUVILLE_CITY_MART",
@@ -263,7 +263,7 @@
       "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Common_EventScript_ShowPokemonCenterSign"
+      "script": "MauvilleCity_EventScript_WawaSign"
     },
     {
       "type": "sign",
@@ -275,19 +275,19 @@
     },
     {
       "type": "sign",
-      "x": 24,
+      "x": 23,
       "y": 14,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Common_EventScript_ShowPokemartSign"
+      "script": "MauvilleCity_EventScript_PotionKingSign"
     },
     {
       "type": "sign",
-      "x": 25,
+      "x": 23,
       "y": 14,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Common_EventScript_ShowPokemartSign"
+      "script": "MauvilleCity_EventScript_PotionKingSign"
     },
     {
       "type": "sign",
@@ -295,7 +295,7 @@
       "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Common_EventScript_ShowPokemonCenterSign"
+      "script": "MauvilleCity_EventScript_WawaSign"
     },
     {
       "type": "sign",

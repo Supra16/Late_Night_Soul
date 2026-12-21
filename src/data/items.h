@@ -10332,6 +10332,31 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_FocusSash,
     },
 
+    [ITEM_PREGNANCY_TEST] =
+    {
+        .name = ITEM_NAME("Pregnancy Test"),
+        .pluralName = ITEM_PLURAL_NAME("Pregnancy Tests"),
+    #if I_PRICE >= GEN_9
+        .price = 50000,
+    #elif I_PRICE >= GEN_7
+        .price = 4000,
+    #else
+        .price = 200,
+    #endif
+        .holdEffect = HOLD_EFFECT_FOCUS_SASH,
+        .description = COMPOUND_STRING(
+            "If the holder has\n"
+            "full HP, it endures\n"
+            "one KO with 1 HP."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_FocusSash,
+        .iconPalette = gItemIconPalette_FocusSash,
+    },
+
     [ITEM_ZOOM_LENS] =
     {
         .name = ITEM_NAME("Zoom Lens"),

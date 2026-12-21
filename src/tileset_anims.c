@@ -6,6 +6,7 @@
 #include "task.h"
 #include "battle_transition.h"
 #include "fieldmap.h"
+#include "tilesets.h"
 
 static EWRAM_DATA struct {
     const u16 *src;
@@ -920,20 +921,41 @@ static const u16 *const sMauvilleSmokeFrames[] =
 
 #define MAUVILLE_ROOF_FLAME_TILE_OFFSET 488
 #define MAUVILLE_SMOKE_TILE_OFFSET 484
+#include "data/tilesets/mauville_route_animation.h"
+
+static const u16 sMauvilleFireTileOffsets[][2] =
+{
+    [0] = {MAUVILLE_ROOF_FLAME_TILE_OFFSET, MAUVILLE_SMOKE_TILE_OFFSET},
+    [1] = {MAUVILLE_ROUTE_110_FLAME_TILE, MAUVILLE_ROUTE_110_SMOKE_TILE},
+    [2] = {MAUVILLE_ROUTE_111_FLAME_TILE, MAUVILLE_ROUTE_111_SMOKE_TILE},
+    [3] = {MAUVILLE_ROUTE_117_FLAME_TILE, MAUVILLE_ROUTE_117_SMOKE_TILE},
+    [4] = {MAUVILLE_ROUTE_118_FLAME_TILE, MAUVILLE_ROUTE_118_SMOKE_TILE},
+};
 
 static void TilesetAnim_MauvilleFireStation(u16 timer)
 {
+    const struct Tileset *tileset = gMapHeader.mapLayout->secondaryTileset;
+    u32 index = 0;
+    if (tileset == &gTileset_MauvilleRoute110)
+        index = 1;
+    else if (tileset == &gTileset_MauvilleRoute111)
+        index = 2;
+    else if (tileset == &gTileset_MauvilleRoute117)
+        index = 3;
+    else if (tileset == &gTileset_MauvilleRoute118)
+        index = 4;
+
     TilesetAnim_Mauville(timer);
     if (timer % 12 == 0)
     {
         u16 frame = (timer / 12) % ARRAY_COUNT(sMauvilleRoofFlameFrames);
-        u16 *dest = (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + MAUVILLE_ROOF_FLAME_TILE_OFFSET));
+        u16 *dest = (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + sMauvilleFireTileOffsets[index][0]));
         AppendTilesetAnimToBuffer(sMauvilleRoofFlameFrames[frame], dest, 4 * TILE_SIZE_4BPP);
     }
     if (timer % 12 == 1)
     {
         u16 frame = (timer / 12) % ARRAY_COUNT(sMauvilleSmokeFrames);
-        u16 *dest = (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + MAUVILLE_SMOKE_TILE_OFFSET));
+        u16 *dest = (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + sMauvilleFireTileOffsets[index][1]));
         AppendTilesetAnimToBuffer(sMauvilleSmokeFrames[frame], dest, 4 * TILE_SIZE_4BPP);
     }
 }

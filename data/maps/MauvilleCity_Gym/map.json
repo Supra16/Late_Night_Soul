@@ -55,6 +55,19 @@
       "script": "FireStation_EventScript_AdhyaRematch",
       "flag": "FLAG_HIDE_FIRE_STATION_ADHYA",
       "local_id": "LOCALID_FIRE_STATION_ADHYA_HIDEOUT"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(YAMPER)",
+      "x": 5,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FireStation_EventScript_Yamper",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -165,6 +178,38 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "FireStation_EventScript_ClimbPole"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FireStation_EventScript_Bong"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FireStation_EventScript_Bong"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FireStation_EventScript_Bong"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FireStation_EventScript_Bong"
     }
   ]
 }

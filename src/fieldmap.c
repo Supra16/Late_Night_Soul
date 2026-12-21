@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle_pyramid.h"
+#include "battle_setup.h"
 #include "bg.h"
 #include "fieldmap.h"
 #include "fldeff.h"
@@ -13,9 +14,11 @@
 #include "script.h"
 #include "secret_base.h"
 #include "trainer_hill.h"
+#include "tilesets.h"
 #include "tv.h"
 #include "constants/rgb.h"
 #include "constants/layouts.h"
+#include "constants/opponents.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/metatile_behaviors_frlg.h"
 #include "wild_encounter.h"
@@ -43,7 +46,7 @@ static void FillSouthConnection(struct MapHeader const *mapHeader, struct MapHea
 static void FillNorthConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void FillWestConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void FillEastConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
-static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader);
+static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader, bool32 mauvilleOnly);
 static void LoadSavedMapView(void);
 static bool8 SkipCopyingMetatileFromSavedMap(u16 *mapBlock, u16 mapWidth, u8 yMode);
 static const struct MapConnection *GetIncomingConnection(enum Connection direction, s32 x, s32 y);
@@ -145,6 +148,8 @@ void InitMapFromSavedGame(void)
     InitSecretBaseAppearance(FALSE);
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
     LoadSavedMapView();
+    // Older saves can contain the stock city border in the restored camera view.
+    InitBackupMapLayoutConnections(&gMapHeader, TRUE);
     RunOnLoadMapScript();
     UpdateTVScreensOnMap(gBackupMapLayout.width, gBackupMapLayout.height);
 }
@@ -174,7 +179,7 @@ static void InitMapLayoutData(const struct MapHeader *mapHeader)
         return;
 
     InitBackupMapLayoutData(mapLayout->map, mapLayout->width, mapLayout->height);
-    InitBackupMapLayoutConnections(mapHeader);
+    InitBackupMapLayoutConnections(mapHeader, FALSE);
 }
 
 static void InitBackupMapLayoutData(const u16 *map, u16 width, u16 height)
@@ -191,7 +196,7 @@ static void InitBackupMapLayoutData(const u16 *map, u16 width, u16 height)
     }
 }
 
-static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
+static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader, bool32 mauvilleOnly)
 {
     s32 count, i, offset;
     const struct MapConnection *connection;
@@ -202,10 +207,13 @@ static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
 
     count = mapHeader->connections->count;
     connection = mapHeader->connections->connections;
-    sMapConnectionFlags = sDummyConnectionFlags;
+    if (!mauvilleOnly)
+        sMapConnectionFlags = sDummyConnectionFlags;
     for (i = 0; i < count; i++, connection++)
     {
         cMap = GetMapHeaderFromConnection(connection);
+        if (mauvilleOnly && cMap->mapLayoutId != LAYOUT_MAUVILLE_CITY)
+            continue;
         offset = connection->offset;
         switch (connection->direction)
         {
@@ -229,6 +237,29 @@ static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
     }
 }
 
+static const u16 sMauvilleBorderRoute110[] = INCBIN_U16("data/tilesets/secondary/mauville_route_110/city_border.bin");
+static const u16 sMauvilleBorderRoute111[] = INCBIN_U16("data/tilesets/secondary/mauville_route_111/city_border.bin");
+static const u16 sMauvilleBorderRoute117[] = INCBIN_U16("data/tilesets/secondary/mauville_route_117/city_border.bin");
+static const u16 sMauvilleBorderRoute118[] = INCBIN_U16("data/tilesets/secondary/mauville_route_118/city_border.bin");
+
+static const u16 *GetMauvilleBorderTiles(void)
+{
+    switch (gMapHeader.mapLayoutId)
+    {
+    case LAYOUT_ROUTE110:
+        return sMauvilleBorderRoute110;
+    case LAYOUT_ROUTE111:
+    case LAYOUT_ROUTE111_NO_MIRAGE_TOWER:
+        return sMauvilleBorderRoute111;
+    case LAYOUT_ROUTE117:
+        return sMauvilleBorderRoute117;
+    case LAYOUT_ROUTE118:
+        return sMauvilleBorderRoute118;
+    default:
+        return NULL;
+    }
+}
+
 static void FillConnection(s32 x, s32 y, const struct MapHeader *connectedMapHeader, s32 x2, s32 y2, s32 width, s32 height)
 {
     s32 i;
@@ -245,6 +276,20 @@ static void FillConnection(s32 x, s32 y, const struct MapHeader *connectedMapHea
         CpuCopy16(src, dest, width * 2);
         dest += gBackupMapLayout.width;
         src += mapWidth;
+    }
+
+    if (connectedMapHeader->mapLayoutId == LAYOUT_MAUVILLE_CITY)
+    {
+        const u16 *patch = GetMauvilleBorderTiles();
+        bool32 firesCleared = HasTrainerBeenFought(TRAINER_NIPUN);
+        // Each entry holds the city block index and its clean and burning versions in this route's tileset.
+        for (; patch != NULL && patch[0] != 0xFFFF; patch += 3)
+        {
+            s32 cityX = patch[0] % mapWidth - x2;
+            s32 cityY = patch[0] / mapWidth - y2;
+            if (cityX >= 0 && cityX < width && cityY >= 0 && cityY < height)
+                gBackupMapLayout.map[(y + cityY) * gBackupMapLayout.width + x + cityX] = patch[firesCleared ? 1 : 2];
+        }
     }
 }
 
@@ -748,6 +793,7 @@ bool8 CameraMove(s32 x, s32 y)
     const struct MapConnection *connection;
     s32 old_x, old_y;
     gCamera.active = FALSE;
+    gCamera.invalidateView = FALSE;
     direction = GetPostCameraMoveMapBorderId(x, y);
     if (direction == CONNECTION_NONE || direction == CONNECTION_INVALID)
     {
@@ -756,6 +802,8 @@ bool8 CameraMove(s32 x, s32 y)
     }
     else
     {
+        const struct Tileset *previousSecondaryTileset = gMapHeader.mapLayout->secondaryTileset;
+
         SaveMapView();
         ClearMirageTowerPulseBlendEffect();
         old_x = gSaveBlock1Ptr->pos.x;
@@ -773,7 +821,14 @@ bool8 CameraMove(s32 x, s32 y)
         gCamera.y = old_y - gSaveBlock1Ptr->pos.y;
         gSaveBlock1Ptr->pos.x += x;
         gSaveBlock1Ptr->pos.y += y;
-        MoveMapViewToBackup(direction);
+        // Mauville and its connecting routes use different IDs for the city's artwork.
+        gCamera.invalidateView = previousSecondaryTileset != gMapHeader.mapLayout->secondaryTileset
+         && (previousSecondaryTileset == &gTileset_MauvilleFireStation
+          || gMapHeader.mapLayout->secondaryTileset == &gTileset_MauvilleFireStation);
+        if (gCamera.invalidateView)
+            ClearSavedMapView();
+        else
+            MoveMapViewToBackup(direction);
     }
 
     return gCamera.active;

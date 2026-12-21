@@ -2798,6 +2798,12 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
             }
         }
         break;
+    case STRINGID_PKMNHUNGONWITHX:
+        if (gLastUsedItem == ITEM_PREGNANCY_TEST)
+            stringPtr = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} hung on using its {B_LAST_ITEM}!\pADHYA: You can't get rid of me\nthat easily!");
+        else
+            stringPtr = gBattleStringsTable[stringID];
+        break;
     case STRINGID_AURAFLAREDTOLIFE:
         if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
          && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MAUVILLE_CITY_GYM)

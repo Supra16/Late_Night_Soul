@@ -60,6 +60,8 @@ static const u8 sDoorAnimTiles_General[] = INCGFX_U8("graphics/door_anims/genera
 static const u16 sDoorNullPalette6[16] = {};
 static const u8 sDoorAnimTiles_PokeCenter[] = INCGFX_U8("graphics/door_anims/poke_center.png", ".4bpp");
 static const u8 sDoorAnimTiles_Gym[] = INCGFX_U8("graphics/door_anims/gym.png", ".4bpp");
+static const u8 sDoorAnimTiles_MauvilleWawa[] = INCGFX_U8("graphics/door_anims/mauville_wawa.png", ".4bpp");
+static const u8 sDoorAnimTiles_MauvillePotionKing[] = INCGFX_U8("graphics/door_anims/mauville_potion_king.png", ".4bpp");
 static const u8 sDoorAnimTiles_FireStation46[] = INCGFX_U8("graphics/door_anims/fire_station_46.png", ".4bpp");
 static const u8 sDoorAnimTiles_PokeMart[] = INCGFX_U8("graphics/door_anims/poke_mart.png", ".4bpp");
 static const u8 sDoorAnimTiles_PotionKing[] = INCGFX_U8("graphics/door_anims/potion_king.png", ".4bpp");
@@ -266,6 +268,7 @@ static const struct DoorSizeInfo sDoorSizeInfo[DOOR_SIZE_COUNT] =
 static const u8 sDoorAnimPalettes_General[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PokeCenter[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_Gym[] = {5, 5, 5, 5, 5, 5, 5, 5};
+static const u8 sDoorAnimPalettes_MauvilleStorefront[] = { 6, 6, 6, 6, 6, 6, 6, 6 };
 static const u8 sDoorAnimPalettes_FireStation46[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_PokeMart[] = {0, 0, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PotionKing[] = {4, 4, 4, 4, 4, 4, 4, 4};
@@ -373,6 +376,22 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_PokeCenter,
         .palettes = sDoorAnimPalettes_PokeCenter
+    },
+    {
+        .metatileNum = METATILE_MauvilleFireStation_Door_Wawa,
+        .tileset = &gTileset_MauvilleFireStation,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_MauvilleWawa,
+        .palettes = sDoorAnimPalettes_MauvilleStorefront
+    },
+    {
+        .metatileNum = METATILE_MauvilleFireStation_Door_PotionKing,
+        .tileset = &gTileset_MauvilleFireStation,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_MauvillePotionKing,
+        .palettes = sDoorAnimPalettes_MauvilleStorefront
     },
     {
         .metatileNum = METATILE_MauvilleFireStation_Door,
@@ -1264,7 +1283,12 @@ static const struct DoorGraphics *GetDoorGraphics(const struct DoorGraphics *gfx
         if (gfx->metatileNum == metatileNum
          && (gfx->tileset == gMapHeader.mapLayout->primaryTileset
           || gfx->tileset == secondary
-          || (secondary == &gTileset_MauvilleFireStation && gfx->tileset == &gTileset_Mauville)))
+          || (gfx->tileset == &gTileset_Mauville
+           && (secondary == &gTileset_MauvilleFireStation
+            || secondary == &gTileset_MauvilleRoute110
+            || secondary == &gTileset_MauvilleRoute111
+            || secondary == &gTileset_MauvilleRoute117
+            || secondary == &gTileset_MauvilleRoute118))))
             return gfx;
         gfx++;
     }

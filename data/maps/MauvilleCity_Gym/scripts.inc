@@ -79,7 +79,7 @@ FireStation_EventScript_AdhyaRematch::
 	lockall
 	msgbox FireStation_Text_AdhyaTryAgain, MSGBOX_DEFAULT
 FireStation_StartAdhyaRematch:
-	setwildbattle SPECIES_RATICATE_ALOLA, 23, ITEM_FOCUS_SASH
+	setwildbattle SPECIES_RATICATE_ALOLA, 23, ITEM_PREGNANCY_TEST
 	special FireStation_PrepareAdhya
 	totemboost_atk1 B_POSITION_OPPONENT_LEFT
 	dowildbattle
@@ -181,7 +181,24 @@ FireStation_EventScript_Sign::
 	end
 
 FireStation_EventScript_Chief::
+	goto_if_defeated TRAINER_NIPUN, FireStation_EventScript_ChiefAfter
 	msgbox FireStation_Text_Chief, MSGBOX_NPC
+	end
+
+FireStation_EventScript_ChiefAfter:
+	msgbox FireStation_Text_ChiefAfter, MSGBOX_NPC
+	end
+
+FireStation_EventScript_Yamper::
+	lock
+	faceplayer
+	playmoncry SPECIES_YAMPER, CRY_MODE_NORMAL
+	msgbox FireStation_Text_Yamper, MSGBOX_DEFAULT
+	release
+	end
+
+FireStation_EventScript_Bong::
+	msgbox FireStation_Text_Bong, MSGBOX_SIGN
 	end
 
 FireStation_EventScript_Climb::
@@ -195,10 +212,28 @@ FireStation_Text_Sign:
 	.string "FIRE STATION 46$"
 
 FireStation_Text_Chief:
+	.string "Chief Dan Labos, Station 46.\p"
 	.string "GYM LEADER NIPUN's gone into\n"
 	.string "hiding! His exes are closing in!\p"
 	.string "Check upstairs. Take the ladder\n"
 	.string "on the right.$"
+
+FireStation_Text_ChiefAfter:
+	.string "Chief Dan Labos here. Thanks for\n"
+	.string "getting that bay door open!\p"
+	.string "My crew can finally get the trucks\n"
+	.string "out and do their jobs.$"
+
+FireStation_Text_Yamper:
+	.string "YAMPER: Arf! Arf!\p"
+	.string "(Nipun found a Yamper card by\n"
+	.string "the road after a car crash.\p"
+	.string "That's how he got the idea to\n"
+	.string "get a Yamper of his own.)$"
+
+FireStation_Text_Bong:
+	.string "It smells rancid. Wonder when\n"
+	.string "it was last cleaned…$"
 
 FireStation_EventScript_Nipun::
 	goto_if_unset FLAG_HIDE_FIRE_STATION_ADHYA, FireStation_EventScript_AdhyaRematch

@@ -1523,7 +1523,7 @@ void *DecompressAndCopyTileDataToVram(u8 bgId, const void *src, u32 size, u16 of
     if (sTempTileDataBufferIdx < ARRAY_COUNT(sTempTileDataBuffer))
     {
         void *ptr = malloc_and_decompress(src, &sizeOut);
-        if (!size)
+        if (!size || size > sizeOut)
             size = sizeOut;
         if (ptr)
         {
@@ -1539,7 +1539,7 @@ void DecompressAndLoadBgGfxUsingHeap(u8 bgId, const void *src, u32 size, u16 off
 {
     u32 sizeOut;
     void *ptr = malloc_and_decompress(src, &sizeOut);
-    if (!size)
+    if (!size || size > sizeOut)
         size = sizeOut;
     if (ptr)
     {

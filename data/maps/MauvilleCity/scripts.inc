@@ -22,7 +22,7 @@ MauvilleCity_QueueFireSmoke:
 	return
 
 MauvilleCity_OnLoad:
-	@ Apply the city-only artwork after loading so connecting maps use stock tiles.
+	@ Apply Mauville's artwork and fire state after loading.
 	setmetatile 5, 1, 0x322, TRUE
 	setmetatile 6, 1, 0x323, TRUE
 	setmetatile 7, 1, 0x324, TRUE
@@ -53,9 +53,53 @@ MauvilleCity_OnLoad:
 	setmetatile 8, 5, METATILE_MauvilleFireStation_Door | 0x400, FALSE
 	setmetatile 9, 5, 0x33E, TRUE
 	setmetatile 10, 5, 0x33F, TRUE
+	call MauvilleCity_ApplyStorefronts
 	call MauvilleCity_ApplyAirstrip
 	call_if_not_defeated TRAINER_NIPUN, MauvilleCity_LightTownFires
 	end
+
+MauvilleCity_ApplyStorefronts:
+	setmetatileinrange 20, 2, 20, 2, 0x300, FALSE, 3
+	setmetatileinrange 21, 2, 21, 2, 0x301, FALSE, 3
+	setmetatileinrange 22, 2, 22, 2, 0x302, FALSE, 3
+	setmetatileinrange 23, 2, 23, 2, 0x303, FALSE, 3
+	setmetatileinrange 24, 2, 24, 2, 0x304 | 0x400, FALSE, 0
+	setmetatileinrange 20, 3, 20, 3, 0x305 | 0x400, FALSE, 0
+	setmetatileinrange 21, 3, 21, 3, 0x306 | 0x400, FALSE, 0
+	setmetatileinrange 22, 3, 22, 3, 0x307 | 0x400, FALSE, 0
+	setmetatileinrange 23, 3, 23, 3, 0x308 | 0x400, FALSE, 0
+	setmetatileinrange 24, 3, 24, 3, 0x309 | 0x400, FALSE, 0
+	setmetatileinrange 20, 4, 20, 4, 0x30A | 0x400, FALSE, 0
+	setmetatileinrange 21, 4, 21, 4, 0x30B | 0x400, FALSE, 0
+	setmetatileinrange 22, 4, 22, 4, 0x30C | 0x400, FALSE, 0
+	setmetatileinrange 23, 4, 23, 4, 0x30D | 0x400, FALSE, 0
+	setmetatileinrange 24, 4, 24, 4, 0x30E | 0x400, FALSE, 0
+	setmetatileinrange 20, 5, 20, 5, 0x30F | 0x400, FALSE, 0
+	setmetatileinrange 21, 5, 21, 5, 0x310 | 0x400, FALSE, 0
+	setmetatileinrange 22, 5, 22, 5, METATILE_MauvilleFireStation_Door_Wawa | 0x400, FALSE, 0
+	setmetatileinrange 23, 5, 23, 5, 0x312 | 0x400, FALSE, 0
+	setmetatileinrange 24, 5, 24, 5, 0x313 | 0x400, FALSE, 0
+	setmetatileinrange 22, 11, 22, 11, 0x314, FALSE, 3
+	setmetatileinrange 23, 11, 23, 11, 0x315, FALSE, 3
+	setmetatileinrange 24, 11, 24, 11, 0x316, FALSE, 3
+	setmetatileinrange 25, 11, 25, 11, 0x317, FALSE, 3
+	setmetatileinrange 26, 11, 26, 11, 0x318 | 0x400, FALSE, 0
+	setmetatileinrange 22, 12, 22, 12, 0x319 | 0x400, FALSE, 0
+	setmetatileinrange 23, 12, 23, 12, 0x31A | 0x400, FALSE, 0
+	setmetatileinrange 24, 12, 24, 12, 0x31B | 0x400, FALSE, 0
+	setmetatileinrange 25, 12, 25, 12, 0x31C | 0x400, FALSE, 0
+	setmetatileinrange 26, 12, 26, 12, 0x31D | 0x400, FALSE, 0
+	setmetatileinrange 22, 13, 22, 13, 0x31E | 0x400, FALSE, 0
+	setmetatileinrange 23, 13, 23, 13, 0x31F | 0x400, FALSE, 0
+	setmetatileinrange 24, 13, 24, 13, 0x38A | 0x400, FALSE, 0
+	setmetatileinrange 25, 13, 25, 13, 0x38B | 0x400, FALSE, 0
+	setmetatileinrange 26, 13, 26, 13, 0x38C | 0x400, FALSE, 0
+	setmetatileinrange 22, 14, 22, 14, 0x38D | 0x400, FALSE, 0
+	setmetatileinrange 23, 14, 23, 14, 0x38E | 0x400, FALSE, 0
+	setmetatileinrange 24, 14, 24, 14, METATILE_MauvilleFireStation_Door_PotionKing | 0x400, FALSE, 0
+	setmetatileinrange 25, 14, 25, 14, 0x390 | 0x400, FALSE, 0
+	setmetatileinrange 26, 14, 26, 14, 0x391 | 0x400, FALSE, 0
+	return
 
 MauvilleCity_ApplyAirstrip:
 	setmetatile 26, 5, 0x340, FALSE
@@ -81,12 +125,8 @@ MauvilleCity_ApplyAirstrip:
 MauvilleCity_LightTownFires:
 	setmetatile 6, 2, 0x357, TRUE
 	setmetatile 9, 2, 0x359, TRUE
-	setmetatile 21, 3, 0x35A, TRUE
-	setmetatile 24, 3, 0x35C, TRUE
 	setmetatile 35, 2, 0x35D, TRUE
 	setmetatile 37, 2, 0x35E, TRUE
-	setmetatile 23, 12, 0x35F, TRUE
-	setmetatile 24, 12, 0x360, TRUE
 	setmetatile 32, 12, 0x361, TRUE
 	setmetatile 34, 12, 0x362, TRUE
 	setmetatile 7, 11, 0x363, TRUE
@@ -98,15 +138,9 @@ MauvilleCity_LightTownFires:
 	setmetatile 10, 3, 0x369, TRUE
 	setmetatile 5, 4, 0x36A, TRUE
 	setmetatile 10, 4, 0x36B, TRUE
-	setmetatile 22, 4, 0x36C, TRUE
-	setmetatile 24, 4, 0x36D, TRUE
 	setmetatile 34, 3, 0x36E, TRUE
 	setmetatile 37, 3, 0x36F, TRUE
 	setmetatile 36, 4, 0x370, TRUE
-	setmetatile 22, 12, 0x371, TRUE
-	setmetatile 25, 12, 0x372, TRUE
-	setmetatile 22, 13, 0x373, TRUE
-	setmetatile 25, 13, 0x374, TRUE
 	setmetatile 31, 12, 0x375, TRUE
 	setmetatile 33, 13, 0x376, TRUE
 	setmetatile 6, 11, 0x377, TRUE
@@ -118,9 +152,7 @@ MauvilleCity_LightTownFires:
 	setmetatile 21, 12, 0x37D, TRUE
 	setmetatile 20, 13, 0x37E, TRUE
 	setmetatile 7, 2, 0x37F, TRUE
-	setmetatile 22, 3, 0x380, TRUE
 	setmetatile 36, 2, 0x381, TRUE
-	setmetatile 23, 13, 0x382, TRUE
 	setmetatile 33, 12, 0x383, TRUE
 	setmetatile 4, 7, 0x384, TRUE
 	setmetatile 18, 10, 0x385, TRUE
@@ -128,6 +160,12 @@ MauvilleCity_LightTownFires:
 	setmetatile 37, 7, 0x387, TRUE
 	setmetatile 20, 17, 0x388, TRUE
 	setmetatile 4, 10, 0x389, TRUE
+	setmetatile 21, 3, 0x392, TRUE
+	setmetatile 24, 3, 0x393, TRUE
+	setmetatile 22, 4, 0x394, TRUE
+	setmetatile 23, 12, 0x395, TRUE
+	setmetatile 25, 12, 0x396, TRUE
+	setmetatile 23, 13, 0x397, TRUE
 	return
 
 MauvilleCity_EventScript_MoveWattsonBackToGym::
@@ -137,19 +175,39 @@ MauvilleCity_EventScript_MoveWattsonBackToGym::
 	return
 
 MauvilleCity_EventScript_Boy::
-	msgbox MauvilleCity_Text_NurseHurtMonBackToHealth, MSGBOX_NPC
+	goto_if_defeated TRAINER_NIPUN, MauvilleCity_EventScript_BoyAfterFire
+	msgbox MauvilleCity_Text_BoyFire, MSGBOX_NPC
+	end
+
+MauvilleCity_EventScript_BoyAfterFire:
+	msgbox MauvilleCity_Text_BoyAfterFire, MSGBOX_NPC
 	end
 
 MauvilleCity_EventScript_Maniac::
-	msgbox MauvilleCity_Text_AllSortsOfPeopleComeThrough, MSGBOX_NPC
+	goto_if_defeated TRAINER_NIPUN, MauvilleCity_EventScript_ManiacAfterFire
+	msgbox MauvilleCity_Text_ManiacFire, MSGBOX_NPC
+	end
+
+MauvilleCity_EventScript_ManiacAfterFire:
+	msgbox MauvilleCity_Text_ManiacAfterFire, MSGBOX_NPC
 	end
 
 MauvilleCity_EventScript_Woman::
-	msgbox MauvilleCity_Text_RydelVeryGenerous, MSGBOX_NPC
+	goto_if_defeated TRAINER_NIPUN, MauvilleCity_EventScript_WomanAfterFire
+	msgbox MauvilleCity_Text_WomanFire, MSGBOX_NPC
+	end
+
+MauvilleCity_EventScript_WomanAfterFire:
+	msgbox MauvilleCity_Text_WomanAfterFire, MSGBOX_NPC
 	end
 
 MauvilleCity_EventScript_RichBoy::
-	msgbox MauvilleCity_Text_PokemonCanJumpYouOnBike, MSGBOX_NPC
+	goto_if_defeated TRAINER_NIPUN, MauvilleCity_EventScript_RichBoyAfterFire
+	msgbox MauvilleCity_Text_RichBoyFire, MSGBOX_NPC
+	end
+
+MauvilleCity_EventScript_RichBoyAfterFire:
+	msgbox MauvilleCity_Text_RichBoyAfterFire, MSGBOX_NPC
 	end
 
 MauvilleCity_EventScript_CitySign::
@@ -727,26 +785,50 @@ MauvilleCity_Text_WattsonYoungTakeCharge:
 	.string "It pleases me to no end to see\n"
 	.string "the young step up and take charge!$"
 
-MauvilleCity_Text_NurseHurtMonBackToHealth:
-	.string "You know, it's cool to have POKéMON\n"
-	.string "battles and stuff…\p"
-	.string "But if your POKéMON gets hurt,\n"
-	.string "you have to nurse it back to health.$"
+MauvilleCity_Text_BoyFire:
+	.string "Every time I look up, another\n"
+	.string "roof's on fire.\p"
+	.string "Where are the fire trucks?$"
 
-MauvilleCity_Text_AllSortsOfPeopleComeThrough:
-	.string "The roads of this town stretch north\n"
-	.string "and south, and east and west.\p"
-	.string "Because of that, we get all sorts of\n"
-	.string "people coming through.$"
+MauvilleCity_Text_BoyAfterFire:
+	.string "I saw the fire trucks roll out!\p"
+	.string "Thanks for getting Station 46\n"
+	.string "back up and running.$"
 
-MauvilleCity_Text_RydelVeryGenerous:
-	.string "Have you been to RYDEL'S CYCLES yet?\p"
-	.string "RYDEL, the owner, is a very generous\n"
-	.string "man.$"
+MauvilleCity_Text_ManiacFire:
+	.string "I heard a bunch of shouting\n"
+	.string "upstairs at Station 46.\p"
+	.string "Whatever's going on in there,\n"
+	.string "the trucks haven't moved.$"
 
-MauvilleCity_Text_PokemonCanJumpYouOnBike:
-	.string "Even if you're riding a BIKE,\n"
-	.string "wild POKéMON could jump you.$"
+MauvilleCity_Text_ManiacAfterFire:
+	.string "Sounds like the chief finally got\n"
+	.string "his trucks out. Good looking out.\p"
+	.string "Kinda miss getting high off the\n"
+	.string "smoke, though.$"
+
+MauvilleCity_Text_WomanFire:
+	.string "Chief Labos has been looking for\n"
+	.string "Nipun all day. Nobody's seen him.\p"
+	.string "There's smoke coming out of the\n"
+	.string "station, too. What's going on?$"
+
+MauvilleCity_Text_WomanAfterFire:
+	.string "I can finally open my windows\n"
+	.string "again. Thanks for helping the\l"
+	.string "chief get the station running!$"
+
+MauvilleCity_Text_RichBoyFire:
+	.string "I biked over to Station 46 to see\n"
+	.string "if anyone was coming.\p"
+	.string "The crew's in there, but something\n"
+	.string "has the whole bay blocked.$"
+
+MauvilleCity_Text_RichBoyAfterFire:
+	.string "The trucks made it all the way\n"
+	.string "over to the bike shop.\p"
+	.string "Thanks for getting them out\n"
+	.string "before the tires melted.$"
 
 MauvilleCity_Text_CitySign:
 	.string "MAUVILLE CITY\n"
@@ -784,3 +866,19 @@ MauvilleCity_Text_BeenCheckingOutTV:
 MauvilleCity_EventScript_BraveBirdTM::
 	finditem ITEM_TM_BRAVE_BIRD
 	end
+
+MauvilleCity_EventScript_WawaSign::
+	msgbox MauvilleCity_Text_WawaSign, MSGBOX_SIGN
+	end
+
+MauvilleCity_EventScript_PotionKingSign::
+	msgbox MauvilleCity_Text_PotionKingSign, MSGBOX_SIGN
+	end
+
+MauvilleCity_Text_WawaSign:
+	.string "WAWA\n"
+	.string "POKéMON CENTER$"
+
+MauvilleCity_Text_PotionKingSign:
+	.string "POTION KING\n"
+	.string "Everything your POKéMON need!$"

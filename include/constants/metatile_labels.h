@@ -370,6 +370,8 @@
 #define METATILE_Mauville_DeepSand_Center     0x251
 #define METATILE_Mauville_Door                0x2AC
 #define METATILE_MauvilleFireStation_Door     0x33D
+#define METATILE_MauvilleFireStation_Door_PotionKing 0x38F
+#define METATILE_MauvilleFireStation_Door_Wawa 0x311
 #define METATILE_Mauville_Door_BattleTent     0x3D4
 #define METATILE_Mauville_Door_CyclingRoad    0x289
 #define METATILE_Mauville_Door_Verdanturf     0x3A1
