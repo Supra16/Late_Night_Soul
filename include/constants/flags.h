@@ -83,6 +83,10 @@
 #define FLAG_UNUSED_0x03D    0x3D // Unused Flag
 #define FLAG_UNUSED_0x03E    0x3E // Unused Flag
 #define FLAG_UNUSED_0x03F    0x3F // Unused Flag
+#define FLAG_FIRE_STATION_BRACE_COLLECTED FLAG_UNUSED_0x03B
+#define FLAG_ITEM_MAUVILLE_BRAVE_BIRD FLAG_UNUSED_0x03C
+#define FLAG_HIDE_FIRE_STATION_ADHYA FLAG_UNUSED_0x03D
+#define FLAG_FIRE_STATION_ADHYA_REMATCH_WON FLAG_UNUSED_0x03E
 #define FLAG_UNUSED_0x040    0x40 // Unused Flag
 #define FLAG_UNUSED_0x041    0x41 // Unused Flag
 #define FLAG_UNUSED_0x042    0x42 // Unused Flag
@@ -115,7 +119,7 @@
 #define FLAG_GYM2_LUGIA_GONE           FLAG_UNUSED_0x04B // LUGIA was caught or defeated, so it never returns.
 #define FLAG_GYM2_TESTER_ONESHOT_GIVEN FLAG_UNUSED_0x04C // Gym Tester handed out the one-shot LAPRAS lead.
 
-// Late Night Soul: 0x031-0x03F are reserved for the SAKSHAM LAB prototype (throwaway spike).
+// Late Night Soul: 0x031-0x03A are reserved for the SAKSHAM LAB prototype (throwaway spike).
 // The three letter tiles are the chess trainers' own defeated flags (KIRK, SHAWN, BEN).
 #define FLAG_LAB_WORDLE_SOLVED      FLAG_UNUSED_0x031 // Wordle terminal solved; gate 1 open.
 #define FLAG_LAB_SAKSHAM_INTRO_GONE FLAG_UNUSED_0x032 // Hides SAKSHAM's entrance-scene object once he has run off.

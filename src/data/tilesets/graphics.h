@@ -155,7 +155,7 @@ const u16 gTilesetPalettes_Slateport[][16] =
     INCGFX_U16("data/tilesets/secondary/slateport/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_Mauville[] = INCGFX_U32("data/tilesets/secondary/mauville/tiles.png", ".4bpp.fastSmol", "-num_tiles 503 -Wnum_tiles");
+const u32 gTilesetTiles_Mauville[] = INCGFX_U32("data/tilesets/secondary/mauville/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_Mauville[][16] =
 {
@@ -219,6 +219,28 @@ const u16 gTilesetPalettes_JaggedSynth[][16] =
     INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/13.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/jagged_synth/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_MauvilleFireStation[] = INCGFX_U32("data/tilesets/secondary/mauville_fire_station/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_MauvilleFireStation[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville_fire_station/storefronts.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville_fire_station/flames.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville_fire_station/facade.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mauville/palettes/15.pal", ".gbapal"),
 };
 
 const u32 gTilesetTiles_Lavaridge[] = INCGFX_U32("data/tilesets/secondary/lavaridge/tiles.png", ".4bpp.fastSmol", "-num_tiles 450 -Wnum_tiles");
@@ -3170,3 +3192,15 @@ const u16 ALIGNED(4) gTilesetPalettes_General_Frlg[][16] =
 const u32 gTilesetTiles_General_Frlg[] = INCGFX_U32("data/tilesets/primary/general_frlg/tiles.png", ".4bpp.smol");
 
 #endif // IS_FRLG
+
+const u32 gTilesetTiles_MauvilleRoute110[] = INCGFX_U32("data/tilesets/secondary/mauville_route_110/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_MauvilleRoute110[] = INCBIN_U16("data/tilesets/secondary/mauville_route_110/palettes.bin");
+
+const u32 gTilesetTiles_MauvilleRoute111[] = INCGFX_U32("data/tilesets/secondary/mauville_route_111/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_MauvilleRoute111[] = INCBIN_U16("data/tilesets/secondary/mauville_route_111/palettes.bin");
+
+const u32 gTilesetTiles_MauvilleRoute117[] = INCGFX_U32("data/tilesets/secondary/mauville_route_117/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_MauvilleRoute117[] = INCBIN_U16("data/tilesets/secondary/mauville_route_117/palettes.bin");
+
+const u32 gTilesetTiles_MauvilleRoute118[] = INCGFX_U32("data/tilesets/secondary/mauville_route_118/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_MauvilleRoute118[] = INCBIN_U16("data/tilesets/secondary/mauville_route_118/palettes.bin");

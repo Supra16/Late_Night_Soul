@@ -6,6 +6,7 @@
 #include "task.h"
 #include "battle_transition.h"
 #include "fieldmap.h"
+#include "tilesets.h"
 
 static EWRAM_DATA struct {
     const u16 *src;
@@ -29,6 +30,7 @@ static void TilesetAnim_Rustboro(u16);
 static void TilesetAnim_Dewford(u16);
 static void TilesetAnim_Slateport(u16);
 static void TilesetAnim_Mauville(u16);
+static void TilesetAnim_MauvilleFireStation(u16);
 static void TilesetAnim_Lavaridge(u16);
 static void TilesetAnim_EverGrande(u16);
 static void TilesetAnim_Pacifidlog(u16);
@@ -53,7 +55,7 @@ static void QueueAnimTiles_Rustboro_WindyWater(u16, u8);
 static void QueueAnimTiles_Rustboro_Fountain(u16);
 static void QueueAnimTiles_Dewford_Flag(u16);
 static void QueueAnimTiles_Slateport_Balloons(u16);
-static void QueueAnimTiles_Mauville_Flowers(u16, u8);
+static void QueueAnimTiles_Mauville_Flowers(u16, u8, u16);
 static void QueueAnimTiles_BikeShop_BlinkingLights(u16);
 static void QueueAnimTiles_BattlePyramid_Torch(u16);
 static void QueueAnimTiles_BattlePyramid_StatueShadow(u16);
@@ -708,6 +710,12 @@ void InitTilesetAnim_Mauville(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_Mauville;
 }
 
+void InitTilesetAnim_MauvilleFireStation(void)
+{
+    InitTilesetAnim_Mauville();
+    sSecondaryTilesetAnimCallback = TilesetAnim_MauvilleFireStation;
+}
+
 void InitTilesetAnim_Lavaridge(void)
 {
     sSecondaryTilesetAnimCounter = 0;
@@ -871,22 +879,70 @@ static void TilesetAnim_Slateport(u16 timer)
 
 static void TilesetAnim_Mauville(u16 timer)
 {
-    if (timer % 8 == 0)
-        QueueAnimTiles_Mauville_Flowers(timer / 8, 0);
-    if (timer % 8 == 1)
-        QueueAnimTiles_Mauville_Flowers(timer / 8, 1);
-    if (timer % 8 == 2)
-        QueueAnimTiles_Mauville_Flowers(timer / 8, 2);
-    if (timer % 8 == 3)
-        QueueAnimTiles_Mauville_Flowers(timer / 8, 3);
-    if (timer % 8 == 4)
-        QueueAnimTiles_Mauville_Flowers(timer / 8, 4);
-    if (timer % 8 == 5)
-        QueueAnimTiles_Mauville_Flowers(timer / 8, 5);
-    if (timer % 8 == 6)
-        QueueAnimTiles_Mauville_Flowers(timer / 8, 6);
-    if (timer % 8 == 7)
-        QueueAnimTiles_Mauville_Flowers(timer / 8, 7);
+    QueueAnimTiles_Mauville_Flowers(timer / 8, timer % 8, 0xFFFF);
+}
+
+static const u16 sMauvilleRoofFlameFrame0[] = INCGFX_U16("data/tilesets/secondary/mauville_fire_station/anim/0.png", ".4bpp");
+static const u16 sMauvilleRoofFlameFrame1[] = INCGFX_U16("data/tilesets/secondary/mauville_fire_station/anim/1.png", ".4bpp");
+static const u16 sMauvilleRoofFlameFrame2[] = INCGFX_U16("data/tilesets/secondary/mauville_fire_station/anim/2.png", ".4bpp");
+
+static const u16 *const sMauvilleRoofFlameFrames[] =
+{
+    sMauvilleRoofFlameFrame0,
+    sMauvilleRoofFlameFrame1,
+    sMauvilleRoofFlameFrame2,
+};
+
+static const u16 sMauvilleSmokeFrame0[] = INCGFX_U16("data/tilesets/secondary/mauville_fire_station/anim/smoke-0.png", ".4bpp");
+static const u16 sMauvilleSmokeFrame1[] = INCGFX_U16("data/tilesets/secondary/mauville_fire_station/anim/smoke-1.png", ".4bpp");
+static const u16 sMauvilleSmokeFrame2[] = INCGFX_U16("data/tilesets/secondary/mauville_fire_station/anim/smoke-2.png", ".4bpp");
+
+static const u16 *const sMauvilleSmokeFrames[] =
+{
+    sMauvilleSmokeFrame0,
+    sMauvilleSmokeFrame1,
+    sMauvilleSmokeFrame2,
+};
+
+#define MAUVILLE_ROOF_FLAME_TILE_OFFSET 488
+#define MAUVILLE_SMOKE_TILE_OFFSET 484
+#include "data/tilesets/mauville_route_animation.h"
+
+static const u16 sMauvilleFireTileOffsets[][3] =
+{
+    [0] = {MAUVILLE_ROOF_FLAME_TILE_OFFSET, MAUVILLE_SMOKE_TILE_OFFSET, 0xFFFF},
+    [1] = {MAUVILLE_ROUTE_110_FLAME_TILE, MAUVILLE_ROUTE_110_SMOKE_TILE, MAUVILLE_ROUTE_110_FLOWER_GROUPS},
+    [2] = {MAUVILLE_ROUTE_111_FLAME_TILE, MAUVILLE_ROUTE_111_SMOKE_TILE, MAUVILLE_ROUTE_111_FLOWER_GROUPS},
+    [3] = {MAUVILLE_ROUTE_117_FLAME_TILE, MAUVILLE_ROUTE_117_SMOKE_TILE, MAUVILLE_ROUTE_117_FLOWER_GROUPS},
+    [4] = {MAUVILLE_ROUTE_118_FLAME_TILE, MAUVILLE_ROUTE_118_SMOKE_TILE, MAUVILLE_ROUTE_118_FLOWER_GROUPS},
+};
+
+static void TilesetAnim_MauvilleFireStation(u16 timer)
+{
+    const struct Tileset *tileset = gMapHeader.mapLayout->secondaryTileset;
+    u32 index = 0;
+    if (tileset == &gTileset_MauvilleRoute110)
+        index = 1;
+    else if (tileset == &gTileset_MauvilleRoute111)
+        index = 2;
+    else if (tileset == &gTileset_MauvilleRoute117)
+        index = 3;
+    else if (tileset == &gTileset_MauvilleRoute118)
+        index = 4;
+
+    QueueAnimTiles_Mauville_Flowers(timer / 8, timer % 8, sMauvilleFireTileOffsets[index][2]);
+    if (timer % 12 == 0)
+    {
+        u16 frame = (timer / 12) % ARRAY_COUNT(sMauvilleRoofFlameFrames);
+        u16 *dest = (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + sMauvilleFireTileOffsets[index][0]));
+        AppendTilesetAnimToBuffer(sMauvilleRoofFlameFrames[frame], dest, 4 * TILE_SIZE_4BPP);
+    }
+    if (timer % 12 == 1)
+    {
+        u16 frame = (timer / 12) % ARRAY_COUNT(sMauvilleSmokeFrames);
+        u16 *dest = (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + sMauvilleFireTileOffsets[index][1]));
+        AppendTilesetAnimToBuffer(sMauvilleSmokeFrames[frame], dest, 4 * TILE_SIZE_4BPP);
+    }
 }
 
 static void TilesetAnim_Lavaridge(u16 timer)
@@ -988,20 +1044,24 @@ static void QueueAnimTiles_Pacifidlog_WaterCurrents(u8 timer)
     AppendTilesetAnimToBuffer(gTilesetAnims_Pacifidlog_WaterCurrents[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 496)), 8 * TILE_SIZE_4BPP);
 }
 
-static void QueueAnimTiles_Mauville_Flowers(u16 timer_div, u8 timer_mod)
+static void QueueAnimTiles_Mauville_Flowers(u16 timer_div, u8 timer_mod, u16 groups)
 {
     timer_div -= timer_mod;
     if (timer_div < min(ARRAY_COUNT(gTilesetAnims_Mauville_Flower1), ARRAY_COUNT(gTilesetAnims_Mauville_Flower2)))
     {
         timer_div %= min(ARRAY_COUNT(gTilesetAnims_Mauville_Flower1), ARRAY_COUNT(gTilesetAnims_Mauville_Flower2));
-        AppendTilesetAnimToBuffer(gTilesetAnims_Mauville_Flower1[timer_div], gTilesetAnims_Mauville_Flower1_VDests[timer_mod], 4 * TILE_SIZE_4BPP);
-        AppendTilesetAnimToBuffer(gTilesetAnims_Mauville_Flower2[timer_div], gTilesetAnims_Mauville_Flower2_VDests[timer_mod], 4 * TILE_SIZE_4BPP);
+        if (groups & (1 << timer_mod))
+            AppendTilesetAnimToBuffer(gTilesetAnims_Mauville_Flower1[timer_div], gTilesetAnims_Mauville_Flower1_VDests[timer_mod], 4 * TILE_SIZE_4BPP);
+        if (groups & (1 << (timer_mod + 8)))
+            AppendTilesetAnimToBuffer(gTilesetAnims_Mauville_Flower2[timer_div], gTilesetAnims_Mauville_Flower2_VDests[timer_mod], 4 * TILE_SIZE_4BPP);
     }
     else
     {
         timer_div %= min(ARRAY_COUNT(gTilesetAnims_Mauville_Flower1_B), ARRAY_COUNT(gTilesetAnims_Mauville_Flower2_B));
-        AppendTilesetAnimToBuffer(gTilesetAnims_Mauville_Flower1_B[timer_div], gTilesetAnims_Mauville_Flower1_VDests[timer_mod], 4 * TILE_SIZE_4BPP);
-        AppendTilesetAnimToBuffer(gTilesetAnims_Mauville_Flower2_B[timer_div], gTilesetAnims_Mauville_Flower2_VDests[timer_mod], 4 * TILE_SIZE_4BPP);
+        if (groups & (1 << timer_mod))
+            AppendTilesetAnimToBuffer(gTilesetAnims_Mauville_Flower1_B[timer_div], gTilesetAnims_Mauville_Flower1_VDests[timer_mod], 4 * TILE_SIZE_4BPP);
+        if (groups & (1 << (timer_mod + 8)))
+            AppendTilesetAnimToBuffer(gTilesetAnims_Mauville_Flower2_B[timer_div], gTilesetAnims_Mauville_Flower2_VDests[timer_mod], 4 * TILE_SIZE_4BPP);
     }
 }
 
@@ -1063,8 +1123,27 @@ static void QueueAnimTiles_Slateport_Balloons(u16 timer)
     AppendTilesetAnimToBuffer(gTilesetAnims_Slateport_Balloons[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 224)), 4 * TILE_SIZE_4BPP);
 }
 
+static const u16 sFireStationSmokeFrame0[] = INCGFX_U16("data/tilesets/secondary/mauville_gym/anim/fire_station_smoke/0.png", ".4bpp");
+static const u16 sFireStationSmokeFrame1[] = INCGFX_U16("data/tilesets/secondary/mauville_gym/anim/fire_station_smoke/1.png", ".4bpp");
+static const u16 sFireStationSmokeFrame2[] = INCGFX_U16("data/tilesets/secondary/mauville_gym/anim/fire_station_smoke/2.png", ".4bpp");
+
+static const u16 *const sFireStationSmokeFrames[] =
+{
+    sFireStationSmokeFrame0,
+    sFireStationSmokeFrame1,
+    sFireStationSmokeFrame2,
+};
+
+#define FIRE_STATION_SMOKE_TILE_OFFSET 220
+
 static void TilesetAnim_MauvilleGym(u16 timer)
 {
+    if (timer % 16 == 0)
+    {
+        u16 frame = (timer / 16) % ARRAY_COUNT(sFireStationSmokeFrames);
+        u16 *dest = (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + FIRE_STATION_SMOKE_TILE_OFFSET));
+        AppendTilesetAnimToBuffer(sFireStationSmokeFrames[frame], dest, 4 * TILE_SIZE_4BPP);
+    }
     if (timer % 2 == 0)
         QueueAnimTiles_MauvilleGym_ElectricGates(timer / 2);
 }

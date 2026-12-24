@@ -2824,18 +2824,44 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
             }
         }
         break;
+    case STRINGID_PKMNHUNGONWITHX:
+        if (gLastUsedItem == ITEM_PREGNANCY_TEST)
+            stringPtr = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} hung on using its {B_LAST_ITEM}!\pADHYA: You can't get rid of me\nthat easily!");
+        else
+            stringPtr = gBattleStringsTable[stringID];
+        break;
+    case STRINGID_AURAFLAREDTOLIFE:
+        if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+         && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MAUVILLE_CITY_GYM)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MAUVILLE_CITY_GYM)
+         && !FlagGet(FLAG_HIDE_FIRE_STATION_ADHYA)
+         && !IsOnPlayerSide(gBattlerAttacker)
+         && gBattleMons[gBattlerAttacker].species == SPECIES_RATICATE_ALOLA)
+            stringPtr = COMPOUND_STRING("Adhya is rearing to go!\nAdhya's Attack rose!");
+        else
+            stringPtr = gBattleStringsTable[stringID];
+        break;
     case STRINGID_TRAINERSLIDE:
         stringPtr = gBattleStruct->trainerSlideMsg;
         break;
     case STRINGID_MEGAEVOREACTING:
         // Late Night Soul: bosses can name their own key item (e.g. Sid's Binoculars).
-        stringPtr = LNS_GetMegaReactingString(gBattlerAttacker);
+        if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+         && TRAINER_BATTLE_PARAM.opponentA == TRAINER_NIPUN
+         && !IsOnPlayerSide(gBattleScripting.battler))
+            stringPtr = COMPOUND_STRING("NIPUN chiefed the MEGA YART!");
+        else
+            stringPtr = LNS_GetMegaReactingString(gBattlerAttacker);
         if (stringPtr == NULL)
             stringPtr = gBattleStringsTable[stringID];
         break;
     case STRINGID_MEGAEVOEVOLVED:
         // Late Night Soul: ICEBEARD is Beartic's Mega but has its own name, so no "Mega " prefix.
-        if (gBattleMons[gBattlerAttacker].species == SPECIES_ICEBEARD)
+        if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+         && TRAINER_BATTLE_PARAM.opponentA == TRAINER_NIPUN
+         && !IsOnPlayerSide(gBattleScripting.battler))
+            stringPtr = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} has Mega Evolved into Mega {B_BUFF1}!\pVENUSAUR: ZAAAAAAAAA");
+        else if (gBattleMons[gBattlerAttacker].species == SPECIES_ICEBEARD)
             stringPtr = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} has Mega Evolved into {B_BUFF1}!");
         else
             stringPtr = gBattleStringsTable[stringID];
@@ -2852,6 +2878,10 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         }
         break;
     }
+
+    if (stringPtr == sText_Trainer1WantsToBattle
+     && GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_CLASS_EX)
+        stringPtr = COMPOUND_STRING("{B_TRAINER1_NAME_WITH_CLASS} challenged you to a battle!\p");
 
     BattleStringExpandPlaceholdersToDisplayedString(stringPtr);
 }

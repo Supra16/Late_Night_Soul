@@ -301,7 +301,6 @@
 #define METATILE_General_YellowCaveIndent      0x1A8
 #define METATILE_General_YellowCaveOpen        0x1A9
 
-
 // gTileset_GenericBuilding
 #define METATILE_GenericBuilding_TableEdge               0x2F1
 #define METATILE_GenericBuilding_TrickHouse_Door_Closed  0x21B
@@ -373,6 +372,10 @@
 #define METATILE_Mauville_DeepSand_BottomMid  0x259
 #define METATILE_Mauville_DeepSand_Center     0x251
 #define METATILE_Mauville_Door                0x2AC
+#define METATILE_MauvilleFireStation_Door     0x33D
+#define METATILE_MauvilleFireStation_Door_PotionKing 0x38F
+#define METATILE_MauvilleFireStation_Door_HaltersCycles 0x215
+#define METATILE_MauvilleFireStation_Door_Wawa 0x311
 #define METATILE_Mauville_Door_BattleTent     0x3D4
 #define METATILE_Mauville_Door_CyclingRoad    0x289
 #define METATILE_Mauville_Door_Verdanturf     0x3A1
@@ -396,6 +399,9 @@
 #define METATILE_Mauville_MirageTower_TileF   0x3E3
 
 // gTileset_MauvilleGym
+#define METATILE_MauvilleGym_OpenBarrier     0x287
+#define METATILE_MauvilleGym_OpenLocker      0x28A
+#define METATILE_MauvilleGym_FirePole        0x285
 #define METATILE_MauvilleGym_FloorTile        0x21A
 #define METATILE_MauvilleGym_GreenBeamH1_Off  0x230
 #define METATILE_MauvilleGym_GreenBeamH1_On   0x220

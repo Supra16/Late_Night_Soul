@@ -11,6 +11,9 @@ GymTester_EventScript_Tester::
 	dynmultipush GymTester_Text_Gym2Entrance, 0
 	dynmultipush GymTester_Text_Gym2BeforeSid, 1
 	dynmultipush GymTester_Text_Gym2SkyBird, 4
+	dynmultipush GymTester_Text_Gym3Outside, 10
+	dynmultipush GymTester_Text_Gym3Entrance, 11
+	dynmultipush GymTester_Text_Gym3BeforeNipun, 12
 	dynmultipush GymTester_Text_SakshamLab, 5
 	dynmultipush GymTester_Text_SakshamBeforeBoss, 9
 	dynmultipush GymTester_Text_SkyBirdRide, 7
@@ -22,6 +25,9 @@ GymTester_EventScript_Tester::
 	case 0, GymTester_EventScript_Gym2Entrance
 	case 1, GymTester_EventScript_Gym2BeforeSid
 	case 4, GymTester_EventScript_Gym2SkyBird
+	case 10, GymTester_EventScript_Gym3Outside
+	case 11, GymTester_EventScript_Gym3Entrance
+	case 12, GymTester_EventScript_Gym3BeforeNipun
 	case 5, GymTester_EventScript_SakshamLab
 	case 9, GymTester_EventScript_SakshamBeforeBoss
 	case 7, GymTester_EventScript_SkyBirdRide
@@ -227,6 +233,42 @@ GymTester_EventScript_SkyBirdRide::
 	release
 	end
 
+@ Fire Station 46 checkpoints.
+GymTester_EventScript_Gym3Outside:
+	call GymTester_EventScript_Gym3Reset
+	warp MAP_MAUVILLE_CITY, 8, 7
+	waitstate
+	release
+	end
+
+GymTester_EventScript_Gym3Entrance:
+	call GymTester_EventScript_Gym3Reset
+	warp MAP_MAUVILLE_CITY_GYM, 7, 13
+	waitstate
+	release
+	end
+
+GymTester_EventScript_Gym3BeforeNipun:
+	call GymTester_EventScript_Gym2Prepare
+	cleartrainerflag TRAINER_NIPUN
+	settrainerflag TRAINER_ANANYA
+	settrainerflag TRAINER_ANTRA
+	settrainerflag TRAINER_ADHYA
+	setflag FLAG_FIRE_STATION_ADHYA_REMATCH_WON
+	warp MAP_MAUVILLE_CITY_GYM, 7, 3
+	waitstate
+	release
+	end
+
+GymTester_EventScript_Gym3Reset:
+	call GymTester_EventScript_Gym2Prepare
+	cleartrainerflag TRAINER_NIPUN
+	cleartrainerflag TRAINER_ANANYA
+	cleartrainerflag TRAINER_ANTRA
+	cleartrainerflag TRAINER_ADHYA
+	clearflag FLAG_FIRE_STATION_ADHYA_REMATCH_WON
+	return
+
 @ Gives the gym-2 test team once, then heals the party before every warp.
 GymTester_EventScript_Gym2Prepare::
 	call_if_unset FLAG_GYM2_TESTER_ONESHOT_GIVEN, GymTester_EventScript_GiveOneShot
@@ -294,6 +336,15 @@ GymTester_Text_Gym2BeforeSid:
 
 GymTester_Text_Gym2SkyBird:
 	.string "GYM 2: SKY BIRD$"
+
+GymTester_Text_Gym3Outside:
+	.string "GYM 3: OUTSIDE$"
+
+GymTester_Text_Gym3Entrance:
+	.string "GYM 3: ENTRANCE$"
+
+GymTester_Text_Gym3BeforeNipun:
+	.string "GYM 3: BEFORE NIPUN$"
 
 GymTester_Text_SakshamLab:
 	.string "GYM 4: ENTRANCE$"

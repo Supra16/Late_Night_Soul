@@ -16,108 +16,64 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_WATTSON",
-      "x": 5,
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 4,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FireStation_EventScript_Chief",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NIPUN",
+      "x": 7,
       "y": 2,
-      "elevation": 0,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "MauvilleCity_Gym_EventScript_Wattson",
-      "flag": "FLAG_HIDE_MAUVILLE_GYM_WATTSON"
+      "script": "FireStation_EventScript_Nipun",
+      "flag": "0",
+      "local_id": "LOCALID_FIRE_STATION_NIPUN"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
-      "x": 7,
-      "y": 8,
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(RATICATE_ALOLA)",
+      "x": 11,
+      "y": 2,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "1",
-      "script": "MauvilleCity_Gym_EventScript_Shawn",
-      "flag": "0"
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FireStation_EventScript_AdhyaRematch",
+      "flag": "FLAG_HIDE_FIRE_STATION_ADHYA",
+      "local_id": "LOCALID_FIRE_STATION_ADHYA_HIDEOUT"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_GIRL_3",
-      "x": 1,
-      "y": 16,
-      "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "2",
-      "script": "MauvilleCity_Gym_EventScript_Vivian",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(YAMPER)",
       "x": 5,
-      "y": 10,
-      "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "2",
-      "script": "MauvilleCity_Gym_EventScript_Ben",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
-      "x": 1,
-      "y": 13,
-      "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "2",
-      "script": "MauvilleCity_Gym_EventScript_Kirk",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_MAN_2",
-      "x": 7,
-      "y": 20,
-      "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "MauvilleCity_Gym_EventScript_GymGuide",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_MANIAC",
-      "x": 7,
-      "y": 10,
+      "y": 4,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 1,
       "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "1",
-      "script": "MauvilleCity_Gym_EventScript_Angelo",
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FireStation_EventScript_Yamper",
       "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 4,
-      "y": 20,
-      "elevation": 0,
-      "dest_map": "MAP_MAUVILLE_CITY",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 5,
-      "y": 20,
+      "x": 7,
+      "y": 14,
       "elevation": 0,
       "dest_map": "MAP_MAUVILLE_CITY",
       "dest_warp_id": "0"
@@ -126,57 +82,134 @@
   "coord_events": [
     {
       "type": "trigger",
-      "x": 4,
-      "y": 12,
+      "x": 6,
+      "y": 6,
       "elevation": 3,
-      "var": "VAR_TEMP_0",
+      "var": "VAR_TEMP_1",
       "var_value": "0",
-      "script": "MauvilleCity_Gym_EventScript_Switch2"
+      "script": "FireStation_EventScript_HideoutSmoke"
     },
     {
       "type": "trigger",
-      "x": 3,
-      "y": 9,
+      "x": 6,
+      "y": 8,
       "elevation": 3,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "MauvilleCity_Gym_EventScript_Switch3"
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "FireStation_EventScript_ClearBaySmoke"
     },
     {
       "type": "trigger",
-      "x": 0,
-      "y": 15,
+      "x": 7,
+      "y": 6,
       "elevation": 3,
-      "var": "VAR_TEMP_0",
+      "var": "VAR_TEMP_1",
       "var_value": "0",
-      "script": "MauvilleCity_Gym_EventScript_Switch1"
+      "script": "FireStation_EventScript_HideoutSmoke"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "FireStation_EventScript_ClearBaySmoke"
     },
     {
       "type": "trigger",
       "x": 8,
-      "y": 9,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "FireStation_EventScript_HideoutSmoke"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "FireStation_EventScript_ClearBaySmoke"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 2,
       "elevation": 3,
       "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "MauvilleCity_Gym_EventScript_Switch4"
+      "var_value": "1",
+      "script": "FireStation_EventScript_AdhyaFollows"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "1",
+      "script": "FireStation_EventScript_AdhyaFollows"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 3,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "1",
+      "script": "FireStation_EventScript_AdhyaFollows"
     }
   ],
   "bg_events": [
     {
       "type": "sign",
-      "x": 3,
-      "y": 18,
+      "x": 13,
+      "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "MauvilleCity_Gym_EventScript_LeftGymStatue"
+      "script": "FireStation_EventScript_Climb"
     },
     {
       "type": "sign",
-      "x": 6,
-      "y": 18,
+      "x": 11,
+      "y": 1,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "MauvilleCity_Gym_EventScript_RightGymStatue"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FireStation_EventScript_ClimbPole"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FireStation_EventScript_Bong"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FireStation_EventScript_Bong"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FireStation_EventScript_Bong"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FireStation_EventScript_Bong"
     }
   ]
 }

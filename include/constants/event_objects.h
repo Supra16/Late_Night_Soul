@@ -425,6 +425,9 @@ enum
     OBJ_EVENT_GFX_ALYSSA,
     OBJ_EVENT_GFX_NICOLE,
     OBJ_EVENT_GFX_SIDDANTH,
+    OBJ_EVENT_GFX_NIPUN,
+    OBJ_EVENT_GFX_ANTRA,
+    OBJ_EVENT_GFX_ANANYA,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -594,6 +597,9 @@ enum
 #define OBJ_EVENT_PAL_TAG_SID                     0x1136  // LNS
 #define OBJ_EVENT_PAL_TAG_YART                    0x1139  // LNS (0x1136 is SID)
 #define OBJ_EVENT_PAL_TAG_LAB_BOTTLE              0x113A  // LNS: SAKSHAM LAB liquor bottle
+#define OBJ_EVENT_PAL_TAG_NIPUN                   0x1147
+#define OBJ_EVENT_PAL_TAG_ANTRA                   0x1149
+#define OBJ_EVENT_PAL_TAG_ANANYA                  0x1148
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

@@ -9,7 +9,6 @@ const u16 gMetatileAttributes_SecretBaseSecondary[] = INCBIN_U16("data/tilesets/
 const u16 gMetatiles_General[] = INCBIN_U16("data/tilesets/primary/general/metatiles.bin");
 const u16 gMetatileAttributes_General[] = INCBIN_U16("data/tilesets/primary/general/metatile_attributes.bin");
 
-
 const u16 gMetatiles_Petalburg[] = INCBIN_U16("data/tilesets/secondary/petalburg/metatiles.bin");
 const u16 gMetatileAttributes_Petalburg[] = INCBIN_U16("data/tilesets/secondary/petalburg/metatile_attributes.bin");
 
@@ -26,6 +25,8 @@ const u16 gMetatileAttributes_Slateport[] = INCBIN_U16("data/tilesets/secondary/
 
 const u16 gMetatiles_Mauville[] = INCBIN_U16("data/tilesets/secondary/mauville/metatiles.bin");
 const u16 gMetatileAttributes_Mauville[] = INCBIN_U16("data/tilesets/secondary/mauville/metatile_attributes.bin");
+const u16 gMetatiles_MauvilleFireStation[] = INCBIN_U16("data/tilesets/secondary/mauville_fire_station/metatiles.bin");
+const u16 gMetatileAttributes_MauvilleFireStation[] = INCBIN_U16("data/tilesets/secondary/mauville_fire_station/metatile_attributes.bin");
 
 const u16 gMetatiles_Lavaridge[] = INCBIN_U16("data/tilesets/secondary/lavaridge/metatiles.bin");
 const u16 gMetatileAttributes_Lavaridge[] = INCBIN_U16("data/tilesets/secondary/lavaridge/metatile_attributes.bin");
@@ -422,3 +423,15 @@ const u16 gMetatiles_HallOfFame[] = INCBIN_U16("data/tilesets/secondary/hall_of_
 const u16 gMetatileAttributes_HallOfFame[] = INCBIN_U16("data/tilesets/secondary/hall_of_fame_frlg/metatile_attributes.bin");
 
 #endif // IS_FRLG
+
+const u16 gMetatiles_MauvilleRoute110[] = INCBIN_U16("data/tilesets/secondary/mauville_route_110/metatiles.bin");
+const u16 gMetatileAttributes_MauvilleRoute110[] = INCBIN_U16("data/tilesets/secondary/mauville_route_110/metatile_attributes.bin");
+
+const u16 gMetatiles_MauvilleRoute111[] = INCBIN_U16("data/tilesets/secondary/mauville_route_111/metatiles.bin");
+const u16 gMetatileAttributes_MauvilleRoute111[] = INCBIN_U16("data/tilesets/secondary/mauville_route_111/metatile_attributes.bin");
+
+const u16 gMetatiles_MauvilleRoute117[] = INCBIN_U16("data/tilesets/secondary/mauville_route_117/metatiles.bin");
+const u16 gMetatileAttributes_MauvilleRoute117[] = INCBIN_U16("data/tilesets/secondary/mauville_route_117/metatile_attributes.bin");
+
+const u16 gMetatiles_MauvilleRoute118[] = INCBIN_U16("data/tilesets/secondary/mauville_route_118/metatiles.bin");
+const u16 gMetatileAttributes_MauvilleRoute118[] = INCBIN_U16("data/tilesets/secondary/mauville_route_118/metatile_attributes.bin");

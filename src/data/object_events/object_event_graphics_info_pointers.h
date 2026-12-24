@@ -403,6 +403,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvi
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvilleOldMan2;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nihaal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nipun;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Antra;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ananya;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Siddanth; // LNS
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nicole; // LNS
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Alyssa; // LNS
@@ -424,6 +427,9 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_CAROLINE] =                 &gObjectEventGraphicsInfo_Caroline, // LNS
     [OBJ_EVENT_GFX_INDO_HUZZ] =                &gObjectEventGraphicsInfo_IndoHuzz, // LNS
     [OBJ_EVENT_GFX_SID] =                      &gObjectEventGraphicsInfo_Sid, // LNS
+    [OBJ_EVENT_GFX_NIPUN] =                   &gObjectEventGraphicsInfo_Nipun,
+    [OBJ_EVENT_GFX_ANTRA] =                   &gObjectEventGraphicsInfo_Antra,
+    [OBJ_EVENT_GFX_ANANYA] =                   &gObjectEventGraphicsInfo_Ananya,
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
     [OBJ_EVENT_GFX_BRENDAN_MACH_BIKE] =        &gObjectEventGraphicsInfo_BrendanMachBike,
     [OBJ_EVENT_GFX_BRENDAN_SURFING] =          &gObjectEventGraphicsInfo_BrendanSurfing,

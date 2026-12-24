@@ -3898,6 +3898,16 @@ BattleScript_FocusPunchSetUpEncored::
 	waitmessage B_WAIT_TIME_LONG
 	end
 
+BattleScript_NipunMegaEvolution::
+	flushtextbox
+	trainerslidein BS_OPPONENT1
+	waitstate
+	printstring STRINGID_MEGAEVOREACTING
+	waitmessage B_WAIT_TIME_LONG
+	trainerslideout BS_OPPONENT1
+	waitstate
+	goto BattleScript_MegaEvolutionAfterString
+
 BattleScript_MegaEvolution::
 	flushtextbox
 	printstring STRINGID_MEGAEVOREACTING

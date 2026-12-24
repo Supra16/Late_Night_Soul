@@ -9348,6 +9348,30 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_ChoiceBand,
     },
 
+    [ITEM_ACL_BRACE] =
+    {
+        .name = ITEM_NAME("ACL Brace"),
+    #if I_PRICE >= GEN_9
+        .price = 100000,
+    #elif I_PRICE >= GEN_7
+        .price = 4000,
+    #else
+        .price = 100,
+    #endif
+        .holdEffect = HOLD_EFFECT_CHOICE_BAND,
+        .description = COMPOUND_STRING(
+            "Boosts Attack,\n"
+            "but permits\n"
+            "only one move."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_MachoBrace,
+        .iconPalette = gItemIconPalette_MachoBrace,
+    },
+
     [ITEM_CHOICE_SPECS] =
     {
         .name = ITEM_NAME("Choice Specs"),
@@ -10287,6 +10311,31 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Focus Sash"),
         .pluralName = ITEM_PLURAL_NAME("Focus Sashes"),
+    #if I_PRICE >= GEN_9
+        .price = 50000,
+    #elif I_PRICE >= GEN_7
+        .price = 4000,
+    #else
+        .price = 200,
+    #endif
+        .holdEffect = HOLD_EFFECT_FOCUS_SASH,
+        .description = COMPOUND_STRING(
+            "If the holder has\n"
+            "full HP, it endures\n"
+            "one KO with 1 HP."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_FocusSash,
+        .iconPalette = gItemIconPalette_FocusSash,
+    },
+
+    [ITEM_PREGNANCY_TEST] =
+    {
+        .name = ITEM_NAME("Pregnancy Test"),
+        .pluralName = ITEM_PLURAL_NAME("Pregnancy Tests"),
     #if I_PRICE >= GEN_9
         .price = 50000,
     #elif I_PRICE >= GEN_7
@@ -13069,7 +13118,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("TM52"),
         .price = 3000,
-        .description = COMPOUND_STRING("?????"), // Todo
+        .description = COMPOUND_STRING("A daring dive with\nrecoil damage."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,

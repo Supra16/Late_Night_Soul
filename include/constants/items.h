@@ -1056,6 +1056,8 @@ enum __attribute__((packed)) Item
     ITEM_BINOCULARS = 874,
     // Late Night Soul: Beartic's Mega Stone (Mega ICEBEARD).
     ITEM_ICEBEARDITE = 875,
+    ITEM_ACL_BRACE = 876,
+    ITEM_PREGNANCY_TEST = 877,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

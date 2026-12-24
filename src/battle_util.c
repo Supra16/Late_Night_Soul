@@ -8648,7 +8648,12 @@ void ActivateMegaEvolution(enum BattlerId battler)
     else
     {
         TryBattleFormChange(battler, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, ability);
-        BattleScriptPushCursorAndCallback(BattleScript_MegaEvolution);
+        if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+         && TRAINER_BATTLE_PARAM.opponentA == TRAINER_NIPUN
+         && !IsOnPlayerSide(battler))
+            BattleScriptPushCursorAndCallback(BattleScript_NipunMegaEvolution);
+        else
+            BattleScriptPushCursorAndCallback(BattleScript_MegaEvolution);
     }
 }
 

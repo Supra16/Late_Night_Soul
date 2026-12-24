@@ -29,7 +29,7 @@
       "width": 40,
       "height": 20,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "secondary_tileset": "gTileset_MauvilleFireStation",
       "border_filepath": "data/layouts/MauvilleCity/border.bin",
       "blockdata_filepath": "data/layouts/MauvilleCity/map.bin",
       "layout_version": "emerald"
@@ -282,7 +282,7 @@
       "width": 40,
       "height": 100,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "secondary_tileset": "gTileset_MauvilleRoute110",
       "border_filepath": "data/layouts/Route110/border.bin",
       "blockdata_filepath": "data/layouts/Route110/map.bin",
       "layout_version": "emerald"
@@ -293,7 +293,7 @@
       "width": 40,
       "height": 140,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "secondary_tileset": "gTileset_MauvilleRoute111",
       "border_filepath": "data/layouts/Route111/border.bin",
       "blockdata_filepath": "data/layouts/Route111/map.bin",
       "layout_version": "emerald"
@@ -359,7 +359,7 @@
       "width": 60,
       "height": 20,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "secondary_tileset": "gTileset_MauvilleRoute117",
       "border_filepath": "data/layouts/Route117/border.bin",
       "blockdata_filepath": "data/layouts/Route117/map.bin",
       "layout_version": "emerald"
@@ -370,7 +370,7 @@
       "width": 80,
       "height": 20,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "secondary_tileset": "gTileset_MauvilleRoute118",
       "border_filepath": "data/layouts/Route118/border.bin",
       "blockdata_filepath": "data/layouts/Route118/map.bin",
       "layout_version": "emerald"
@@ -972,8 +972,8 @@
     {
       "id": "LAYOUT_MAUVILLE_CITY_GYM",
       "name": "MauvilleCity_Gym_Layout",
-      "width": 10,
-      "height": 21,
+      "width": 15,
+      "height": 15,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_MauvilleGym",
       "border_filepath": "data/layouts/MauvilleCity_Gym/border.bin",
@@ -4308,7 +4308,7 @@
       "width": 40,
       "height": 140,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "secondary_tileset": "gTileset_MauvilleRoute111",
       "border_filepath": "data/layouts/Route111_NoMirageTower/border.bin",
       "blockdata_filepath": "data/layouts/Route111_NoMirageTower/map.bin",
       "layout_version": "emerald"
@@ -9333,6 +9333,17 @@
       "secondary_tileset": "gTileset_SakshamLab",
       "border_filepath": "data/layouts/SakshamLabProto/border.bin",
       "blockdata_filepath": "data/layouts/SakshamLabProto/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MAUVILLE_CITY_GYM_CREW_QUARTERS",
+      "name": "MauvilleCity_GymCrewQuarters_Layout",
+      "width": 15,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_MauvilleGym",
+      "border_filepath": "data/layouts/MauvilleCity_GymCrewQuarters/border.bin",
+      "blockdata_filepath": "data/layouts/MauvilleCity_GymCrewQuarters/map.bin",
       "layout_version": "emerald"
     }
   ]

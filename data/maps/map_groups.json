@@ -230,7 +230,8 @@
     "MauvilleCity_PokemonCenter_1F",
     "MauvilleCity_PokemonCenter_2F",
     "MauvilleCity_Mart",
-    "SakshamLabProto"
+    "SakshamLabProto",
+    "MauvilleCity_GymCrewQuarters"
   ],
   "gMapGroup_IndoorRustboro": [
     "RustboroCity_DevonCorp_1F",

@@ -59,5 +59,3 @@ OldaleTown_PokemonCenter_1F_Text_TradedInWirelessClub:
 	.string "Wawa's second floor was built\n"
 	.string "recently.\p"
 	.string "I traded POKéMON right away.$"
-
-
