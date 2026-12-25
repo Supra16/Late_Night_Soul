@@ -9339,7 +9339,7 @@
       "id": "LAYOUT_MAUVILLE_CITY_GYM_CREW_QUARTERS",
       "name": "MauvilleCity_GymCrewQuarters_Layout",
       "width": 15,
-      "height": 9,
+      "height": 37,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_MauvilleGym",
       "border_filepath": "data/layouts/MauvilleCity_GymCrewQuarters/border.bin",

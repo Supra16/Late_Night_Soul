@@ -79,7 +79,7 @@ FireStation_EventScript_AdhyaRematch::
 	lockall
 	msgbox FireStation_Text_AdhyaTryAgain, MSGBOX_DEFAULT
 FireStation_StartAdhyaRematch:
-	setwildbattle SPECIES_RATICATE_ALOLA, 23, ITEM_PREGNANCY_TEST
+	setwildbattle SPECIES_RATICATE_ALOLA, 23, ITEM_FOCUS_SASH
 	special FireStation_PrepareAdhya
 	totemboost_atk1 B_POSITION_OPPONENT_LEFT
 	dowildbattle
@@ -203,7 +203,7 @@ FireStation_EventScript_Bong::
 
 FireStation_EventScript_Climb::
 	lockall
-	warp MAP_MAUVILLE_CITY_GYM_CREW_QUARTERS, 13, 6
+	warp MAP_MAUVILLE_CITY_GYM_CREW_QUARTERS, 13, 35
 	waitstate
 	releaseall
 	end
@@ -225,11 +225,8 @@ FireStation_Text_ChiefAfter:
 	.string "out and do their jobs.$"
 
 FireStation_Text_Yamper:
-	.string "YAMPER: Arf! Arf!\p"
-	.string "(Nipun found a Yamper card by\n"
-	.string "the road after a car crash.\p"
-	.string "That's how he got the idea to\n"
-	.string "get a Yamper of his own.)$"
+	.string "(He's moving strangely… Did he\n"
+	.string "get into NIPUN's edibles?)$"
 
 FireStation_Text_Bong:
 	.string "It smells rancid. Wonder when\n"
