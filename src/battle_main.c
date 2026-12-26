@@ -5826,7 +5826,7 @@ void ScriptSetTotemBoost(struct ScriptContext *ctx)
 
 bool32 IsWildMonSmart(void)
 {
-    return (FlagGet(WE_SMART_WILD_AI_FLAG));
+    return FlagGet(WE_SMART_WILD_AI_FLAG) || LNS_IsAdhyaBattle();
 }
 
 s32 Factorial(s32 n)

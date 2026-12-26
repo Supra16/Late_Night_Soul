@@ -2825,7 +2825,8 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         }
         break;
     case STRINGID_PKMNHUNGONWITHX:
-        if (gLastUsedItem == ITEM_PREGNANCY_TEST)
+        if (gLastUsedItem == ITEM_PREGNANCY_TEST
+         || (gLastUsedItem == ITEM_FOCUS_SASH && LNS_IsAdhyaBattle() && !IsOnPlayerSide(gBattlerTarget)))
             stringPtr = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} hung on using its {B_LAST_ITEM}!\pADHYA: You can't get rid of me\nthat easily!");
         else
             stringPtr = gBattleStringsTable[stringID];

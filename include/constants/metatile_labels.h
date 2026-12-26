@@ -402,6 +402,17 @@
 #define METATILE_MauvilleGym_OpenBarrier     0x287
 #define METATILE_MauvilleGym_OpenLocker      0x28A
 #define METATILE_MauvilleGym_FirePole        0x285
+#define METATILE_MauvilleGym_CrewFloor       0x277
+#define METATILE_MauvilleGym_DrillStripe     0x27B
+#define METATILE_MauvilleGym_CrewDivider     0x278
+#define METATILE_MauvilleGym_CrewPlate       0x205
+#define METATILE_MauvilleGym_PromPhoto           0x2A8
+#define METATILE_MauvilleGym_PlaylistBoard       0x2A9
+#define METATILE_MauvilleGym_CoffeeTVOff         0x2AA
+#define METATILE_MauvilleGym_CoffeeTVFrame1      0x2AB
+#define METATILE_MauvilleGym_CoffeeTVFrame2      0x2AC
+#define METATILE_MauvilleGym_PumpPanelOff        0x2AD
+#define METATILE_MauvilleGym_PumpPanelOn         0x2AE
 #define METATILE_MauvilleGym_FloorTile        0x21A
 #define METATILE_MauvilleGym_GreenBeamH1_Off  0x230
 #define METATILE_MauvilleGym_GreenBeamH1_On   0x220

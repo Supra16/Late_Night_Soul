@@ -12,6 +12,7 @@
 #include "gpu_regs.h"
 #include "graphics.h"
 #include "link.h"
+#include "lns_trainer_custom.h"
 #include "main.h"
 #include "menu.h"
 #include "overworld.h"
@@ -35,6 +36,14 @@
 static const u32 sSuryaCityTiles[] = INCGFX_U32("graphics/battle_environment/surya_city/tiles.png", ".4bpp.smol");
 static const u32 sSuryaCityTilemap[] = INCGFX_U32("graphics/battle_environment/surya_city/map.bin", ".smolTM");
 static const u16 sSuryaCityPalette[] = INCGFX_U16("graphics/battle_environment/surya_city/palette.pal", ".gbapal");
+static const u32 sFireStationTiles[] = INCGFX_U32("graphics/battle_environment/fire_station/tiles.png", ".4bpp.smol");
+static const u32 sFireStationTilemap[] = INCGFX_U32("graphics/battle_environment/fire_station/map.bin", ".smolTM");
+static const u16 sFireStationPalette[] = INCGFX_U16("graphics/battle_environment/fire_station/palette.pal", ".gbapal");
+static const struct BattleBackground sFireStationBackground =
+{
+    .tileset = sFireStationTiles,
+    .tilemap = sFireStationTilemap,
+};
 
 static const struct OamData sVsLetter_V_OamData =
 {
@@ -874,6 +883,26 @@ static u8 GetBattleEnvironmentByMapScene(u8 mapBattleScene)
     return BATTLE_ENVIRONMENT_PLAIN;
 }
 
+static bool32 UsesFireStationBackground(u16 environment)
+{
+    return (environment == BATTLE_ENVIRONMENT_GYM || environment == BATTLE_ENVIRONMENT_LEADER)
+        && LNS_IsFireStationMap();
+}
+
+static const struct BattleBackground *GetBattleBackground(u16 environment)
+{
+    if (UsesFireStationBackground(environment))
+        return &sFireStationBackground;
+    return &gBattleEnvironmentInfo[environment].background;
+}
+
+static const void *GetBattleBackgroundPalette(u16 environment)
+{
+    if (UsesFireStationBackground(environment))
+        return sFireStationPalette;
+    return gBattleEnvironmentInfo[environment].palette;
+}
+
 // Loads the initial battle environment.
 static void LoadBattleEnvironmentGfx(u16 environment)
 {
@@ -889,9 +918,10 @@ static void LoadBattleEnvironmentGfx(u16 environment)
     if (environment >= NELEMS(gBattleEnvironmentInfo))
         environment = BATTLE_ENVIRONMENT_PLAIN;  // If higher than the number of entries in gBattleEnvironmentInfo, use the default.
     // Copy to bg3
-    DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tileset, (void *)(BG_CHAR_ADDR(2)));
-    DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
-    LoadPalette(gBattleEnvironmentInfo[environment].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+    const struct BattleBackground *background = GetBattleBackground(environment);
+    DecompressDataWithHeaderVram(background->tileset, (void *)(BG_CHAR_ADDR(2)));
+    DecompressDataWithHeaderVram(background->tilemap, (void *)(BG_SCREEN_ADDR(26)));
+    LoadPalette(GetBattleBackgroundPalette(environment), BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
 }
 
 // Loads the entry associated with the battle environment.
@@ -1351,13 +1381,13 @@ bool8 LoadChosenBattleElement(u8 caseId)
         LoadPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
         break;
     case 3:
-        DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tileset, (void *)(BG_CHAR_ADDR(2)));
+        DecompressDataWithHeaderVram(GetBattleBackground(GetBattleEnvironmentOverride())->tileset, (void *)(BG_CHAR_ADDR(2)));
         break;
     case 4:
-        DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
+        DecompressDataWithHeaderVram(GetBattleBackground(GetBattleEnvironmentOverride())->tilemap, (void *)(BG_SCREEN_ADDR(26)));
         break;
     case 5:
-        LoadPalette(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+        LoadPalette(GetBattleBackgroundPalette(GetBattleEnvironmentOverride()), BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
         break;
     case 6:
         LoadBattleMenuWindowGfx();

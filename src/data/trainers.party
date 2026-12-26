@@ -17017,14 +17017,15 @@ Pic: Ananya
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Check Bad Move / Check Viability / Try To Faint
 
-Dodrio
+Diggersby @ Silk Scarf
 Level: 21
-- Pluck
+Ability: Huge Power
+- Earthquake
+- Body Slam
 - Quick Attack
-- Tri Attack
-- Taunt
+- Fire Punch
 
 === TRAINER_ANTRA ===
 Name: ANTRA
@@ -17033,14 +17034,15 @@ Pic: Antra
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Check Bad Move / Check Viability / Force Setup First Turn
 
-Honchkrow
+Swalot @ Black Sludge
 Level: 22
-- Wing Attack
-- Night Slash
-- Haze
-- Sucker Punch
+Ability: Liquid Ooze
+- Stockpile
+- Sludge Bomb
+- Earthquake
+- Pain Split
 
 === TRAINER_NIPUN ===
 Name: NIPUN
@@ -17051,28 +17053,34 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move / Check Viability / Ace Pokemon
 
-Guzzlord
+Guzzlord @ Assault Vest
 Level: 23
-- Crunch
+Ability: Beast Boost
+- Knock Off
 - Dragon Tail
-- Stomp
+- Heavy Slam
+- Flamethrower
 
-Weezing-Galar
+Weezing-Galar @ Black Sludge
 Level: 24
-- Sludge
+Ability: Levitate
 - Strange Steam
+- Sludge Bomb
 - Will-O-Wisp
+- Pain Split
 
-Nikki (Jynx)
+Nikki (Jynx) @ Focus Sash
 Level: 24
-- Ice Punch
-- Psybeam
+Ability: Dry Skin
 - Lovely Kiss
-- Draining Kiss
+- Nasty Plot
+- Ice Beam
+- Psychic
 
 Venusaur @ Venusaurite
 Level: 25
+Ability: Overgrow
 - Giga Drain
 - Sludge Bomb
-- Leech Seed
+- Earth Power
 - Synthesis

@@ -5804,13 +5804,15 @@ void LNS_NameWildMon(struct ScriptContext *ctx)
 void FireStation_PrepareAdhya(void)
 {
     static const u8 nickname[POKEMON_NAME_LENGTH + 1] = _("Adhya");
+    const u8 abilitySlot = NUM_NORMAL_ABILITY_SLOTS; // Thick Fat.
     struct Pokemon *adhya = &gParties[B_TRAINER_OPPONENT_A][0];
 
     SetMonData(adhya, MON_DATA_NICKNAME, nickname);
-    SetMonMoveSlot(adhya, MOVE_YAWN, 0);
-    SetMonMoveSlot(adhya, MOVE_PROTECT, 1);
+    SetMonData(adhya, MON_DATA_ABILITY_NUM, &abilitySlot);
+    SetMonMoveSlot(adhya, MOVE_COUNTER, 0);
+    SetMonMoveSlot(adhya, MOVE_QUICK_ATTACK, 1);
     SetMonMoveSlot(adhya, MOVE_SUPER_FANG, 2);
-    SetMonMoveSlot(adhya, MOVE_BODY_SLAM, 3);
+    SetMonMoveSlot(adhya, MOVE_CRUNCH, 3);
 }
 
 u16 FireStation_CheckBracePassword(void)

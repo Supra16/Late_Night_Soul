@@ -23,6 +23,7 @@
 #include "constants/map_event_ids.h"
 #include "constants/opponents.h"
 #include "constants/trainer_types.h"
+#include "constants/vars.h"
 
 // this file's functions
 static u8 CheckTrainer(u8 objectEventId);
@@ -521,12 +522,13 @@ static u8 CheckTrainer(u8 objectEventId)
     u8 numTrainers = 1;
 
     const struct ObjectEvent *object = &gObjectEvents[objectEventId];
+    // The upstairs trainers only approach while their own stage is active.
     if (object->mapGroup == MAP_GROUP(MAP_MAUVILLE_CITY_GYM_CREW_QUARTERS)
      && object->mapNum == MAP_NUM(MAP_MAUVILLE_CITY_GYM_CREW_QUARTERS)
-     && ((object->localId == LOCALID_FIRE_STATION_ANTRA
-       && (!HasTrainerBeenFought(TRAINER_ANANYA) || HasTrainerBeenFought(TRAINER_ANTRA)))
-      || (object->localId == LOCALID_FIRE_STATION_ADHYA
-       && (!HasTrainerBeenFought(TRAINER_ANTRA) || HasTrainerBeenFought(TRAINER_ADHYA)))))
+     && ((object->localId == LOCALID_FIRE_STATION_ANANYA
+       && (VarGet(VAR_TEMP_1) != 1 || HasTrainerBeenFought(TRAINER_ANANYA)))
+      || (object->localId == LOCALID_FIRE_STATION_ANTRA
+       && (VarGet(VAR_TEMP_2) != 1 || !HasTrainerBeenFought(TRAINER_ANANYA) || HasTrainerBeenFought(TRAINER_ANTRA)))))
         return 0;
 
     u8 approachDistance = GetTrainerApproachDistance(&gObjectEvents[objectEventId]);

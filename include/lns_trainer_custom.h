@@ -3,6 +3,9 @@
 
 // Late Night Soul: per-boss battle customizations, keyed by the opposing trainer.
 
+bool32 LNS_IsFireStationMap(void);
+bool32 LNS_IsAdhyaBattle(void);
+
 // Lets a specific trainer's Pokémon battle with an ability its species can't normally
 // have (the engine otherwise falls back to a legal one). Called wherever the engine
 // (re)assigns gBattleMons[battler].ability.

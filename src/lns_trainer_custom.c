@@ -14,6 +14,22 @@
 #include "constants/opponents.h"
 #include "constants/species.h"
 
+bool32 LNS_IsFireStationMap(void)
+{
+    const struct WarpData *location = &gSaveBlock1Ptr->location;
+
+    return location->mapGroup == MAP_GROUP(MAP_MAUVILLE_CITY_GYM)
+        && (location->mapNum == MAP_NUM(MAP_MAUVILLE_CITY_GYM)
+         || location->mapNum == MAP_NUM(MAP_MAUVILLE_CITY_GYM_CREW_QUARTERS));
+}
+
+bool32 LNS_IsAdhyaBattle(void)
+{
+    return !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
+        && LNS_IsFireStationMap()
+        && GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES) == SPECIES_RATICATE_ALOLA;
+}
+
 // Late Night Soul: per-boss battle customizations, keyed by the opposing trainer.
 
 // Ability overrides: one row per custom ability, matched on trainer and species.

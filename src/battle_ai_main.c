@@ -991,13 +991,14 @@ static struct ChosenAction ChooseMoveOrAction_Singles(enum BattlerId battler)
 
     DoAIScoreProcessing(battler, opposingBattler);
 
-    // Nihaal's final Spinda deliberately uses its full-health Sturdy/Counter
-    // strategy when Counter is available, rather than choosing randomly.
-    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
-     && TRAINER_BATTLE_PARAM.opponentA == TRAINER_NIHAAL
-     && !IsOnPlayerSide(battler)
-     && gBattlerPartyIndexes[battler] == 3
-     && gBattleMons[battler].hp == gBattleMons[battler].maxHP)
+    // Nihaal's Spinda and Adhya use Counter while their one-hit protection is intact.
+    if (!IsOnPlayerSide(battler)
+     && gBattleMons[battler].hp == gBattleMons[battler].maxHP
+     && (((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+       && TRAINER_BATTLE_PARAM.opponentA == TRAINER_NIHAAL
+       && gBattlerPartyIndexes[battler] == 3)
+      || (LNS_IsAdhyaBattle() && gBattleMons[battler].item == ITEM_FOCUS_SASH
+       && !IS_BATTLER_OF_TYPE(opposingBattler, TYPE_GHOST))))
     {
         for (u32 i = 0; i < MAX_MON_MOVES; i++)
         {
@@ -6100,6 +6101,7 @@ static s32 AI_ForceSetupFirstTurn(enum BattlerId battlerAtk, enum BattlerId batt
     case EFFECT_WEATHER_AND_SWITCH:
     case EFFECT_CEASELESS_EDGE:
     case EFFECT_STONE_AXE:
+    case EFFECT_STOCKPILE:
         ADJUST_SCORE(DECENT_EFFECT);
         break;
     default:
