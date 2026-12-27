@@ -397,7 +397,7 @@ const u16 gTilesetPalettes_Pacifidlog[][16] =
     INCGFX_U16("data/tilesets/secondary/pacifidlog/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_Sootopolis[] = INCGFX_U32("data/tilesets/secondary/sootopolis/tiles.png", ".4bpp.fastSmol", "-num_tiles 328 -Wnum_tiles");
+const u32 gTilesetTiles_Sootopolis[] = INCGFX_U32("data/tilesets/secondary/sootopolis/tiles.png", ".4bpp.fastSmol", "-num_tiles 448 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Sootopolis[][16] =
 {
@@ -3204,3 +3204,27 @@ const u16 gTilesetPalettes_MauvilleRoute117[] = INCBIN_U16("data/tilesets/second
 
 const u32 gTilesetTiles_MauvilleRoute118[] = INCGFX_U32("data/tilesets/secondary/mauville_route_118/tiles.png", ".4bpp.fastSmol");
 const u16 gTilesetPalettes_MauvilleRoute118[] = INCBIN_U16("data/tilesets/secondary/mauville_route_118/palettes.bin");
+
+const u32 gTilesetTiles_SupraGym[] = INCGFX_U32("data/tilesets/secondary/supra_gym/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_SupraGym[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/supra_gym/palettes/06.pal", ".gbapal"),
+    [7] = INCGFX_U16("data/tilesets/secondary/supra_gym/palettes/07.pal", ".gbapal"),
+    [8] = INCGFX_U16("data/tilesets/secondary/supra_gym/palettes/08.pal", ".gbapal"),
+    [9] = INCGFX_U16("data/tilesets/secondary/supra_gym/palettes/09.pal", ".gbapal"),
+    [10] = INCGFX_U16("data/tilesets/secondary/supra_gym/palettes/10.pal", ".gbapal"),
+    [11] = INCGFX_U16("data/tilesets/secondary/supra_gym/palettes/11.pal", ".gbapal"),
+    [12] = INCGFX_U16("data/tilesets/secondary/supra_gym/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_SupraApartment[] = INCGFX_U32("data/tilesets/secondary/supra_apartment/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_SupraApartment[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/supra_apartment/palettes/06.pal", ".gbapal"),
+    [7] = INCGFX_U16("data/tilesets/secondary/supra_apartment/palettes/07.pal", ".gbapal"),
+    [8] = INCGFX_U16("data/tilesets/secondary/supra_apartment/palettes/08.pal", ".gbapal"),
+    [9] = INCGFX_U16("data/tilesets/secondary/supra_apartment/palettes/09.pal", ".gbapal"),
+    [10] = INCGFX_U16("data/tilesets/secondary/supra_apartment/palettes/10.pal", ".gbapal"),
+    [11] = INCGFX_U16("data/tilesets/secondary/supra_apartment/palettes/11.pal", ".gbapal"),
+    [12] = INCGFX_U16("data/tilesets/secondary/supra_apartment/palettes/12.pal", ".gbapal"),
+};

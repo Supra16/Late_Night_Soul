@@ -612,6 +612,12 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Caroline,               OBJ_EVENT_PAL_TAG_CAROLINE}, // LNS
     {gObjectEventPal_IndoHuzz,               OBJ_EVENT_PAL_TAG_INDO_HUZZ}, // LNS
     {gObjectEventPal_Sid,                    OBJ_EVENT_PAL_TAG_SID}, // LNS
+    {gObjectEventPal_SupraCouch,           OBJ_EVENT_PAL_TAG_SUPRA_COUCH},
+    {gObjectEventPal_Supra, OBJ_EVENT_PAL_TAG_SUPRA},
+    {gObjectEventPal_Sri1, OBJ_EVENT_PAL_TAG_SRI1},
+    {gObjectEventPal_Sri2, OBJ_EVENT_PAL_TAG_SRI2},
+    {gObjectEventPal_Sri3, OBJ_EVENT_PAL_TAG_SRI3},
+    {gObjectEventPal_Prineet, OBJ_EVENT_PAL_TAG_PRINEET},
     {gObjectEventPal_Nipun,                OBJ_EVENT_PAL_TAG_NIPUN},
     {gObjectEventPal_Antra,                OBJ_EVENT_PAL_TAG_ANTRA},
     {gObjectEventPal_Ananya,                OBJ_EVENT_PAL_TAG_ANANYA},
@@ -3233,7 +3239,7 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
     if (graphicsId & OBJ_EVENT_MON)
         return SpeciesToGraphicsInfo(graphicsId & OBJ_EVENT_MON_SPECIES_MASK, graphicsId & OBJ_EVENT_MON_SHINY, graphicsId & OBJ_EVENT_MON_FEMALE);
 
-    if (graphicsId >= NUM_OBJ_EVENT_GFX)
+    if (graphicsId >= NUM_OBJ_EVENT_GFX || gObjectEventGraphicsInfoPointers[graphicsId] == NULL)
         graphicsId = OBJ_EVENT_GFX_NINJA_BOY;
 
     return gObjectEventGraphicsInfoPointers[graphicsId];

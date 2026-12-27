@@ -9345,6 +9345,50 @@
       "border_filepath": "data/layouts/MauvilleCity_GymCrewQuarters/border.bin",
       "blockdata_filepath": "data/layouts/MauvilleCity_GymCrewQuarters/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SUPRA_GYM_ENTRY",
+      "name": "SupraGymEntry_Layout",
+      "width": 15,
+      "height": 11,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SupraGym",
+      "border_filepath": "data/layouts/SupraGymEntry/border.bin",
+      "blockdata_filepath": "data/layouts/SupraGymEntry/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SUPRA_GYM_COUCH",
+      "name": "SupraGymCouch_Layout",
+      "width": 17,
+      "height": 18,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SupraGym",
+      "border_filepath": "data/layouts/SupraGymCouch/border.bin",
+      "blockdata_filepath": "data/layouts/SupraGymCouch/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SUPRA_GYM_HOTEL",
+      "name": "SupraGymHotel_Layout",
+      "width": 31,
+      "height": 24,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SupraGym",
+      "border_filepath": "data/layouts/SupraGymHotel/border.bin",
+      "blockdata_filepath": "data/layouts/SupraGymHotel/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SUPRA_GYM_FUNCTION",
+      "name": "SupraGymFunction_Layout",
+      "width": 25,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SupraApartment",
+      "border_filepath": "data/layouts/SupraGymFunction/border.bin",
+      "blockdata_filepath": "data/layouts/SupraGymFunction/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -539,6 +539,34 @@ static const struct SpriteFrameImage sPicTable_Nihaal[] = {
     overworld_ascending_frames(gObjectEventPic_Nihaal, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_SupraPassedOut[] = {
+    overworld_frame(gObjectEventPic_SupraPassedOut, 4, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_Supra[] = {
+    overworld_frame(gObjectEventPic_Supra, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Supra, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Supra, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Supra, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Supra, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Supra, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Supra, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Supra, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Supra, 2, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_Prineet[] = {
+    overworld_frame(gObjectEventPic_Prineet, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Prineet, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Prineet, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Prineet, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Prineet, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Prineet, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Prineet, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Prineet, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Prineet, 2, 4, 8),
+};
+
 static const struct SpriteFrameImage sPicTable_Nipun[] = {
     overworld_frame(gObjectEventPic_Nipun, 2, 4, 0),
     overworld_frame(gObjectEventPic_Nipun, 2, 4, 1),
@@ -2633,3 +2661,19 @@ static const struct SpriteFrameImage sPicTable_MomFrlg[] = {
 };
 
 #endif // IS_FRLG
+
+static const struct SpriteFrameImage sPicTable_SupraCouch[] = {
+    obj_frame_tiles(gObjectEventPic_SupraCouch),
+};
+
+static const struct SpriteFrameImage sPicTable_SupraCouchMiddle[] = {
+    obj_frame_tiles(gObjectEventPic_SupraCouchMiddle),
+};
+
+static const struct SpriteFrameImage sPicTable_SupraCouchRight[] = {
+    obj_frame_tiles(gObjectEventPic_SupraCouchRight),
+};
+
+static const struct SpriteFrameImage sPicTable_SupraCouchSquare[] = {
+    obj_frame_tiles(gObjectEventPic_SupraCouchSquare),
+};

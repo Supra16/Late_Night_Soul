@@ -428,6 +428,16 @@ enum
     OBJ_EVENT_GFX_NIPUN,
     OBJ_EVENT_GFX_ANTRA,
     OBJ_EVENT_GFX_ANANYA,
+    OBJ_EVENT_GFX_SUPRA_COUCH,
+    OBJ_EVENT_GFX_SUPRA_COUCH_MIDDLE,
+    OBJ_EVENT_GFX_SUPRA_COUCH_RIGHT,
+    OBJ_EVENT_GFX_SUPRA_COUCH_SQUARE,
+    OBJ_EVENT_GFX_SUPRA,
+    OBJ_EVENT_GFX_PRINEET,
+    OBJ_EVENT_GFX_SRI1,
+    OBJ_EVENT_GFX_SRI2,
+    OBJ_EVENT_GFX_SRI3,
+    OBJ_EVENT_GFX_SUPRA_PASSED_OUT,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -599,7 +609,17 @@ enum
 #define OBJ_EVENT_PAL_TAG_LAB_BOTTLE              0x113A  // LNS: SAKSHAM LAB liquor bottle
 #define OBJ_EVENT_PAL_TAG_NIPUN                   0x1147
 #define OBJ_EVENT_PAL_TAG_ANTRA                   0x1149
+#define OBJ_EVENT_PAL_TAG_SUPRA_COUCH              0x114A
 #define OBJ_EVENT_PAL_TAG_ANANYA                  0x1148
+
+#define OBJ_EVENT_PAL_TAG_SUPRA                   0x114B
+#define OBJ_EVENT_PAL_TAG_PRINEET                 0x114C
+
+#define OBJ_EVENT_PAL_TAG_SRI1                      0x114D
+
+#define OBJ_EVENT_PAL_TAG_SRI2                      0x114E
+
+#define OBJ_EVENT_PAL_TAG_SRI3                      0x114F
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

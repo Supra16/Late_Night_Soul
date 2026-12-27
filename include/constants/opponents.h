@@ -177,7 +177,7 @@
 #define TRAINER_FRANKLIN                    170
 #define TRAINER_KEVIN                       171
 #define TRAINER_JACK                        172
-#define TRAINER_DUDLEY                      173
+#define TRAINER_SUPRA_SHREYA_DASARI                      173
 #define TRAINER_CHAD                        174
 #define TRAINER_TONY_2                      175
 #define TRAINER_TONY_3                      176
@@ -489,8 +489,8 @@
 #define TRAINER_AMY_AND_LIV_2               482
 #define TRAINER_GINA_AND_MIA_1              483
 #define TRAINER_MIU_AND_YUKI                484
-#define TRAINER_AMY_AND_LIV_3               485
-#define TRAINER_GINA_AND_MIA_2              486
+#define TRAINER_SUPRA_ALEX_RUAN             485
+#define TRAINER_SUPRA_WEST_DELEGATE          486
 #define TRAINER_AMY_AND_LIV_4               487
 #define TRAINER_AMY_AND_LIV_5               488
 #define TRAINER_AMY_AND_LIV_6               489
@@ -855,10 +855,10 @@
 #define TRAINER_MARIELA                     848
 #define TRAINER_ALVARO                      849
 #define TRAINER_EVERETT                     850
-#define TRAINER_RED                         851
-#define TRAINER_LEAF                        852
-#define TRAINER_BRENDAN_PLACEHOLDER         853
-#define TRAINER_MAY_PLACEHOLDER             854
+#define TRAINER_SUPRA_SRI2                         851
+#define TRAINER_SUPRA_SRI3                        852
+#define TRAINER_SUPRA_PRINEET         853
+#define TRAINER_SUPRA_EAST_DELEGATE          854
 #define TRAINER_NIHAAL                      855
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
@@ -869,8 +869,13 @@
 #define TRAINER_ANTRA                       857
 #define TRAINER_ADHYA                       858
 #define TRAINER_NIPUN                       859
+#define TRAINER_FLYGON_TESTER               860
 
-#define TRAINERS_COUNT_EMERALD     860
+#define TRAINER_SUPRA_MANUSHRI              861
+#define TRAINER_SUPRA_AADI                  862
+#define TRAINER_SUPRA_LEADER                863
+
+#define TRAINERS_COUNT_EMERALD     864
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG

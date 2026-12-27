@@ -7,10 +7,13 @@
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "random.h"
+#include "script.h"
 #include "lns_trainer_custom.h"
 #include "constants/abilities.h"
 #include "constants/flags.h"
+#include "constants/items.h"
 #include "constants/maps.h"
+#include "constants/moves.h"
 #include "constants/opponents.h"
 #include "constants/species.h"
 
@@ -44,6 +47,7 @@ static const struct TrainerAbilityOverride sTrainerAbilityOverrides[] =
 {
     // Gym 2: SID uses Brawly's trainer slot.
     { TRAINER_BRAWLY_1, SPECIES_SLAKING, ABILITY_WONDER_GUARD },
+    { TRAINER_SUPRA_LEADER, SPECIES_RHYDON, ABILITY_NO_GUARD },
 };
 
 // Mega Evolution key items: the trainer's own stand-in for the Mega Ring.
@@ -180,18 +184,73 @@ void LNS_TryShortenTestParty(struct Pokemon *party, u16 trainerNum)
         ZeroMonData(&party[i]);
 }
 
+static void MovePartyMonToFront(u32 slot)
+{
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
+    struct Pokemon mon = party[slot];
+
+    for (u32 i = slot; i > 0; i--)
+        party[i] = party[i - 1];
+    party[0] = mon;
+}
+
 void LNS_MoveLastPartyMonToFront(void)
 {
-    u32 i, last = CalculatePlayerPartyCount();
-    struct Pokemon mon;
+    u32 count = CalculatePlayerPartyCount();
 
-    if (last < 2)
-        return;
-    last--;
-    mon = gParties[B_TRAINER_PLAYER][last];
-    for (i = last; i > 0; i--)
-        gParties[B_TRAINER_PLAYER][i] = gParties[B_TRAINER_PLAYER][i - 1];
-    gParties[B_TRAINER_PLAYER][0] = mon;
+    if (count > 1)
+        MovePartyMonToFront(count - 1);
+}
+
+void LNS_LeadWithTestFlygon(struct ScriptContext *ctx)
+{
+    u32 count = CalculatePlayerPartyCount();
+
+    Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
+    gSpecialVar_Result = FALSE;
+    for (u32 i = 0; i < count; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+
+        if (GetMonData(mon, MON_DATA_SPECIES_OR_EGG) == SPECIES_FLYGON
+         && GetMonData(mon, MON_DATA_HELD_ITEM) == ITEM_FLYGONITE)
+        {
+            MovePartyMonToFront(i);
+            gSpecialVar_Result = TRUE;
+            return;
+        }
+    }
+}
+
+static void LevelSupraTestMon(struct Pokemon *mon, u32 species)
+{
+    u32 exp = gExperienceTables[gSpeciesInfo[species].growthRate][MAX_LEVEL];
+    SetMonData(mon, MON_DATA_EXP, &exp);
+    CalculateMonStats(mon);
+}
+
+void LNS_LevelSupraTestTeam(struct ScriptContext *ctx)
+{
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
+    u32 count = CalculatePlayerPartyCount();
+
+    Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
+    LevelSupraTestMon(&party[0], SPECIES_FLYGON);
+    gSpecialVar_Result = FALSE;
+    for (u32 i = 1; i < count; i++)
+    {
+        struct Pokemon *mon = &party[i];
+        if (GetMonData(mon, MON_DATA_SPECIES_OR_EGG) == SPECIES_ARCANINE
+         && GetMonData(mon, MON_DATA_MOVE1) == MOVE_FLAMETHROWER
+         && GetMonData(mon, MON_DATA_MOVE2) == MOVE_EXTREME_SPEED
+         && GetMonData(mon, MON_DATA_MOVE3) == MOVE_CRUNCH
+         && GetMonData(mon, MON_DATA_MOVE4) == MOVE_WILL_O_WISP)
+        {
+            LevelSupraTestMon(mon, SPECIES_ARCANINE);
+            gSpecialVar_Result = TRUE;
+            return;
+        }
+    }
 }
 
 // Moves every party Pokémon to the PC, keeping any that don't fit if the PC is full.

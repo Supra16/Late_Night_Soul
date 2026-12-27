@@ -1734,10 +1734,85 @@ static void CB2_HandleStartMultiBattle(void)
     }
 }
 
+static void BuildBattleOamBuffer(void)
+{
+    struct
+    {
+        struct Sprite *sprite;
+        struct OamData oam;
+        s8 cornerX;
+        s8 cornerY;
+    } scaled[MAX_BATTLERS_COUNT] = {0};
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        const struct BattleSpriteInfo *info = &gBattleSpritesDataPtr->battlerData[battler];
+        u8 spriteId = gBattlerSpriteIds[battler];
+
+        if (spriteId >= MAX_SPRITES || info->behindSubstitute || !IsBattlerSpritePresent(battler))
+            continue;
+
+        struct Sprite *sprite = &gSprites[spriteId];
+        enum Species species = info->transformSpecies ? info->transformSpecies : sprite->data[2];
+
+        if (!sprite->inUse || sprite->invisible || species != SPECIES_FLYGON_MEGA)
+            continue;
+
+        u8 matrixNum = AllocOamMatrix();
+        if (matrixNum >= OAM_MATRIX_COUNT)
+            continue;
+
+        struct OamMatrix base = { .a = 256, .d = 256 };
+        if (sprite->oam.affineMode & ST_OAM_AFFINE_ON_MASK)
+            base = gOamMatrices[sprite->oam.matrixNum];
+        else
+        {
+            if (sprite->oam.matrixNum & ST_OAM_HFLIP)
+                base.a = -base.a;
+            if (sprite->oam.matrixNum & ST_OAM_VFLIP)
+                base.d = -base.d;
+        }
+
+        scaled[battler].sprite = sprite;
+        scaled[battler].oam = sprite->oam;
+        scaled[battler].cornerX = sprite->centerToCornerVecX;
+        scaled[battler].cornerY = sprite->centerToCornerVecY;
+        // Frame the back sprite like Flygon's close-up, with its tail behind the textbox.
+        bool32 backView = IsOnPlayerSide(battler);
+        s16 inverseX = backView ? 192 : 208;
+        s16 inverseY = backView ? 164 : 208;
+        gOamMatrices[matrixNum] = (struct OamMatrix)
+        {
+            .a = base.a * inverseX / 256,
+            .b = base.b * inverseY / 256,
+            .c = base.c * inverseX / 256,
+            .d = base.d * inverseY / 256,
+        };
+        sprite->oam.matrixNum = matrixNum;
+        sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
+        CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, sprite->oam.affineMode);
+    }
+
+    BuildOamBuffer();
+
+    // The next animation frame still uses the original sprite and affine matrix.
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        struct Sprite *sprite = scaled[battler].sprite;
+
+        if (sprite != NULL)
+        {
+            FreeOamMatrix(sprite->oam.matrixNum);
+            sprite->oam = scaled[battler].oam;
+            sprite->centerToCornerVecX = scaled[battler].cornerX;
+            sprite->centerToCornerVecY = scaled[battler].cornerY;
+        }
+    }
+}
+
 void BattleMainCB2(void)
 {
     AnimateSprites();
-    BuildOamBuffer();
+    BuildBattleOamBuffer();
     RunTextPrinters();
     UpdatePaletteFade();
     RunTasks();
