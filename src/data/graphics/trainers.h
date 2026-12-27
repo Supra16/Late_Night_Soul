@@ -146,6 +146,12 @@ const u32 gTrainerFrontPic_IndoHuzz[] = INCGFX_U32("graphics/trainers/front_pics
 const u16 gTrainerPalette_IndoHuzz[] = INCGFX_U16("graphics/trainers/front_pics/indo_huzz.png", ".gbapal");
 const u32 gTrainerFrontPic_Sid[] = INCGFX_U32("graphics/trainers/front_pics/sid.png", ".4bpp.smol");
 const u16 gTrainerPalette_Sid[] = INCGFX_U16("graphics/trainers/front_pics/sid.png", ".gbapal");
+const u32 gTrainerFrontPic_Supra[] = INCGFX_U32("graphics/trainers/front_pics/supra.png", ".4bpp.smol");
+const u16 gTrainerPalette_Supra[] = INCGFX_U16("graphics/trainers/front_pics/supra.png", ".gbapal");
+const u32 gTrainerFrontPic_Prineet[] = INCGFX_U32("graphics/trainers/front_pics/prineet.png", ".4bpp.smol");
+const u16 gTrainerPalette_Sri2[] = INCGFX_U16("graphics/trainers/palettes/sri_2.pal", ".gbapal");
+const u16 gTrainerPalette_Sri3[] = INCGFX_U16("graphics/trainers/palettes/sri_3.pal", ".gbapal");
+const u16 gTrainerPalette_Prineet[] = INCGFX_U16("graphics/trainers/front_pics/prineet.png", ".gbapal");
 const u32 gTrainerFrontPic_Nipun[] = INCGFX_U32("graphics/trainers/front_pics/nipun.png", ".4bpp.smol");
 const u16 gTrainerPalette_Nipun[] = INCGFX_U16("graphics/trainers/front_pics/nipun.png", ".gbapal");
 const u32 gTrainerFrontPic_Antra[] = INCGFX_U32("graphics/trainers/front_pics/antra.png", ".4bpp.smol");
@@ -867,6 +873,22 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_SID] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Sid, gTrainerPalette_Sid),
+    },
+    [TRAINER_PIC_SUPRA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Supra, gTrainerPalette_Supra),
+    },
+    [TRAINER_PIC_SRI2] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_CoolTrainerM, gTrainerPalette_Sri2),
+    },
+    [TRAINER_PIC_SRI3] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Youngster, gTrainerPalette_Sri3),
+    },
+    [TRAINER_PIC_PRINEET] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Prineet, gTrainerPalette_Prineet),
     },
     [TRAINER_PIC_NIPUN] =
     {

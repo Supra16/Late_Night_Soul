@@ -3071,26 +3071,22 @@ Gyarados
 Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_DUDLEY ===
-Name: DUDLEY
-Class: Swimmer M
-Pic: Swimmer M
-Gender: Male
-Music: Swimmer
+=== TRAINER_SUPRA_SHREYA_DASARI ===
+Name: SHREYA D.
+Class: Lady
+Pic: Lady
+Gender: Female
+Music: Female
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Check Viability
 
-Tentacool
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Wingull
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Tentacruel
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Bastiodon @ Leftovers
+Level: 50
+Ability: Sturdy
+- Iron Head
+- Body Press
+- Stealth Rock
+- Roar
 
 === TRAINER_CHAD ===
 Name: CHAD
@@ -8959,43 +8955,47 @@ Dustox
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_AMY_AND_LIV_3 ===
-Name: AMY & LIV
-Class: Twins
-Pic: Twins
+=== TRAINER_SUPRA_ALEX_RUAN ===
+Name: ALEX RUAN
+Class: Expert
+Pic: Expert M
 Gender: Male
-Music: Twins
-Double Battle: Yes
-AI: Check Bad Move
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability
 
-Plusle
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Mr. Mime @ Light Clay
+Level: 49
+Ability: Filter
+- Reflect
+- Light Screen
+- Psychic
+- Encore
 
-Minun
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Meowscarada
+Level: 50
+Ability: Overgrow
+- Flower Trick
+- Night Slash
+- U-turn
+- Play Rough
 
-=== TRAINER_GINA_AND_MIA_2 ===
-Name: GINA & MIA
-Class: Twins
-Pic: Twins
+=== TRAINER_SUPRA_WEST_DELEGATE ===
+Name: DELEGATE
+Class: Gentleman
+Pic: Gentleman
 Gender: Male
-Music: Twins
-Double Battle: Yes
-AI: Check Bad Move
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability
 
-Duskull
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Night Shade
-- Disable
-
-Shroomish
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Absorb
-- Leech Seed
+Indeedee
+Level: 48
+Ability: Psychic Surge
+- Psychic
+- Hyper Voice
+- Dazzling Gleam
+- Reflect
 
 === TRAINER_AMY_AND_LIV_4 ===
 Name: AMY & LIV
@@ -16962,53 +16962,73 @@ Wobbuffet
 Level: 41
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_RED ===
-Name: RED
-Class: Rival
-Pic: Red
+=== TRAINER_SUPRA_SRI2 ===
+Name: SRI 2
+Class: Cooltrainer
+Pic: Sri2
 Gender: Male
 Music: Male
 Double Battle: No
+AI: Check Bad Move / Check Viability
 
-Charmander
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Gliscor
+Level: 50
+Ability: Hyper Cutter
+- Earthquake
+- Acrobatics
+- Knock Off
+- Roost
 
-=== TRAINER_LEAF ===
-Name: LEAF
-Class: Rival
-Pic: Leaf
-Gender: Female
-Music: Male
-Double Battle: No
-
-Bulbasaur
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_BRENDAN_PLACEHOLDER ===
-Name: BRENDAN
-Class: RS Protag
-Pic: RS Brendan
+=== TRAINER_SUPRA_SRI3 ===
+Name: SRI 3
+Class: Cooltrainer
+Pic: Sri3
 Gender: Male
 Music: Male
 Double Battle: No
+AI: Check Bad Move / Check Viability
 
-Groudon
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Snorlax
+Level: 50
+Ability: Thick Fat
+- Body Slam
+- Crunch
+- Rest
+- Sleep Talk
 
-=== TRAINER_MAY_PLACEHOLDER ===
-Name: MAY
-Class: RS Protag
-Pic: RS May
-Gender: Female
+=== TRAINER_SUPRA_PRINEET ===
+Name: PRINEET
+Class: Cooltrainer
+Pic: Prineet
+Gender: Male
 Music: Male
 Double Battle: No
+AI: Check Bad Move / Check Viability
 
-Kyogre
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Bouffalant
+Level: 52
+Ability: Reckless
+- Head Charge
+- Rock Slide
+- High Horsepower
+- Protect
+
+=== TRAINER_SUPRA_EAST_DELEGATE ===
+Name: DELEGATE
+Class: Lady
+Pic: Lady
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+Chatot
+Level: 49
+Ability: Tangled Feet
+- Hyper Voice
+- Air Slash
+- Encore
+- U-turn
 
 === TRAINER_ANANYA ===
 Name: ANANYA
@@ -17084,3 +17104,131 @@ Ability: Overgrow
 - Sludge Bomb
 - Earth Power
 - Synthesis
+
+=== TRAINER_FLYGON_TESTER ===
+Name: TESTER
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+Umbreon
+Level: 60
+Ability: Synchronize
+- Bite
+- Moonlight
+- Swift
+- Quick Attack
+
+=== TRAINER_SUPRA_MANUSHRI ===
+Name: MANUSHRI
+Class: Lady
+Pic: Lady
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+Roserade
+Level: 50
+Ability: Natural Cure
+- Giga Drain
+- Sludge Bomb
+- Shadow Ball
+- Stun Spore
+
+Gardevoir
+Level: 51
+Ability: Trace
+- Psychic
+- Moonblast
+- Calm Mind
+- Shadow Ball
+
+=== TRAINER_SUPRA_AADI ===
+Name: AADI
+Class: Gentleman
+Pic: Gentleman
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+Torkoal
+Level: 52
+Ability: White Smoke
+- Heat Wave
+- Yawn
+- Body Press
+- Protect
+
+=== TRAINER_SUPRA_LEADER ===
+Name: SUPRA
+Class: Leader
+Pic: Supra
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability / Try To Faint / Force Setup First Turn / Smart Switching / Ace Pokemon
+
+Orthworm @ Leftovers
+Level: 54
+Ability: Earth Eater
+Nature: Impish
+EVs: 252 HP / 252 Def / 4 SpD
+- Spikes
+- Iron Defense
+- Body Press
+- Iron Head
+
+Rhydon @ Eviolite
+Level: 55
+Ability: Rock Head
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Earthquake
+- Stone Edge
+- Ice Punch
+- Megahorn
+
+Monty Mole (Excadrill) @ Air Balloon
+Level: 56
+Ability: Mold Breaker
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Earthquake
+- Iron Head
+- Rapid Spin
+- Swords Dance
+
+Corviknight @ Rocky Helmet
+Level: 56
+Ability: Pressure
+Nature: Impish
+EVs: 252 HP / 252 Def / 4 SpD
+- Brave Bird
+- Body Press
+- U-turn
+- Roost
+
+Gengar @ Gengarite
+Level: 57
+Ability: Cursed Body
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Shadow Ball
+- Sludge Wave
+- Focus Blast
+- Taunt
+
+LeBron (Gouging Fire) @ Lum Berry
+Level: 59
+Ability: Protosynthesis
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Dragon Dance
+- Flare Blitz
+- Dragon Claw
+- Morning Sun

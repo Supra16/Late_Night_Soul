@@ -1025,26 +1025,34 @@ static bool8 ShouldJumpLedge(s16 x, s16 y, enum Direction direction)
         return FALSE;
 }
 
+static bool32 IsSupraCouch(u16 graphicsId)
+{
+    return graphicsId >= OBJ_EVENT_GFX_SUPRA_COUCH && graphicsId <= OBJ_EVENT_GFX_SUPRA_COUCH_SQUARE;
+}
+
 static bool8 TryPushBoulder(s16 x, s16 y, enum Direction direction)
 {
-    if (FlagGet(FLAG_SYS_USE_STRENGTH))
-    {
-        u8 objectEventId = GetObjectEventIdByXY(x, y);
+    u8 objectEventId = GetObjectEventIdByXY(x, y);
+    if (objectEventId == OBJECT_EVENTS_COUNT)
+        return FALSE;
 
-        if (objectEventId != OBJECT_EVENTS_COUNT && (gObjectEvents[objectEventId].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER || gObjectEvents[objectEventId].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG))
-        {
-            x = gObjectEvents[objectEventId].currentCoords.x;
-            y = gObjectEvents[objectEventId].currentCoords.y;
-            MoveCoords(direction, &x, &y);
-            if (GetCollisionAtCoords(&gObjectEvents[objectEventId], x, y, direction) == COLLISION_NONE
-             && MetatileBehavior_IsNonAnimDoor(MapGridGetMetatileBehaviorAt(x, y)) == FALSE)
-            {
-                StartStrengthAnim(objectEventId, direction);
-                return TRUE;
-            }
-        }
-    }
-    return FALSE;
+    struct ObjectEvent *object = &gObjectEvents[objectEventId];
+    bool32 isCouch = IsSupraCouch(object->graphicsId);
+    if (!isCouch && (!FlagGet(FLAG_SYS_USE_STRENGTH)
+     || (object->graphicsId != OBJ_EVENT_GFX_PUSHABLE_BOULDER && object->graphicsId != OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG)))
+        return FALSE;
+
+    x = object->currentCoords.x;
+    y = object->currentCoords.y;
+    MoveCoords(direction, &x, &y);
+    if (isCouch && y >= 15 + MAP_OFFSET)
+        return FALSE;
+    if (GetCollisionAtCoords(object, x, y, direction) != COLLISION_NONE
+     || MetatileBehavior_IsNonAnimDoor(MapGridGetMetatileBehaviorAt(x, y)))
+        return FALSE;
+
+    StartStrengthAnim(objectEventId, direction);
+    return TRUE;
 }
 
 static void CheckAcroBikeCollision(s16 x, s16 y, u8 metatileBehavior, enum Collision *collision)
@@ -1853,8 +1861,16 @@ static bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *player, stru
     {
         ObjectEventClearHeldMovementIfFinished(player);
         ObjectEventClearHeldMovementIfFinished(boulder);
-        HandleBoulderFallThroughHole(boulder);
-        HandleBoulderActivateVictoryRoadSwitch(boulder->currentCoords.x, boulder->currentCoords.y);
+        if (IsSupraCouch(boulder->graphicsId))
+        {
+            SetObjEventTemplateCoords(boulder->localId,
+                boulder->currentCoords.x - MAP_OFFSET, boulder->currentCoords.y - MAP_OFFSET);
+        }
+        else
+        {
+            HandleBoulderFallThroughHole(boulder);
+            HandleBoulderActivateVictoryRoadSwitch(boulder->currentCoords.x, boulder->currentCoords.y);
+        }
         gPlayerAvatar.preventStep = FALSE;
         UnlockPlayerFieldControls();
         DestroyTask(FindTaskIdByFunc(Task_PushBoulder));

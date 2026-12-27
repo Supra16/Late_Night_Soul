@@ -2341,7 +2341,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     case EFFECT_LASER_FOCUS:
         if (gBattleMons[battlerAtk].volatiles.laserFocusTimer > 0)
             ADJUST_SCORE(-10);
-        else if (aiData->abilities[battlerDef] == ABILITY_SHELL_ARMOR || aiData->abilities[battlerDef] == ABILITY_BATTLE_ARMOR)
+        else if (AbilityBlocksCriticalHits(aiData->abilities[battlerDef]))
             ADJUST_SCORE(-8);
         break;
     case EFFECT_SKETCH:
@@ -3533,6 +3533,7 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 break;  // handled in AI_HPAware
             case ABILITY_LEVITATE:
             case ABILITY_EELEVATE:
+            case ABILITY_SAND_SHIELD:
                 if (moveType != TYPE_GROUND)
                     isMoveAffectedByPartnerAbility = FALSE;
                 break;

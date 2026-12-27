@@ -2580,7 +2580,11 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         }
         else
         {
-            if (IsDoubleBattle() && IsValidForBattle(GetBattlerMon(GetPartnerBattler(battler))))
+            if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+             && TRAINER_BATTLE_PARAM.opponentA == TRAINER_SUPRA_LEADER
+             && gBattleMons[battler].species == SPECIES_ORTHWORM)
+                stringPtr = COMPOUND_STRING("{B_TRAINER1_NAME_WITH_CLASS} sent out {B_OPPONENT_MON1_NAME}!\pSUPRA: Walk without rhythm.\nShai-Hulud's here!");
+            else if (IsDoubleBattle() && IsValidForBattle(GetBattlerMon(GetPartnerBattler(battler))))
             {
                 if (gBattleTypeFlags & BATTLE_TYPE_RECORDED_LINK && BATTLE_TWO_VS_ONE_OPPONENT)
                     stringPtr = sText_LinkTrainerSentOutTwoPkmn;
@@ -2841,6 +2845,19 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
             stringPtr = COMPOUND_STRING("Adhya is rearing to go!\nAdhya's Attack rose!");
         else
             stringPtr = gBattleStringsTable[stringID];
+        break;
+    case STRINGID_PKMNREGAINEDHEALTH:
+        stringPtr = gBattleStringsTable[stringID];
+        if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+         && TRAINER_BATTLE_PARAM.opponentA == TRAINER_SUPRA_LEADER
+         && !IsOnPlayerSide(gBattlerAttacker)
+         && gBattleMons[gBattlerAttacker].species == SPECIES_CORVIKNIGHT
+         && gCurrentMove == MOVE_ROOST
+         && !gBattleStruct->supraRoostQuoteShown)
+        {
+            gBattleStruct->supraRoostQuoteShown = TRUE;
+            stringPtr = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX}'s HP was restored.\pSUPRA: The Dark Knight rises.");
+        }
         break;
     case STRINGID_TRAINERSLIDE:
         stringPtr = gBattleStruct->trainerSlideMsg;

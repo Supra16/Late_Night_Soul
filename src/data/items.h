@@ -602,6 +602,27 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_FullRestore,
     },
 
+    [ITEM_JUNGLE_JUICE] =
+    {
+        .name = ITEM_NAME("Jungle Juice"),
+        .pluralName = ITEM_PLURAL_NAME("Jungle Juices"),
+        .price = 3000,
+        .holdEffectParam = 255,
+        .description = COMPOUND_STRING(
+            "Fully restores the\n"
+            "HP and status of a\n"
+            "Pokémon."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HEALTH_RECOVERY,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Medicine,
+        .battleUsage = EFFECT_ITEM_HEAL_AND_CURE_STATUS,
+        .effect = gItemEffect_FullRestore,
+        .flingPower = 30,
+        .iconPic = gItemIcon_Lemonade,
+        .iconPalette = gItemIconPalette_Lemonade,
+    },
+
     [ITEM_REVIVE] =
     {
         .name = ITEM_NAME("Revive"),
@@ -5650,6 +5671,24 @@ const struct ItemInfo gItemsInfo[] =
     },
 
 // Mega Stones
+
+    [ITEM_FLYGONITE] =
+    {
+        .name = ITEM_NAME("Flygonite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Flygon to Mega\n"
+            "Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_Sceptilite,
+        .iconPalette = gItemIconPalette_Sceptilite,
+    },
 
     [ITEM_VENUSAURITE] =
     {

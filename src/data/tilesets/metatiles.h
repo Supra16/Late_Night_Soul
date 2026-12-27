@@ -435,3 +435,9 @@ const u16 gMetatileAttributes_MauvilleRoute117[] = INCBIN_U16("data/tilesets/sec
 
 const u16 gMetatiles_MauvilleRoute118[] = INCBIN_U16("data/tilesets/secondary/mauville_route_118/metatiles.bin");
 const u16 gMetatileAttributes_MauvilleRoute118[] = INCBIN_U16("data/tilesets/secondary/mauville_route_118/metatile_attributes.bin");
+
+const u16 gMetatiles_SupraGym[] = INCBIN_U16("data/tilesets/secondary/supra_gym/metatiles.bin");
+const u16 gMetatileAttributes_SupraGym[] = INCBIN_U16("data/tilesets/secondary/supra_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_SupraApartment[] = INCBIN_U16("data/tilesets/secondary/supra_apartment/metatiles.bin");
+const u16 gMetatileAttributes_SupraApartment[] = INCBIN_U16("data/tilesets/secondary/supra_apartment/metatile_attributes.bin");

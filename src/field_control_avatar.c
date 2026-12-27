@@ -640,10 +640,17 @@ static const u8 *GetInteractedWaterScript(struct MapPosition *unused1, u8 metati
 {
     if (MetatileBehavior_IsFastWater(metatileBehavior) == TRUE && !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
         return EventScript_CurrentTooFast;
-    if (IsFieldMoveUnlocked(FIELD_MOVE_SURF) && PartyHasMonWithSurf() == TRUE && IsPlayerFacingSurfableFishableWater() == TRUE
-     && CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_SURF)
-     )
-        return EventScript_UseSurf;
+    if (IsPlayerFacingSurfableFishableWater() == TRUE && CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_SURF))
+    {
+        if (IsFieldMoveUnlocked(FIELD_MOVE_SURF) && PartyHasMonWithSurf() == TRUE)
+            return EventScript_UseSurf;
+        enum Species leadSpecies = GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES_OR_EGG);
+        if ((gMapHeader.mapLayoutId == LAYOUT_SOOTOPOLIS_CITY || gMapHeader.mapLayoutId == LAYOUT_SOOTOPOLIS_CITY_LEGENDS_BATTLE)
+         && FlagGet(FLAG_SUPRA_TESTER_ACCESS)
+         && !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING)
+         && leadSpecies != SPECIES_NONE && leadSpecies != SPECIES_EGG)
+            return EventScript_BraeburnTesterSurf;
+    }
 
     if (MetatileBehavior_IsWaterfall(metatileBehavior) == TRUE
      && CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_WATERFALL)

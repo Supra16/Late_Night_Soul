@@ -4,11 +4,17 @@ SootopolisCity_MysteryEventsHouse_B1F_MapScripts::
 	.byte 0
 
 SootopolisCity_MysteryEventsHouse_B1F_OnTransition:
+	goto_if_eq VAR_SOOTOPOLIS_MYSTERY_EVENTS_STATE, MYSTERY_EVENTS_BATTLE_PENDING, SootopolisCity_MysteryEventsHouse_B1F_SetUpVisitingTrainer
+	setflag FLAG_TEMP_1
+	end
+
+SootopolisCity_MysteryEventsHouse_B1F_SetUpVisitingTrainer:
+	clearflag FLAG_TEMP_1
 	special SetEReaderTrainerGfxId
 	end
 
 SootopolisCity_MysteryEventsHouse_B1F_OnFrame:
-	map_script_2 VAR_TEMP_1, 0, SootopolisCity_MysteryEventsHouse_B1F_EventScript_BattleVisitingTrainer
+	map_script_2 VAR_SOOTOPOLIS_MYSTERY_EVENTS_STATE, MYSTERY_EVENTS_BATTLE_PENDING, SootopolisCity_MysteryEventsHouse_B1F_EventScript_BattleVisitingTrainer
 	.2byte 0
 
 SootopolisCity_MysteryEventsHouse_B1F_EventScript_BattleVisitingTrainer::
@@ -71,4 +77,43 @@ SootopolisCity_MysteryEventsHouse_B1F_Movement_PlayerExitBasement:
 	walk_up
 	delay_8
 	step_end
+
+SootopolisCity_MysteryEventsHouse_B1F_EventScript_Luxio::
+	lock
+	faceplayer
+	playmoncry SPECIES_LUXIO, CRY_MODE_NORMAL
+	msgbox SootopolisCity_MysteryEventsHouse_B1F_Text_LuxioOffer, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, SootopolisCity_MysteryEventsHouse_B1F_EventScript_LuxioDone
+	givemon SPECIES_LUXIO, 30, shinyMode=SHINY_MODE_ALWAYS
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, SootopolisCity_MysteryEventsHouse_B1F_EventScript_LuxioNoRoom
+	setflag FLAG_BRAEBURN_LUXIO_RECEIVED
+	removeobject LOCALID_BRAEBURN_LUXIO
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, SootopolisCity_MysteryEventsHouse_B1F_EventScript_LuxioSentToPC
+	msgbox SootopolisCity_MysteryEventsHouse_B1F_Text_LuxioJoined, MSGBOX_DEFAULT
+	goto SootopolisCity_MysteryEventsHouse_B1F_EventScript_LuxioDone
+
+SootopolisCity_MysteryEventsHouse_B1F_EventScript_LuxioSentToPC:
+	msgbox SootopolisCity_MysteryEventsHouse_B1F_Text_LuxioSentToPC, MSGBOX_DEFAULT
+	goto SootopolisCity_MysteryEventsHouse_B1F_EventScript_LuxioDone
+
+SootopolisCity_MysteryEventsHouse_B1F_EventScript_LuxioNoRoom:
+	msgbox SootopolisCity_MysteryEventsHouse_B1F_Text_LuxioNoRoom, MSGBOX_DEFAULT
+SootopolisCity_MysteryEventsHouse_B1F_EventScript_LuxioDone:
+	release
+	end
+
+SootopolisCity_MysteryEventsHouse_B1F_Text_LuxioOffer:
+	.string "LUXIO presses its head into your\n"
+	.string "hand. It wants to come with you!\p"
+	.string "Take LUXIO along?$"
+
+SootopolisCity_MysteryEventsHouse_B1F_Text_LuxioJoined:
+	.string "LUXIO joined your party!$"
+
+SootopolisCity_MysteryEventsHouse_B1F_Text_LuxioSentToPC:
+	.string "LUXIO was sent to the PC!$"
+
+SootopolisCity_MysteryEventsHouse_B1F_Text_LuxioNoRoom:
+	.string "Your party and PC are full.\n"
+	.string "LUXIO will be here when you return.$"
 

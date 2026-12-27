@@ -6,6 +6,8 @@ GymTester_EventScript_Tester::
 	lock
 	faceplayer
 	msgbox GymTester_Text_Intro, MSGBOX_DEFAULT
+	dynmultipush GymTester_Text_Supra, 14
+	dynmultipush GymTester_Text_Flygon, 13
 	dynmultipush GymTester_Text_Gym1Entrance, 3
 	dynmultipush GymTester_Text_Gym1BeforeNihaal, 8
 	dynmultipush GymTester_Text_Gym2Entrance, 0
@@ -20,6 +22,8 @@ GymTester_EventScript_Tester::
 	dynmultipush GymTester_Text_Cancel, 2
 	dynmultistack 0, 0, FALSE, 6, FALSE, 0, NULL
 	switch VAR_RESULT
+	case 14, GymTester_EventScript_Supra
+	case 13, GymTester_EventScript_Flygon
 	case 3, GymTester_EventScript_Gym1Entrance
 	case 8, GymTester_EventScript_Gym1BeforeNihaal
 	case 0, GymTester_EventScript_Gym2Entrance
@@ -33,6 +37,195 @@ GymTester_EventScript_Tester::
 	case 7, GymTester_EventScript_SkyBirdRide
 	release
 	end
+
+
+GymTester_EventScript_Supra:
+	msgbox GymTester_Text_SupraChoose, MSGBOX_DEFAULT
+	dynmultipush GymTester_Text_SupraOutside, 0
+	dynmultipush GymTester_Text_SupraEntry, 1
+	dynmultipush GymTester_Text_SupraCouch, 2
+	dynmultipush GymTester_Text_SupraHotel, 3
+	dynmultipush GymTester_Text_SupraFunction, 4
+	dynmultipush GymTester_Text_SupraBoss, 5
+	dynmultipush GymTester_Text_Cancel, 6
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, NULL
+	goto_if_ge VAR_RESULT, 6, GymTester_EventScript_SupraCancel
+	copyvar VAR_0x8006, VAR_RESULT
+	call GymTester_EventScript_PrepareSupraTeam
+	goto_if_eq VAR_RESULT, FALSE, GymTester_EventScript_FlygonNoRoom
+	call GymTester_EventScript_SupraReset
+	switch VAR_0x8006
+	case 0, GymTester_EventScript_SupraOutside
+	case 1, GymTester_EventScript_SupraEntry
+	case 2, GymTester_EventScript_SupraCouch
+	case 3, GymTester_EventScript_SupraHotel
+	case 4, GymTester_EventScript_SupraFunction
+	case 5, GymTester_EventScript_SupraBoss
+GymTester_EventScript_SupraCancel:
+	release
+	end
+
+GymTester_EventScript_PrepareSupraTeam::
+	call GymTester_EventScript_PrepareFlygon
+	goto_if_eq VAR_RESULT, FALSE, GymTester_EventScript_FlygonGiveFailed
+	callnative LNS_LevelSupraTestTeam, TRUE
+	call_if_eq VAR_RESULT, FALSE, GymTester_EventScript_SupraGivePartner
+	special HealPlayerParty
+	setvar VAR_RESULT, TRUE
+	return
+
+GymTester_EventScript_SupraGivePartner:
+	getpartysize
+	goto_if_ge VAR_RESULT, PARTY_SIZE, GymTester_EventScript_SupraPartnerDone
+	givemon SPECIES_ARCANINE, 100, move1=MOVE_FLAMETHROWER, move2=MOVE_EXTREME_SPEED, move3=MOVE_CRUNCH, move4=MOVE_WILL_O_WISP
+GymTester_EventScript_SupraPartnerDone:
+	return
+
+GymTester_EventScript_SupraReset:
+	setflag FLAG_SUPRA_TESTER_ACCESS
+	clearflag FLAG_SUPRA_COUCH_SOLVED
+	clearflag FLAG_SUPRA_SARAH_WON
+	clearflag FLAG_SUPRA_ADVAIT_STARTED
+	clearflag FLAG_SUPRA_FOUND_LANYARD
+	clearflag FLAG_SUPRA_FOUND_WINDOWS
+	clearflag FLAG_SUPRA_CURTAIN_OPEN
+	clearflag FLAG_SUPRA_MANUSHRI_WON
+	cleartrainerflag TRAINER_SUPRA_SHREYA_DASARI
+	cleartrainerflag TRAINER_SUPRA_ALEX_RUAN
+	cleartrainerflag TRAINER_SUPRA_WEST_DELEGATE
+	cleartrainerflag TRAINER_SUPRA_EAST_DELEGATE
+	clearflag FLAG_SUPRA_FUNCTION_INTRO
+	clearflag FLAG_SUPRA_SRI1_WON
+	clearflag FLAG_SUPRA_SRI2_WON
+	clearflag FLAG_SUPRA_SRI3_WON
+	clearflag FLAG_SUPRA_DOUBLE_WON
+	clearflag FLAG_SUPRA_BADGE_WON
+	return
+
+GymTester_EventScript_SupraOutside:
+	warp MAP_SOOTOPOLIS_CITY, 31, 33
+	waitstate
+	release
+	end
+
+GymTester_EventScript_SupraEntry:
+	warp MAP_SUPRA_GYM_ENTRY, 7, 9
+	waitstate
+	release
+	end
+
+GymTester_EventScript_SupraCouch:
+	warp MAP_SUPRA_GYM_COUCH, 8, 16
+	waitstate
+	release
+	end
+
+GymTester_EventScript_SupraHotel:
+	call GymTester_EventScript_SupraSkipCouch
+	warp MAP_SUPRA_GYM_HOTEL, 15, 22
+	waitstate
+	release
+	end
+
+GymTester_EventScript_SupraFunction:
+	call GymTester_EventScript_SupraSkipHotel
+	warp MAP_SUPRA_GYM_FUNCTION, 12, 15
+	waitstate
+	release
+	end
+
+GymTester_EventScript_SupraBoss:
+	call GymTester_EventScript_SupraSkipHotel
+	setflag FLAG_SUPRA_FUNCTION_INTRO
+	setflag FLAG_SUPRA_SRI1_WON
+	setflag FLAG_SUPRA_SRI2_WON
+	setflag FLAG_SUPRA_SRI3_WON
+	setflag FLAG_SUPRA_DOUBLE_WON
+	warp MAP_SUPRA_GYM_FUNCTION, 22, 13
+	waitstate
+	release
+	end
+
+GymTester_EventScript_SupraSkipCouch:
+	setflag FLAG_SUPRA_COUCH_SOLVED
+	setflag FLAG_SUPRA_SARAH_WON
+	return
+
+GymTester_EventScript_SupraSkipHotel:
+	call GymTester_EventScript_SupraSkipCouch
+	setflag FLAG_SUPRA_FOUND_LANYARD
+	setflag FLAG_SUPRA_FOUND_WINDOWS
+	setflag FLAG_SUPRA_CURTAIN_OPEN
+	setflag FLAG_SUPRA_MANUSHRI_WON
+	return
+
+GymTester_Text_Supra:
+	.string "Supra Gym$"
+GymTester_Text_SupraChoose:
+	.string "Pick a Supra Gym checkpoint.$"
+GymTester_Text_SupraOutside:
+	.string "Braeburn exterior$"
+GymTester_Text_SupraEntry:
+	.string "Gym entry$"
+GymTester_Text_SupraCouch:
+	.string "Couch puzzle$"
+GymTester_Text_SupraHotel:
+	.string "Model UN lobby$"
+GymTester_Text_SupraFunction:
+	.string "The function$"
+GymTester_Text_SupraBoss:
+	.string "Before Supra$"
+
+GymTester_EventScript_Flygon:
+	call GymTester_EventScript_PrepareFlygon
+	goto_if_eq VAR_RESULT, FALSE, GymTester_EventScript_FlygonNoRoom
+	msgbox GymTester_Text_FlygonReady, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_FLYGON_TESTER
+	trainerbattle_no_intro TRAINER_FLYGON_TESTER, GymTester_Text_FlygonDefeat
+	special HealPlayerParty
+	release
+	end
+
+GymTester_EventScript_FlygonNoRoom:
+	msgbox GymTester_Text_FlygonNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+GymTester_EventScript_PrepareFlygon::
+	callnative LNS_LeadWithTestFlygon, TRUE
+	goto_if_eq VAR_RESULT, TRUE, GymTester_EventScript_FlygonEquip
+	getpartysize
+	goto_if_ge VAR_RESULT, PARTY_SIZE, GymTester_EventScript_FlygonGiveFailed
+	givemon SPECIES_FLYGON, 60, item=ITEM_FLYGONITE, move1=MOVE_QUIVER_DANCE, move2=MOVE_EARTH_POWER, move3=MOVE_DRAGON_PULSE, move4=MOVE_BUG_BUZZ
+	goto_if_ne VAR_RESULT, MON_GIVEN_TO_PARTY, GymTester_EventScript_FlygonGiveFailed
+	callnative LNS_MoveLastPartyMonToFront
+GymTester_EventScript_FlygonEquip:
+	checkitem ITEM_MEGA_RING
+	call_if_eq VAR_RESULT, FALSE, GymTester_EventScript_GiveMegaRing
+	setflag FLAG_SYS_POKEMON_GET
+	special HealPlayerParty
+	setvar VAR_RESULT, TRUE
+	return
+
+GymTester_EventScript_FlygonGiveFailed:
+	setvar VAR_RESULT, FALSE
+	return
+
+GymTester_Text_Flygon:
+	.string "Mega Flygon Test$"
+
+GymTester_Text_FlygonReady:
+	.string "Your FLYGON is holding FLYGONITE.\p"
+	.string "Try Mega Evolving when you\n"
+	.string "choose a move!$"
+
+GymTester_Text_FlygonNoRoom:
+	.string "Make room for FLYGON in\n"
+	.string "your party, then come back.$"
+
+GymTester_Text_FlygonDefeat:
+	.string "That sand shield looks good!$"
 
 @ ---------------------------------------------------------------- Gym 1 (Nihaal)
 

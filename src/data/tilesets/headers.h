@@ -1672,3 +1672,25 @@ const struct Tileset gTileset_MauvilleRoute118 =
     .metatileAttributes = gMetatileAttributes_MauvilleRoute118,
     .callback = InitTilesetAnim_MauvilleFireStation,
 };
+
+const struct Tileset gTileset_SupraGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SupraGym,
+    .palettes = gTilesetPalettes_SupraGym,
+    .metatiles = gMetatiles_SupraGym,
+    .metatileAttributes = gMetatileAttributes_SupraGym,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SupraApartment =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SupraApartment,
+    .palettes = gTilesetPalettes_SupraApartment,
+    .metatiles = gMetatiles_SupraApartment,
+    .metatileAttributes = gMetatileAttributes_SupraApartment,
+    .callback = NULL,
+};

@@ -2,10 +2,21 @@
 #define GUARD_BATTLE_UTIL_H
 
 #include "move.h"
+#include "constants/abilities.h"
 #include "constants/battle_util.h"
 #include "constants/battle_string_ids.h"
 #include "constants/hold_effects.h"
 #include "constants/battle_stat_change.h"
+
+static inline bool32 AbilityGrantsLevitation(enum Ability ability)
+{
+    return ability == ABILITY_LEVITATE || ability == ABILITY_EELEVATE || ability == ABILITY_SAND_SHIELD;
+}
+
+static inline bool32 AbilityBlocksCriticalHits(enum Ability ability)
+{
+    return ability == ABILITY_BATTLE_ARMOR || ability == ABILITY_SHELL_ARMOR;
+}
 
 struct DamageContext
 {

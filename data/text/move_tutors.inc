@@ -185,8 +185,8 @@ MoveTutor_Text_DynamicPunchTaught:
 	.string "using that DYNAMICPUNCH!$"
 
 MoveTutor_Text_DoubleEdgeTeach:
-	.string "Sigh…\p"
-	.string "SOOTOPOLIS's GYM LEADER is really\n"
+	.string "I'm DANIEL SHEN. Sigh…\p"
+	.string "SUPRA, our GYM LEADER, is really\n"
 	.string "lovably admirable.\p"
 	.string "But that also means I have many\n"
 	.string "rivals for his attention.\p"

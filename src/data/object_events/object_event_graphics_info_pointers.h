@@ -403,8 +403,18 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvi
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvilleOldMan2;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nihaal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SupraPassedOut;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Supra;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sri1;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sri2;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sri3;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Prineet;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nipun;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Antra;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SupraCouch;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SupraCouchSquare;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SupraCouchRight;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SupraCouchMiddle;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ananya;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Siddanth; // LNS
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nicole; // LNS
@@ -427,7 +437,17 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_CAROLINE] =                 &gObjectEventGraphicsInfo_Caroline, // LNS
     [OBJ_EVENT_GFX_INDO_HUZZ] =                &gObjectEventGraphicsInfo_IndoHuzz, // LNS
     [OBJ_EVENT_GFX_SID] =                      &gObjectEventGraphicsInfo_Sid, // LNS
+    [OBJ_EVENT_GFX_SUPRA_PASSED_OUT] = &gObjectEventGraphicsInfo_SupraPassedOut,
+    [OBJ_EVENT_GFX_SUPRA] = &gObjectEventGraphicsInfo_Supra,
+    [OBJ_EVENT_GFX_SRI1] = &gObjectEventGraphicsInfo_Sri1,
+    [OBJ_EVENT_GFX_SRI2] = &gObjectEventGraphicsInfo_Sri2,
+    [OBJ_EVENT_GFX_SRI3] = &gObjectEventGraphicsInfo_Sri3,
+    [OBJ_EVENT_GFX_PRINEET] = &gObjectEventGraphicsInfo_Prineet,
     [OBJ_EVENT_GFX_NIPUN] =                   &gObjectEventGraphicsInfo_Nipun,
+    [OBJ_EVENT_GFX_SUPRA_COUCH] =              &gObjectEventGraphicsInfo_SupraCouch,
+    [OBJ_EVENT_GFX_SUPRA_COUCH_SQUARE] = &gObjectEventGraphicsInfo_SupraCouchSquare,
+    [OBJ_EVENT_GFX_SUPRA_COUCH_RIGHT] = &gObjectEventGraphicsInfo_SupraCouchRight,
+    [OBJ_EVENT_GFX_SUPRA_COUCH_MIDDLE] = &gObjectEventGraphicsInfo_SupraCouchMiddle,
     [OBJ_EVENT_GFX_ANTRA] =                   &gObjectEventGraphicsInfo_Antra,
     [OBJ_EVENT_GFX_ANANYA] =                   &gObjectEventGraphicsInfo_Ananya,
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,

@@ -81,6 +81,14 @@ const u16 gObjectEventPal_IndoHuzz[] = INCGFX_U16("graphics/object_events/pics/p
 const u32 gObjectEventPic_IndoHuzz[] = INCGFX_U32("graphics/object_events/pics/people/indo_huzz.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Sid[] = INCGFX_U16("graphics/object_events/pics/people/sid.png", ".gbapal");
 const u32 gObjectEventPic_Sid[] = INCGFX_U32("graphics/object_events/pics/people/sid.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Supra[] = INCGFX_U16("graphics/object_events/pics/people/supra.png", ".gbapal");
+const u32 gObjectEventPic_SupraPassedOut[] = INCGFX_U32("graphics/object_events/pics/people/supra_passed_out.png", ".4bpp");
+const u32 gObjectEventPic_Supra[] = INCGFX_U32("graphics/object_events/pics/people/supra.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Sri1[] = INCGFX_U16("graphics/object_events/palettes/sri_1.pal", ".gbapal");
+const u16 gObjectEventPal_Sri2[] = INCGFX_U16("graphics/object_events/palettes/sri_2.pal", ".gbapal");
+const u16 gObjectEventPal_Sri3[] = INCGFX_U16("graphics/object_events/palettes/sri_3.pal", ".gbapal");
+const u16 gObjectEventPal_Prineet[] = INCGFX_U16("graphics/object_events/pics/people/prineet.png", ".gbapal");
+const u32 gObjectEventPic_Prineet[] = INCGFX_U32("graphics/object_events/pics/people/prineet.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Nipun[] = INCGFX_U16("graphics/object_events/pics/people/nipun.png", ".gbapal");
 const u32 gObjectEventPic_Nipun[] = INCGFX_U32("graphics/object_events/pics/people/nipun.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Antra[] = INCGFX_U16("graphics/object_events/pics/people/antra.png", ".gbapal");
@@ -665,3 +673,9 @@ const u16 gObjectEventPic_PidgeyOld[] = INCGFX_U16("graphics/object_events/pics/
 const u16 gObjectEventPic_ClefairyOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/clefairy.png", ".4bpp", "-mwidth 2 -mheight 2");
 
 #endif // IS_FRLG
+
+const u16 gObjectEventPal_SupraCouch[] = INCGFX_U16("graphics/object_events/pics/misc/supra_couch.png", ".gbapal");
+const u32 gObjectEventPic_SupraCouch[] = INCGFX_U32("graphics/object_events/pics/misc/supra_couch.png", ".4bpp");
+const u32 gObjectEventPic_SupraCouchMiddle[] = INCGFX_U32("graphics/object_events/pics/misc/supra_couch_middle.png", ".4bpp");
+const u32 gObjectEventPic_SupraCouchRight[] = INCGFX_U32("graphics/object_events/pics/misc/supra_couch_right.png", ".4bpp");
+const u32 gObjectEventPic_SupraCouchSquare[] = INCGFX_U32("graphics/object_events/pics/misc/supra_couch_square.png", ".4bpp");

@@ -25,7 +25,7 @@ SootopolisCity_PokemonCenter_1F_EventScript_Gentleman::
 	end
 
 SootopolisCity_PokemonCenter_1F_EventScript_GentlemanNoLegendaries::
-	msgbox SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn, MSGBOX_DEFAULT
+	msgbox SootopolisCity_PokemonCenter_1F_Text_SupraToughestInBraeburn, MSGBOX_DEFAULT
 	release
 	end
 
@@ -43,13 +43,12 @@ SootopolisCity_PokemonCenter_1F_EventScript_WomanNoLegendaries::
 	release
 	end
 
-SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn:
-	.string "WALLACE is rumored to be the toughest\n"
-	.string "TRAINER in the whole HOENN region.\p"
-	.string "This town's GYM is led by the TRAINER\n"
-	.string "who taught WALLACE.\p"
-	.string "But the ELITE FOUR… They're said to be\n"
-	.string "even stronger than WALLACE's mentor.\p"
+SootopolisCity_PokemonCenter_1F_Text_SupraToughestInBraeburn:
+	.string "They say SUPRA is the toughest\n"
+	.string "TRAINER in all of BRAEBURN.\p"
+	.string "He's our GYM LEADER, you know.\p"
+	.string "And the ELITE FOUR are supposed\n"
+	.string "to be even tougher than him.\p"
 	.string "How strong could they be?$"
 
 SootopolisCity_PokemonCenter_1F_Text_EveryoneTakenRefuge:
