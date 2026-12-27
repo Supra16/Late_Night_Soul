@@ -3756,7 +3756,7 @@ u8 IsRunningFromBattleImpossible(enum BattlerId battler)
     enum HoldEffect holdEffect;
     u32 i;
 
-    if (FlagGet(WE_FLAG_NO_RUNNING))
+    if (FlagGet(WE_FLAG_NO_RUNNING) || LNS_IsTitosLudicoloBattle())
     {
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CANT_ESCAPE;
         return BATTLE_RUN_FORBIDDEN;
@@ -5901,7 +5901,7 @@ void ScriptSetTotemBoost(struct ScriptContext *ctx)
 
 bool32 IsWildMonSmart(void)
 {
-    return FlagGet(WE_SMART_WILD_AI_FLAG) || LNS_IsAdhyaBattle();
+    return FlagGet(WE_SMART_WILD_AI_FLAG) || LNS_IsAdhyaBattle() || LNS_IsTitosLudicoloBattle();
 }
 
 s32 Factorial(s32 n)

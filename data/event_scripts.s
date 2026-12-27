@@ -225,6 +225,7 @@ gStdScripts_End::
 	.include "data/maps/VerdanturfTown_PokemonCenter_1F/scripts.inc"
 	.include "data/maps/VerdanturfTown_PokemonCenter_2F/scripts.inc"
 	.include "data/maps/VerdanturfTown_WandasHouse/scripts.inc"
+	.include "data/maps/TitosDeli/scripts.inc"
 	.include "data/maps/VerdanturfTown_FriendshipRatersHouse/scripts.inc"
 	.include "data/maps/VerdanturfTown_House/scripts.inc"
 	.include "data/maps/PacifidlogTown_PokemonCenter_1F/scripts.inc"

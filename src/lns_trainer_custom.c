@@ -33,6 +33,32 @@ bool32 LNS_IsAdhyaBattle(void)
         && GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES) == SPECIES_RATICATE_ALOLA;
 }
 
+bool32 LNS_IsTitosDeliMap(void)
+{
+    const struct WarpData *location = &gSaveBlock1Ptr->location;
+
+    return location->mapGroup == MAP_GROUP(MAP_TITOS_DELI)
+        && location->mapNum == MAP_NUM(MAP_TITOS_DELI);
+}
+
+bool32 LNS_IsTitosLudicoloBattle(void)
+{
+    return !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
+        && (gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
+        && LNS_IsTitosDeliMap()
+        && GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES) == SPECIES_LUDICOLO;
+}
+
+void TitosDeli_PreparePair(struct ScriptContext *ctx)
+{
+    u16 trainerId = gSpecialVar_0x8004;
+
+    if (trainerId < TRAINER_TITOS_GREEN_1 || trainerId > TRAINER_TITOS_RED_3)
+        return;
+
+    CreateNPCTrainerPartyFromTrainer(gParties[B_TRAINER_OPPONENT_A], GetTrainerStructFromId(trainerId));
+}
+
 // Late Night Soul: per-boss battle customizations, keyed by the opposing trainer.
 
 // Ability overrides: one row per custom ability, matched on trainer and species.

@@ -875,8 +875,15 @@
 #define TRAINER_SUPRA_AADI                  862
 #define TRAINER_SUPRA_LEADER                863
 
-#define TRAINERS_COUNT_EMERALD     864
-#define MAX_TRAINERS_COUNT_EMERALD 864
+#define TRAINER_TITOS_GREEN_1              864
+#define TRAINER_TITOS_GREEN_2              865
+#define TRAINER_TITOS_GREEN_3              866
+#define TRAINER_TITOS_RED_1                867
+#define TRAINER_TITOS_RED_2                868
+#define TRAINER_TITOS_RED_3                869
+
+#define TRAINERS_COUNT_EMERALD     870
+#define MAX_TRAINERS_COUNT_EMERALD 870
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

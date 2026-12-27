@@ -2435,7 +2435,11 @@ static void DebugAction_Trainers_SetRematch(u8 taskId)
 
     if (rematchId == -1)
     {
-        FlagToggle(TRAINER_FLAGS_START + sDebugMenuListData->data[0]);
+        u16 trainerId = sDebugMenuListData->data[0];
+        if (HasTrainerBeenFought(trainerId))
+            ClearTrainerFlag(trainerId);
+        else
+            SetTrainerFlag(trainerId);
         return;
     }
 

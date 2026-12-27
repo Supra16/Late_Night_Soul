@@ -441,3 +441,9 @@ const u16 gMetatileAttributes_SupraGym[] = INCBIN_U16("data/tilesets/secondary/s
 
 const u16 gMetatiles_SupraApartment[] = INCBIN_U16("data/tilesets/secondary/supra_apartment/metatiles.bin");
 const u16 gMetatileAttributes_SupraApartment[] = INCBIN_U16("data/tilesets/secondary/supra_apartment/metatile_attributes.bin");
+
+const u16 gMetatiles_TitosVerdanturf[] = INCBIN_U16("data/tilesets/secondary/titos_verdanturf/metatiles.bin");
+const u16 gMetatileAttributes_TitosVerdanturf[] = INCBIN_U16("data/tilesets/secondary/titos_verdanturf/metatile_attributes.bin");
+
+const u16 gMetatiles_TitosDeli[] = INCBIN_U16("data/tilesets/secondary/titos_deli/metatiles.bin");
+const u16 gMetatileAttributes_TitosDeli[] = INCBIN_U16("data/tilesets/secondary/titos_deli/metatile_attributes.bin");

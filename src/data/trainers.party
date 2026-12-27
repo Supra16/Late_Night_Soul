@@ -17232,3 +17232,165 @@ EVs: 252 Atk / 4 SpD / 252 Spe
 - Flare Blitz
 - Dragon Claw
 - Morning Sun
+
+=== TRAINER_TITOS_GREEN_1 ===
+Name: TITO
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Check Bad Move / Check Viability
+
+Ludicolo
+Level: 22
+Ability: Own Tempo
+- Teeter Dance
+- Bubble Beam
+- Fake Out
+- Astonish
+
+Ludicolo
+Level: 23
+Ability: Own Tempo
+- Teeter Dance
+- Mega Drain
+- Knock Off
+- Growl
+
+=== TRAINER_TITOS_GREEN_2 ===
+Name: TITO
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Check Bad Move / Check Viability
+
+Ludicolo
+Level: 24
+Ability: Swift Swim
+- Swords Dance
+- Razor Leaf
+- Fake Out
+- Water Pulse
+
+Ludicolo
+Level: 24
+Ability: Rain Dish
+- Drain Punch
+- Knock Off
+- Ice Punch
+- Protect
+
+=== TRAINER_TITOS_GREEN_3 ===
+Name: TITO
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Check Bad Move / Check Viability
+
+Ludicolo @ Mystic Water
+Level: 26
+Ability: Swift Swim
+- Rain Dance
+- Water Pulse
+- Giga Drain
+- Fake Out
+
+Ludicolo @ Sitrus Berry
+Level: 27
+Ability: Rain Dish
+- Giga Drain
+- Bubble Beam
+- Ice Beam
+- Protect
+
+=== TRAINER_TITOS_RED_1 ===
+Name: TITO
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Check Bad Move / Check Viability / Try To Faint / HP Aware
+
+Ludicolo @ Focus Sash
+Level: 52
+Ability: Own Tempo
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Teeter Dance
+- Fake Out
+- Scald
+- Encore
+
+Ludicolo @ Leftovers
+Level: 53
+Ability: Own Tempo
+Nature: Calm
+EVs: 252 HP / 4 Def / 252 SpD
+- Icy Wind
+- Helping Hand
+- Leech Seed
+- Giga Drain
+
+=== TRAINER_TITOS_RED_2 ===
+Name: TITO
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Check Bad Move / Check Viability / Try To Faint / HP Aware
+
+Ludicolo @ Sitrus Berry
+Level: 54
+Ability: Rain Dish
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Fake Out
+- Drain Punch
+- Knock Off
+- Ice Punch
+
+Ludicolo @ Life Orb
+Level: 54
+Ability: Swift Swim
+Nature: Adamant
+EVs: 4 HP / 252 Atk / 252 Spe
+- Swords Dance
+- Waterfall
+- Seed Bomb
+- Protect
+
+=== TRAINER_TITOS_RED_3 ===
+Name: TITO
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Check Bad Move / Check Viability / Try To Faint / HP Aware
+
+Ludicolo @ Damp Rock
+Level: 55
+Ability: Swift Swim
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Rain Dance
+- Fake Out
+- Muddy Water
+- Encore
+
+Ludicolo @ Life Orb
+Level: 56
+Ability: Swift Swim
+Nature: Modest
+EVs: 4 HP / 252 SpA / 252 Spe
+- Hydro Pump
+- Giga Drain
+- Ice Beam
+- Protect

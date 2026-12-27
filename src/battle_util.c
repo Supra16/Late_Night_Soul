@@ -36,6 +36,7 @@
 #include "battle_ai_util.h"
 #include "event_data.h"
 #include "link.h"
+#include "lns_trainer_custom.h"
 #include "malloc.h"
 #include "berry.h"
 #include "pokedex.h"
@@ -657,7 +658,7 @@ bool32 TryRunFromBattle(enum BattlerId battler)
     u8 speedVar;
 
     // If this flag is set, running will never be successful under any circumstances.
-    if (FlagGet(WE_FLAG_NO_RUNNING))
+    if (FlagGet(WE_FLAG_NO_RUNNING) || LNS_IsTitosLudicoloBattle())
         return effect;
 
     if (gBattleMons[battler].item == ITEM_ENIGMA_BERRY_E_READER)

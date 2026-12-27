@@ -1522,6 +1522,18 @@ static const struct SpriteFrameImage sPicTable_ApricornTree[] = {
     overworld_frame(gObjectEventPic_ApricornTree, 2, 2, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_SittingBoy[] = {
+    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 1),
+};
+
 #if IS_FRLG
 
 static const struct SpriteFrameImage sPicTable_RedNormal[] = {
@@ -1642,18 +1654,6 @@ static const struct SpriteFrameImage sPicTable_LittleBoyFrlg[] = {
 
 static const struct SpriteFrameImage sPicTable_LittleGirlFrlg[] = {
     overworld_ascending_frames(gObjectEventPic_LittleGirlFrlg, 2, 2),
-};
-
-static const struct SpriteFrameImage sPicTable_SittingBoy[] = {
-    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 0),
-    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 2),
-    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 1),
-    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 0),
-    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 0),
-    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 2),
-    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 2),
-    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 1),
-    overworld_frame(gObjectEventPic_SittingBoy, 2, 4, 1),
 };
 
 static const struct SpriteFrameImage sPicTable_LassFrlg[] = {
