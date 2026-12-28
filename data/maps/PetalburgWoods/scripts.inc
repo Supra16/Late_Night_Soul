@@ -1,240 +1,127 @@
 PetalburgWoods_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, PetalburgWoods_OnTransition
 	.byte 0
 
-PetalburgWoods_EventScript_DevonResearcherLeft::
-	lockall
-	call PetalburgWoods_EventScript_DevonResearcherIntro
-	applymovement LOCALID_PETALBURG_WOODS_DEVON_EMPLOYEE, PetalburgWoods_Movement_DevonResearcherApproachPlayerLeft
-	waitmovement 0
-	msgbox PetalburgWoods_Text_HaveYouSeenShroomish, MSGBOX_DEFAULT
-	closemessage
-	playbgm MUS_ENCOUNTER_AQUA, FALSE
-	applymovement LOCALID_PETALBURG_WOODS_GRUNT, PetalburgWoods_Movement_AquaEntrance
-	waitmovement 0
-	msgbox PetalburgWoods_Text_IWasGoingToAmbushYou, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PETALBURG_WOODS_GRUNT, PetalburgWoods_Movement_AquaApproachResearcherLeft
-	waitmovement 0
-	applymovement LOCALID_PETALBURG_WOODS_DEVON_EMPLOYEE, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
-	msgbox PetalburgWoods_Text_HandOverThosePapers, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PETALBURG_WOODS_DEVON_EMPLOYEE, PetalburgWoods_Movement_DevonResearcherFleeToPlayerLeft
-	waitmovement 0
-	msgbox PetalburgWoods_Text_YouHaveToHelpMe, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PETALBURG_WOODS_GRUNT, PetalburgWoods_Movement_AquaApproachPlayer
-	waitmovement 0
-	msgbox PetalburgWoods_Text_NoOneCrossesTeamAqua, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_GRUNT_PETALBURG_WOODS, PetalburgWoods_Text_YoureKiddingMe
-	applymovement LOCALID_PETALBURG_WOODS_GRUNT, PetalburgWoods_Movement_AquaBackOff
-	waitmovement 0
-	call PetalburgWoods_EventScript_DevonResearcherPostBattle
-	applymovement LOCALID_PLAYER, PetalburgWoods_Movement_WatchResearcherLeave
-	applymovement LOCALID_PETALBURG_WOODS_DEVON_EMPLOYEE, PetalburgWoods_Movement_DevonResearcherExitLeft
-	waitmovement 0
-	goto PetalburgWoods_EventScript_RemoveDevonResearcher
-	end
-
-PetalburgWoods_EventScript_DevonResearcherRight::
-	lockall
-	call PetalburgWoods_EventScript_DevonResearcherIntro
-	applymovement LOCALID_PETALBURG_WOODS_DEVON_EMPLOYEE, PetalburgWoods_Movement_DevonResearcherApproachPlayerRight
-	waitmovement 0
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	msgbox PetalburgWoods_Text_HaveYouSeenShroomish, MSGBOX_DEFAULT
-	closemessage
-	playbgm MUS_ENCOUNTER_AQUA, FALSE
-	applymovement LOCALID_PETALBURG_WOODS_GRUNT, PetalburgWoods_Movement_AquaEntrance
-	waitmovement 0
-	msgbox PetalburgWoods_Text_IWasGoingToAmbushYou, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PETALBURG_WOODS_GRUNT, PetalburgWoods_Movement_AquaApproachResearcherRight
-	waitmovement 0
-	applymovement LOCALID_PETALBURG_WOODS_DEVON_EMPLOYEE, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
-	msgbox PetalburgWoods_Text_HandOverThosePapers, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PETALBURG_WOODS_DEVON_EMPLOYEE, PetalburgWoods_Movement_DevonResearcherFleeToPlayerRight
-	waitmovement 0
-	msgbox PetalburgWoods_Text_YouHaveToHelpMe, MSGBOX_DEFAULT
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
-	msgbox PetalburgWoods_Text_NoOneCrossesTeamAqua, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_GRUNT_PETALBURG_WOODS, PetalburgWoods_Text_YoureKiddingMe
-	applymovement LOCALID_PETALBURG_WOODS_GRUNT, PetalburgWoods_Movement_AquaBackOff
-	waitmovement 0
-	call PetalburgWoods_EventScript_DevonResearcherPostBattle
-	applymovement LOCALID_PLAYER, PetalburgWoods_Movement_WatchResearcherLeave
-	applymovement LOCALID_PETALBURG_WOODS_DEVON_EMPLOYEE, PetalburgWoods_Movement_DevonResearcherExitRight
-	waitmovement 0
-	goto PetalburgWoods_EventScript_RemoveDevonResearcher
-	end
-
-PetalburgWoods_EventScript_DevonResearcherIntro::
-	applymovement LOCALID_PETALBURG_WOODS_DEVON_EMPLOYEE, PetalburgWoods_Movement_DevonResearcherLookAround
-	waitmovement 0
-	msgbox PetalburgWoods_Text_NotAOneToBeFound, MSGBOX_DEFAULT
-	closemessage
+PetalburgWoods_OnTransition:
+	setflag FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT
+	call_if_eq VAR_PETALBURG_WOODS_STATE, 1, PetalburgWoods_SetBrothersAfterAmbush
 	return
 
-PetalburgWoods_EventScript_DevonResearcherPostBattle::
-	msgbox PetalburgWoods_Text_YouveGotSomeNerve, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PETALBURG_WOODS_GRUNT, PetalburgWoods_Movement_AquaRunAway
-	waitmovement 0
-	removeobject LOCALID_PETALBURG_WOODS_GRUNT
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
-	msgbox PetalburgWoods_Text_ThatWasAwfullyClose, MSGBOX_DEFAULT
-	giveitem ITEM_GREAT_BALL
-	goto_if_eq VAR_RESULT, FALSE, PetalburgWoods_EventScript_BagFull
-	goto PetalburgWoods_EventScript_DevonResearcherFinish
-	end
-
-PetalburgWoods_EventScript_BagFull::
-	msgbox PetalburgWoods_Text_YoureLoadedWithItems, MSGBOX_DEFAULT
-	goto PetalburgWoods_EventScript_DevonResearcherFinish
-	end
-
-PetalburgWoods_EventScript_DevonResearcherFinish::
-	msgbox PetalburgWoods_Text_TeamAquaAfterSomethingInRustboro, MSGBOX_DEFAULT
-	applymovement LOCALID_PETALBURG_WOODS_DEVON_EMPLOYEE, PetalburgWoods_Movement_DevonResearcherStartExit
-	waitmovement 0
-	msgbox PetalburgWoods_Text_ICantBeWastingTime, MSGBOX_DEFAULT
-	closemessage
+PetalburgWoods_SetBrothersAfterAmbush:
+	setobjectxyperm LOCALID_PETALBURG_WOODS_AAHIL, 27, 20
+	setobjectxyperm LOCALID_PETALBURG_WOODS_YUSUF, 27, 18
+	setobjectmovementtype LOCALID_PETALBURG_WOODS_AAHIL, MOVEMENT_TYPE_FACE_LEFT
+	setobjectmovementtype LOCALID_PETALBURG_WOODS_YUSUF, MOVEMENT_TYPE_FACE_DOWN
 	return
 
-PetalburgWoods_EventScript_RemoveDevonResearcher::
-	removeobject LOCALID_PETALBURG_WOODS_DEVON_EMPLOYEE
+PetalburgWoods_EventScript_GalleryAmbush::
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	applymovement LOCALID_PETALBURG_WOODS_AAHIL, Common_Movement_FaceRight
+	applymovement LOCALID_PETALBURG_WOODS_YUSUF, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox PetalburgWoods_Text_CheckAhead, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PETALBURG_WOODS_YUSUF, PetalburgWoods_Movement_YusufScouts
+	waitmovement 0
+	msgbox PetalburgWoods_Text_CoastIsClear, MSGBOX_DEFAULT
+	closemessage
+
+	clearflag FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT
+	addobject LOCALID_PETALBURG_WOODS_LUCI
+	applymovement LOCALID_PETALBURG_WOODS_LUCI, PetalburgWoods_Movement_LuciAmbush
+	waitmovement 0
+	playse SE_PIN
+	applymovement LOCALID_PETALBURG_WOODS_AAHIL, PetalburgWoods_Movement_AahilSurprised
+	applymovement LOCALID_PETALBURG_WOODS_YUSUF, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox PetalburgWoods_Text_LuciQuestions, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PETALBURG_WOODS_LUCI, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox PetalburgWoods_Text_LuciSpotsYusuf, MSGBOX_DEFAULT
+	closemessage
+
+	applymovement LOCALID_PLAYER, PetalburgWoods_Movement_PlayerStepsIn
+	applymovement LOCALID_PETALBURG_WOODS_LUCI, Common_Movement_FaceDown
+	waitmovement 0
+	applymovement LOCALID_PETALBURG_WOODS_LUCI, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PETALBURG_WOODS_LUCI, PetalburgWoods_Movement_LuciBlocksTrail
+	waitmovement 0
+	msgbox PetalburgWoods_Text_LuciRecognizesPlayer, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_LAST_TALKED, LOCALID_PETALBURG_WOODS_LUCI
+	trainerbattle_no_intro TRAINER_GRUNT_PETALBURG_WOODS, PetalburgWoods_Text_LuciDefeat
+	msgbox PetalburgWoods_Text_LuciLeaving, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PETALBURG_WOODS_LUCI, PetalburgWoods_Movement_LuciRunsOff
+	waitmovement 0
+	removeobject LOCALID_PETALBURG_WOODS_LUCI
 	setvar VAR_PETALBURG_WOODS_STATE, 1
+	call PetalburgWoods_SetBrothersAfterAmbush
 	releaseall
 	end
 
-PetalburgWoods_Movement_DevonResearcherLookAround:
-	face_up
-	delay_16
-	delay_4
-	face_right
-	delay_16
-	delay_8
+PetalburgWoods_EventScript_Aahil::
+	goto_if_eq VAR_PETALBURG_WOODS_STATE, 1, PetalburgWoods_EventScript_AahilAfterAmbush
+	msgbox PetalburgWoods_Text_AahilBeforeAmbush, MSGBOX_NPC
+	end
+
+PetalburgWoods_EventScript_AahilAfterAmbush:
+	msgbox PetalburgWoods_Text_AahilAfterAmbush, MSGBOX_NPC
+	end
+
+PetalburgWoods_EventScript_Yusuf::
+	goto_if_eq VAR_PETALBURG_WOODS_STATE, 1, PetalburgWoods_EventScript_YusufAfterAmbush
+	msgbox PetalburgWoods_Text_YusufBeforeAmbush, MSGBOX_NPC
+	end
+
+PetalburgWoods_EventScript_YusufAfterAmbush:
+	msgbox PetalburgWoods_Text_YusufAfterAmbush, MSGBOX_NPC
+	end
+
+PetalburgWoods_Movement_YusufScouts:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
 	face_left
-	delay_16
+	delay_8
+	face_up
 	delay_8
 	face_down
-	delay_16
-	face_right
-	delay_16
-	delay_8
+	step_end
+
+PetalburgWoods_Movement_LuciAmbush:
+	walk_fast_right
+	walk_fast_down
+	face_down
+	step_end
+
+PetalburgWoods_Movement_AahilSurprised:
 	face_up
-	delay_16
-	step_end
-
-PetalburgWoods_Movement_DevonResearcherExitLeft:
+	emote_exclamation_mark
+	jump_in_place_up
 	walk_fast_right
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
+	face_left
 	step_end
 
-PetalburgWoods_Movement_DevonResearcherApproachPlayerLeft:
-	delay_16
-	face_player
-	walk_down
-	walk_down
-	step_end
-
-PetalburgWoods_Movement_DevonResearcherApproachPlayerRight:
-	delay_16
-	face_player
-	walk_down
-	walk_down
-	walk_down
-	walk_in_place_faster_right
-	step_end
-
-PetalburgWoods_Movement_DevonResearcherExitRight:
-	walk_fast_left
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	step_end
-
-PetalburgWoods_Movement_WatchResearcherLeave:
-	delay_16
-	delay_16
-	walk_in_place_faster_up
-	step_end
-
-PetalburgWoods_Movement_DevonResearcherFleeToPlayerLeft:
-	walk_fast_right
-	walk_fast_down
-	walk_fast_down
-	walk_fast_left
-	walk_in_place_faster_up
-	step_end
-
-PetalburgWoods_Movement_DevonResearcherFleeToPlayerRight:
-	walk_fast_down
-	walk_fast_right
-	walk_in_place_faster_up
-	step_end
-
-PetalburgWoods_Movement_DevonResearcherStartExit:
-	walk_in_place_faster_down
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	face_up
-	step_end
-
-PetalburgWoods_Movement_AquaApproachResearcherLeft:
-	walk_fast_down
-	walk_fast_down
-	step_end
-
-PetalburgWoods_Movement_AquaBackOff:
-	lock_facing_direction
+PetalburgWoods_Movement_PlayerStepsIn:
 	walk_up
-	unlock_facing_direction
 	step_end
 
-PetalburgWoods_Movement_AquaRunAway:
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	delay_16
-	delay_16
-	step_end
-
-PetalburgWoods_Movement_AquaApproachResearcherRight:
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	step_end
-
-PetalburgWoods_Movement_AquaEntrance:
+PetalburgWoods_Movement_LuciBlocksTrail:
 	walk_down
-	walk_down
-	delay_16
-	delay_16
+	face_player
 	step_end
 
-PetalburgWoods_Movement_AquaApproachPlayer:
-	walk_down
+PetalburgWoods_Movement_LuciRunsOff:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	.rept 9
+	walk_fast_left
+	.endr
 	step_end
 
 PetalburgWoods_EventScript_Boy1::
@@ -315,70 +202,56 @@ PetalburgWoods_EventScript_JamesRematch::
 	msgbox PetalburgWoods_Text_IveBeenTrainingHard, MSGBOX_AUTOCLOSE
 	end
 
-PetalburgWoods_Text_NotAOneToBeFound:
-	.string "Hmmm…\n"
-	.string "Not a one to be found…$"
+PetalburgWoods_Text_CheckAhead:
+	.string "AAHIL: Yusuf, hold up. Check around\n"
+	.string "the corner for anything weird.\l"
+	.string "Just peek, okay?\p"
+	.string "YUSUF: What counts as weird?\p"
+	.string "AAHIL: Footprints off the trail.\n"
+	.string "Branches somebody put there.\p"
+	.string "YUSUF: So… woods stuff.$"
 
-PetalburgWoods_Text_HaveYouSeenShroomish:
-	.string "Hello, have you seen any POKéMON\n"
-	.string "called SHROOMISH around here?\p"
-	.string "I really love that POKéMON.$"
+PetalburgWoods_Text_CoastIsClear:
+	.string "YUSUF: Coast is clear!$"
 
-PetalburgWoods_Text_IWasGoingToAmbushYou:
-	.string "I was going to ambush you, but you\n"
-	.string "had to dawdle in PETALBURG WOODS\l"
-	.string "forever, didn't you?\p"
-	.string "I got sick of waiting, so here I am!$"
+PetalburgWoods_Text_LuciQuestions:
+	.string "GRUNT LUCI: Aahil. Do you know\n"
+	.string "about LATE NIGHT FUN?\p"
+	.string "I know who's in it. What are you\n"
+	.string "all up to? Got anything planned?\p"
+	.string "AAHIL: Whatever we're doing,\n"
+	.string "you're not hearing it from me.$"
 
-PetalburgWoods_Text_HandOverThosePapers:
-	.string "You! DEVON RESEARCHER!\p"
-	.string "Hand over those papers!$"
+PetalburgWoods_Text_LuciSpotsYusuf:
+	.string "GRUNT LUCI: You keep looking at the\n"
+	.string "corner. Who's up there?\p"
+	.string "AAHIL: Yusuf, stay where you are.$"
 
-PetalburgWoods_Text_YouHaveToHelpMe:
-	.string "Aiyeeeh!\p"
-	.string "You're a POKéMON TRAINER, aren't you?\n"
-	.string "You've got to help me, please!$"
+PetalburgWoods_Text_LuciRecognizesPlayer:
+	.string "GRUNT LUCI: Oh. Hey, {PLAYER}.\n"
+	.string "Saves me looking for you.$"
 
-PetalburgWoods_Text_NoOneCrossesTeamAqua:
-	.string "Hunh? What do you think you're doing?\n"
-	.string "What, you're going to protect him?\p"
-	.string "No one who crosses TEAM AQUA\n"
-	.string "gets any mercy, not even a kid!\p"
-	.string "Come on and battle me!$"
+PetalburgWoods_Text_LuciDefeat:
+	.string "Seriously? Here of all places?$"
 
-PetalburgWoods_Text_YoureKiddingMe:
-	.string "You're kidding me! You're tough!$"
+PetalburgWoods_Text_LuciLeaving:
+	.string "GRUNT LUCI: You can keep quiet.\n"
+	.string "I'll ask somebody else.$"
 
-PetalburgWoods_Text_YouveGotSomeNerve:
-	.string "Grrr… You've got some nerve\n"
-	.string "meddling with TEAM AQUA!\l"
-	.string "Come on and battle me again!\p"
-	.string "I wish I could say that, but I'm out of\n"
-	.string "POKéMON…\p"
-	.string "And, hey, we of TEAM AQUA are also\n"
-	.string "after something in RUSTBORO.\p"
-	.string "I'll let you go today!$"
+PetalburgWoods_Text_AahilBeforeAmbush:
+	.string "AAHIL: Hang on. I want Yusuf to\n"
+	.string "check the bend first.$"
 
-PetalburgWoods_Text_ThatWasAwfullyClose:
-	.string "Whew…\n"
-	.string "That was awfully close!\p"
-	.string "Thanks to you, he didn't rob me of\n"
-	.string "these important papers.\p"
-	.string "I know, I'll give you a GREAT BALL as\n"
-	.string "my thanks!$"
+PetalburgWoods_Text_AahilAfterAmbush:
+	.string "AAHIL: Thanks for stepping in.\n"
+	.string "If she asks again, same answer.$"
 
-PetalburgWoods_Text_TeamAquaAfterSomethingInRustboro:
-	.string "Didn't that TEAM AQUA thug say\n"
-	.string "they were after something in\l"
-	.string "RUSTBORO, too?$"
+PetalburgWoods_Text_YusufBeforeAmbush:
+	.string "YUSUF: Aahil said to wait here.$"
 
-PetalburgWoods_Text_ICantBeWastingTime:
-	.string "Uh-oh! It's a crisis!\n"
-	.string "I can't be wasting time!$"
-
-PetalburgWoods_Text_YoureLoadedWithItems:
-	.string "You're loaded with items.\n"
-	.string "I can't give you this GREAT BALL.$"
+PetalburgWoods_Text_YusufAfterAmbush:
+	.string "YUSUF: It was clear up ahead!\n"
+	.string "Next time I'm checking the bushes.$"
 
 PetalburgWoods_Text_GoBugPokemonTeam:
 	.string "I caught a whole bunch of POKéMON!\p"

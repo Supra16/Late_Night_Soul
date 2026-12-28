@@ -544,6 +544,7 @@ enum TrainerClassID
     TRAINER_CLASS_ROBOT,       // Late Night Soul: SAKSHAM LAB chess robots; shows as "ROBOT ROOK".
 
     TRAINER_CLASS_EX,
+    TRAINER_CLASS_GALLERY_GRUNT,
     TRAINER_CLASS_COUNT,
 };
 

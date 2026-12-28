@@ -699,12 +699,12 @@ static const struct SpriteFrameImage sPicTable_Roxanne[] = {
     overworld_frame(gObjectEventPic_Roxanne, 2, 4, 0),
     overworld_frame(gObjectEventPic_Roxanne, 2, 4, 1),
     overworld_frame(gObjectEventPic_Roxanne, 2, 4, 2),
-    overworld_frame(gObjectEventPic_Roxanne, 2, 4, 0),
-    overworld_frame(gObjectEventPic_Roxanne, 2, 4, 0),
-    overworld_frame(gObjectEventPic_Roxanne, 2, 4, 1),
-    overworld_frame(gObjectEventPic_Roxanne, 2, 4, 1),
-    overworld_frame(gObjectEventPic_Roxanne, 2, 4, 2),
-    overworld_frame(gObjectEventPic_Roxanne, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SuryaWalk, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SuryaWalk, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SuryaWalk, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SuryaWalk, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SuryaWalk, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SuryaWalk, 2, 4, 5),
 };
 
 static const struct SpriteFrameImage sPicTable_Brawly[] = {
