@@ -1,0 +1,57 @@
+{
+  "width": 17,
+  "height": 16,
+  "origin": [
+    3,
+    3
+  ],
+  "board": [
+    "###########",
+    "#....#....#",
+    "#..#......#",
+    "#.....##..#",
+    "#.#.......#",
+    "#....#....#",
+    "#..#......#",
+    "#.........#",
+    "####...####"
+  ],
+  "player_start": [
+    8,
+    10
+  ],
+  "time_limit_seconds": 120,
+  "rounds": [
+    {
+      "ball": [
+        6,
+        8
+      ],
+      "goal": [
+        11,
+        5
+      ]
+    },
+    {
+      "ball": [
+        6,
+        8
+      ],
+      "goal": [
+        5,
+        8
+      ]
+    },
+    {
+      "ball": [
+        6,
+        8
+      ],
+      "goal": [
+        11,
+        9
+      ]
+    }
+  ],
+  "ordered_solution": "LLLUURLDDRRUUULURDRULURRRURDDRDLLLLLULDRDLUULLDDRRURDDULLDDRRDRULURRR"
+}

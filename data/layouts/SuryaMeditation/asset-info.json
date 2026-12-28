@@ -1,0 +1,46 @@
+{
+  "width": 17,
+  "height": 14,
+  "source": "med-room/med-ref.jpeg",
+  "tile_count": 342,
+  "metatile_count": 119,
+  "entry": [
+    8,
+    12
+  ],
+  "practice_cushions": 6,
+  "cushion_columns": [
+    76,
+    140,
+    204
+  ],
+  "cushion_rows": [
+    128,
+    160
+  ],
+  "platform_center_x": 140,
+  "bowl_bounds": [
+    48,
+    120,
+    64,
+    136
+  ],
+  "platform_front": [
+    8,
+    6
+  ],
+  "mural_bounds": [
+    120,
+    24,
+    160,
+    64
+  ],
+  "continuous_wall_frame": true,
+  "fountain_bounds": [
+    36,
+    24,
+    68,
+    80
+  ],
+  "ceiling_beam_bottom": 22
+}

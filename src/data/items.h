@@ -21,6 +21,38 @@ const u8 gQuestionMarksItemName[] = _("????????");
 
 const struct ItemInfo gItemsInfo[] =
 {
+    [ITEM_SURYA_SHARED_CALENDAR] =
+    {
+        .name = ITEM_NAME("Shared Calendar"),
+        .pluralName = ITEM_PLURAL_NAME("Shared Calendars"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Surya and Nihaal's\n"
+            "shared calendar.\n"
+            "Prom night is blocked."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Letter,
+        .iconPalette = gItemIconPalette_LavaCookieAndLetter,
+    },
+    [ITEM_SURYA_APPOINTMENT_SLIP] =
+    {
+        .name = ITEM_NAME("Appt. Slip"),
+        .pluralName = ITEM_PLURAL_NAME("Appt. Slips"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A confirmed meeting\n"
+            "with SURYA. His\n"
+            "calendar is empty."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Letter,
+        .iconPalette = gItemIconPalette_LavaCookieAndLetter,
+    },
     [ITEM_TEERTH_CAR_KEYS] =
     {
         .name = ITEM_NAME("Teerth's Keys"),
@@ -16132,6 +16164,24 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_Binoculars,
         .iconPic = gItemIcon_DevonScope,
         .iconPalette = gItemIconPalette_DevonScope,
+    },
+
+    // Late Night Soul: Electivire's Mega Stone. Reuses Ampharosite's icon.
+    [ITEM_ELECTIVIRITE] =
+    {
+        .name = ITEM_NAME("Electivirite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "Electivire's\n"
+            "Mega Stone."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_Ampharosite,
+        .iconPalette = gItemIconPalette_Ampharosite,
     },
 
     // Late Night Soul: Beartic's Mega Stone. Reuses Abomasite's icon.

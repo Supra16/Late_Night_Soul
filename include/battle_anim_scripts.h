@@ -1,6 +1,8 @@
 #ifndef GUARD_BATTLE_ANIM_SCRIPTS_H
 #define GUARD_BATTLE_ANIM_SCRIPTS_H
 
+extern const u8 gBattleAnimGeneral_ElectivireMegaEvolution[];
+
 // move animations
 extern const u8 gBattleAnimMove_None[];
 extern const u8 gBattleAnimMove_Pound[];

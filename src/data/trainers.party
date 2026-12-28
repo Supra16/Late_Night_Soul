@@ -9639,7 +9639,7 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Sandile
+Trapinch
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -9694,7 +9694,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Force Setup First Turn
 
-Grubbin
+Elekid
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -16986,17 +16986,19 @@ Bulbasaur
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_BRENDAN_PLACEHOLDER ===
-Name: BRENDAN
-Class: RS Protag
-Pic: RS Brendan
+=== TRAINER_ELECTIVIRE_TESTER ===
+Name: MEGA TEST
+Class: Pkmn Trainer 1
+Pic: Cooltrainer M
 Gender: Male
 Music: Male
 Double Battle: No
+AI: Basic Trainer
 
-Groudon
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Electivire @ Electivirite
+Level: 100
+Ability: Motor Drive
+- Celebrate
 
 === TRAINER_MAY_PLACEHOLDER ===
 Name: MAY
@@ -17103,3 +17105,32 @@ Level: 25
 - Dragon Pulse
 - Venoshock
 - Protect
+
+=== TRAINER_TECH_TRAINER_M ===
+Name: TECH GUY
+Class: Pkmn Trainer 1
+Pic: Tech Trainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Magnemite
+Level: 20
+
+Porygon
+Level: 20
+
+=== TRAINER_TECH_TRAINER_F ===
+Name: TECH GIRL
+Class: Pkmn Trainer 1
+Pic: Tech Trainer F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+Electivire @ Electivirite
+Level: 100
+Ability: Motor Drive
+- Celebrate

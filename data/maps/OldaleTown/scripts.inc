@@ -1,23 +1,45 @@
 OldaleTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, OldaleTown_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, OldaleTown_OnResume
+	map_script MAP_SCRIPT_ON_RETURN_TO_FIELD, OldaleTown_OnReturnToField
+	map_script MAP_SCRIPT_ON_LOAD, OldaleTown_GalleryOnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, OldaleTown_GalleryOnFrame
 	.byte 0
 
 OldaleTown_OnTransition:
+	setvar VAR_TEMP_1, 0
+	call NihaalGallery_UpdateCastVisibility
 	call Common_EventScript_SetupRivalGfxId
 	setflag FLAG_VISITED_OLDALE_TOWN
-	call_if_unset FLAG_ADVENTURE_STARTED, OldaleTown_EventScript_BlockWestEntrance
+	call OldaleTown_EventScript_OpenWestExit
 	call_if_unset FLAG_RECEIVED_POTION_OLDALE, OldaleTown_EventScript_MoveMartEmployee
-	call_if_set FLAG_ADVENTURE_STARTED, OldaleTown_EventScript_SetOldaleState
 	end
 
-@ This script seems pointless because nothing uses VAR_OLDALE_TOWN_STATE
+OldaleTown_OnResume:
+	@ This callback precedes sprite reconstruction: only set persistent state.
+	call OldaleTown_EventScript_OpenWestExit
+	setvar VAR_TEMP_1, 0
+	call NihaalGallery_UpdateCastVisibility
+	end
+
+OldaleTown_OnReturnToField:
+	@ A pre-fix save can still contain the active NPC and an old flag-less
+	@ template. Remove/update only that NPC after field sprites are rebuilt.
+	special OldaleTown_ClearRoadblock
+	special NihaalGallery_HideBystander
+	end
+
+OldaleTown_EventScript_OpenWestExit:
+	setflag FLAG_HIDE_OLDALE_FOOTPRINTS_MAN
+	setvar VAR_OLDALE_TOWN_STATE, 1
+	return
+
 OldaleTown_EventScript_SetOldaleState::
 	setvar VAR_OLDALE_TOWN_STATE, 1
 	return
 
 OldaleTown_EventScript_BlockWestEntrance::
-	setobjectxyperm LOCALID_FOOTPRINTS_MAN, 1, 11
-	setobjectmovementtype LOCALID_FOOTPRINTS_MAN, MOVEMENT_TYPE_FACE_LEFT
+	@ Compatibility label; this roadblock is permanently retired.
 	return
 
 OldaleTown_EventScript_MoveMartEmployee::
@@ -205,15 +227,7 @@ OldaleTown_EventScript_FootprintsMan::
 	end
 
 OldaleTown_EventScript_BlockedPath::
-	lockall
-	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerStepBack
-	applymovement LOCALID_FOOTPRINTS_MAN, OldaleTown_Movement_BackUp
-	waitmovement 0
-	msgbox OldaleTown_Text_WaitDontComeInHere, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_FOOTPRINTS_MAN, OldaleTown_Movement_ReturnToOriginalPosition
-	waitmovement 0
-	releaseall
+	@ No longer wired to a coordinate trigger; never push the player back.
 	end
 
 OldaleTown_EventScript_NotBlockingPath::

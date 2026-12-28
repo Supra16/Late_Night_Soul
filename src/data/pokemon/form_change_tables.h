@@ -1063,6 +1063,18 @@ static const struct FormChange sScolipedeFormChangeTable[] =
 };
 #endif //P_FAMILY_VENIPEDE
 
+#if P_FAMILY_ELECTABUZZ && P_GEN_4_CROSS_EVOS
+static const struct FormChange sElectivireFormChangeTable[] =
+{
+#if P_MEGA_EVOLUTIONS
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_ELECTIVIRE_MEGA, ITEM_ELECTIVIRITE},
+#endif
+    {FORM_CHANGE_FAINT, SPECIES_ELECTIVIRE},
+    {FORM_CHANGE_END_BATTLE, SPECIES_ELECTIVIRE},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif
+
 #if P_FAMILY_CUBCHOO
 // Late Night Soul: Beartic holding the ICEBEARDITE Mega Evolves into ICEBEARD.
 static const struct FormChange sBearticFormChangeTable[] =

@@ -61,6 +61,11 @@ static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_
 {
     [DIFFICULTY_NORMAL] =
     {
+        [TRAINER_ROXANNE_1] =
+        {
+            [TRAINER_SLIDE_DEFENDER_TAKES_FIRST_DOWN] = COMPOUND_STRING("That was an intentional setback.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Another intentional setback.\nMy composure is completely intact!{PAUSE_UNTIL_PRESS}"),
+        },
         [TRAINER_TEERTH] =
         {
             [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("How do you like my OLISE?\nHe's way better than YAMAL!{PAUSE_UNTIL_PRESS}"),

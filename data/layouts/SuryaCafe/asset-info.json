@@ -1,0 +1,37 @@
+{
+  "width": 19,
+  "height": 17,
+  "tile_count": 558,
+  "metatile_count": 182,
+  "source": "cafe_assets, cafe_ref.jpeg",
+  "entry": [
+    10,
+    15
+  ],
+  "staff_area": [
+    12,
+    5,
+    17,
+    8
+  ],
+  "counter_segments": 4,
+  "staff_opening": null,
+  "front_join": {
+    "x": 192,
+    "surface_y": 117,
+    "lip_y": 133,
+    "baseline_y": 151,
+    "overlap_pixels": 0
+  },
+  "dining_tables": 1,
+  "trainer_spaces": [
+    [
+      8,
+      5
+    ],
+    [
+      9,
+      5
+    ]
+  ]
+}

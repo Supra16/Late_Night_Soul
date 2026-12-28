@@ -30,12 +30,14 @@ Route103_EventScript_Rival::
 	goto_if_ne VAR_UNUSED_0x40F7, 0, Route103_EventScript_ChooseSuryaPokemon
 	specialvar VAR_UNUSED_0x40F7, LateNightFindOriginalStarter
 Route103_EventScript_ChooseSuryaPokemon::
-	goto_if_eq VAR_UNUSED_0x40F7, SPECIES_CUBCHOO, Route103_EventScript_SuryaSandile
+	goto_if_eq VAR_UNUSED_0x40F7, SPECIES_CUBCHOO, Route103_EventScript_SuryaTrapinch
+	goto_if_eq VAR_UNUSED_0x40F7, SPECIES_ELEKID, Route103_EventScript_SuryaCubchoo
 	goto_if_eq VAR_UNUSED_0x40F7, SPECIES_GRUBBIN, Route103_EventScript_SuryaCubchoo
-	@ If an older save has no recognizable starter in the party, use Grubbin.
+	@ Legacy Grubbin/Sandile saves retain their original party; the rival now
+	@ uses the updated trio. Trapinch (and unknown legacy choices) face Elekid.
 	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_TREECKO, Route103_Text_SuryaDefeated
 	goto Route103_EventScript_SuryaVictory
-Route103_EventScript_SuryaSandile::
+Route103_EventScript_SuryaTrapinch::
 	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_MUDKIP, Route103_Text_SuryaDefeated
 	goto Route103_EventScript_SuryaVictory
 Route103_EventScript_SuryaCubchoo::

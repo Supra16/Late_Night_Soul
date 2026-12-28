@@ -4,6 +4,7 @@ LittlerootTown_MaysHouse_1F_MapScripts::
 	.byte 0
 
 Demo_NihaalGym_OnTransition:
+	setvar VAR_TEMP_0, 0
 	goto_if_unset FLAG_UNUSED_0x022, Demo_NihaalGym_TransitionDone
 	goto_if_unset FLAG_UNUSED_0x023, Demo_NihaalGym_TransitionDone
 	goto_if_unset FLAG_UNUSED_0x024, Demo_NihaalGym_TransitionDone
@@ -18,6 +19,7 @@ Demo_NihaalGym_OnFrame:
 
 Demo_EventScript_NihaalGymEntry::
 	setvar VAR_TEMP_0, 1
+	goto_if_set FLAG_NIHAAL_GALLERY_CHECKPOINT, Demo_EventScript_NihaalStoryCheckpoint
 	goto_if_set FLAG_UNUSED_0x029, Demo_EventScript_NihaalGymEntryDone
 	goto_if_unset FLAG_UNUSED_0x022, Demo_EventScript_NihaalShoutsHelp
 	goto_if_unset FLAG_UNUSED_0x023, Demo_EventScript_NihaalShoutsHelp
@@ -33,6 +35,10 @@ Demo_EventScript_NihaalShoutsHelp::
 
 Demo_EventScript_NihaalGymEntryDone::
 	end
+
+Demo_EventScript_NihaalStoryCheckpoint::
+	clearflag FLAG_NIHAAL_GALLERY_CHECKPOINT
+	goto NihaalGallery_EventScript_Start
 
 Demo_EventScript_Nihaal::
 	goto_if_unset FLAG_UNUSED_0x022, Demo_EventScript_GymLocked
@@ -116,6 +122,12 @@ Demo_EventScript_GymWildNotDefeated::
 	end
 
 Demo_EventScript_NihaalAfterBattle::
+	lockall
+	goto_if_set FLAG_NIHAAL_GALLERY_DONE, NihaalGallery_EventScript_Remote
+	goto NihaalGallery_EventScript_Start
+
+@ Retained for reference; the Gallery chapter replaces the old beta finale.
+Demo_EventScript_LegacyNihaalAfterBattle::
 	goto_if_set FLAG_UNUSED_0x026, Demo_EventScript_GymFinished
 	call_if_unset FLAG_UNUSED_0x02B, Demo_EventScript_NihaalSurprise
 	special HasEnoughMonsForDoubleBattle
@@ -176,6 +188,7 @@ Demo_EventScript_NeedTwoMons::
 	end
 
 Demo_EventScript_GymFinished::
+	goto_if_set FLAG_NIHAAL_GALLERY_DONE, NihaalGallery_EventScript_Remote
 	msgbox Demo_Text_GymFinished, MSGBOX_DEFAULT
 	release
 	end

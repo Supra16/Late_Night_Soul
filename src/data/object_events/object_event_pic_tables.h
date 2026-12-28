@@ -545,6 +545,18 @@ static const struct SpriteFrameImage sPicTable_Teerth[] = {
     overworld_ascending_frames(gObjectEventPic_Teerth, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_TechTrainerM[] = {
+    overworld_ascending_frames(gObjectEventPic_TechTrainerM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SuryaSoccerBall[] = {
+    overworld_frame(gObjectEventPic_SuryaSoccerBall, 2, 2, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_TechTrainerF[] = {
+    overworld_ascending_frames(gObjectEventPic_TechTrainerF, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_TeerthPartner[] = {
     overworld_ascending_frames(gObjectEventPic_TeerthPartner, 2, 4),
 };

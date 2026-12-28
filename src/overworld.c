@@ -22,6 +22,7 @@
 #include "field_screen_effect.h"
 #include "field_special_scene.h"
 #include "field_specials.h"
+#include "nihaal_gallery.h"
 #include "field_tasks.h"
 #include "field_weather.h"
 #include "fieldmap.h"
@@ -661,6 +662,11 @@ static bool32 IsDummyWarp(struct WarpData *warp)
 
 struct MapHeader const *const Overworld_GetMapHeaderByGroupAndId(u16 mapGroup, u16 mapNum)
 {
+    // Continue-menu map-name lookups happen before CB2_ContinueSavedGame.
+    // Alias only the retired yard slot; the actual continue path below
+    // performs a full safe town load and discards its stale layout/objects.
+    if (NihaalGallery_IsRetiredYard(mapGroup, mapNum))
+        return gMapGroups[MAP_GROUP(MAP_OLDALE_TOWN)][MAP_NUM(MAP_OLDALE_TOWN)];
     return gMapGroups[mapGroup][mapNum];
 }
 
@@ -2184,6 +2190,21 @@ void CB2_ContinueSavedGame(void)
     ResetSafariZoneFlag_();
     if (gSaveFileStatus == SAVE_STATUS_ERROR)
         ResetWinStreaks();
+
+    // The Gallery scene no longer has a separate yard map. Recover saves
+    // made there through the normal map-loading path before any old header
+    // or layout lookup, instead of rebuilding stale yard objects in town.
+    if (NihaalGallery_IsRetiredYard(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
+    {
+        PlayTimeCounter_Start();
+        ScriptContext_Init();
+        UnlockPlayerFieldControls();
+        SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), WARP_ID_NONE, 14, 18);
+        WarpIntoMap();
+        gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+        SetMainCallback2(CB2_LoadMap);
+        return;
+    }
 
     LoadSaveblockMapHeader();
     ClearDiveAndHoleWarps();

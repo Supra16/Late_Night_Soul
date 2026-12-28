@@ -901,6 +901,9 @@ struct BattleSpriteInfo
     u16 flag_x8:1; // 0x8
     u16 hpNumbersNoBars:1; // 0x10
     enum Species transformSpecies;
+    // Artwork currently loaded, which can lag behind the battle form during
+    // Mega Evolution. Rendering must not scale the old form prematurely.
+    enum Species loadedSpecies;
 };
 
 struct BattleAnimationInfo

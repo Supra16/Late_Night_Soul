@@ -714,9 +714,9 @@
 #define FLAG_UNUSED_0x27A  0x27A // Unused Flag
 #define FLAG_UNUSED_0x27B  0x27B // Unused Flag
 #define FLAG_UNUSED_0x27C  0x27C // Unused Flag
-#define FLAG_UNUSED_0x27D  0x27D // Unused Flag
-#define FLAG_UNUSED_0x27E  0x27E // Unused Flag
-#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
+#define FLAG_LNS_ELECTIVIRE_GIFT_RECEIVED  0x27D
+#define FLAG_HIDE_OLDALE_GIRL  0x27E
+#define FLAG_NIHAAL_GALLERY_HIDE_CAST  0x27F
 // Late Night Soul: 0x280-0x29F are reserved for Teerth's gym.
 // Do not alias the old 0x034-0x04F IDs here: main uses them for the lab and Sid.
 #define FLAG_TEERTH_GUMMIES_RECEIVED_LEGACY  0x280
@@ -747,39 +747,39 @@
 #define FLAG_TEERTH_THEATER_ALERT_DONE       0x299
 #define FLAG_TEERTH_MEWTWO_GIFT_RECEIVED     0x29A
 #define FLAG_TEERTH_RETURN_TO_MAUVILLE       0x29B
+#define FLAG_TEERTH_RETURN_TO_PETALBURG      0x29C
 // Reserved for future Teerth quest steps.
-#define FLAG_UNUSED_0x29C  0x29C // Unused Flag
-#define FLAG_UNUSED_0x29D  0x29D // Unused Flag
+#define FLAG_TEERTH_PETALBURG_INTRO_DONE  0x29D
 #define FLAG_UNUSED_0x29E  0x29E // Unused Flag
 #define FLAG_UNUSED_0x29F  0x29F // Unused Flag
-#define FLAG_UNUSED_0x2A0  0x2A0 // Unused Flag
-#define FLAG_UNUSED_0x2A1  0x2A1 // Unused Flag
-#define FLAG_UNUSED_0x2A2  0x2A2 // Unused Flag
-#define FLAG_UNUSED_0x2A3  0x2A3 // Unused Flag
-#define FLAG_UNUSED_0x2A4  0x2A4 // Unused Flag
-#define FLAG_UNUSED_0x2A5  0x2A5 // Unused Flag
-#define FLAG_UNUSED_0x2A6  0x2A6 // Unused Flag
-#define FLAG_UNUSED_0x2A7  0x2A7 // Unused Flag
-#define FLAG_UNUSED_0x2A8  0x2A8 // Unused Flag
-#define FLAG_UNUSED_0x2A9  0x2A9 // Unused Flag
-#define FLAG_UNUSED_0x2AA  0x2AA // Unused Flag
-#define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag
-#define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
-#define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
-#define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
-#define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
-#define FLAG_UNUSED_0x2B0  0x2B0 // Unused Flag
-#define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag
-#define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
-#define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
-#define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
-#define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
-#define FLAG_UNUSED_0x2B6  0x2B6 // Unused Flag
-#define FLAG_UNUSED_0x2B7  0x2B7 // Unused Flag
-#define FLAG_UNUSED_0x2B8  0x2B8 // Unused Flag
-#define FLAG_UNUSED_0x2B9  0x2B9 // Unused Flag
-#define FLAG_UNUSED_0x2BA  0x2BA // Unused Flag
-#define FLAG_UNUSED_0x2BB  0x2BB // Unused Flag
+#define FLAG_SURYA_APPOINTMENT_REQUESTED 0x2A0
+#define FLAG_SURYA_APPOINTMENT_RECEIVED  0x2A1
+#define FLAG_SURYA_FOCUS_EXCUSE          0x2A2
+#define FLAG_SURYA_RIA_RECRUITED         0x2A3
+#define FLAG_SURYA_SIMI_RECRUITED        0x2A4
+#define FLAG_SURYA_STEPH_RECRUITED       0x2A5
+#define FLAG_SURYA_SCENE_DONE           0x2A6
+#define FLAG_SURYA_QUEST_DEFEATED        0x2A7
+#define FLAG_SURYA_HIDE_MED_RIA         0x2A8
+#define FLAG_SURYA_HIDE_MED_SIMI        0x2A9
+#define FLAG_SURYA_HIDE_MED_STEPH       0x2AA
+#define FLAG_SURYA_REMATCH_BOOKED       0x2AB
+#define FLAG_SURYA_TRYOUT_ROUND_1        0x2AC
+#define FLAG_SURYA_TRYOUT_ROUND_2        0x2AD
+#define FLAG_SURYA_TRYOUT_ROUND_3        0x2AE
+#define FLAG_SURYA_TRYOUT_HIDE_BALL      0x2AF
+#define FLAG_SURYA_BOOKSHELF_OPEN       0x2B0
+#define FLAG_SURYA_CALENDAR_GATE_1      0x2B1
+#define FLAG_SURYA_CALENDAR_GATE_2      0x2B2
+#define FLAG_SURYA_CALENDAR_OBTAINED    0x2B3
+#define FLAG_SURYA_NIHAAL_INTRO         0x2B4
+#define FLAG_SURYA_CALENDAR_GATE_3      0x2B5
+#define FLAG_HIDE_OLDALE_FOOTPRINTS_MAN  0x2B6
+#define FLAG_SURYA_CALENDAR_FINAL_HINT  0x2B7
+#define FLAG_HIDE_PETALBURG_GYM_BOY  0x2B8
+#define FLAG_NIHAAL_GALLERY_PENDING  0x2B9
+#define FLAG_NIHAAL_GALLERY_DONE     0x2BA
+#define FLAG_NIHAAL_GALLERY_CHECKPOINT  0x2BB
 
 // Event Flags
 #define FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG                      0x2BC

@@ -1,0 +1,113 @@
+{
+  "id": "MAP_SURYA_CALENDAR",
+  "name": "SuryaCalendar",
+  "layout": "LAYOUT_SURYA_CALENDAR",
+  "music": "MUS_OLDALE",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_LITTLEROOT_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_SURYA_SECRET_NIHAAL",
+      "graphics_id": "OBJ_EVENT_GFX_NIHAAL",
+      "x": 4, "y": 12, "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0, "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE", "trainer_sight_or_berry_tree_id": "0",
+      "script": "SuryaSecret_EventScript_Nihaal", "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SURYA_SECRET_STEPH",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 2, "y": 13, "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0, "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE", "trainer_sight_or_berry_tree_id": "0",
+      "script": "SuryaSecret_EventScript_Steph",
+      "flag": "FLAG_SURYA_STEPH_RECRUITED"
+    },
+    {
+      "local_id": "LOCALID_SURYA_SECRET_CRATE",
+      "graphics_id": "OBJ_EVENT_GFX_MOVING_BOX",
+      "x": 25, "y": 12, "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0, "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE", "trainer_sight_or_berry_tree_id": "0",
+      "script": "SuryaSecret_EventScript_Crate", "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {"x": 4, "y": 15, "elevation": 0, "dest_map": "MAP_SURYA_CAFE", "dest_warp_id": "4"}
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign", "x": 28, "y": 2, "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SuryaSecret_EventScript_Calendar"
+    },
+    {
+      "type": "sign", "x": 3, "y": 3, "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SuryaSecret_EventScript_Instructions"
+    },
+    {
+      "type": "sign", "x": 2, "y": 14, "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SuryaSecret_EventScript_Reset"
+    },
+    {
+      "type": "sign", "x": 9, "y": 14, "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SuryaSecret_EventScript_Reset"
+    },
+    {
+      "type": "sign", "x": 30, "y": 14, "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SuryaSecret_EventScript_Reset"
+    },
+    {
+      "type": "sign", "x": 20, "y": 3, "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SuryaSecret_EventScript_ShortcutLever"
+    },
+    {
+      "type": "sign", "x": 4, "y": 11, "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SuryaSecret_EventScript_RedPlateInfo"
+    },
+    {
+      "type": "sign", "x": 6, "y": 9, "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SuryaSecret_EventScript_RedPlateInfo"
+    },
+    {
+      "type": "sign", "x": 11, "y": 11, "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SuryaSecret_EventScript_BluePlateInfo"
+    },
+    {
+      "type": "sign", "x": 26, "y": 6, "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SuryaSecret_EventScript_GoldPlateInfo"
+    },
+    {
+      "type": "sign", "x": 30, "y": 9, "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SuryaSecret_EventScript_GoldPlateInfo"
+    },
+    {
+      "type": "sign", "x": 26, "y": 13, "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SuryaSecret_EventScript_GoldPlateInfo"
+    }
+  ]
+}

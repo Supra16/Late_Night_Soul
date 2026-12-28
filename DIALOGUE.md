@@ -131,7 +131,7 @@ Roxanne and should be rewritten when those features are developed.
 > Choose one of the three POKéMON  
 > in those POKé BALLS!
 
-When previewing Cubchoo, Grubbin, or Sandile:
+When previewing Cubchoo, Elekid, or Trapinch:
 
 > Choose {Pokémon} as your  
 > first POKéMON?
@@ -633,3 +633,184 @@ XATU returns and every gate trainer must be fought again.
 >
 > Come back when you can average  
 > a 400 krillion.
+
+## Local Surya café chapter — current, unmerged dialogue
+
+This extends the earlier Surya test battle described above. The scripts are
+`data/maps/SuryaTryout/scripts.inc`, `data/scripts/surya_calendar.inc`, and
+`data/scripts/surya_quest.inc`. Both minigames require the appointment slip
+and Surya's subsequent perfect-focus excuse; obtaining the slip alone does
+not unlock them. Earlier earned progress remains preserved.
+
+### Simi — introduction
+
+> SIMI: When I met SURYA, he told me he played varsity soccer.
+>
+> He said he had to drop it for higher-level pursuits.
+>
+> Want a chance to battle him? Prove your skills on the pitch.
+
+Rules (one two-line page), followed by a YES/NO start prompt:
+
+> You've got 2 minutes to score in goals 1, 2, and 3, in that order.
+>
+> Ready to start?
+
+After the course's approving-nod message:
+
+> SIMI: Impressive! You might be better than SURYA.
+>
+> Truth is, he got dropped after freshman year.
+>
+> I'll go bother him for you.
+
+### Steph Santizo — already investigating the rumors
+
+> STEPH SANTIZO: I've heard the rumors SURYA's been spreading.
+>
+> He claims I wanted him to take me to prom.
+>
+> I snuck in here to find evidence that proves him wrong.
+>
+> His shared calendar is in here. NIHAAL can help us reach it.
+
+### Nihaal — defending his husband
+
+> NIHAAL: I've heard the rumors about my husband, SURYA.
+>
+> I'm jealous, okay? But I refuse to believe he's cheating on me.
+>
+> Help me find our shared calendar. I want to prove those rumors wrong.
+
+FOLLOW:
+
+> NIHAAL: Lead the way. We're clearing my husband's name.
+
+WAIT:
+
+> NIHAAL: I'll stay right here. This is not a trial separation.
+
+Study guidance (revised):
+
+> Work with NIHAAL to activate the pressure plates and reach the calendar.
+
+The lever message ends after “Go back for NIHAAL. Bring him through the east
+door with you.” There is no additional solution walkthrough.
+
+Once both partners enter the final section, Nihaal interjects once:
+
+> NIHAAL: Three plates? We'll need something else here for the third.
+
+All three final plates accept the player, Nihaal, or the crate interchangeably.
+
+## Nihaal victory: the first Gallery hit
+
+Implemented in `data/scripts/nihaal_gallery.inc`, in Scenic Town outside
+Nihaal's existing house. Mahika is a mutual, not part of the friend group.
+
+> {PLAYER}: There's still nothing in the group chat. No one's answering your texts.
+>
+> NIHAAL: We have to go find these guys in person. That's the only way we can get a response. This could be our last bool.
+>
+> NIHAAL: Hold up, I'm getting a text.
+>
+> {PLAYER}: Who was it?
+>
+> NIHAAL: It's MAHIKA. She told me to come outside.
+>
+> {PLAYER}: What? Are you sure about th--
+
+Nihaal runs from his real position all the way out of the gym, with the camera
+following him and no black-screen repositioning. The player's unfinished
+textbox stays open until acknowledged.
+
+> {PLAYER}: This idiot.
+
+The player runs after him into Scenic Town. There is no separate Mahika-text
+popup. While Nihaal calls for Mahika, a Magma-grunt placeholder Gallery operative
+walks behind the house with Dugtrio. The girl previously standing there is hidden.
+
+> GALLERY OPERATIVE: DUGTRIO! Use EARTHQUAKE!
+>
+The screen shakes, the back fence breaks, and both attackers run away.
+The camera pans back to the player and Nihaal before his reaction and JT's
+approach, and remains there throughout the exposition.
+>
+> JT: I saw what happened. I have an explanation. I was a second too late to stop them.
+>
+> JT: THE GALLERY. I've been hunting them down. They're targeting all of you.
+>
+> They're organized. They know your plans, and they want to stop the bool.
+
+JT's external-operative status is background context only, not spoken
+exposition. The player and Nihaal face him before he speaks. Every dialogue,
+including “This idiot” and “MAHIKA, where are you?”, requires a button press.
+
+JT only explains; he does not scare dogs or help repair anything. Nihaal stays
+home to repair the fence before his parents return and offers remote support.
+
+> NIHAAL: Get to the others before THE GALLERY targets them.
+>
+> Head to DEWFORD. You've got to save SID. Get to him first.
+
+Sullivan and Peeko at the Route 104 cottage remain the lead for reaching
+Dewford. There is no separate yard map.
+
+Scientist teleport menu: **NIHAAL STORY SCENE**
+
+> SCIENTIST: Skipping to after the BUZZWOLE and GROWLITHE fight!
+>
+> NIHAAL's story scene will start. This option also lets you replay it.
+
+## Scientist gift: Mega Electivire
+
+The teleport scientist now gives a level-100 Electivire holding Electivirite,
+plus a Mega Ring if needed. This is a new one-time gift on older saves too;
+previously received Mewtwo and the separate secret-fridge gift are untouched.
+
+> {PLAYER} received a Lv. 100 ELECTIVIRE holding ELECTIVIRITE!
+>
+> Use its Mega Stone and the MEGA RING to Mega Evolve it in battle.
+
+### Repeatable front-sprite preview trainer
+
+The existing bedroom **Tech Girl** now uses a single level-100 Electivire
+holding Electivirite. She Mega Evolves it on turn one; it only knows Celebrate.
+Her location and sprite are unchanged, and the Tech Guy keeps his original team.
+
+> TECH GIRL: My only POKéMON is ELECTIVIRE. Want to see it Mega Evolve?
+>
+> It only uses CELEBRATE, so you can take a good look at it.
+
+A trainer stands downstairs in the starting house at `(7,6)`. Their sole
+level-100 Electivire holds Electivirite and Mega Evolves on its first turn.
+It only knows Celebrate, allowing the player to inspect the front sprite.
+
+An additional, easy-to-find copy stands upstairs at `(6,3)`, beside the
+scientists and just below-left of the stairs. Both offer the same repeatable test.
+
+> MEGA TESTER: Want to see my ELECTIVIRE Mega Evolve from the front?
+>
+> It only uses CELEBRATE, so take your time checking out its new look.
+
+## Petalburg: Teerth's parked red car
+
+Teerth's red car blocks the left parking entrance; the right lane is closed.
+Walking nearby makes the player approach the car before this plays once:
+
+> TEERTH: Oh, hey, {PLAYER}! What's up?
+>
+> GIRLFRIEND: TEERTH! You're supposed to focus on me!
+>
+> TEERTH: Right! Sorry!
+>
+> I can't talk right now, {PLAYER}. Come back later, okay?
+
+Speaking to the car afterward:
+
+> TEERTH: Not right now, {PLAYER}. Come back later, okay?
+
+The Wally catching tutorial and Norman introduction no longer run.
+Scientist option **PETALBURG ENTRANCE**:
+
+> SCIENTIST: One step from PETALBURG! Head left to enter the city.

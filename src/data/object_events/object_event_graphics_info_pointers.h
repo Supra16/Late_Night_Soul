@@ -409,6 +409,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvi
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nihaal;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Teerth;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TechTrainerM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SuryaSoccerBall;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TechTrainerF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TeerthPartner;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Siddanth; // LNS
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nicole; // LNS
@@ -421,6 +424,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IndoHuzz; /
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sid; // LNS
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
+    [OBJ_EVENT_GFX_TECH_TRAINER_M] =            &gObjectEventGraphicsInfo_TechTrainerM,
+    [OBJ_EVENT_GFX_SURYA_SOCCER_BALL] =         &gObjectEventGraphicsInfo_SuryaSoccerBall,
+    [OBJ_EVENT_GFX_TECH_TRAINER_F] =            &gObjectEventGraphicsInfo_TechTrainerF,
     [OBJ_EVENT_GFX_NIHAAL] =                   &gObjectEventGraphicsInfo_Nihaal,
     [OBJ_EVENT_GFX_TEERTH] =                   &gObjectEventGraphicsInfo_Teerth,
     [OBJ_EVENT_GFX_TEERTH_PARTNER] =           &gObjectEventGraphicsInfo_TeerthPartner,

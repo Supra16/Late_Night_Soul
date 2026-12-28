@@ -188,7 +188,7 @@
       "x": 8,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_TEERTH_PARKING",
+      "dest_map": "MAP_MAUVILLE_CITY_GYM",
       "dest_warp_id": "0"
     },
     {
@@ -234,12 +234,7 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [
-    { "type": "trigger", "x": 6, "y": 4, "elevation": 3, "var": "VAR_TEMP_0", "var_value": "0", "script": "MauvilleCity_EventScript_ParkingArch" },
-    { "type": "trigger", "x": 7, "y": 4, "elevation": 3, "var": "VAR_TEMP_0", "var_value": "0", "script": "MauvilleCity_EventScript_ParkingArch" },
-    { "type": "trigger", "x": 9, "y": 4, "elevation": 3, "var": "VAR_TEMP_0", "var_value": "0", "script": "MauvilleCity_EventScript_ParkingArch" },
-    { "type": "trigger", "x": 10, "y": 4, "elevation": 3, "var": "VAR_TEMP_0", "var_value": "0", "script": "MauvilleCity_EventScript_ParkingArch" }
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",

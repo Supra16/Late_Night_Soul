@@ -6,6 +6,7 @@
 #include "string_util.h"
 #include "text.h"
 #include "battle_anim.h"
+#include "electivire_back_render.h"
 #include "test/test.h"
 
 #define MAX_SPRITE_COPY_REQUESTS 64
@@ -321,6 +322,9 @@ void BuildOamBuffer(void)
     u8 skippedSprites[MAX_SPRITES];
     u32 skippedSpritesN = 0;
     u32 matrices = 0;
+    struct OamMatrix wideMatrices[ELECTIVIRE_BACK_MAX_COPIES];
+    u8 wideMatrixIds[ELECTIVIRE_BACK_MAX_COPIES];
+    u32 wideMatrixCount = 0, wideMatrixMask = 0;
 
     for (i = 0; i < MAX_SPRITES; i++)
     {
@@ -385,7 +389,19 @@ void BuildOamBuffer(void)
 
     for (i = 0, oamIndex = 0; i < toSort; i++)
     {
-        if (AddSpriteToOamBuffer(&gSprites[spritePriorities[i] & 0xFF], &oamIndex))
+        struct Sprite *sprite = &gSprites[spritePriorities[i] & 0xFF];
+        struct OamData draw;
+        u8 matrixId;
+        if (wideMatrixCount < ELECTIVIRE_BACK_MAX_COPIES
+         && ElectivireBack_TryBuildRenderOam(sprite, matrices | wideMatrixMask,
+            &matrixId, &draw, &wideMatrices[wideMatrixCount]))
+        {
+            wideMatrixIds[wideMatrixCount++] = matrixId;
+            wideMatrixMask |= 1u << matrixId;
+            if (AddToOamBuffer(&oamIndex, &draw, sprite->copyToObjWin))
+                break;
+        }
+        else if (AddSpriteToOamBuffer(sprite, &oamIndex))
             break;
     }
 
@@ -403,6 +419,15 @@ void BuildOamBuffer(void)
             gMain.oamBuffer[base + 2].affineParam = gOamMatrices[i].c;
             gMain.oamBuffer[base + 3].affineParam = gOamMatrices[i].d;
         }
+    }
+
+    for (i = 0; i < wideMatrixCount; i++)
+    {
+        u32 base = 4 * wideMatrixIds[i];
+        gMain.oamBuffer[base + 0].affineParam = wideMatrices[i].a;
+        gMain.oamBuffer[base + 1].affineParam = wideMatrices[i].b;
+        gMain.oamBuffer[base + 2].affineParam = wideMatrices[i].c;
+        gMain.oamBuffer[base + 3].affineParam = wideMatrices[i].d;
     }
 
     gMain.oamLoadDisabled = oamLoadDisabled;

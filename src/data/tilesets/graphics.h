@@ -44,6 +44,54 @@ const u16 gTilesetPalettes_SecretBaseRedCave[][16] =
 
 #if !IS_FRLG
 
+const u32 gTilesetTiles_SuryaCafePrimary[] = INCGFX_U32("data/tilesets/primary/surya_cafe/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+const u32 gTilesetTiles_SuryaTryoutPrimary[] = INCGFX_U32("data/tilesets/primary/surya_tryout/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+const u32 gTilesetTiles_SuryaCalendarPrimary[] = INCGFX_U32("data/tilesets/primary/surya_calendar/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+const u32 gTilesetTiles_SuryaCalendarSecondary[] = INCGFX_U32("data/tilesets/secondary/surya_calendar/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+const u16 gTilesetPalettes_SuryaCalendar[16][16] =
+{
+    INCGFX_U16("data/tilesets/primary/surya_calendar/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_calendar/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_calendar/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_calendar/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_calendar/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_calendar/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_calendar/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_calendar/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_calendar/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_calendar/09.pal", ".gbapal"),
+};
+const u32 gTilesetTiles_SuryaTryoutSecondary[] = INCGFX_U32("data/tilesets/secondary/surya_tryout/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+const u16 gTilesetPalettes_SuryaTryout[16][16] =
+{
+    INCGFX_U16("data/tilesets/primary/surya_tryout/00.pal", ".gbapal"),
+};
+const u32 gTilesetTiles_SuryaMeditationPrimary[] = INCGFX_U32("data/tilesets/primary/surya_meditation/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+const u32 gTilesetTiles_SuryaMeditationSecondary[] = INCGFX_U32("data/tilesets/secondary/surya_meditation/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+const u16 gTilesetPalettes_SuryaMeditation[16][16] =
+{
+    INCGFX_U16("data/tilesets/primary/surya_meditation/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_meditation/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_meditation/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_meditation/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_meditation/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_meditation/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_meditation/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_meditation/07.pal", ".gbapal"),
+};
+const u32 gTilesetTiles_SuryaCafeSecondary[] = INCGFX_U32("data/tilesets/secondary/surya_cafe/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+const u16 gTilesetPalettes_SuryaCafe[16][16] =
+{
+    INCGFX_U16("data/tilesets/primary/surya_cafe/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_cafe/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_cafe/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_cafe/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_cafe/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_cafe/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_cafe/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/surya_cafe/07.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_TeerthParking[] = INCGFX_U32("data/tilesets/secondary/teerth_parking/tiles.png", ".4bpp.fastSmol");
 const u32 gTilesetTiles_MauvilleStreetsPrimary[] = INCGFX_U32("data/tilesets/primary/mauville_streets/tiles.png", ".4bpp.fastSmol");
 const u32 gTilesetTiles_MauvilleStreetsSecondary[] = INCGFX_U32("data/tilesets/secondary/mauville_streets/tiles.png", ".4bpp.fastSmol");
@@ -93,7 +141,7 @@ const u16 gTilesetPalettes_TeerthParking[][16] =
 };
 #undef TEERTH_PARKING_PALETTE
 
-const u32 gTilesetTiles_Petalburg[] = INCGFX_U32("data/tilesets/secondary/petalburg/tiles.png", ".4bpp.fastSmol", "-num_tiles 159 -Wnum_tiles");
+const u32 gTilesetTiles_Petalburg[] = INCGFX_U32("data/tilesets/secondary/petalburg/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Petalburg[][16] =
 {

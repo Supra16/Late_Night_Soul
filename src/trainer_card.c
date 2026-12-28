@@ -570,9 +570,9 @@ static bool8 LoadCardGfx(void)
             DecompressDataWithHeaderWram(sKantoTrainerCardBadges_Gfx, sData->badgeTiles);
         if (!sData->isLink)
         {
-            // Third badge: two character tiles in each 16-tile-wide row.
-            CpuCopy16(sLeashBadge_Gfx, sData->badgeTiles + 4 * TILE_SIZE_4BPP, 2 * TILE_SIZE_4BPP);
-            CpuCopy16(sLeashBadge_Gfx + 16, sData->badgeTiles + 20 * TILE_SIZE_4BPP, 2 * TILE_SIZE_4BPP);
+            // Fifth badge: two character tiles in each 16-tile-wide row.
+            CpuCopy16(sLeashBadge_Gfx, sData->badgeTiles + 8 * TILE_SIZE_4BPP, 2 * TILE_SIZE_4BPP);
+            CpuCopy16(sLeashBadge_Gfx + 16, sData->badgeTiles + 24 * TILE_SIZE_4BPP, 2 * TILE_SIZE_4BPP);
         }
         break;
     case 4:
@@ -1534,7 +1534,7 @@ static void DrawStarsAndBadgesOnCard(void)
         y = IS_FRLG ? 16 : 15;
         for (i = 0; i < NUM_BADGES; i++, tileNum += 2, x += 3)
         {
-            palNum = (i == 2) ? 5 : 3;
+            palNum = (i == 4) ? 5 : 3;
             if (sData->badgeCount[i])
             {
                 FillBgTilemapBufferRect(3, tileNum, x, y, 1, 1, palNum);

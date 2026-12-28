@@ -9389,6 +9389,50 @@
       "border_filepath": "data/layouts/TeerthProjector/border.bin",
       "blockdata_filepath": "data/layouts/TeerthProjector/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SURYA_CAFE",
+      "name": "SuryaCafe_Layout",
+      "width": 19,
+      "height": 17,
+      "primary_tileset": "gTileset_SuryaCafePrimary",
+      "secondary_tileset": "gTileset_SuryaCafeSecondary",
+      "border_filepath": "data/layouts/SuryaCafe/border.bin",
+      "blockdata_filepath": "data/layouts/SuryaCafe/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SURYA_MEDITATION",
+      "name": "SuryaMeditation_Layout",
+      "width": 17,
+      "height": 14,
+      "primary_tileset": "gTileset_SuryaMeditationPrimary",
+      "secondary_tileset": "gTileset_SuryaMeditationSecondary",
+      "border_filepath": "data/layouts/SuryaMeditation/border.bin",
+      "blockdata_filepath": "data/layouts/SuryaMeditation/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SURYA_TRYOUT",
+      "name": "SuryaTryout_Layout",
+      "width": 17,
+      "height": 16,
+      "primary_tileset": "gTileset_SuryaTryoutPrimary",
+      "secondary_tileset": "gTileset_SuryaTryoutSecondary",
+      "border_filepath": "data/layouts/SuryaTryout/border.bin",
+      "blockdata_filepath": "data/layouts/SuryaTryout/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SURYA_CALENDAR",
+      "name": "SuryaCalendar_Layout",
+      "width": 33,
+      "height": 17,
+      "primary_tileset": "gTileset_SuryaCalendarPrimary",
+      "secondary_tileset": "gTileset_SuryaCalendarSecondary",
+      "border_filepath": "data/layouts/SuryaCalendar/border.bin",
+      "blockdata_filepath": "data/layouts/SuryaCalendar/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

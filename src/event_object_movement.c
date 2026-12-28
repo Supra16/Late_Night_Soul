@@ -36,6 +36,7 @@
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
+#include "surya_calendar.h"
 #include "task.h"
 #include "trainer_see.h"
 #include "trainer_hill.h"
@@ -601,6 +602,9 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_TeerthCar,             OBJ_EVENT_PAL_TAG_TEERTH_CAR},
     {gObjectEventPal_TeerthDrivingBrown,    OBJ_EVENT_PAL_TAG_TEERTH_DRIVING_BROWN},
     {gObjectEventPal_LabBottle,             OBJ_EVENT_PAL_TAG_LAB_BOTTLE}, // LNS
+    {gObjectEventPal_TechTrainerM,          OBJ_EVENT_PAL_TAG_TECH_TRAINER_M},
+    {gObjectEventPal_SuryaSoccerBall,       OBJ_EVENT_PAL_TAG_SURYA_SOCCER_BALL},
+    {gObjectEventPal_TechTrainerF,          OBJ_EVENT_PAL_TAG_TECH_TRAINER_F},
 #ifdef BUGFIX
     {gObjectEventPal_Surya,                 OBJ_EVENT_PAL_TAG_SURYA},
     {gObjectEventPal_Nihaal,                OBJ_EVENT_PAL_TAG_NIHAAL},
@@ -2915,6 +2919,13 @@ static bool8 IsTeerthParkingVehicle(u16 graphicsId)
          || graphicsId == OBJ_EVENT_GFX_TRUCK);
 }
 
+static bool8 IsSuryaStudyPuzzleObject(u8 localId)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SURYA_CALENDAR)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SURYA_CALENDAR)
+        && (localId == LOCALID_SURYA_SECRET_NIHAAL || localId == LOCALID_SURYA_SECRET_CRATE);
+}
+
 void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
 {
     u8 i;
@@ -2941,7 +2952,8 @@ void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
             s16 npcY = template->y + MAP_OFFSET;
 
             if (!FlagGet(template->flagId)
-             && (IsTeerthParkingVehicle(template->graphicsId)
+             && (IsSuryaStudyPuzzleObject(template->localId)
+              || IsTeerthParkingVehicle(template->graphicsId)
               || (top <= npcY && bottom >= npcY && left <= npcX && right >= npcX)))
             {
                 if (template->graphicsId == OBJ_EVENT_GFX_LIGHT_SPRITE)
@@ -2978,6 +2990,9 @@ void RemoveObjectEventsOutsideView(void)
             if (objectEvent->localId == OBJ_EVENT_ID_NPC_FOLLOWER || objectEvent->localId == OBJ_EVENT_ID_FOLLOWER)
                 continue;
             if (IsOWEDespawnExempt(objectEvent))
+                continue;
+            // The study's waiting partner must keep holding his bridge offscreen.
+            if (IsSuryaStudyPuzzleObject(objectEvent->localId))
                 continue;
             if (objectEvent->mapGroup == MAP_GROUP(MAP_TEERTH_PARKING)
              && objectEvent->mapNum == MAP_NUM(MAP_TEERTH_PARKING)
@@ -6808,7 +6823,8 @@ u32 GetObjectObjectCollidesWith(struct ObjectEvent *objectEvent, s16 x, s16 y, b
     {
         curObject = &gObjectEvents[i];
         if (curObject->active && (curObject->movementType != MOVEMENT_TYPE_FOLLOW_PLAYER || objectEvent != &gObjectEvents[gPlayerAvatar.objectEventId]) && curObject != objectEvent
-         && !FollowerNPC_IsCollisionExempt(curObject, objectEvent)
+          && !FollowerNPC_IsCollisionExempt(curObject, objectEvent)
+          && !SuryaSecret_FollowerCollisionExempt(objectEvent, curObject, x, y)
          )
         {
             // check for collision if curObject is active, not the object in question, and not exempt from collisions

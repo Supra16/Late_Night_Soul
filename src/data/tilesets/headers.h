@@ -557,6 +557,88 @@ const struct Tileset gTileset_TeerthParkingRedesignPrimary =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_SuryaCalendarPrimary =
+{
+    .isCompressed = TRUE, .isSecondary = FALSE,
+    .tiles = gTilesetTiles_SuryaCalendarPrimary,
+    .palettes = gTilesetPalettes_SuryaCalendar,
+    .metatiles = gMetatiles_SuryaCalendarPrimary,
+    .metatileAttributes = gMetatileAttributes_SuryaCalendarPrimary,
+    .callback = NULL,
+};
+const struct Tileset gTileset_SuryaCalendarSecondary =
+{
+    .isCompressed = TRUE, .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SuryaCalendarSecondary,
+    .palettes = gTilesetPalettes_SuryaCalendar,
+    .metatiles = gMetatiles_SuryaCalendarSecondary,
+    .metatileAttributes = gMetatileAttributes_SuryaCalendarSecondary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SuryaTryoutPrimary =
+{
+    .isCompressed = TRUE, .isSecondary = FALSE,
+    .tiles = gTilesetTiles_SuryaTryoutPrimary,
+    .palettes = gTilesetPalettes_SuryaTryout,
+    .metatiles = gMetatiles_SuryaTryoutPrimary,
+    .metatileAttributes = gMetatileAttributes_SuryaTryoutPrimary,
+    .callback = NULL,
+};
+const struct Tileset gTileset_SuryaTryoutSecondary =
+{
+    .isCompressed = TRUE, .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SuryaTryoutSecondary,
+    .palettes = gTilesetPalettes_SuryaTryout,
+    .metatiles = gMetatiles_SuryaTryoutSecondary,
+    .metatileAttributes = gMetatileAttributes_SuryaTryoutSecondary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SuryaCafePrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_SuryaCafePrimary,
+    .palettes = gTilesetPalettes_SuryaCafe,
+    .metatiles = gMetatiles_SuryaCafePrimary,
+    .metatileAttributes = gMetatileAttributes_SuryaCafePrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SuryaMeditationPrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_SuryaMeditationPrimary,
+    .palettes = gTilesetPalettes_SuryaMeditation,
+    .metatiles = gMetatiles_SuryaMeditationPrimary,
+    .metatileAttributes = gMetatileAttributes_SuryaMeditationPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SuryaMeditationSecondary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SuryaMeditationSecondary,
+    .palettes = gTilesetPalettes_SuryaMeditation,
+    .metatiles = gMetatiles_SuryaMeditationSecondary,
+    .metatileAttributes = gMetatileAttributes_SuryaMeditationSecondary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SuryaCafeSecondary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SuryaCafeSecondary,
+    .palettes = gTilesetPalettes_SuryaCafe,
+    .metatiles = gMetatiles_SuryaCafeSecondary,
+    .metatileAttributes = gMetatileAttributes_SuryaCafeSecondary,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_TeerthParkingRedesignSecondary =
 {
     .isCompressed = TRUE,

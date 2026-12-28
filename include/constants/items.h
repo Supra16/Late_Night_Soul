@@ -1056,6 +1056,9 @@ enum __attribute__((packed)) Item
     // Late Night Soul: Beartic's Mega Stone (Mega ICEBEARD).
     ITEM_ICEBEARDITE = 875,
     ITEM_TEERTH_CAR_KEYS = 876,
+    ITEM_SURYA_APPOINTMENT_SLIP = 877,
+    ITEM_SURYA_SHARED_CALENDAR = 878,
+    ITEM_ELECTIVIRITE = 879,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

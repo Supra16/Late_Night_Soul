@@ -1,7 +1,7 @@
 # Teerth gym flags
 
-The integration branch reserves `0x280–0x29F` for Teerth. The first 28 flags
-are allocated below; `0x29C–0x29F` remain reserved for future quest steps.
+The integration branch reserves `0x280–0x29F` for Teerth. The first 30 flags
+are allocated below; `0x29E–0x29F` remain reserved for future quest steps.
 These IDs were unused in both branches before integration.
 
 Main's Saksham lab (`0x031–0x03F`) and Sid gym (`0x040–0x04F`) assignments
@@ -38,6 +38,19 @@ shortcut, the Magneton challenge, and its tests use `FLAG_TEERTH_*` names.
 | `0x054` | `0x299` | `THEATER_ALERT_DONE` |
 | `0x055` | `0x29A` | `MEWTWO_GIFT_RECEIVED` |
 | `0x068` | `0x29B` | `RETURN_TO_MAUVILLE` |
+| New | `0x29C` | `RETURN_TO_PETALBURG` |
+| New | `0x29D` | `PETALBURG_INTRO_DONE` |
+
+The scientist's direct-to-car shortcut uses the Petalburg return flag.
+Normal city access is currently closed for the Teerth car introduction:
+his car blocks the left entrance, and a striped gate blocks the right.
+The testing shortcut still returns safely outside at `(14,10)`.
+Mauville's arch is retired:
+its gym exterior and original interior warp are restored. The old Mauville
+return flag remains reserved and redirects older in-gym saves to Petalburg.
+The Littleroot shortcut retains its own return destination. Teerth now awards
+the fifth gym badge (`FLAG_BADGE05_GET`); the Leash icon occupies trainer-card
+slot five, not slot three. Existing earned badge flags are not cleared.
 
 ## Existing saves
 

@@ -189,6 +189,37 @@ static const u8 sText_Winona[] = _("WINONA");
 static const u8 sText_Phoebe[] = _("PHOEBE");
 static const u8 sText_Glacia[] = _("GLACIA");
 
+void OldaleTown_ClearRoadblock(void)
+{
+    if (gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_OLDALE_TOWN)
+     || gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_OLDALE_TOWN))
+        return;
+    FlagSet(FLAG_HIDE_OLDALE_FOOTPRINTS_MAN);
+    VarSet(VAR_OLDALE_TOWN_STATE, 1);
+    // Update only the retired NPC's cached visibility for pre-fix saves.
+    // Keeping its template preserves every other local object ID/position.
+    for (u32 i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+        if (gSaveBlock1Ptr->objectEventTemplates[i].localId == LOCALID_FOOTPRINTS_MAN)
+            gSaveBlock1Ptr->objectEventTemplates[i].flagId = FLAG_HIDE_OLDALE_FOOTPRINTS_MAN;
+    RemoveObjectEventByLocalIdAndMap(LOCALID_FOOTPRINTS_MAN,
+        MAP_NUM(MAP_OLDALE_TOWN), MAP_GROUP(MAP_OLDALE_TOWN));
+}
+
+void PetalburgCity_ClearRoadblock(void)
+{
+    if (gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_PETALBURG_CITY)
+     || gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_PETALBURG_CITY))
+        return;
+    FlagSet(FLAG_HIDE_PETALBURG_GYM_BOY);
+    // Migrate only this NPC's visibility in saves made before the fix.
+    // Preserve all local IDs, other templates, and story progression.
+    for (u32 i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+        if (gSaveBlock1Ptr->objectEventTemplates[i].localId == LOCALID_GYM_BOY)
+            gSaveBlock1Ptr->objectEventTemplates[i].flagId = FLAG_HIDE_PETALBURG_GYM_BOY;
+    RemoveObjectEventByLocalIdAndMap(LOCALID_GYM_BOY,
+        MAP_NUM(MAP_PETALBURG_CITY), MAP_GROUP(MAP_PETALBURG_CITY));
+}
+
 void Special_ShowDiploma(void)
 {
     SetMainCallback2(CB2_ShowDiploma);
@@ -5784,10 +5815,23 @@ u16 LateNightFindOriginalStarter(void)
         case SPECIES_CHARJABUG:
         case SPECIES_VIKAVOLT:
             return SPECIES_GRUBBIN;
+        case SPECIES_ELEKID:
+        case SPECIES_ELECTABUZZ:
+            return SPECIES_ELEKID;
+        case SPECIES_ELECTIVIRE:
+        case SPECIES_ELECTIVIRE_MEGA:
+            // The scientist's new Lv.100 gift is not the original starter.
+            if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_MET_LEVEL) == 100)
+                continue;
+            return SPECIES_ELEKID;
         case SPECIES_SANDILE:
         case SPECIES_KROKOROK:
         case SPECIES_KROOKODILE:
             return SPECIES_SANDILE;
+        case SPECIES_TRAPINCH:
+        case SPECIES_VIBRAVA:
+        case SPECIES_FLYGON:
+            return SPECIES_TRAPINCH;
         }
     }
     return SPECIES_NONE;

@@ -1,9 +1,14 @@
 LateNight_EventScript_MauvilleScientist::
 	lock
 	faceplayer
-	goto_if_set FLAG_TEERTH_MEWTWO_GIFT_RECEIVED, LateNight_EventScript_MauvilleWarp
+	goto_if_set FLAG_LNS_ELECTIVIRE_GIFT_RECEIVED, LateNight_EventScript_MauvilleWarp
 	msgbox LateNight_Text_MauvilleScientist, MSGBOX_DEFAULT
-	givemon SPECIES_MEWTWO, 100, move1=MOVE_PSYCHIC, move2=MOVE_RECOVER, move3=MOVE_BARRIER, move4=MOVE_AMNESIA
+	checkitem ITEM_MEGA_RING
+	goto_if_eq VAR_RESULT, TRUE, LateNight_EventScript_ElectivireGiftReady
+	checkitemspace ITEM_MEGA_RING
+	goto_if_eq VAR_RESULT, FALSE, LateNight_EventScript_NoMegaRingSpace
+LateNight_EventScript_ElectivireGiftReady:
+	call LateNight_EventScript_GiveElectivireMon
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, LateNight_EventScript_MauvilleGiftDone
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, LateNight_EventScript_MauvilleGiftDone
 	msgbox LateNight_Text_MauvilleNoRoom, MSGBOX_DEFAULT
@@ -11,20 +16,39 @@ LateNight_EventScript_MauvilleScientist::
 	end
 
 LateNight_EventScript_MauvilleGiftDone:
-	setflag FLAG_TEERTH_MEWTWO_GIFT_RECEIVED
+	setflag FLAG_LNS_ELECTIVIRE_GIFT_RECEIVED
+	checkitem ITEM_MEGA_RING
+	call_if_eq VAR_RESULT, FALSE, LateNight_EventScript_GiveMegaRing
 	msgbox LateNight_Text_MauvilleGift, MSGBOX_DEFAULT
 LateNight_EventScript_MauvilleWarp:
-	special LateNightUpdateMewtwoMoves
 	msgbox LateNight_Text_ChooseTeleport, MSGBOX_DEFAULT
 	multichoice 0, 0, MULTI_LATE_NIGHT_TELEPORT, FALSE
-	goto_if_eq VAR_RESULT, 0, LateNight_EventScript_TeleportMauville
+	goto_if_eq VAR_RESULT, 0, LateNight_EventScript_TeleportPetalburg
 	goto_if_eq VAR_RESULT, 1, LateNight_EventScript_TeleportTeerth
+	goto_if_eq VAR_RESULT, 2, LateNight_EventScript_TeleportNihaalScene
+	goto_if_eq VAR_RESULT, 3, LateNight_EventScript_TeleportPetalburgEntrance
 	release
 	end
 
-LateNight_EventScript_TeleportMauville:
-	msgbox LateNight_Text_MauvilleWarp, MSGBOX_DEFAULT
-	warp MAP_MAUVILLE_CITY, 20, 10
+LateNight_EventScript_GiveMegaRing:
+	additem ITEM_MEGA_RING
+	return
+
+@ Message-free helper, also exercised by the engine party/PC gift tests.
+LateNight_EventScript_GiveElectivireMon::
+	givemon SPECIES_ELECTIVIRE, 100, item=ITEM_ELECTIVIRITE, move1=MOVE_THUNDER_PUNCH, move2=MOVE_ICE_PUNCH, move3=MOVE_EARTHQUAKE, move4=MOVE_DRAIN_PUNCH
+	return
+
+LateNight_EventScript_NoMegaRingSpace:
+	msgbox LateNight_Text_NoMegaRingSpace, MSGBOX_DEFAULT
+	release
+	end
+
+LateNight_EventScript_TeleportPetalburg:
+	msgbox LateNight_Text_PetalburgWarp, MSGBOX_DEFAULT
+	clearflag FLAG_TEERTH_RETURN_TO_MAUVILLE
+	clearflag FLAG_TEERTH_RETURN_TO_PETALBURG
+	warp MAP_PETALBURG_CITY, 14, 10
 	waitstate
 	release
 	end
@@ -45,7 +69,8 @@ LateNight_EventScript_TeleportTeerth:
 	goto_if_eq VAR_RESULT, TRUE, LateNight_EventScript_TeerthWarpReady
 	additem ITEM_TEERTH_CAR_KEYS
 LateNight_EventScript_TeerthWarpReady:
-	setflag FLAG_TEERTH_RETURN_TO_MAUVILLE
+	clearflag FLAG_TEERTH_RETURN_TO_MAUVILLE
+	setflag FLAG_TEERTH_RETURN_TO_PETALBURG
 	special HealPlayerParty
 	warp MAP_TEERTH_PARKING, 23, 15
 	waitstate
@@ -54,20 +79,49 @@ LateNight_EventScript_TeerthWarpReady:
 	release
 	end
 
+LateNight_EventScript_TeleportNihaalScene:
+	msgbox LateNight_Text_NihaalSceneWarp, MSGBOX_DEFAULT
+	@ Debug checkpoint: only Nihaal's encounters and this story replay.
+	call NihaalGallery_EventScript_PrepareCheckpoint
+	special HealPlayerParty
+	warp MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F, 8, 5
+	waitstate
+	releaseall
+	end
+
 LateNight_Movement_FaceTeerthCar:
 	face_right
 	step_end
 
+LateNight_EventScript_TeleportPetalburgEntrance:
+	msgbox LateNight_Text_PetalburgEntranceWarp, MSGBOX_DEFAULT
+	warp MAP_ROUTE102, 0, 8
+	waitstate
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	release
+	end
+
+LateNight_Text_PetalburgEntranceWarp:
+	.string "SCIENTIST: One step from PETALBURG!\n"
+	.string "Head left to enter the city.$"
+
 LateNight_Text_MauvilleScientist:
 	.string "SCIENTIST: I have a powerful partner\n"
-	.string "for your trip to MAUVILLE CITY!$"
+	.string "for your trip to PETALBURG CITY!$"
 LateNight_Text_MauvilleGift:
-	.string "{PLAYER} received a Lv. 100 MEWTWO!$"
+	.string "{PLAYER} received a Lv. 100 ELECTIVIRE\n"
+	.string "holding ELECTIVIRITE!\p"
+	.string "Use its Mega Stone and the MEGA RING\n"
+	.string "to Mega Evolve it in battle.$"
 LateNight_Text_MauvilleNoRoom:
-	.string "There's no room for MEWTWO. Make\n"
+	.string "There's no room for ELECTIVIRE. Make\n"
 	.string "some space, then come back.$"
-LateNight_Text_MauvilleWarp:
-	.string "SCIENTIST: Off to MAUVILLE CITY!$"
+LateNight_Text_NoMegaRingSpace:
+	.string "Make room in your Bag for the\n"
+	.string "MEGA RING, then come back.$"
+LateNight_Text_PetalburgWarp:
+	.string "SCIENTIST: Off to PETALBURG CITY!$"
 
 LateNight_Text_ChooseTeleport:
 	.string "SCIENTIST: Where would you like to\n"
@@ -77,6 +131,57 @@ LateNight_Text_TeerthWarp:
 	.string "SCIENTIST: Your team's healed, and\n"
 	.string "TEERTH's prerequisites are met!\p"
 	.string "Talk to the red car to battle him.$"
+
+LateNight_Text_NihaalSceneWarp:
+	.string "SCIENTIST: Skipping to after the\n"
+	.string "BUZZWOLE and GROWLITHE fight!\p"
+	.string "NIHAAL's story scene will start.\n"
+	.string "This option also lets you replay it.$"
+
+ElectivireTester_EventScript_Battle::
+	call ElectivireTester_AskForBattle
+	goto_if_eq VAR_RESULT, NO, ElectivireTester_Done
+	@ Explicit object binding, force-repeat enabled. Never use local ID 0.
+	trainerbattle LOCALID_HOME_ELECTIVIRE_TESTER, TRAINER_ELECTIVIRE_TESTER, NULL, ElectivireTester_Text_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, FALSE, TRUE
+	goto ElectivireTester_AfterBattle
+
+ElectivireTester_EventScript_Bedroom::
+	call ElectivireTester_AskForBattle
+	goto_if_eq VAR_RESULT, NO, ElectivireTester_Done
+	trainerbattle LOCALID_BEDROOM_ELECTIVIRE_TESTER, TRAINER_ELECTIVIRE_TESTER, NULL, ElectivireTester_Text_Defeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, FALSE, TRUE
+ElectivireTester_AfterBattle:
+	msgbox ElectivireTester_Text_Rematch, MSGBOX_DEFAULT
+ElectivireTester_Done:
+	releaseall
+	end
+
+ElectivireTester_AskForBattle:
+	lockall
+	faceplayer
+	specialvar VAR_RESULT, CountPartyAliveNonEggMons
+	goto_if_eq VAR_RESULT, 0, ElectivireTester_NoPokemon
+	msgbox ElectivireTester_Text_Invite, MSGBOX_YESNO
+	closemessage
+	return
+
+ElectivireTester_NoPokemon:
+	msgbox ElectivireTester_Text_NoPokemon, MSGBOX_DEFAULT
+	setvar VAR_RESULT, NO
+	return
+
+ElectivireTester_Text_Invite:
+	.string "MEGA TESTER: Want to see my\n"
+	.string "ELECTIVIRE Mega Evolve from the front?\p"
+	.string "It only uses CELEBRATE, so take\n"
+	.string "your time checking out its new look.$"
+ElectivireTester_Text_Defeat:
+	.string "How did its new look turn out?$"
+ElectivireTester_Text_Rematch:
+	.string "Talk to me anytime for another\n"
+	.string "Mega Evolution test!$"
+ElectivireTester_Text_NoPokemon:
+	.string "Bring a healthy POKéMON first,\n"
+	.string "then we can test Mega Evolution.$"
 
 LateNight_EventScript_SecretFridge::
 	lockall
@@ -123,6 +228,7 @@ LittlerootTown_BrendansHouse_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, LittlerootTown_BrendansHouse_1F_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_BrendansHouse_1F_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, LittlerootTown_BrendansHouse_1F_OnFrame
+	map_script MAP_SCRIPT_ON_RESUME, ElectivireTester_OnResume
 	.byte 0
 
 Demo_EventScript_Surya::
@@ -174,6 +280,7 @@ LittlerootTown_BrendansHouse_1F_EventScript_ShowRunningShoesManual::
 	return
 
 LittlerootTown_BrendansHouse_1F_OnTransition:
+	setvar VAR_TEMP_2, 0
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 3, LittlerootTown_BrendansHouse_1F_EventScript_MoveMomToDoor
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 5, LittlerootTown_BrendansHouse_1F_EventScript_MoveMomToStairs
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 6, LittlerootTown_BrendansHouse_1F_EventScript_MoveMomToTV
@@ -197,6 +304,7 @@ LittlerootTown_BrendansHouse_1F_EventScript_MoveMomToDoor::
 @ Many of the below scripts have no gender check because they assume youre in the correct house
 @ The below SS Ticket script uses Mays house state by accident(?), but theyre both set identically after the intro
 LittlerootTown_BrendansHouse_1F_OnFrame:
+	map_script_2 VAR_TEMP_2, 0, ElectivireTester_FirstFrame
 	map_script_2 VAR_TEMP_1, 0, LateNightOpening_EventScript_MomDirections
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 3, LittlerootTown_BrendansHouse_1F_EventScript_EnterHouseMovingIn
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 5, LittlerootTown_BrendansHouse_1F_EventScript_GoUpstairsToSetClock
@@ -204,6 +312,16 @@ LittlerootTown_BrendansHouse_1F_OnFrame:
 	map_script_2 VAR_LITTLEROOT_HOUSES_STATE_MAY, 1, LittlerootTown_BrendansHouse_1F_EventScript_YoureNewNeighbor
 	map_script_2 VAR_LITTLEROOT_HOUSES_STATE_MAY, 3, PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV
 	.2byte 0
+
+ElectivireTester_OnResume:
+	@ Arm a live-field migration; do not allocate sprites during resume.
+	setvar VAR_TEMP_2, 0
+	end
+
+ElectivireTester_FirstFrame:
+	setvar VAR_TEMP_2, 1
+	special ElectivireTester_EnsureObject
+	end
 
 LateNightOpening_EventScript_MomDirections::
 	setvar VAR_TEMP_1, 1

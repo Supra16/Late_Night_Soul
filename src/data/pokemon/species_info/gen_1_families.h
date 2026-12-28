@@ -17114,7 +17114,75 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         )
         .levelUpLearnset = sElectivireLevelUpLearnset,
         .teachableLearnset = sElectivireTeachableLearnset,
+        .formSpeciesIdTable = sElectivireFormSpeciesIdTable,
+        .formChangeTable = sElectivireFormChangeTable,
     },
+#if P_MEGA_EVOLUTIONS
+    [SPECIES_ELECTIVIRE_MEGA] =
+    {
+        .baseHP        = 75,
+        .baseAttack    = 153,
+        .baseDefense   = 87,
+        .baseSpeed     = 105,
+        .baseSpAttack  = 115,
+        .baseSpDefense = 105,
+        .types = MON_TYPES(TYPE_ELECTRIC),
+        .catchRate = 30,
+        .expYield = 270,
+        .evYield_Attack = 3,
+        .genderRatio = PERCENT_FEMALE(25),
+        .eggCycles = 25,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
+        .abilities = { ABILITY_MOTOR_DRIVE, ABILITY_MOTOR_DRIVE, ABILITY_MOTOR_DRIVE },
+        .bodyColor = BODY_COLOR_YELLOW,
+        .speciesName = _("Electivire"),
+        .cryId = CRY_ELECTIVIRE,
+        .natDexNum = NATIONAL_DEX_ELECTIVIRE,
+        .categoryName = _("Thunderbolt"),
+        .height = 22,
+        .weight = 1786,
+        .description = COMPOUND_STRING(
+            "Mega Evolution surrounds its body\n"
+            "with surging electricity. Its\n"
+            "powerful fists crackle with energy."),
+        .pokemonScale = 267,
+        .pokemonOffset = 2,
+        .trainerScale = 286,
+        .trainerOffset = 1,
+        .frontPic = gMonFrontPic_ElectivireMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 1),
+        ),
+        .frontAnimId = ANIM_GLOW_YELLOW,
+        .backPic = gMonBackPic_ElectivireMega,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_SHAKE_FLASH_YELLOW,
+        .palette = gMonPalette_ElectivireMega,
+        .shinyPalette = gMonPalette_ElectivireMega,
+        .iconSprite = gMonIcon_Electivire,
+        .iconPalIndex = 1,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-3, 11, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(Electivire)
+    #if OW_BATTLE_ONLY_FORMS
+        OVERWORLD(
+            sPicTable_Electivire, SIZE_32x32, SHADOW_SIZE_M,
+            TRACKS_FOOT, sAnimTable_Following,
+            gOverworldPalette_Electivire, gShinyOverworldPalette_Electivire
+        )
+    #endif
+        .isMegaEvolution = TRUE,
+        .levelUpLearnset = sElectivireLevelUpLearnset,
+        .teachableLearnset = sElectivireTeachableLearnset,
+        .formSpeciesIdTable = sElectivireFormSpeciesIdTable,
+        .formChangeTable = sElectivireFormChangeTable,
+    },
+#endif //P_MEGA_EVOLUTIONS
 #endif //P_GEN_4_CROSS_EVOS
 #endif //P_FAMILY_ELECTABUZZ
 

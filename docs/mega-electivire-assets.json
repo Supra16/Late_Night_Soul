@@ -1,0 +1,56 @@
+{
+  "sources": {
+    "mega_elec_front.png": "acbafb2c68a30a1ec3e0ebdc62883e592282e86dc62469af3060d18da31258ce",
+    "mega_elec_back.png": "65daf256f7a9706d7084f81761776384e9218a5718c6438524bcc19f0d5a8e83"
+  },
+  "size": [
+    64,
+    64
+  ],
+  "palette_entries": 16,
+  "transparent_index": 0,
+  "back_framing": {
+    "source_upper_fraction": 0.56,
+    "reference_bounds": [
+      0,
+      11,
+      64,
+      55
+    ],
+    "battle_y_offset": 0,
+    "fit": "aspect-correct-wide-render",
+    "side_padding": 1,
+    "texture_bounds": [
+      1,
+      18,
+      63,
+      48
+    ],
+    "source_upper_size": [
+      2023,
+      978
+    ],
+    "render_scale": 2,
+    "frame_bottom": 48,
+    "full_width_preserved": true
+  },
+  "front_framing": {
+    "render_scale": 1.25,
+    "render_y_shift": -8,
+    "feet_texture_row": 62
+  },
+  "conversion": {
+    "resize": "lanczos",
+    "edge_sharpen_percent": 100,
+    "alpha_threshold": 112,
+    "min_alpha_component": 3,
+    "palette": "role-based-gold-orange-dark-silver-white",
+    "dither": false
+  },
+  "outputs": {
+    "front.png": "624d76f063fe8a9bae701c2e3a31121e035cd3be94c487ec544c1871a3041284",
+    "back.png": "007cd77da324acaf8bcc45d05b52ed2df79328aa8c7383bf229927c68623c555",
+    "normal.pal": "0b8c01cc13dd82cc86b52a4532c2c51a9b83742b5c3213fdccf260beb1c00648"
+  },
+  "notes": "Reference-based cleaned art: area-aware downsampling, restrained sharpening, no dithering, isolated alpha specks removed, silver/white highlights reserved. Mega back stays 2x; front stays 1.25x on its platform. Original source art, framing and smooth Mega swap preserved."
+}

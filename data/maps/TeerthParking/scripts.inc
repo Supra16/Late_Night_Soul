@@ -69,15 +69,18 @@ TeerthParking_Movement_GirlToTheater:
 
 TeerthParking_EventScript_Exit::
 	lockall
-	goto_if_set FLAG_TEERTH_RETURN_TO_MAUVILLE, TeerthParking_EventScript_ReturnToMauville
+	goto_if_set FLAG_TEERTH_RETURN_TO_PETALBURG, TeerthParking_EventScript_ReturnToPetalburg
+	@ Redirect saves that entered through the retired Mauville arch.
+	goto_if_set FLAG_TEERTH_RETURN_TO_MAUVILLE, TeerthParking_EventScript_ReturnToPetalburg
 	warp MAP_LITTLEROOT_TOWN, 14, 9
 	waitstate
 	releaseall
 	end
 
-TeerthParking_EventScript_ReturnToMauville:
+TeerthParking_EventScript_ReturnToPetalburg:
+	clearflag FLAG_TEERTH_RETURN_TO_PETALBURG
 	clearflag FLAG_TEERTH_RETURN_TO_MAUVILLE
-	warp MAP_MAUVILLE_CITY, 7, 5
+	warp MAP_PETALBURG_CITY, 14, 10
 	waitstate
 	releaseall
 	end
@@ -91,7 +94,7 @@ TeerthParking_EventScript_Guide::
 	end
 
 TeerthParking_EventScript_GuideVictory:
-	call_if_unset FLAG_BADGE03_GET, TeerthParking_EventScript_GiveLeashBadge
+	call_if_unset FLAG_BADGE05_GET, TeerthParking_EventScript_GiveLeashBadge
 	msgbox TeerthParking_Text_GuideVictory, MSGBOX_DEFAULT
 	release
 	end
@@ -151,8 +154,8 @@ TeerthParking_EventScript_RevealBoss:
 
 TeerthParking_EventScript_GiveLeashBadge:
 	msgbox TeerthParking_Text_PartnerBadge, MSGBOX_DEFAULT
-	setflag FLAG_BADGE03_GET
-	setflag FLAG_DEFEATED_MAUVILLE_GYM
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_DEFEATED_PETALBURG_GYM
 	message TeerthParking_Text_ReceivedLeashBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
@@ -170,7 +173,7 @@ TeerthParking_EventScript_BossLockedEnd:
 	end
 
 TeerthParking_EventScript_BossDone::
-	call_if_unset FLAG_BADGE03_GET, TeerthParking_EventScript_GiveLeashBadge
+	call_if_unset FLAG_BADGE05_GET, TeerthParking_EventScript_GiveLeashBadge
 	msgbox TeerthParking_Text_BossDone, MSGBOX_DEFAULT
 	releaseall
 	end

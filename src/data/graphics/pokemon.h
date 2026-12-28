@@ -5339,6 +5339,9 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 
 #if P_GEN_4_CROSS_EVOS
     const u32 gMonFrontPic_Electivire[] = INCGFX_U32("graphics/pokemon/electivire/anim_front.png", ".4bpp.smol");
+    const u32 gMonFrontPic_ElectivireMega[] = INCGFX_U32("graphics/pokemon/electivire/mega/front.png", ".4bpp.smol");
+    const u32 gMonBackPic_ElectivireMega[] = INCGFX_U32("graphics/pokemon/electivire/mega/back.png", ".4bpp.smol");
+    const u16 gMonPalette_ElectivireMega[] = INCGFX_U16("graphics/pokemon/electivire/mega/normal.pal", ".gbapal");
     const u16 gMonPalette_Electivire[] = INCGFX_U16("graphics/pokemon/electivire/normal.pal", ".gbapal");
     const u32 gMonBackPic_Electivire[] = INCGFX_U32("graphics/pokemon/electivire/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Electivire[] = INCGFX_U16("graphics/pokemon/electivire/shiny.pal", ".gbapal");

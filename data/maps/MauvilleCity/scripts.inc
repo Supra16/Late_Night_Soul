@@ -22,14 +22,6 @@ MauvilleCity_EventScript_Boy::
 	msgbox MauvilleCity_Text_NurseHurtMonBackToHealth, MSGBOX_NPC
 	end
 
-MauvilleCity_EventScript_ParkingArch::
-	lockall
-	setflag FLAG_TEERTH_RETURN_TO_MAUVILLE
-	warp MAP_TEERTH_PARKING, 17, 35
-	waitstate
-	releaseall
-	end
-
 MauvilleCity_EventScript_Maniac::
 	msgbox MauvilleCity_Text_AllSortsOfPeopleComeThrough, MSGBOX_NPC
 	end

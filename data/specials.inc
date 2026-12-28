@@ -160,6 +160,34 @@ gSpecials::
 	def_special MauvilleGymPressSwitch
 	def_special ShowFieldMessageStringVar4
 	def_special DrawWholeMapView
+	def_special SuryaTryout_GetRound
+	def_special SuryaTryout_GetStatus
+	def_special SuryaTryout_Resume
+	def_special SuryaTryout_Setup
+	def_special SuryaTryout_FinishLoading
+	def_special SuryaTryout_ResetField
+	def_special SuryaTryout_PreparePush
+	def_special SuryaTryout_CheckGoal
+	def_special SuryaSecret_Load
+	def_special SuryaSecret_Setup
+	def_special SuryaSecret_Start
+	def_special SuryaSecret_Follow
+	def_special SuryaSecret_Wait
+	def_special SuryaSecret_GateNotice
+	def_special SuryaSecret_UnlockShortcut
+	def_special SuryaSecret_PrepareCratePush
+	def_special SuryaSecret_SaveCrate
+	def_special SuryaSecret_PrepareReset
+	def_special OldaleTown_ClearRoadblock
+	def_special PetalburgCity_ClearRoadblock
+	def_special NihaalGallery_StartCamera
+	def_special NihaalGallery_PrepareTownActors
+	def_special NihaalGallery_ClearTownCast
+	def_special NihaalGallery_StartNihaalExit
+	def_special NihaalGallery_StartPlayerExit
+	def_special NihaalGallery_RestorePlayerCamera
+	def_special NihaalGallery_HideBystander
+	def_special ElectivireTester_EnsureObject
 	def_special StorePlayerCoordsInVars
 	def_special MauvilleGymDeactivatePuzzle
 	def_special PetalburgGymSlideOpenRoomDoors, waitstate=1
@@ -643,3 +671,7 @@ gSpecials::
 	def_special LateNightUpdateMewtwoMoves
 	def_special StartTeerthMagnemiteChallenge
 	def_special StopTeerthMagnemiteChallenge
+	def_special PetalburgIntro_PrepareMap
+	def_special PetalburgIntro_EnsureCar
+	def_special PetalburgIntro_StartApproach
+	def_special PetalburgIntro_PlayerNeedsRecovery

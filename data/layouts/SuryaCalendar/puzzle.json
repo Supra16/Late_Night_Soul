@@ -1,0 +1,109 @@
+{
+  "width": 33,
+  "height": 17,
+  "gates": [
+    {
+      "tile": [
+        8,
+        9
+      ],
+      "plates": [
+        [
+          4,
+          11
+        ],
+        [
+          6,
+          9
+        ]
+      ],
+      "flag": "FLAG_SURYA_CALENDAR_GATE_1",
+      "open_metatile": 48
+    },
+    {
+      "tile": [
+        20,
+        8
+      ],
+      "flag": "FLAG_SURYA_CALENDAR_GATE_2",
+      "open_metatile": 79
+    },
+    {
+      "tile": [
+        28,
+        4
+      ],
+      "flag": "FLAG_SURYA_CALENDAR_GATE_3",
+      "open_metatile": 42
+    }
+  ],
+  "calendar": [
+    28,
+    2
+  ],
+  "nihaal_start": [
+    4,
+    12
+  ],
+  "player_start": [
+    4,
+    14
+  ],
+  "bridge": [
+    14,
+    8
+  ],
+  "bridge_plate": [
+    11,
+    11
+  ],
+  "shortcut_lever": [
+    20,
+    3
+  ],
+  "finale_entry": [
+    23,
+    5
+  ],
+  "crate_start": [
+    25,
+    12
+  ],
+  "final_plates": [
+    [
+      26,
+      6
+    ],
+    [
+      30,
+      9
+    ],
+    [
+      26,
+      13
+    ]
+  ],
+  "finale_reset": [
+    25,
+    13
+  ],
+  "resets": [
+    [
+      2,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      30,
+      14
+    ]
+  ],
+  "art_source": "supplied cafe_assets sheets",
+  "tile_count": 203,
+  "metatile_count": 80,
+  "palette_banks": 10,
+  "entry_open_metatile": 47
+}

@@ -1694,6 +1694,7 @@ enum __attribute__((packed)) Species
     // Add any custom species between here and SPECIES_CUSTOM_END
     SPECIES_ICEBEARD = 1573, // Late Night Soul: Beartic's Mega Evolution (was its evolution)
     SPECIES_GLACIARR = 1574, // Late Night Soul: between Cubchoo and Beartic
+    SPECIES_ELECTIVIRE_MEGA = 1575, // Late Night Soul: custom Mega Evolution
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,
