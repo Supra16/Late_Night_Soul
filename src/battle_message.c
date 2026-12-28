@@ -2435,6 +2435,8 @@ static bool32 LNS_IsNamedWildMon(enum BattlerId battler)
 
     if (IsOnPlayerSide(battler) || (gBattleTypeFlags & BATTLE_TYPE_TRAINER))
         return FALSE;
+    if (LNS_IsTitosLudicoloBattle())
+        return TRUE;
     mon = GetBattlerMon(battler);
     GetMonData(mon, MON_DATA_NICKNAME, nickname);
     StringGet_Nickname(nickname);

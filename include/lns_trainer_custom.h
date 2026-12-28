@@ -5,6 +5,9 @@
 
 bool32 LNS_IsFireStationMap(void);
 bool32 LNS_IsAdhyaBattle(void);
+bool32 LNS_IsTitosDeliMap(void);
+bool32 LNS_IsTitosLudicoloBattle(void);
+void TitosDeli_PreparePair(struct ScriptContext *ctx);
 
 // Lets a specific trainer's Pokémon battle with an ability its species can't normally
 // have (the engine otherwise falls back to a legal one). Called wherever the engine

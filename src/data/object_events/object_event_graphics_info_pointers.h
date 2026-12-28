@@ -427,6 +427,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IndoHuzz; /
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sid; // LNS
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
+    [OBJ_EVENT_GFX_SITTING_BOY] = &gObjectEventGraphicsInfo_SittingBoy,
     [OBJ_EVENT_GFX_NIHAAL] =                   &gObjectEventGraphicsInfo_Nihaal,
     [OBJ_EVENT_GFX_SIDDANTH] =                 &gObjectEventGraphicsInfo_Siddanth, // LNS
     [OBJ_EVENT_GFX_NICOLE] =                   &gObjectEventGraphicsInfo_Nicole, // LNS

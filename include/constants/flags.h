@@ -767,6 +767,10 @@
 #define FLAG_SUPRA_GENGARITE_FOUND   FLAG_UNUSED_0x29E
 #define FLAG_BRAEBURN_LUXIO_RECEIVED FLAG_UNUSED_0x29F
 #define FLAG_SUPRA_CURTAIN_OPEN      FLAG_UNUSED_0x2A0
+#define FLAG_TITOS_GREEN_EARNED     FLAG_UNUSED_0x2A7
+#define FLAG_TITOS_GREEN_CLAIMED    FLAG_UNUSED_0x2A8
+#define FLAG_TITOS_RED_EARNED       FLAG_UNUSED_0x2A9
+#define FLAG_TITOS_RED_CLAIMED      FLAG_UNUSED_0x2AA
 #define FLAG_UNUSED_0x29C  0x29C // Unused Flag
 #define FLAG_UNUSED_0x29D  0x29D // Unused Flag
 #define FLAG_UNUSED_0x29E  0x29E // Unused Flag
@@ -1388,7 +1392,8 @@
 // See constants/opponents.h. The values there + FLAG_TRAINER_FLAG_START are the flag IDs
 
 #define TRAINER_FLAGS_START                                         0x500
-#define TRAINER_FLAGS_END                                           (TRAINER_FLAGS_START + MAX_TRAINERS_COUNT - 1) // 0x85F
+// Keep the original system flag offsets. Additional trainer flags are mapped separately.
+#define TRAINER_FLAGS_END                                           0x85F
 
 // System Flags
 

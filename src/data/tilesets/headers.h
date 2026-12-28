@@ -1694,3 +1694,25 @@ const struct Tileset gTileset_SupraApartment =
     .metatileAttributes = gMetatileAttributes_SupraApartment,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_TitosVerdanturf =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TitosVerdanturf,
+    .palettes = gTilesetPalettes_TitosVerdanturf,
+    .metatiles = gMetatiles_TitosVerdanturf,
+    .metatileAttributes = gMetatileAttributes_TitosVerdanturf,
+    .callback = InitTilesetAnim_Mauville,
+};
+
+const struct Tileset gTileset_TitosDeli =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TitosDeli,
+    .palettes = gTilesetPalettes_TitosDeli,
+    .metatiles = gMetatiles_TitosDeli,
+    .metatileAttributes = gMetatileAttributes_TitosDeli,
+    .callback = NULL,
+};

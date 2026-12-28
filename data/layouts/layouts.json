@@ -161,7 +161,7 @@
       "width": 20,
       "height": 20,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "secondary_tileset": "gTileset_TitosVerdanturf",
       "border_filepath": "data/layouts/VerdanturfTown/border.bin",
       "blockdata_filepath": "data/layouts/VerdanturfTown/map.bin",
       "layout_version": "emerald"
@@ -9388,6 +9388,17 @@
       "secondary_tileset": "gTileset_SupraApartment",
       "border_filepath": "data/layouts/SupraGymFunction/border.bin",
       "blockdata_filepath": "data/layouts/SupraGymFunction/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TITOS_DELI",
+      "name": "TitosDeli_Layout",
+      "width": 21,
+      "height": 15,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TitosDeli",
+      "border_filepath": "data/layouts/TitosDeli/border.bin",
+      "blockdata_filepath": "data/layouts/TitosDeli/map.bin",
       "layout_version": "emerald"
     }
   ]

@@ -6,6 +6,7 @@ GymTester_EventScript_Tester::
 	lock
 	faceplayer
 	msgbox GymTester_Text_Intro, MSGBOX_DEFAULT
+	dynmultipush GymTester_Text_TitosDeli, 15
 	dynmultipush GymTester_Text_Supra, 14
 	dynmultipush GymTester_Text_Flygon, 13
 	dynmultipush GymTester_Text_Gym1Entrance, 3
@@ -20,8 +21,9 @@ GymTester_EventScript_Tester::
 	dynmultipush GymTester_Text_SakshamBeforeBoss, 9
 	dynmultipush GymTester_Text_SkyBirdRide, 7
 	dynmultipush GymTester_Text_Cancel, 2
-	dynmultistack 0, 0, FALSE, 6, FALSE, 0, NULL
+	dynmultistack 0, 0, FALSE, 6, FALSE, 15, NULL
 	switch VAR_RESULT
+	case 15, GymTester_EventScript_TitosDeli
 	case 14, GymTester_EventScript_Supra
 	case 13, GymTester_EventScript_Flygon
 	case 3, GymTester_EventScript_Gym1Entrance
@@ -38,6 +40,21 @@ GymTester_EventScript_Tester::
 	release
 	end
 
+GymTester_EventScript_TitosDeli:
+	getpartysize
+	call_if_eq VAR_RESULT, 0, GymTester_EventScript_TitosTeam
+	warp MAP_VERDANTURF_TOWN, 10, 15
+	waitstate
+	release
+	end
+
+GymTester_EventScript_TitosTeam:
+	givemon SPECIES_CROBAT, 55, move1=MOVE_BRAVE_BIRD, move2=MOVE_CROSS_POISON, move3=MOVE_U_TURN, move4=MOVE_PROTECT
+	givemon SPECIES_MAGNETON, 55, move1=MOVE_THUNDER, move2=MOVE_FLASH_CANNON, move3=MOVE_VOLT_SWITCH, move4=MOVE_PROTECT
+	setflag FLAG_SYS_POKEMON_GET
+	msgbox GymTester_Text_TitosTeam, MSGBOX_DEFAULT
+	closemessage
+	return
 
 GymTester_EventScript_Supra:
 	msgbox GymTester_Text_SupraChoose, MSGBOX_DEFAULT
@@ -544,6 +561,13 @@ GymTester_Text_SakshamLab:
 
 GymTester_Text_SkyBirdRide:
 	.string "DEWFORD: BIRD RIDE$"
+
+GymTester_Text_TitosDeli:
+	.string "Tito's Mexican Deli$"
+
+GymTester_Text_TitosTeam:
+	.string "GYM TESTER: Here's a CROBAT and\n"
+	.string "MAGNETON for the doubles rounds.$"
 
 GymTester_Text_Cancel:
 	.string "CANCEL$"

@@ -106,7 +106,7 @@
       "x": 10,
       "y": 14,
       "elevation": 0,
-      "dest_map": "MAP_VERDANTURF_TOWN_WANDAS_HOUSE",
+      "dest_map": "MAP_TITOS_DELI",
       "dest_warp_id": "0"
     },
     {
@@ -127,7 +127,7 @@
       "x": 17,
       "y": 15,
       "elevation": 0,
-      "dest_map": "MAP_VERDANTURF_TOWN_HOUSE",
+      "dest_map": "MAP_VERDANTURF_TOWN_WANDAS_HOUSE",
       "dest_warp_id": "0"
     }
   ],
@@ -163,7 +163,7 @@
       "y": 14,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "VerdanturfTown_EventScript_WandasHouseSign"
+      "script": "VerdanturfTown_EventScript_TitosDeliSign"
     },
     {
       "type": "sign",
@@ -196,6 +196,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VerdanturfTown_EventScript_RusturfTunnelSign"
+    },
+    {
+      "type": "sign",
+      "x": 16,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "VerdanturfTown_EventScript_WandasHouseSign"
     }
   ]
 }
