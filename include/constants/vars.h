@@ -282,6 +282,11 @@
 #define VAR_LAB_DUO_BEATEN          VAR_UNUSED_0x40FA // 1 once ALYSSA and NICOLE's double battle is won.
 #define VAR_LAB_SIDDANTH_STOPPED    VAR_UNUSED_0x40FB // 1 once SIDDANTH has stopped the player with his rule.
 
+#define VAR_TODD_STORY_STATE VAR_UNUSED_0x40FC
+#define TODD_STORY_ESCORT 1
+#define TODD_STORY_INTERVIEW 2
+#define TODD_STORY_HIRED 3
+
 #define VARS_END                                         0x40FF
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)
 

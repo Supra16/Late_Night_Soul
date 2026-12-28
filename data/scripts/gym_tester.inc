@@ -6,6 +6,8 @@ GymTester_EventScript_Tester::
 	lock
 	faceplayer
 	msgbox GymTester_Text_Intro, MSGBOX_DEFAULT
+	dynmultipush GymTester_Text_Todd, 17
+	dynmultipush GymTester_Text_AahilAmbush, 16
 	dynmultipush GymTester_Text_TitosDeli, 15
 	dynmultipush GymTester_Text_Supra, 14
 	dynmultipush GymTester_Text_Flygon, 13
@@ -21,8 +23,10 @@ GymTester_EventScript_Tester::
 	dynmultipush GymTester_Text_SakshamBeforeBoss, 9
 	dynmultipush GymTester_Text_SkyBirdRide, 7
 	dynmultipush GymTester_Text_Cancel, 2
-	dynmultistack 0, 0, FALSE, 6, FALSE, 15, NULL
+	dynmultistack 0, 0, FALSE, 6, FALSE, 17, NULL
 	switch VAR_RESULT
+	case 17, GymTester_EventScript_Todd
+	case 16, GymTester_EventScript_AahilAmbush
 	case 15, GymTester_EventScript_TitosDeli
 	case 14, GymTester_EventScript_Supra
 	case 13, GymTester_EventScript_Flygon
@@ -39,6 +43,43 @@ GymTester_EventScript_Tester::
 	case 7, GymTester_EventScript_SkyBirdRide
 	release
 	end
+
+GymTester_EventScript_Todd:
+	getpartysize
+	call_if_eq VAR_RESULT, 0, GymTester_EventScript_AahilTestTeam
+	special HealPlayerParty
+	clearflag FLAG_RECEIVED_POKENAV
+	clearflag FLAG_TODD_GUARD_LEFT
+	clearflag FLAG_TODD_PEEKO_RESCUED
+	cleartrainerflag TRAINER_GRUNT_RUSTURF_TUNNEL
+	checkitem ITEM_GALLERY_KEY
+	call_if_eq VAR_RESULT, TRUE, GymTester_EventScript_ToddRemoveKey
+	setvar VAR_TODD_STORY_STATE, 0
+	warp MAP_RUSTBORO_CITY, 26, 21
+	waitstate
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	release
+	end
+
+GymTester_EventScript_ToddRemoveKey:
+	removeitem ITEM_GALLERY_KEY
+	return
+
+GymTester_EventScript_AahilAmbush:
+	getpartysize
+	call_if_eq VAR_RESULT, 0, GymTester_EventScript_AahilTestTeam
+	special HealPlayerParty
+	setvar VAR_PETALBURG_WOODS_STATE, 0
+	cleartrainerflag TRAINER_GRUNT_PETALBURG_WOODS
+	warp MAP_PETALBURG_WOODS, 26, 24
+	waitstate
+	release
+	end
+
+GymTester_EventScript_AahilTestTeam:
+	givemon SPECIES_COMBUSKEN, 16, move1=MOVE_DOUBLE_KICK, move2=MOVE_EMBER, move3=MOVE_QUICK_ATTACK
+	setflag FLAG_SYS_POKEMON_GET
+	return
 
 GymTester_EventScript_TitosDeli:
 	getpartysize
@@ -561,6 +602,12 @@ GymTester_Text_SakshamLab:
 
 GymTester_Text_SkyBirdRide:
 	.string "DEWFORD: BIRD RIDE$"
+
+GymTester_Text_Todd:
+	.string "RUSTBORO: PEEKO & TODD$"
+
+GymTester_Text_AahilAmbush:
+	.string "WOODS: AAHIL AMBUSH$"
 
 GymTester_Text_TitosDeli:
 	.string "Tito's Mexican Deli$"

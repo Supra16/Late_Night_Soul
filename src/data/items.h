@@ -14592,6 +14592,20 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_OldKey,
     },
 
+    [ITEM_GALLERY_KEY] =
+    {
+        .name = ITEM_NAME("Gallery Key"),
+        .description = COMPOUND_STRING(
+            "A spare key to the\n"
+            "Gallery's hideout\n"
+            "in Rustboro City."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_BasementKey,
+        .iconPalette = gItemIconPalette_OldKey,
+    },
     [ITEM_SCANNER] =
     {
         .name = ITEM_NAME("Scanner"),

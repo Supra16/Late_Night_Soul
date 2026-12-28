@@ -138,24 +138,24 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_RUSTBORO_DEVON_EMPLOYEE",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_2",
-      "x": 30,
-      "y": 10,
+      "local_id": "LOCALID_RUSTBORO_SULLIVAN",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "x": 26,
+      "y": 20,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "RustboroCity_EventScript_DevonEmployee1",
+      "script": "RustboroCity_EventScript_Sullivan",
       "flag": "FLAG_HIDE_RUSTBORO_CITY_DEVON_EMPLOYEE_1"
     },
     {
-      "local_id": "LOCALID_RUSTBORO_GRUNT",
-      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
-      "x": 13,
-      "y": 21,
+      "local_id": "LOCALID_RUSTBORO_SURYA",
+      "graphics_id": "OBJ_EVENT_GFX_ROXANNE",
+      "x": 19,
+      "y": 20,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -163,7 +163,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_HIDE_RUSTBORO_CITY_AQUA_GRUNT"
+      "flag": "FLAG_TEMP_13"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_DEVON_EMPLOYEE",
@@ -249,7 +249,7 @@
   "warp_events": [
     {
       "x": 27,
-      "y": 19,
+      "y": 20,
       "elevation": 0,
       "dest_map": "MAP_RUSTBORO_CITY_GYM",
       "dest_warp_id": "0"
@@ -330,126 +330,16 @@
       "elevation": 0,
       "dest_map": "MAP_RUSTBORO_CITY_HOUSE3",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 28,
+      "y": 20,
+      "elevation": 0,
+      "dest_map": "MAP_RUSTBORO_CITY_GYM",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [
-    {
-      "type": "trigger",
-      "x": 23,
-      "y": 20,
-      "elevation": 3,
-      "var": "VAR_RUSTBORO_CITY_STATE",
-      "var_value": "1",
-      "script": "RustboroCity_EventScript_StolenGoodsTrigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 23,
-      "y": 21,
-      "elevation": 3,
-      "var": "VAR_RUSTBORO_CITY_STATE",
-      "var_value": "1",
-      "script": "RustboroCity_EventScript_StolenGoodsTrigger1"
-    },
-    {
-      "type": "trigger",
-      "x": 23,
-      "y": 22,
-      "elevation": 3,
-      "var": "VAR_RUSTBORO_CITY_STATE",
-      "var_value": "1",
-      "script": "RustboroCity_EventScript_StolenGoodsTrigger2"
-    },
-    {
-      "type": "trigger",
-      "x": 23,
-      "y": 23,
-      "elevation": 3,
-      "var": "VAR_RUSTBORO_CITY_STATE",
-      "var_value": "1",
-      "script": "RustboroCity_EventScript_StolenGoodsTrigger3"
-    },
-    {
-      "type": "trigger",
-      "x": 23,
-      "y": 24,
-      "elevation": 3,
-      "var": "VAR_RUSTBORO_CITY_STATE",
-      "var_value": "1",
-      "script": "RustboroCity_EventScript_StolenGoodsTrigger4"
-    },
-    {
-      "type": "trigger",
-      "x": 30,
-      "y": 9,
-      "elevation": 3,
-      "var": "VAR_RUSTBORO_CITY_STATE",
-      "var_value": "2",
-      "script": "RustboroCity_EventScript_HelpGetGoodsTrigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 29,
-      "y": 10,
-      "elevation": 3,
-      "var": "VAR_RUSTBORO_CITY_STATE",
-      "var_value": "2",
-      "script": "RustboroCity_EventScript_HelpGetGoodsTrigger1"
-    },
-    {
-      "type": "trigger",
-      "x": 30,
-      "y": 11,
-      "elevation": 3,
-      "var": "VAR_RUSTBORO_CITY_STATE",
-      "var_value": "2",
-      "script": "RustboroCity_EventScript_HelpGetGoodsTrigger2"
-    },
-    {
-      "type": "trigger",
-      "x": 30,
-      "y": 12,
-      "elevation": 3,
-      "var": "VAR_RUSTBORO_CITY_STATE",
-      "var_value": "2",
-      "script": "RustboroCity_EventScript_HelpGetGoodsTrigger3"
-    },
-    {
-      "type": "trigger",
-      "x": 30,
-      "y": 9,
-      "elevation": 3,
-      "var": "VAR_RUSTBORO_CITY_STATE",
-      "var_value": "4",
-      "script": "RustboroCity_EventScript_ReturnGoodsTrigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 31,
-      "y": 10,
-      "elevation": 3,
-      "var": "VAR_RUSTBORO_CITY_STATE",
-      "var_value": "4",
-      "script": "RustboroCity_EventScript_ReturnGoodsTrigger1"
-    },
-    {
-      "type": "trigger",
-      "x": 30,
-      "y": 11,
-      "elevation": 3,
-      "var": "VAR_RUSTBORO_CITY_STATE",
-      "var_value": "4",
-      "script": "RustboroCity_EventScript_ReturnGoodsTrigger2"
-    },
-    {
-      "type": "trigger",
-      "x": 30,
-      "y": 12,
-      "elevation": 3,
-      "var": "VAR_RUSTBORO_CITY_STATE",
-      "var_value": "4",
-      "script": "RustboroCity_EventScript_ReturnGoodsTrigger3"
-    },
     {
       "type": "trigger",
       "x": 12,
@@ -530,7 +420,7 @@
       "y": 19,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "RustboroCity_EventScript_GymSign"
+      "script": "RustboroCity_EventScript_GallerySign"
     },
     {
       "type": "sign",
@@ -603,6 +493,14 @@
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "RustboroCity_EventScript_CuttersHouseSign"
+    },
+    {
+      "type": "sign",
+      "x": 27,
+      "y": 19,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "RustboroCity_EventScript_GalleryDoor"
     }
   ]
 }

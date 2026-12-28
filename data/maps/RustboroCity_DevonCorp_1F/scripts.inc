@@ -3,6 +3,7 @@ RustboroCity_DevonCorp_1F_MapScripts::
 	.byte 0
 
 RustboroCity_DevonCorp_1F_OnTransition:
+	goto_if_ge VAR_TODD_STORY_STATE, TODD_STORY_INTERVIEW, Common_EventScript_NopReturn
 	call_if_unset FLAG_RETURNED_DEVON_GOODS, RustboroCity_DevonCorp_1F_EventScript_BlockStairs
 	end
 
@@ -33,6 +34,7 @@ RustboroCity_DevonCorp_1F_EventScript_GoodsRecovered::
 RustboroCity_DevonCorp_1F_EventScript_StairGuard::
 	lock
 	faceplayer
+	goto_if_ge VAR_TODD_STORY_STATE, TODD_STORY_INTERVIEW, RustboroCity_DevonCorp_1F_EventScript_AlwaysWelcome
 	goto_if_set FLAG_RETURNED_DEVON_GOODS, RustboroCity_DevonCorp_1F_EventScript_AlwaysWelcome
 	goto_if_set FLAG_RECOVERED_DEVON_GOODS, RustboroCity_DevonCorp_1F_EventScript_GotRobbed
 	goto_if_set FLAG_DEVON_GOODS_STOLEN, RustboroCity_DevonCorp_1F_EventScript_GotRobbed
