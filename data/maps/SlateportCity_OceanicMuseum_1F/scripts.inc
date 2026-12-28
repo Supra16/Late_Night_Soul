@@ -64,7 +64,7 @@ SlateportCity_OceanicMuseum_1F_Movement_PushPlayerBackFromCounter:
 	step_end
 
 SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt1::
-	msgbox SlateportCity_OceanicMuseum_1F_Text_AquaExistForGoodOfAll, MSGBOX_NPC
+	msgbox SlateportCity_OceanicMuseum_1F_Text_KeepingFloorQuiet, MSGBOX_NPC
 	end
 
 SlateportCity_OceanicMuseum_1F_EventScript_MuseumGrunt2::
@@ -240,22 +240,22 @@ SlateportCity_OceanicMuseum_1F_Text_CatchUpWithYourGroup:
 	.string "You're the only one who's late.\n"
 	.string "You'd better go catch up to them!$"
 
-SlateportCity_OceanicMuseum_1F_Text_AquaExistForGoodOfAll:
-	.string "We, TEAM AQUA, exist for the good\n"
-	.string "of all!$"
+SlateportCity_OceanicMuseum_1F_Text_KeepingFloorQuiet:
+	.string "GALLERY GRUNT: Anyone who asks\n"
+	.string "about upstairs goes on the list.$"
 
 SlateportCity_OceanicMuseum_1F_Text_OurBossIsntHere:
-	.string "We were told to assemble here,\n"
-	.string "so we did, but…\p"
-	.string "Our BOSS, the linchpin, isn't here.$"
+	.string "We split up to watch both exits.\n"
+	.string "Nobody leaves without us seeing.\p"
+	.string "WILL said to keep the stairs clear.$"
 
 SlateportCity_OceanicMuseum_1F_Text_WouldStuffHereMakeMeRich:
-	.string "If I ripped off the stuff here,\n"
-	.string "would it make me rich?$"
+	.string "Someone got a look at our roster.\n"
+	.string "Now we need to know what they saw.$"
 
 SlateportCity_OceanicMuseum_1F_Text_CanLearnForNefariousDeeds:
-	.string "What I learn here, I can put to use on\n"
-	.string "nefarious deeds…$"
+	.string "Every visitor gets counted twice.\n"
+	.string "Once coming in, once going out.$"
 
 SlateportCity_OceanicMuseum_1F_Text_RustboroBungled:
 	.string "If our goons didn't bungle things\n"
@@ -289,7 +289,7 @@ SlateportCity_OceanicMuseum_1F_Text_WantSeaPokemon:
 SlateportCity_OceanicMuseum_1F_Text_RememberMeTakeThis:
 	.string "Aiyeeeh!\n"
 	.string "What are you doing here?\p"
-	.string "Me? I'm the TEAM AQUA member\n"
+	.string "Me? I'm the GALLERY member\n"
 	.string "you thumped before, remember?\l"
 	.string "Back in RUSTURF TUNNEL?\p"
 	.string "Here, take this!\n"

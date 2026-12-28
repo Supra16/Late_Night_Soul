@@ -30,16 +30,20 @@ Route103_EventScript_Rival::
 	goto_if_ne VAR_UNUSED_0x40F7, 0, Route103_EventScript_ChooseSuryaPokemon
 	specialvar VAR_UNUSED_0x40F7, LateNightFindOriginalStarter
 Route103_EventScript_ChooseSuryaPokemon::
-	goto_if_eq VAR_UNUSED_0x40F7, SPECIES_CUBCHOO, Route103_EventScript_SuryaSandile
-	goto_if_eq VAR_UNUSED_0x40F7, SPECIES_GRUBBIN, Route103_EventScript_SuryaCubchoo
-	@ If an older save has no recognizable starter in the party, use Grubbin.
+	goto_if_eq VAR_UNUSED_0x40F7, SPECIES_TRAPINCH, Route103_EventScript_SuryaCubchoo
+	goto_if_eq VAR_UNUSED_0x40F7, SPECIES_CUBCHOO, Route103_EventScript_SuryaElekid
+	goto_if_eq VAR_UNUSED_0x40F7, SPECIES_ELEKID, Route103_EventScript_SuryaTrapinch
+	@ Fallback for older saves with no recognizable starter in the party.
 	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_TREECKO, Route103_Text_SuryaDefeated
 	goto Route103_EventScript_SuryaVictory
-Route103_EventScript_SuryaSandile::
-	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_MUDKIP, Route103_Text_SuryaDefeated
-	goto Route103_EventScript_SuryaVictory
 Route103_EventScript_SuryaCubchoo::
+	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_TREECKO, Route103_Text_SuryaDefeated
+	goto Route103_EventScript_SuryaVictory
+Route103_EventScript_SuryaElekid::
 	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_TORCHIC, Route103_Text_SuryaDefeated
+	goto Route103_EventScript_SuryaVictory
+Route103_EventScript_SuryaTrapinch::
+	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_MUDKIP, Route103_Text_SuryaDefeated
 Route103_EventScript_SuryaVictory::
 	setflag FLAG_UNUSED_0x02E
 	removeobject LOCALID_ROUTE103_RIVAL

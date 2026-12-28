@@ -49,8 +49,7 @@ EventScript_NoDoubleTrainerBattle::
 
 EventScript_DoNoIntroTrainerBattle::
 	setflag FLAG_SAFE_FOLLOWER_MOVEMENT
-	applymovement VAR_LAST_TALKED, Movement_RevealTrainer
-	waitmovement 0
+	call_if_ne VAR_LAST_TALKED, 0, EventScript_ApplyRevealTrainer
 	clearflag FLAG_SAFE_FOLLOWER_MOVEMENT
 	special PlayTrainerEncounterMusic
 	dotrainerbattle
@@ -98,9 +97,13 @@ EventScript_NotEnoughMonsForDoubleRematchBattle::
 
 EventScript_RevealTrainer::
 	setflag FLAG_SAFE_FOLLOWER_MOVEMENT
+	call_if_ne VAR_LAST_TALKED, 0, EventScript_ApplyRevealTrainer
+	clearflag FLAG_SAFE_FOLLOWER_MOVEMENT
+	return
+
+EventScript_ApplyRevealTrainer::
 	applymovement VAR_LAST_TALKED, Movement_RevealTrainer
 	waitmovement 0
-	clearflag FLAG_SAFE_FOLLOWER_MOVEMENT
 	return
 
 Movement_RevealTrainer:
@@ -149,8 +152,7 @@ EventSnippet_TrainerApproach::
 	return
 
 EventSnippet_RevealTrainer::
-	applymovement VAR_LAST_TALKED, Movement_RevealTrainer
-	waitmovement 0
+	call_if_ne VAR_LAST_TALKED, 0, EventScript_ApplyRevealTrainer
 	clearflag FLAG_SAFE_FOLLOWER_MOVEMENT
 	return
 

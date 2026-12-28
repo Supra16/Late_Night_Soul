@@ -5775,19 +5775,20 @@ u16 LateNightFindOriginalStarter(void)
     {
         switch (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES))
         {
+        case SPECIES_TRAPINCH:
+        case SPECIES_VIBRAVA:
+        case SPECIES_FLYGON:
+        case SPECIES_FLYGON_MEGA:
+            return SPECIES_TRAPINCH;
         case SPECIES_CUBCHOO:
-        case SPECIES_BEARTIC:
         case SPECIES_GLACIARR:
+        case SPECIES_BEARTIC:
         case SPECIES_ICEBEARD:
             return SPECIES_CUBCHOO;
-        case SPECIES_GRUBBIN:
-        case SPECIES_CHARJABUG:
-        case SPECIES_VIKAVOLT:
-            return SPECIES_GRUBBIN;
-        case SPECIES_SANDILE:
-        case SPECIES_KROKOROK:
-        case SPECIES_KROOKODILE:
-            return SPECIES_SANDILE;
+        case SPECIES_ELEKID:
+        case SPECIES_ELECTABUZZ:
+        case SPECIES_ELECTIVIRE:
+            return SPECIES_ELEKID;
         }
     }
     return SPECIES_NONE;

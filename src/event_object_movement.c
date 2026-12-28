@@ -1580,6 +1580,10 @@ static bool8 TemplateIsObstacleAndVisibleFromConnectingMap(const struct ObjectEv
 
 static bool8 ShouldInitObjectEventStateFromTemplate(const struct ObjectEventTemplate *template, bool8 isClone, s16 x, s16 y)
 {
+    // Preserve the map's object indices and ignore Scott slots in older saves.
+    if (template->graphicsId == OBJ_EVENT_GFX_SCOTT)
+        return FALSE;
+
     if (isClone && !TemplateIsObstacleAndWithinView(template, x, y))
         return FALSE;
 
@@ -3002,7 +3006,9 @@ void SpawnObjectEventsOnReturnToField(s16 x, s16 y)
     ClearPlayerAvatarInfo();
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
-        if (gObjectEvents[i].active)
+        if (gObjectEvents[i].graphicsId == OBJ_EVENT_GFX_SCOTT)
+            gObjectEvents[i].active = FALSE;
+        else if (gObjectEvents[i].active)
             SpawnObjectEventOnReturnToField(i, x, y);
     }
     CreateReflectionEffectSprites();
