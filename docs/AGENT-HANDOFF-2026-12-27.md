@@ -5,17 +5,18 @@ Prepared: **2026-12-27**
 Purpose: let another agent begin a different game feature without losing the
 current story, assets, save compatibility, or local work.
 
-**Local checkpoint update:** the user subsequently authorized committing all
-the work inventoried here. This document is included in that checkpoint on
-`integrate-teerth-main`; identify its hash with `git log` / `git rev-parse HEAD`.
-No push is part of this checkpoint. Ref hashes below describe the verified
-pre-checkpoint snapshot, not an instruction to revert to it.
+**Published checkpoint:** all game work inventoried here was committed as
+`9ac0aa1c558ae4f1253d1b355514a774a8e26e4d` and pushed to
+`integrate-teerth-main`. Pull request
+[#16](https://github.com/Supra16/Late_Night_Soul/pull/16) is open against `main`.
+This handoff update is included on the same branch. The PR has not been merged.
 
 ## 1. Read this first
 
-**The Windows repository is the authoritative, current source. The local
-checkpoint includes this work, but an unpushed checkpoint is not available
-from a fresh clone of the remote. Check the actual HEAD and working-tree status.**
+**The current source is committed and available on GitHub's
+`integrate-teerth-main` branch. A fresh clone can obtain the complete checkpoint
+by checking out that branch; `main` does not include this PR until it is merged.
+Check the actual HEAD and working-tree status before editing.**
 
 The game is a work-in-progress Pokémon Emerald GBA ROM hack based on
 `pokeemerald-expansion`. Many internal Emerald names remain deliberately:
@@ -81,25 +82,30 @@ and current `docs/` feature files for the actual local game state.
 `README.md` and parts of `COLLABORATING.md` contain older demo descriptions:
 for example, their Grubbin/Sandile starter descriptions are stale. The current
 starters are **Cubchoo / Elekid / Trapinch**. Their clean-branch Git examples
-are not instructions to switch branches in this dirty working tree.
+are not instructions to discard local edits or replace this integration branch.
 
 No `AGENTS.md` was found during the current work; recheck if one is later added.
 
 ## 3. Git, integration, and collaboration status
 
-Verified at handoff:
+Published integration state and historical reference points:
 
 | Item | Value |
 | --- | --- |
 | Current branch | `integrate-teerth-main` |
+| Published game checkpoint | `9ac0aa1c558ae4f1253d1b355514a774a8e26e4d` |
+| Published checkpoint subject | `Checkpoint Surya quests, Gallery story, and Petalburg car staging` |
+| Open PR into `main` | [#16](https://github.com/Supra16/Late_Night_Soul/pull/16) |
 | Pre-checkpoint HEAD | `78adafdcb606d630c527f1d5d3b200b6a9366687` |
 | Pre-checkpoint HEAD subject | `Merge main into Teerth integration and resolve shared IDs` |
 | Tracking branch | `late-night-soul/integrate-teerth-main` |
-| Locally cached tracking-branch hash | same `78adafd...` |
+| Tracking status | Game checkpoint pushed; this documentation update follows on the same branch |
 | Earlier pushed Teerth checkpoint | `0d5b613ffe280e5af9d18257ac4febd32bec5214` |
 | Locally cached `late-night-soul/main` | `1b0f5288a4eecfb9af20aa07edbd9203fa1f46c2` |
 
-These are local-ref observations, not a fresh fetch of GitHub.
+The checkpoint push and PR creation were confirmed. The cached `main` hash
+is a historical local-ref observation, not a claim that remote `main` has
+been freshly fetched. Review the PR's current status before integration.
 
 Historical integration context:
 
@@ -109,13 +115,13 @@ Historical integration context:
 - Nipun's main-only chapter is **not integrated into this working tree**.
   Do not assume otherwise or merge it as part of an unrelated task.
 
-### Checkpoint scope: previously uncommitted work
+### Published checkpoint scope
 
 Surya's café/recruitment/puzzles, roadblock removals, the Gallery chapter,
 custom starters/Mega Electivire, bedroom preview changes, battle rendering,
-and the Petalburg car scene previously included extensive modified and
-untracked files. They are included in the user-authorized local checkpoint
-containing this document. They have not been pushed as part of that checkpoint.
+and the Petalburg car scene are all included in the committed and pushed
+checkpoint. Generated assets, tests and the handoff are included as well.
+They can be obtained from the integration branch on GitHub.
 
 Important areas included in the checkpoint:
 
@@ -126,8 +132,8 @@ Important areas included in the checkpoint:
 - `test/lns/`, `tools/lns/`, `docs/`, `DIALOGUE.md`
 
 **Never discard changes using `git reset --hard` or `git checkout --`.**
-A clone or worktree at the old remote/base commit omits the checkpoint.
-A worktree at the new checkpoint includes committed assets, but still omits
+A clone or worktree at the old base commit omits the checkpoint.
+A worktree at the published checkpoint includes committed assets, but still omits
 any subsequent uncommitted changes. If isolation is required, verify the exact
 commit and arrange a complete, reviewed snapshot of any additional local work.
 
@@ -731,8 +737,10 @@ markers in common source formats.
 
 **This is an overlay, not a complete repository backup.** It assumes a compatible
 existing Linux build tree. It does not propagate deletions, and it does not
-include unchanged tracked files. A different machine/agent needs the correct
-base plus the full current working-tree snapshot, not just a fresh main clone.
+include unchanged tracked files. On a different machine, clone and check out
+the published `integrate-teerth-main` branch to obtain the complete committed
+source, then overlay any additional local edits if needed. A clone left on
+`main` will not contain this PR's features until the PR is merged.
 If deleting/renaming files, review stale WSL files explicitly; do not broadly
 delete either tree.
 
@@ -843,11 +851,12 @@ These are recommended checks, **not claims that they have already been played**:
 
 > Work in `C:\Users\supra\workspace\nihaal-pokemon-demo` and read
 > `docs/AGENT-HANDOFF-2026-12-27.md` before editing. The branch is
-> `integrate-teerth-main`. The local checkpoint containing this document includes
-> the formerly uncommitted work; its pre-checkpoint base was
-> `78adafdcb606d630c527f1d5d3b200b6a9366687`. Inspect the actual HEAD/status and
-> preserve any later edits. The checkpoint was not pushed by this commit task,
-> so a fresh remote clone may miss the current game. Latest ROM is
+> `integrate-teerth-main`. All inventoried game work is committed and pushed as
+> `9ac0aa1c558ae4f1253d1b355514a774a8e26e4d`; the branch also contains this
+> documentation update. PR #16 is open into `main`:
+> https://github.com/Supra16/Late_Night_Soul/pull/16 .
+> A fresh clone can obtain the game by checking out the integration branch.
+> Inspect the actual HEAD/status and preserve any later edits. Latest ROM is
 > `Desktop\Late Night roms\late-night-petalburg-car-approach.gba`; the baseline
 > is 133 Python checks and 67 compiled LNS tests. Petalburg's car now blocks
 > the left entrance, a striped gate blocks the right, and the player
