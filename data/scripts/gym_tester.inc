@@ -6,6 +6,7 @@ GymTester_EventScript_Tester::
 	lock
 	faceplayer
 	msgbox GymTester_Text_Intro, MSGBOX_DEFAULT
+	dynmultipush GymTester_Text_Route111Brushfire, 19
 	dynmultipush GymTester_Text_Route110Surya, 18
 	dynmultipush GymTester_Text_Todd, 17
 	dynmultipush GymTester_Text_AahilAmbush, 16
@@ -24,8 +25,9 @@ GymTester_EventScript_Tester::
 	dynmultipush GymTester_Text_SakshamBeforeBoss, 9
 	dynmultipush GymTester_Text_SkyBirdRide, 7
 	dynmultipush GymTester_Text_Cancel, 2
-	dynmultistack 0, 0, FALSE, 6, FALSE, 18, NULL
+	dynmultistack 0, 0, FALSE, 6, FALSE, 19, NULL
 	switch VAR_RESULT
+	case 19, GymTester_EventScript_Route111Brushfire
 	case 18, GymTester_EventScript_Route110Surya
 	case 17, GymTester_EventScript_Todd
 	case 16, GymTester_EventScript_AahilAmbush
@@ -43,6 +45,21 @@ GymTester_EventScript_Tester::
 	case 5, GymTester_EventScript_SakshamLab
 	case 9, GymTester_EventScript_SakshamBeforeBoss
 	case 7, GymTester_EventScript_SkyBirdRide
+	release
+	end
+
+GymTester_EventScript_Route111Brushfire:
+	getpartysize
+	call_if_eq VAR_RESULT, 0, GymTester_EventScript_GiveRoute110Flygon
+	settrainerflag TRAINER_NIPUN
+	clearflag FLAG_ROUTE111_BRUSHFIRE_CLEARED
+	cleartrainerflag TRAINER_GALLERY_ROUTE111_1
+	cleartrainerflag TRAINER_GALLERY_ROUTE111_2
+	setvar VAR_TEMP_4, 0
+	special HealPlayerParty
+	warp MAP_ROUTE111, 18, 105
+	waitstate
+	turnobject LOCALID_PLAYER, DIR_NORTH
 	release
 	end
 
@@ -625,6 +642,9 @@ GymTester_Text_SakshamLab:
 
 GymTester_Text_SkyBirdRide:
 	.string "DEWFORD: BIRD RIDE$"
+
+GymTester_Text_Route111Brushfire:
+	.string "Route 111: Brushfire$"
 
 GymTester_Text_Route110Surya:
 	.string "Route 110: Surya$"

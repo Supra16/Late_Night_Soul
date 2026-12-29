@@ -42,3 +42,19 @@ EVs: 252 Atk / 252 SpA / 6 SpD
 - Protect
 - Solar Beam
 - Dragon Claw
+
+=== PARTNER_NIPUN ===
+Name: NIPUN
+Class: Leader
+Pic: Nipun
+Gender: Male
+Music: Male
+AI: Check Bad Move / Check Viability
+
+Weezing-Galar @ Black Sludge
+Level: 24
+Ability: Levitate
+- Strange Steam
+- Sludge Bomb
+- Will-O-Wisp
+- Pain Split

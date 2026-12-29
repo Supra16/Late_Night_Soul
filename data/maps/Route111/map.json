@@ -640,6 +640,62 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route111_EventScript_RockSmashTipFatMan",
       "flag": "FLAG_HIDE_ROUTE_111_ROCK_SMASH_TIP_GUY"
+    },
+    {
+      "local_id": "LOCALID_ROUTE111_GALLERY_GRUNT_1",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+      "x": 17,
+      "y": 102,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_ROUTE111_BRUSHFIRE_CLEARED"
+    },
+    {
+      "local_id": "LOCALID_ROUTE111_GALLERY_GRUNT_2",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_F",
+      "x": 18,
+      "y": 102,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_ROUTE111_BRUSHFIRE_CLEARED"
+    },
+    {
+      "local_id": "LOCALID_ROUTE111_NIPUN",
+      "graphics_id": "OBJ_EVENT_GFX_NIPUN",
+      "x": 17,
+      "y": 106,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_4"
+    },
+    {
+      "local_id": "LOCALID_ROUTE111_FIRE_TRUCK",
+      "graphics_id": "OBJ_EVENT_GFX_FIRE_TRUCK",
+      "x": 18,
+      "y": 110,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_4"
     }
   ],
   "warp_events": [
@@ -985,6 +1041,60 @@
       "var": "TRIGGER_RUN_IMMEDIATELY",
       "var_value": "0",
       "script": "Route111_EventScript_SandstormTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 104,
+      "elevation": 3,
+      "var": "VAR_TEMP_4",
+      "var_value": "0",
+      "script": "Route111_EventScript_BrushfireTrigger_16"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 104,
+      "elevation": 3,
+      "var": "VAR_TEMP_4",
+      "var_value": "0",
+      "script": "Route111_EventScript_BrushfireTrigger_17"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 104,
+      "elevation": 3,
+      "var": "VAR_TEMP_4",
+      "var_value": "0",
+      "script": "Route111_EventScript_BrushfireTrigger_18"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 104,
+      "elevation": 3,
+      "var": "VAR_TEMP_4",
+      "var_value": "0",
+      "script": "Route111_EventScript_BrushfireTrigger_19"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 104,
+      "elevation": 3,
+      "var": "VAR_TEMP_4",
+      "var_value": "0",
+      "script": "Route111_EventScript_BrushfireTrigger_20"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 104,
+      "elevation": 3,
+      "var": "VAR_TEMP_4",
+      "var_value": "0",
+      "script": "Route111_EventScript_BrushfireTrigger_21"
     }
   ],
   "bg_events": [

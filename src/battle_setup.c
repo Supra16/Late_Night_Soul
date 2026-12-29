@@ -1074,6 +1074,8 @@ static u16 GetTrainerFlagId(u16 trainerId)
         return FLAG_UNUSED_0x2A1 + (trainerId - TRAINER_TITOS_GREEN_1);
     if (trainerId == TRAINER_GALLERY_GRANITE_SCOUT || trainerId == TRAINER_GALLERY_WILL_DAWSON)
         return FLAG_UNUSED_0x2AF + (trainerId - TRAINER_GALLERY_GRANITE_SCOUT);
+    if (trainerId == TRAINER_GALLERY_ROUTE111_1 || trainerId == TRAINER_GALLERY_ROUTE111_2)
+        return FLAG_UNUSED_0x2B4 + (trainerId - TRAINER_GALLERY_ROUTE111_1);
 #endif
     return TRAINER_FLAGS_START + trainerId;
 }
