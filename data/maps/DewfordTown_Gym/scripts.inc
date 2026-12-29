@@ -204,6 +204,7 @@ DewfordTown_Gym_EventScript_Brawly::
 
 DewfordTown_Gym_EventScript_BrawlyDefeated::
 	@ Late Night Soul: no flash animation; the sky gym is always lit.
+	msgbox DewfordTown_Gym_Text_Splitwise, MSGBOX_DEFAULT
 	msgbox DewfordTown_Gym_Text_HaveYourBadge, MSGBOX_DEFAULT
 	message DewfordTown_Gym_Text_ReceivedKnuckleBadge
 	waitmessage
@@ -216,15 +217,8 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
 	call Common_EventScript_SetGymTrainers
 	call DewfordTown_Gym_EventScript_GiveBinoculars
 	closemessage
-	delay 30
-	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox DewfordTown_Gym_Text_RegisteredBrawly, MSGBOX_DEFAULT
-	waitfanfare
-	closemessage
-	delay 30
 	setflag FLAG_ENABLE_BRAWLY_MATCH_CALL
-	setvar VAR_ROXANNE_CALL_STEP_COUNTER, 0
-	setflag FLAG_ENABLE_ROXANNE_FIRST_CALL
+	msgbox DewfordTown_Gym_Text_MeetAtDock, MSGBOX_DEFAULT
 	release
 	end
 
@@ -262,7 +256,7 @@ DewfordTown_Gym_EventScript_HandOverBinoculars::
 
 DewfordTown_Gym_EventScript_BrawlyRematch::
 	@ Late Night Soul: the rematch reuses the first battle's lines.
-	trainerbattle_rematch_double TRAINER_BRAWLY_1, DewfordTown_Gym_Text_BrawlyIntro, DewfordTown_Gym_Text_BrawlyDefeat, DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons
+	trainerbattle_rematch_double TRAINER_BRAWLY_1, DewfordTown_Gym_Text_RematchIntro, DewfordTown_Gym_Text_BrawlyDefeat, DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons
 	msgbox DewfordTown_Gym_Text_BrawlyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -464,7 +458,12 @@ DewfordTown_Gym_Text_BrawlyIntro:
 	.string "SID: You made it past my XATU!\p"
 	.string "Tell you what. I'll give you the\n"
 	.string "GYM BADGE for ¥1,000,000.\p"
-	.string "…\p"
+	.string "{PLAYER}: I found out at the\n"
+	.string "GALLERY hideout they paid you.\p"
+	.string "Really, SID? All this prestige and\n"
+	.string "you sell out for sixty bucks?\p"
+	.string "SID: Someone from a public school\n"
+	.string "wouldn't understand.\p"
 	.string "But based on your outfit… nvm.\n"
 	.string "Let's just battle.$"
 
@@ -477,6 +476,25 @@ DewfordTown_Gym_Text_BrawlyDefeat:
 DewfordTown_Gym_Text_ReceivedKnuckleBadge:
 	.string "{PLAYER} received the SKY BADGE\n"
 	.string "from SID.$"
+
+DewfordTown_Gym_Text_Splitwise:
+	.string "SID: I had to take the sixty bucks!\p"
+	.string "You guys haven't settled up on\n"
+	.string "Splitwise in months!\p"
+	.string "{PLAYER}: Okay, okay. If I get\n"
+	.string "everyone at the bool to pay you\l"
+	.string "back, will you pull up?\p"
+	.string "SID: …Fine. I'll pull up for a bit\n"
+	.string "to get my money. I'm probably\l"
+	.string "going home early, though.$"
+
+DewfordTown_Gym_Text_MeetAtDock:
+	.string "SID: Need a ride to the mainland?\n"
+	.string "Meet me and ALTARIA at the dock.$"
+
+DewfordTown_Gym_Text_RematchIntro:
+	.string "SID: Back for a rematch? Let's see\n"
+	.string "if you can do it twice.$"
 
 DewfordTown_Gym_Text_HaveYourBadge:
 	.string "SID: Have your badge.$"
@@ -492,13 +510,11 @@ DewfordTown_Gym_Text_HandedBinoculars:
 	.string "SID handed over his\n"
 	.string "PATAGONIA BINOCULARS.$"
 
-DewfordTown_Gym_Text_RegisteredBrawly:
-	.string "Registered GYM LEADER SID\n"
-	.string "in the POKéNAV.$"
-
 DewfordTown_Gym_Text_BrawlyPostBattle:
 	.string "SID: I wish PATAGONIA made\n"
-	.string "glasses too.$"
+	.string "glasses too.\p"
+	.string "Anyway, meet me at the dock\n"
+	.string "when you're ready.$"
 
 DewfordTown_Gym_Text_GymStatue:
 	.string "DEWFORD TOWN POKéMON GYM$"

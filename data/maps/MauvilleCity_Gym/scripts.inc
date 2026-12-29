@@ -265,16 +265,24 @@ FireStation_EventScript_PoleTooSlick:
 
 FireStation_EventScript_NipunDefeated:
 	msgbox FireStation_Text_QuoteOfTheDay, MSGBOX_DEFAULT
-	msgbox FireStation_Text_ExesUpstairs, MSGBOX_DEFAULT
+	closemessage
 	playse SE_SWITCH
 	call FireStation_LiftBarrier
 	special DrawWholeMapView
+	msgbox FireStation_Text_CrewPutsOutFires, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playse SE_M_HYDRO_PUMP
+	waitse
+	delay 20
+	fadescreen FADE_FROM_BLACK
+	msgbox FireStation_Text_NipunMeetAtBool, MSGBOX_DEFAULT
+	msgbox FireStation_Text_ExesUpstairs, MSGBOX_DEFAULT
 	msgbox FireStation_Text_BarrierLifted, MSGBOX_DEFAULT
 	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, FireStation_EventScript_NipunDone
 	setflag FLAG_DEFEATED_MAUVILLE_GYM
 	setflag FLAG_BADGE03_GET
 	setvar VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 3
-	clearflag FLAG_HIDE_VERDANTURF_TOWN_SCOTT
 	addvar VAR_PETALBURG_GYM_STATE, 1
 	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
 	message FireStation_Text_Badge
@@ -319,11 +327,33 @@ FireStation_Text_BarrierLifted:
 	.string "You can walk out the front door.$"
 
 FireStation_Text_QuoteOfTheDay:
-	.string "NIPUN: Quote of the day.\p"
-	.string "There's no such thing as failure.\n"
-	.string "Only steps to success.\p"
-	.string "I did just lose, though. So this\n"
-	.string "better be a pretty big step.$"
+	.string "{PLAYER}: So you tryna bool?\p"
+	.string "NIPUN: Maybe… I might have to go\n"
+	.string "to Florida, might be needed in\l"
+	.string "Ohio, and at the same time I\l"
+	.string "kinda just wanna stay home.\p"
+	.string "I have no clue what the right\n"
+	.string "thing to do is.\p"
+	.string "{PLAYER}: Quote of the day:\n"
+	.string "“If you always try to say the\l"
+	.string "right answer, then your whole\l"
+	.string "life becomes a test.”\p"
+	.string "NIPUN: Kanye?\p"
+	.string "{PLAYER}: Kanye.\p"
+	.string "NIPUN: Fuck it, I'm down.\p"
+	.string "Lemme tell the crew to put out\n"
+	.string "these fires first tho.$"
+
+FireStation_Text_CrewPutsOutFires:
+	.string "NIPUN: Station 46, roll out!\n"
+	.string "Hit the town fires now!$"
+
+FireStation_Text_NipunMeetAtBool:
+	.string "NIPUN: Alright, the crew's got\n"
+	.string "the fires covered.\p"
+	.string "I'm gonna stay behind to finish\n"
+	.string "my shift, then I'll meet you at\l"
+	.string "the bool.$"
 
 FireStation_Text_ExesUpstairs:
 	.string "{PLAYER}: Ananya and Antra are\n"

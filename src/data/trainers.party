@@ -316,7 +316,7 @@ Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_RUSTURF_TUNNEL ===
-Name: GALLERY
+Name: GRUNT
 Class: Gallery Grunt
 Pic: Aqua Grunt M
 Gender: Male
@@ -9639,30 +9639,43 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Sandile
+Trapinch
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BRENDAN_ROUTE_110_MUDKIP ===
-Name: BRENDAN
+Name: SURYA
 Class: Rival
-Pic: Brendan
+Pic: Leader Roxanne
 Gender: Male
 Music: Male
+Items: Potion / Potion
 Double Battle: No
 AI: Basic Trainer
 
-Slugma
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Wingull
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Grovyle
-Level: 20
+Matcha (SPECIES_POLTCHAGEIST)
+Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Astonish
+- Mega Drain
+- Withdraw
+- Aromatic Mist
+
+Servine
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Vine Whip
+- Leaf Tornado
+- Tackle
+- Growth
+
+Vibrava
+Level: 20
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Dragon Breath
+- Bulldoze
+- Bug Bite
+- Feint
 
 === TRAINER_BRENDAN_ROUTE_119_MUDKIP ===
 Name: BRENDAN
@@ -9694,30 +9707,43 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Force Setup First Turn
 
-Grubbin
+Cubchoo
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BRENDAN_ROUTE_110_TREECKO ===
-Name: BRENDAN
+Name: SURYA
 Class: Rival
-Pic: Brendan
+Pic: Leader Roxanne
 Gender: Male
 Music: Male
+Items: Potion / Potion
 Double Battle: No
 AI: Basic Trainer
 
-Wingull
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Lombre
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Combusken
-Level: 20
+Matcha (SPECIES_POLTCHAGEIST)
+Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Astonish
+- Mega Drain
+- Withdraw
+- Aromatic Mist
+
+Servine
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Vine Whip
+- Leaf Tornado
+- Tackle
+- Growth
+
+SPECIES_GLACIARR
+Level: 20
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Icy Wind
+- Powder Snow
+- Rock Smash
+- Brine
 
 === TRAINER_BRENDAN_ROUTE_119_TREECKO ===
 Name: BRENDAN
@@ -9749,30 +9775,43 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Cubchoo
+Elekid
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BRENDAN_ROUTE_110_TORCHIC ===
-Name: BRENDAN
+Name: SURYA
 Class: Rival
-Pic: Brendan
+Pic: Leader Roxanne
 Gender: Male
 Music: Male
+Items: Potion / Potion
 Double Battle: No
 AI: Basic Trainer
 
-Lombre
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Slugma
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Marshtomp
-Level: 20
+Matcha (SPECIES_POLTCHAGEIST)
+Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Astonish
+- Mega Drain
+- Withdraw
+- Aromatic Mist
+
+Servine
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Vine Whip
+- Leaf Tornado
+- Tackle
+- Growth
+
+Elekid
+Level: 20
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Thunder Punch
+- Quick Attack
+- Low Kick
+- Swift
 
 === TRAINER_BRENDAN_ROUTE_119_TORCHIC ===
 Name: BRENDAN
@@ -9809,25 +9848,38 @@ Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_MAY_ROUTE_110_MUDKIP ===
-Name: MAY
+Name: SURYA
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: Leader Roxanne
+Gender: Male
+Music: Male
+Items: Potion / Potion
 Double Battle: No
 AI: Basic Trainer
 
-Wingull
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Slugma
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Grovyle
-Level: 20
+Matcha (SPECIES_POLTCHAGEIST)
+Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Astonish
+- Mega Drain
+- Withdraw
+- Aromatic Mist
+
+Servine
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Vine Whip
+- Leaf Tornado
+- Tackle
+- Growth
+
+Vibrava
+Level: 20
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Dragon Breath
+- Bulldoze
+- Bug Bite
+- Feint
 
 === TRAINER_MAY_ROUTE_119_MUDKIP ===
 Name: MAY
@@ -9864,25 +9916,38 @@ Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_MAY_ROUTE_110_TREECKO ===
-Name: MAY
+Name: SURYA
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: Leader Roxanne
+Gender: Male
+Music: Male
+Items: Potion / Potion
 Double Battle: No
 AI: Basic Trainer
 
-Wingull
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Lombre
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Combusken
-Level: 20
+Matcha (SPECIES_POLTCHAGEIST)
+Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Astonish
+- Mega Drain
+- Withdraw
+- Aromatic Mist
+
+Servine
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Vine Whip
+- Leaf Tornado
+- Tackle
+- Growth
+
+SPECIES_GLACIARR
+Level: 20
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Icy Wind
+- Powder Snow
+- Rock Smash
+- Brine
 
 === TRAINER_MAY_ROUTE_119_TREECKO ===
 Name: MAY
@@ -9919,25 +9984,38 @@ Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_MAY_ROUTE_110_TORCHIC ===
-Name: MAY
+Name: SURYA
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: Leader Roxanne
+Gender: Male
+Music: Male
+Items: Potion / Potion
 Double Battle: No
 AI: Basic Trainer
 
-Lombre
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Slugma
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Marshtomp
-Level: 20
+Matcha (SPECIES_POLTCHAGEIST)
+Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Astonish
+- Mega Drain
+- Withdraw
+- Aromatic Mist
+
+Servine
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Vine Whip
+- Leaf Tornado
+- Tackle
+- Growth
+
+Elekid
+Level: 20
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Thunder Punch
+- Quick Attack
+- Low Kick
+- Swift
 
 === TRAINER_MAY_ROUTE_119_TORCHIC ===
 Name: MAY
@@ -17394,3 +17472,45 @@ EVs: 4 HP / 252 SpA / 252 Spe
 - Giga Drain
 - Ice Beam
 - Protect
+
+=== TRAINER_GALLERY_GRANITE_SCOUT ===
+Name: SCOUT
+Class: Gallery Grunt
+Pic: Aqua Grunt M
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Check Bad Move
+
+Woobat
+Level: 14
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+Sableye
+Level: 15
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_GALLERY_WILL_DAWSON ===
+Name: W. DAWSON
+Class: Gallery Admin
+Pic: Aqua Admin M
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Houndour
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Flame Charge
+- Snarl
+- Bite
+- Substitute
+
+Magmar
+Level: 21
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Flame Burst
+- Smokescreen
+- Clear Smog
+- Thunder Punch

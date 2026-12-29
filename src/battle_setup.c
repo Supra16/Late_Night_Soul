@@ -937,11 +937,6 @@ enum BattleTransition GetTrainerBattleTransition(void)
         || trainerClass == TRAINER_CLASS_MAGMA_ADMIN)
         return B_TRANSITION_MAGMA;
 
-    if (trainerClass == TRAINER_CLASS_TEAM_AQUA
-        || trainerClass == TRAINER_CLASS_AQUA_LEADER
-        || trainerClass == TRAINER_CLASS_AQUA_ADMIN)
-        return B_TRANSITION_AQUA;
-
     switch (GetTrainerBattleType(trainerId))
     {
     case TRAINER_BATTLE_TYPE_SINGLES:
@@ -1077,6 +1072,8 @@ static u16 GetTrainerFlagId(u16 trainerId)
 #if !IS_FRLG
     if (trainerId >= TRAINER_TITOS_GREEN_1 && trainerId <= TRAINER_TITOS_RED_3)
         return FLAG_UNUSED_0x2A1 + (trainerId - TRAINER_TITOS_GREEN_1);
+    if (trainerId == TRAINER_GALLERY_GRANITE_SCOUT || trainerId == TRAINER_GALLERY_WILL_DAWSON)
+        return FLAG_UNUSED_0x2AF + (trainerId - TRAINER_GALLERY_GRANITE_SCOUT);
 #endif
     return TRAINER_FLAGS_START + trainerId;
 }

@@ -23,10 +23,10 @@ BattleFrontier_ReceptionGate_EventScript_FirstTimeEntering::
 	closemessage
 	applymovement LOCALID_PLAYER, BattleFrontier_ReceptionGate_Movement_PlayerApproachCounter
 	waitmovement 0
-	goto BattleFrontier_ReceptionGate_EventScript_ScottScene
+	goto BattleFrontier_ReceptionGate_EventScript_IssueFrontierPass
 	end
 
-BattleFrontier_ReceptionGate_EventScript_ScottScene::
+BattleFrontier_ReceptionGate_EventScript_IssueFrontierPass::
 	msgbox BattleFrontier_ReceptionGate_Text_WelcomeToBattleFrontier, MSGBOX_DEFAULT
 	msgbox BattleFrontier_ReceptionGate_Text_IssueFrontierPass, MSGBOX_DEFAULT
 	playfanfare MUS_OBTAIN_ITEM
@@ -36,29 +36,6 @@ BattleFrontier_ReceptionGate_EventScript_ScottScene::
 	msgbox BattleFrontier_ReceptionGate_Text_PlacedTrainerCardInFrontierPass, MSGBOX_DEFAULT
 	setflag FLAG_SYS_FRONTIER_PASS
 	msgbox BattleFrontier_ReceptionGate_Text_EnjoyBattleFrontier, MSGBOX_DEFAULT
-	msgbox BattleFrontier_ReceptionGate_Text_IfItIsntPlayerYouCame, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_FRONTIER_RECEPTION_GREETER, Common_Movement_WalkInPlaceFasterUp
-	applymovement LOCALID_FRONTIER_RECEPTION_GUIDE, Common_Movement_WalkInPlaceFasterUp
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
-	playse SE_PIN
-	applymovement LOCALID_FRONTIER_RECEPTION_GREETER, Common_Movement_ExclamationMark
-	applymovement LOCALID_FRONTIER_RECEPTION_GUIDE, Common_Movement_ExclamationMark
-	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
-	waitmovement 0
-	msgbox BattleFrontier_ReceptionGate_Text_OhMrScottGoodDay, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_FRONTIER_RECEPTION_GREETER, BattleFrontier_ReceptionGate_Movement_GreeterFaceScott
-	applymovement LOCALID_FRONTIER_RECEPTION_GUIDE, BattleFrontier_ReceptionGate_Movement_FacilityGuideFaceScott
-	applymovement LOCALID_PLAYER, BattleFrontier_ReceptionGate_Movement_PlayerFaceScott
-	applymovement LOCALID_FRONTIER_RECEPTION_SCOTT, BattleFrontier_ReceptionGate_Movement_ScottEnter
-	waitmovement 0
-	msgbox BattleFrontier_ReceptionGate_Text_ScottGreatToSeeYouHere, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_FRONTIER_RECEPTION_SCOTT, BattleFrontier_ReceptionGate_Movement_ScottExit
-	waitmovement 0
-	removeobject LOCALID_FRONTIER_RECEPTION_SCOTT
 	releaseall
 	end
 
@@ -69,54 +46,9 @@ BattleFrontier_ReceptionGate_Movement_PlayerApproachCounter:
 	walk_left
 	step_end
 
-BattleFrontier_ReceptionGate_Movement_PlayerFaceScott:
-	delay_16
-	delay_16
-	delay_16
-	delay_8
-	walk_in_place_faster_right
-	step_end
-
-@ Unused
 BattleFrontier_ReceptionGate_Movement_WalkDown:
 	walk_down
 	walk_down
-	step_end
-
-BattleFrontier_ReceptionGate_Movement_ScottEnter:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_left
-	step_end
-
-BattleFrontier_ReceptionGate_Movement_ScottExit:
-	walk_right
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	step_end
-
-BattleFrontier_ReceptionGate_Movement_GreeterFaceScott:
-	delay_16
-	delay_16
-	delay_16
-	delay_8
-	walk_in_place_faster_right
-	step_end
-
-BattleFrontier_ReceptionGate_Movement_FacilityGuideFaceScott:
-	delay_16
-	delay_16
-	delay_16
-	delay_8
-	walk_in_place_faster_left
 	step_end
 
 BattleFrontier_ReceptionGate_EventScript_Greeter::
@@ -319,24 +251,6 @@ BattleFrontier_ReceptionGate_Text_PlacedTrainerCardInFrontierPass:
 BattleFrontier_ReceptionGate_Text_EnjoyBattleFrontier:
 	.string "We hope you enjoy all that the BATTLE\n"
 	.string "FRONTIER has to offer!$"
-
-BattleFrontier_ReceptionGate_Text_IfItIsntPlayerYouCame:
-	.string "???: Well, if it isn't {PLAYER}{KUN}!\n"
-	.string "You came out here!$"
-
-BattleFrontier_ReceptionGate_Text_OhMrScottGoodDay:
-	.string "GUIDE: Oh! MR. SCOTT, sir!\n"
-	.string "Good day to you, sir!$"
-
-BattleFrontier_ReceptionGate_Text_ScottGreatToSeeYouHere:
-	.string "SCOTT: It's great to see you here,\n"
-	.string "it really is!\p"
-	.string "I hope you'll take your time and\n"
-	.string "explore everywhere.\p"
-	.string "Naturally, I hope you'll also experience\n"
-	.string "the pure essence of battling.\p"
-	.string "I also have my quarters here, so feel\n"
-	.string "free to visit if you have time.$"
 
 BattleFrontier_ReceptionGate_Text_YourGuideToFacilities:
 	.string "I'm your guide to the various facilities\n"

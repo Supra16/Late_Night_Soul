@@ -6,6 +6,7 @@ GymTester_EventScript_Tester::
 	lock
 	faceplayer
 	msgbox GymTester_Text_Intro, MSGBOX_DEFAULT
+	dynmultipush GymTester_Text_Route110Surya, 18
 	dynmultipush GymTester_Text_Todd, 17
 	dynmultipush GymTester_Text_AahilAmbush, 16
 	dynmultipush GymTester_Text_TitosDeli, 15
@@ -23,8 +24,9 @@ GymTester_EventScript_Tester::
 	dynmultipush GymTester_Text_SakshamBeforeBoss, 9
 	dynmultipush GymTester_Text_SkyBirdRide, 7
 	dynmultipush GymTester_Text_Cancel, 2
-	dynmultistack 0, 0, FALSE, 6, FALSE, 17, NULL
+	dynmultistack 0, 0, FALSE, 6, FALSE, 18, NULL
 	switch VAR_RESULT
+	case 18, GymTester_EventScript_Route110Surya
 	case 17, GymTester_EventScript_Todd
 	case 16, GymTester_EventScript_AahilAmbush
 	case 15, GymTester_EventScript_TitosDeli
@@ -43,6 +45,27 @@ GymTester_EventScript_Tester::
 	case 7, GymTester_EventScript_SkyBirdRide
 	release
 	end
+
+GymTester_EventScript_Route110Surya:
+	getpartysize
+	call_if_eq VAR_RESULT, 0, GymTester_EventScript_GiveRoute110Flygon
+	setvar VAR_STARTER_MON, 0
+	setvar VAR_UNUSED_0x40F7, SPECIES_TRAPINCH
+	special HealPlayerParty
+	clearflag FLAG_HIDE_ROUTE_110_RIVAL
+	setvar VAR_ROUTE110_STATE, 0
+	warp MAP_ROUTE110, 34, 57
+	waitstate
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	release
+	end
+
+GymTester_EventScript_GiveRoute110Flygon:
+	givemon SPECIES_VIBRAVA, 24, move1=MOVE_DRAGON_BREATH, move2=MOVE_BULLDOZE, move3=MOVE_BUG_BITE, move4=MOVE_ROCK_SLIDE
+	givemon SPECIES_CROBAT, 23, move1=MOVE_AIR_CUTTER, move2=MOVE_BITE, move3=MOVE_POISON_FANG, move4=MOVE_QUICK_ATTACK
+	givemon SPECIES_HOUNDOOM, 23, move1=MOVE_FLAMETHROWER, move2=MOVE_CRUNCH, move3=MOVE_SLUDGE_BOMB, move4=MOVE_ROAR
+	setflag FLAG_SYS_POKEMON_GET
+	return
 
 GymTester_EventScript_Todd:
 	getpartysize
@@ -602,6 +625,9 @@ GymTester_Text_SakshamLab:
 
 GymTester_Text_SkyBirdRide:
 	.string "DEWFORD: BIRD RIDE$"
+
+GymTester_Text_Route110Surya:
+	.string "Route 110: Surya$"
 
 GymTester_Text_Todd:
 	.string "RUSTBORO: PEEKO & TODD$"

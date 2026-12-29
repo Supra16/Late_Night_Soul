@@ -363,43 +363,8 @@ MauvilleCity_EventScript_DefeatedWally::
 	setflag FLAG_DEFEATED_WALLY_MAUVILLE
 	setvar VAR_WALLY_CALL_STEP_COUNTER, 0
 	setflag FLAG_ENABLE_FIRST_WALLY_POKENAV_CALL
-	call_if_eq VAR_FACING, DIR_NORTH, MauvilleCity_EventScript_ScottApproachPlayerNorth
-	call_if_eq VAR_FACING, DIR_EAST, MauvilleCity_EventScript_ScottApproachPlayerEast
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
-	msgbox MauvilleCity_Text_ScottYouDidntHoldBack, MSGBOX_DEFAULT
-	closemessage
-	addvar VAR_SCOTT_STATE, 1
-	call_if_eq VAR_FACING, DIR_NORTH, MauvilleCity_EventScript_ScottExitNorth
-	call_if_eq VAR_FACING, DIR_EAST, MauvilleCity_EventScript_ScottExitEast
-	removeobject LOCALID_MAUVILLE_SCOTT
 	releaseall
 	end
-
-MauvilleCity_EventScript_ScottApproachPlayerNorth::
-	addobject LOCALID_MAUVILLE_SCOTT
-	applymovement LOCALID_MAUVILLE_SCOTT, MauvilleCity_Movement_ScottApproachPlayerNorth
-	waitmovement 0
-	return
-
-MauvilleCity_EventScript_ScottApproachPlayerEast::
-	setobjectxyperm LOCALID_MAUVILLE_SCOTT, 12, 13
-	addobject LOCALID_MAUVILLE_SCOTT
-	applymovement LOCALID_MAUVILLE_SCOTT, MauvilleCity_Movement_ScottApproachPlayerEast
-	waitmovement 0
-	return
-
-MauvilleCity_EventScript_ScottExitNorth::
-	applymovement LOCALID_PLAYER, MauvilleCity_Movement_PlayerWatchScottExitNorth
-	applymovement LOCALID_MAUVILLE_SCOTT, MauvilleCity_Movement_ScottExitNorth
-	waitmovement 0
-	return
-
-MauvilleCity_EventScript_ScottExitEast::
-	applymovement LOCALID_PLAYER, MauvilleCity_Movement_PlayerWatchScottExitEast
-	applymovement LOCALID_MAUVILLE_SCOTT, MauvilleCity_Movement_ScottExitEast
-	waitmovement 0
-	return
 
 MauvilleCity_EventScript_BattleWally::
 	msgbox MauvilleCity_Text_WallyHereICome, MSGBOX_DEFAULT
@@ -485,17 +450,6 @@ MauvilleCity_Movement_PlayerWatchWallyExitEast2:
 	walk_in_place_faster_left
 	step_end
 
-MauvilleCity_Movement_PlayerWatchScottExitNorth:
-	delay_16
-	walk_in_place_faster_left
-	step_end
-
-MauvilleCity_Movement_PlayerWatchScottExitEast:
-	delay_16
-	delay_16
-	walk_in_place_faster_left
-	step_end
-
 MauvilleCity_Movement_PlayerWatchWallyExitEast1:
 	delay_16
 	walk_in_place_faster_down
@@ -553,59 +507,6 @@ MauvilleCity_Movement_WallysUncleExitNorth2:
 
 MauvilleCity_Movement_WallysUncleExitEast2:
 	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	step_end
-
-MauvilleCity_Movement_ScottApproachPlayerNorth:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_in_place_faster_up
-	step_end
-
-MauvilleCity_Movement_ScottApproachPlayerEast:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_up
-	step_end
-
-MauvilleCity_Movement_ScottExitNorth:
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	step_end
-
-MauvilleCity_Movement_ScottExitEast:
-	walk_down
-	walk_left
 	walk_left
 	walk_left
 	walk_left
@@ -765,19 +666,6 @@ MauvilleCity_Text_RegisteredWally:
 	.string "Registered WALLY\n"
 	.string "in the POKéNAV.$"
 
-MauvilleCity_Text_ScottYouDidntHoldBack:
-	.string "SCOTT: Hehe…\n"
-	.string "I was watching that match!\p"
-	.string "You're friends with that boy WALLY,\n"
-	.string "aren't you?\p"
-	.string "But you didn't hold anything back\n"
-	.string "and beat him impressively.\p"
-	.string "Yeah! That's what a real POKéMON\n"
-	.string "battle is all about!\p"
-	.string "I idolize TRAINERS like that!\p"
-	.string "… … … … … …\n"
-	.string "I'll be cheering for you!$"
-
 MauvilleCity_Text_WattsonNeedFavorTakeKey:
 	.string "WATTSON: Oh, {PLAYER}{KUN}!\n"
 	.string "You look like you have a lot of zip!\l"
@@ -817,6 +705,8 @@ MauvilleCity_Text_WattsonYoungTakeCharge:
 MauvilleCity_Text_BoyFire:
 	.string "Every time I look up, another\n"
 	.string "roof's on fire.\p"
+	.string "Someone swept past with\n"
+	.string "flamethrowers and lit the block!\p"
 	.string "Where are the fire trucks?$"
 
 MauvilleCity_Text_BoyAfterFire:
@@ -825,10 +715,10 @@ MauvilleCity_Text_BoyAfterFire:
 	.string "back up and running.$"
 
 MauvilleCity_Text_ManiacFire:
-	.string "I heard a bunch of shouting\n"
-	.string "upstairs at Station 46.\p"
-	.string "Whatever's going on in there,\n"
-	.string "the trucks haven't moved.$"
+	.string "I saw people in dark coats heading\n"
+	.string "up from SLATEPORT with big cases.\p"
+	.string "Next thing I know, fires broke out,\n"
+	.string "and the trucks haven't moved.$"
 
 MauvilleCity_Text_ManiacAfterFire:
 	.string "Sounds like the chief finally got\n"
@@ -848,10 +738,10 @@ MauvilleCity_Text_WomanAfterFire:
 	.string "chief get the station running!$"
 
 MauvilleCity_Text_RichBoyFire:
-	.string "I biked over to Station 46 to see\n"
-	.string "if anyone was coming.\p"
-	.string "The crew's in there, but something\n"
-	.string "has the whole bay blocked.$"
+	.string "Smells like burnt fuel out here.\n"
+	.string "Like those flamethrower rigs.\p"
+	.string "I biked over to Station 46, and\n"
+	.string "something has the bay blocked.$"
 
 MauvilleCity_Text_RichBoyAfterFire:
 	.string "The trucks made it all the way\n"
