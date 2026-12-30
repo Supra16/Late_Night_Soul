@@ -23,6 +23,26 @@ const u8 *LNS_GetMegaReactingString(enum BattlerId battler);
 // move once the partner has fainted) and returns TRUE; otherwise FALSE and the AI decides.
 bool32 LNS_TryChooseInfightingMove(enum BattlerId battler, u32 *moveIndex, enum BattlerId *target);
 
+// Saksham lab: the insult-pair index for this battler's next infighting attack, or -1
+// when the battler isn't one of ALYSSA/NICOLE attacking their standing partner.
+s32 LNS_GetInfightingInsultIndex(enum BattlerId battler);
+
+// Battle-script hook: plays the ALYSSA/NICOLE insult pair for the current attack.
+void LNS_TryInfightingInsults(void);
+
+// Advances to the next insult pair (called by the hook after NICOLE's reply).
+void LNS_AdvanceInfightingInsults(void);
+
+// Saksham lab: TRUE when the battler is SAKSHAM's Sakbot (SPECIES_ROTOM_SAKSHAM).
+bool32 LNS_IsSakshamRotomSendOut(enum BattlerId battler);
+
+// Saksham lab: plays Sakbot's one-time send-out line before it enters battle.
+void LNS_TrySakshamRotomSendOutFainted(void);
+void LNS_TrySakshamRotomSendOutAttacker(void);
+
+// Saksham lab: keeps Sakbot as SAKSHAM's final Pokémon when switching in.
+u32 LNS_AdjustSakshamSwitchIn(enum BattlerId battler, u32 chosenMonId, s32 lastId, enum BattlerId battlerIn1, enum BattlerId battlerIn2);
+
 // Playtest shortcut: after the Gym Tester has been used, SID fields only his ace
 // (the Mega Altaria), so a test run reaches the post-battle scene fast.
 void LNS_TryShortenTestParty(struct Pokemon *party, u16 trainerNum);

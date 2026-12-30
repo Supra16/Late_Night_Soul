@@ -1,6 +1,12 @@
 #ifndef GUARD_FIELD_SPECIALS_H
 #define GUARD_FIELD_SPECIALS_H
 
+void PetalburgIntro_PrepareMap(void);
+u16 MonitorRoom_RefreshStaging(void);
+void PetalburgIntro_EnsureCar(void);
+u16 PetalburgIntro_StartApproach(void);
+u16 PetalburgIntro_PlayerNeedsRecovery(void);
+
 #include "constants/species.h"
 
 extern bool8 gBikeCyclingChallenge;
@@ -8,6 +14,8 @@ extern u8 gBikeCollisions;
 extern u16 gScrollableMultichoice_ScrollOffset;
 
 u8 GetLeadMonIndex(void);
+void OldaleTown_ClearRoadblock(void);
+void PetalburgCity_ClearRoadblock(void);
 bool8 IsDestinationBoxFull(void);
 u16 GetPCBoxToSendMon(void);
 bool8 InMultiPartnerRoom(void);

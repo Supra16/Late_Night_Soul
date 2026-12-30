@@ -1,4 +1,11 @@
 // multichoice lists
+static const struct MenuAction MultichoiceList_TeerthKumonIdentity[] =
+{
+    {COMPOUND_STRING("TEERTH")},
+    {COMPOUND_STRING("MAHIKA")},
+    {COMPOUND_STRING("GOKU")},
+};
+
 static const struct MenuAction MultichoiceList_BrineyOnDewford[] =
 {
     {COMPOUND_STRING("PETALBURG")},
@@ -1133,8 +1140,29 @@ struct MultichoiceListStruct
     u8 count;
 };
 
+static const struct MenuAction sMultichoiceList_LateNightTeleport[] =
+{
+    {COMPOUND_STRING("PETALBURG CITY")},
+    {COMPOUND_STRING("TEERTH'S CAR")},
+    {COMPOUND_STRING("NIHAAL STORY SCENE")},
+    {COMPOUND_STRING("PETALBURG ENTRANCE")},
+    {COMPOUND_STRING("RUSTBORO GYM")},
+    {COMPOUND_STRING("LAVARIDGE TOWN")},
+    {gText_Cancel2},
+};
+
+static const struct MenuAction sMultichoiceList_SuryaFollowWait[] =
+{
+    {COMPOUND_STRING("FOLLOW")},
+    {COMPOUND_STRING("WAIT")},
+    {gText_Cancel2},
+};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
+    [MULTI_TEERTH_KUMON_IDENTITY]       = MULTICHOICE(MultichoiceList_TeerthKumonIdentity),
+    [MULTI_LATE_NIGHT_TELEPORT]         = MULTICHOICE(sMultichoiceList_LateNightTeleport),
+    [MULTI_SURYA_FOLLOW_WAIT]          = MULTICHOICE(sMultichoiceList_SuryaFollowWait),
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
     [MULTI_PC]                         = MULTICHOICE(MultichoiceList_Exit),
     [MULTI_ENTERINFO]                  = MULTICHOICE(MultichoiceList_EnterInfo),

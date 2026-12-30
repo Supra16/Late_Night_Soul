@@ -103,7 +103,7 @@ EWRAM_DATA static u8 *sTrainerBattleEndScript = NULL;
 EWRAM_DATA static bool8 sShouldCheckTrainerBScript = FALSE;
 EWRAM_DATA static u8 sNoOfPossibleTrainerRetScripts = 0;
 
-// The first transition is used if the enemy Pokémon are lower level than our Pokémon.
+// The first transition is used if the enemy PokÃ©mon are lower level than our PokÃ©mon.
 // Otherwise, the second transition is used.
 static const u8 sBattleTransitionTable_Wild[][2] =
 {
@@ -943,7 +943,7 @@ enum BattleTransition GetTrainerBattleTransition(void)
         minPartyCount = 1;
         break;
     case TRAINER_BATTLE_TYPE_DOUBLES:
-        minPartyCount = 2; // double battles always at least have 2 Pokémon.
+        minPartyCount = 2; // double battles always at least have 2 PokÃ©mon.
         break;
     }
 
@@ -1071,11 +1071,11 @@ static u16 GetTrainerFlagId(u16 trainerId)
 {
 #if !IS_FRLG
     if (trainerId >= TRAINER_TITOS_GREEN_1 && trainerId <= TRAINER_TITOS_RED_3)
-        return FLAG_UNUSED_0x2A1 + (trainerId - TRAINER_TITOS_GREEN_1);
+        return FLAG_TITOS_TRAINER_FLAGS_START + (trainerId - TRAINER_TITOS_GREEN_1);
     if (trainerId == TRAINER_GALLERY_GRANITE_SCOUT || trainerId == TRAINER_GALLERY_WILL_DAWSON)
-        return FLAG_UNUSED_0x2AF + (trainerId - TRAINER_GALLERY_GRANITE_SCOUT);
+        return FLAG_GALLERY_GRANITE_FLAGS_START + (trainerId - TRAINER_GALLERY_GRANITE_SCOUT);
     if (trainerId == TRAINER_GALLERY_ROUTE111_1 || trainerId == TRAINER_GALLERY_ROUTE111_2)
-        return FLAG_UNUSED_0x2B4 + (trainerId - TRAINER_GALLERY_ROUTE111_1);
+        return FLAG_GALLERY_ROUTE111_FLAGS_START + (trainerId - TRAINER_GALLERY_ROUTE111_1);
 #endif
     return TRAINER_FLAGS_START + trainerId;
 }

@@ -1027,10 +1027,10 @@
     {
       "id": "LAYOUT_RUSTBORO_CITY_GYM",
       "name": "RustboroCity_Gym_Layout",
-      "width": 11,
-      "height": 20,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_RustboroGym",
+      "width": 20,
+      "height": 30,
+      "primary_tileset": "gTileset_MonitorRoomPrimary",
+      "secondary_tileset": "gTileset_MonitorRoomSecondary",
       "border_filepath": "data/layouts/RustboroCity_Gym/border.bin",
       "blockdata_filepath": "data/layouts/RustboroCity_Gym/map.bin",
       "layout_version": "emerald"
@@ -9333,6 +9333,105 @@
       "secondary_tileset": "gTileset_SakshamLab",
       "border_filepath": "data/layouts/SakshamLabProto/border.bin",
       "blockdata_filepath": "data/layouts/SakshamLabProto/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TEERTH_PARKING",
+      "name": "TeerthParking_Layout",
+      "width": 36,
+      "height": 50,
+      "primary_tileset": "gTileset_TeerthParkingRedesignPrimary",
+      "secondary_tileset": "gTileset_TeerthParkingRedesignSecondary",
+      "border_filepath": "data/layouts/TeerthParking/border.bin",
+      "blockdata_filepath": "data/layouts/TeerthParking/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TEERTH_CINEMA",
+      "name": "TeerthCinema_Layout",
+      "width": 31,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TeerthCinema",
+      "border_filepath": "data/layouts/TeerthCinema/border.bin",
+      "blockdata_filepath": "data/layouts/TeerthCinema/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TEERTH_PIZZA",
+      "name": "TeerthPizza_Layout",
+      "width": 17,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TeerthPizza",
+      "border_filepath": "data/layouts/TeerthPizza/border.bin",
+      "blockdata_filepath": "data/layouts/TeerthPizza/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TEERTH_KUMON",
+      "name": "TeerthKumon_Layout",
+      "width": 12,
+      "height": 11,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PokemonSchool",
+      "border_filepath": "data/layouts/TeerthKumon/border.bin",
+      "blockdata_filepath": "data/layouts/TeerthKumon/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TEERTH_PROJECTOR",
+      "name": "TeerthProjector_Layout",
+      "width": 20,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TeerthProjector",
+      "border_filepath": "data/layouts/TeerthProjector/border.bin",
+      "blockdata_filepath": "data/layouts/TeerthProjector/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SURYA_CAFE",
+      "name": "SuryaCafe_Layout",
+      "width": 19,
+      "height": 17,
+      "primary_tileset": "gTileset_SuryaCafePrimary",
+      "secondary_tileset": "gTileset_SuryaCafeSecondary",
+      "border_filepath": "data/layouts/SuryaCafe/border.bin",
+      "blockdata_filepath": "data/layouts/SuryaCafe/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SURYA_MEDITATION",
+      "name": "SuryaMeditation_Layout",
+      "width": 17,
+      "height": 14,
+      "primary_tileset": "gTileset_SuryaMeditationPrimary",
+      "secondary_tileset": "gTileset_SuryaMeditationSecondary",
+      "border_filepath": "data/layouts/SuryaMeditation/border.bin",
+      "blockdata_filepath": "data/layouts/SuryaMeditation/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SURYA_TRYOUT",
+      "name": "SuryaTryout_Layout",
+      "width": 17,
+      "height": 16,
+      "primary_tileset": "gTileset_SuryaTryoutPrimary",
+      "secondary_tileset": "gTileset_SuryaTryoutSecondary",
+      "border_filepath": "data/layouts/SuryaTryout/border.bin",
+      "blockdata_filepath": "data/layouts/SuryaTryout/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SURYA_CALENDAR",
+      "name": "SuryaCalendar_Layout",
+      "width": 33,
+      "height": 17,
+      "primary_tileset": "gTileset_SuryaCalendarPrimary",
+      "secondary_tileset": "gTileset_SuryaCalendarSecondary",
+      "border_filepath": "data/layouts/SuryaCalendar/border.bin",
+      "blockdata_filepath": "data/layouts/SuryaCalendar/map.bin",
       "layout_version": "emerald"
     },
     {

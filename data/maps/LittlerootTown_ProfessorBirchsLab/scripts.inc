@@ -74,6 +74,12 @@ LateNightOpening_EventScript_Grubbin::
 LateNightOpening_EventScript_Sandile::
 	setvar VAR_TEMP_0, SPECIES_ELEKID
 	setvar VAR_TEMP_1, 2
+LateNightOpening_EventScript_Elekid::
+	setvar VAR_TEMP_0, SPECIES_ELEKID
+	goto LateNightOpening_EventScript_PreviewStarter
+
+LateNightOpening_EventScript_Trapinch::
+	setvar VAR_TEMP_0, SPECIES_TRAPINCH
 	goto LateNightOpening_EventScript_PreviewStarter
 
 LateNightOpening_EventScript_PreviewStarter::
@@ -421,7 +427,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Cyndaquil::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Totodile::
-	goto_if_unset FLAG_SYS_POKEMON_GET, LateNightOpening_EventScript_Grubbin
+	goto_if_unset FLAG_SYS_POKEMON_GET, LateNightOpening_EventScript_Elekid
 	release
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter
 	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_WalkInPlaceFasterRight
@@ -433,7 +439,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Totodile::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Chikorita::
-	goto_if_unset FLAG_SYS_POKEMON_GET, LateNightOpening_EventScript_Sandile
+	goto_if_unset FLAG_SYS_POKEMON_GET, LateNightOpening_EventScript_Trapinch
 	release
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_AlreadyChoseJohtoStarter
 	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_WalkInPlaceFasterRight

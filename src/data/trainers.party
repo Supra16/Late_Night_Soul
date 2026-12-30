@@ -2178,8 +2178,9 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 /* Late Night Soul: ALYSSA, SAKSHAM LAB. Reuses the never-placed CINDY_2 slot. She and
    NICOLE (KAYLEE's slot) battle the player together, and src/lns_trainer_custom.c
-   makes them attack each other. One Pokémon each: three single-target attacks for
+   makes them attack each other. One PokÃƒÆ’Ã‚Â©mon each: three single-target attacks for
    the partner, and HONE CLAWS for once the partner faints (so the player is never hit). */
+
 === TRAINER_CINDY_2 ===
 Name: ALYSSA
 Class: Cooltrainer
@@ -3167,6 +3168,7 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 /* Late Night Soul: gym 2 quiz, gate 2 event trainer: "5/10 UPENN INDO HUZZ".
    Reuses Takao's slot (an old Dewford Gym trainer). Placeholder team and lines. */
+
 === TRAINER_TAKAO ===
 Name: INDO HUZZ
 Class: Upenn Huzz
@@ -4853,6 +4855,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Rollout
 
 /* The fourth Spinda's Sturdy is applied by battle_switch_in.c. */
+
 === TRAINER_NIHAAL ===
 Name: NIHAAL
 Class: Leader
@@ -4900,6 +4903,7 @@ Ability: Own Tempo
    Slaking's Wonder Guard is applied by src/lns_trainer_custom.c.
    Drifblim is the helium balloon: hit, its Air Balloon pops and Unburden doubles
    its Speed (and Acrobatics' power). */
+
 === TRAINER_BRAWLY_1 ===
 Name: SID
 Class: Leader
@@ -5049,13 +5053,13 @@ IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Will-O-Wisp
 - Pain Split
 
-Bouffalant @ Sitrus Berry
-Level: 32
+Rotom Saksham @ Sitrus Berry
+Level: 33
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Head Charge
-- Wild Charge
-- Rock Slide
-- Revenge
+- Thunderbolt
+- Shadow Ball
+- Will O Wisp
+- Hex
 
 === TRAINER_NORMAN_1 ===
 Name: NORMAN
@@ -6089,8 +6093,8 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_JOSH ===
 Name: JOSH
-Class: Youngster
-Pic: Youngster
+Class: Scientist Frlg
+Pic: Scientist Frlg
 Gender: Male
 Music: Male
 Double Battle: No
@@ -6103,10 +6107,10 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_TOMMY ===
 Name: TOMMY
-Class: Youngster
-Pic: Youngster
+Class: Team Aqua
+Pic: Aqua Grunt M
 Gender: Male
-Music: Male
+Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
@@ -7950,6 +7954,7 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 /* Late Night Soul: gym 2 quiz, gate 1 event trainer: KIMONO GIRL CAROLINE.
    Reuses Jocelyn's slot (an old Dewford Gym trainer). Placeholder team. */
+
 === TRAINER_JOCELYN ===
 Name: CAROLINE
 Class: Kimono Girl
@@ -7966,6 +7971,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 /* Late Night Soul: gym 2 quiz, gate 3 event trainer: MIKA FREITOR, who is a
    Drilbur. Class "MIKA" + name "FREITOR" shows as "MIKA FREITOR". Reuses
    Laura's slot (an old Dewford Gym trainer). */
+
 === TRAINER_LAURA ===
 Name: FREITOR
 Class: Mika
@@ -8536,6 +8542,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 /* Late Night Soul: NICOLE, SAKSHAM LAB. Reuses the never-placed KAYLEE slot; see ALYSSA
    (CINDY_2) above. */
+
 === TRAINER_KAYLEE ===
 Name: NICOLE
 Class: Lass
@@ -10767,11 +10774,11 @@ Level: 22
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_MARC ===
-Name: MARC
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Hiker
+Name: MAGATHI
+Class: Cooltrainer
+Pic: Scientist F
+Gender: Female
+Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
@@ -17057,6 +17064,32 @@ Ability: Hyper Cutter
 - Knock Off
 - Roost
 
+=== TRAINER_LEAF ===
+Name: LEAF
+Class: Rival
+Pic: Leaf
+Gender: Female
+Music: Male
+Double Battle: No
+
+Bulbasaur
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ELECTIVIRE_TESTER ===
+Name: MEGA TEST
+Class: Pkmn Trainer 1
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Electivire @ Electivirite
+Level: 100
+Ability: Motor Drive
+- Celebrate
+
 === TRAINER_SUPRA_SRI3 ===
 Name: SRI 3
 Class: Cooltrainer
@@ -17489,6 +17522,129 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Sableye
 Level: 15
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_TEERTH_CAR_1 ===
+Name: STEEB
+Class: Coach
+Pic: Youngster
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Pidgey
+Level: 18
+
+=== TRAINER_TEERTH_CAR_2 ===
+Name: ASHNA
+Class: Lass
+Pic: Lass
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+Pidgey
+Level: 19
+
+=== TRAINER_TEERTH_CAR_3 ===
+Name: SUHANI
+Class: Lass
+Pic: Lass
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+Pidgey
+Level: 20
+
+=== TRAINER_TEERTH_PROJECTOR_ASHNA ===
+Name: ASHNA
+Class: Lass
+Pic: Lass
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+Magneton
+Level: 19
+
+=== TRAINER_TEERTH_KUMON_HIRSH ===
+Name: HIRSH
+Class: Pkmn Trainer 1
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Pikachu
+Level: 18
+
+Gardevoir
+Level: 19
+
+LionShark (Gabite)
+Level: 20
+
+=== TRAINER_TEERTH ===
+Name: TEERTH
+Class: Leader
+Pic: Teerth And Partner
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Sequence Switching
+
+Olise (Cinderace)
+Level: 20
+
+BrocolliHead (Whimsicott)
+Level: 20
+
+Goldfish (Goldeen)
+Level: 21
+
+Pidgey
+Level: 22
+
+Naganadel
+Level: 25
+- Peg
+- Dragon Pulse
+- Venoshock
+- Protect
+
+=== TRAINER_TECH_TRAINER_M ===
+Name: TECH GUY
+Class: Pkmn Trainer 1
+Pic: Tech Trainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Magnemite
+Level: 20
+
+Porygon
+Level: 20
+
+=== TRAINER_TECH_TRAINER_F ===
+Name: TECH GIRL
+Class: Pkmn Trainer 1
+Pic: Tech Trainer F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+Electivire @ Electivirite
+Level: 100
+Ability: Motor Drive
+- Celebrate
 
 === TRAINER_GALLERY_WILL_DAWSON ===
 Name: W. DAWSON

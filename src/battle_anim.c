@@ -430,6 +430,9 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
     case ANIM_TYPE_GENERAL:
     default:
         sBattleAnimScriptPtr = sBattleAnims_General[animId];
+        if (animType == ANIM_TYPE_GENERAL && animId == B_ANIM_MEGA_EVOLUTION
+         && !IsContest() && GetBattlerVisualSpecies(gBattleAnimAttacker) == SPECIES_ELECTIVIRE_MEGA)
+            sBattleAnimScriptPtr = gBattleAnimGeneral_ElectivireMegaEvolution;
         break;
     case ANIM_TYPE_MOVE:
         sBattleAnimScriptPtr = GetMoveAnimationScript(animId);

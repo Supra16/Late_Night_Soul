@@ -5541,9 +5541,31 @@ static void Cmd_forcerandomswitch(void)
         enum BattlerId battlerIn2 = IsDoubleBattle() ? GetPartnerBattler(battlerIn1) : battlerIn1;
 
         struct Pokemon *party = GetBattlerParty(battlerIn1);
+        bool32 reserveTeerthAce = FALSE;
+
+        // Roar and similar effects bypass the trainer's sequential switching
+        // AI. Keep Naganadel back while any of Teerth's other Pokémon remain.
+        if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+         && TRAINER_BATTLE_PARAM.opponentA == TRAINER_TEERTH
+         && !IsOnPlayerSide(battlerIn1))
+        {
+            for (u32 i = 0; i < PARTY_SIZE; i++)
+            {
+                if (GetMonData(&party[i], MON_DATA_SPECIES) != SPECIES_NONE
+                 && GetMonData(&party[i], MON_DATA_SPECIES) != SPECIES_NAGANADEL
+                 && !GetMonData(&party[i], MON_DATA_IS_EGG)
+                 && GetMonData(&party[i], MON_DATA_HP) != 0)
+                {
+                    reserveTeerthAce = TRUE;
+                    break;
+                }
+            }
+        }
 
         for (u32 slot = 0; slot < PARTY_SIZE; slot++)
         {
+            if (reserveTeerthAce && GetMonData(&party[slot], MON_DATA_SPECIES) == SPECIES_NAGANADEL)
+                continue;
             if (GetMonData(&party[slot], MON_DATA_HP) == 0
              || GetMonData(&party[slot], MON_DATA_SPECIES) == SPECIES_NONE
              || GetMonData(&party[slot], MON_DATA_IS_EGG)
@@ -11364,10 +11386,40 @@ void BS_HandleTrainerSlideMsg(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+extern const u8 BattleScript_TeerthFaint1[];
+extern const u8 BattleScript_TeerthFaint2[];
+extern const u8 BattleScript_TeerthFaint4[];
+extern const u8 BattleScript_TeerthFaint5[];
+
 void BS_TryTrainerSlideMsgFirstOff(void)
 {
     NATIVE_ARGS(u8 battler);
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
+
+    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+     && TRAINER_BATTLE_PARAM.opponentA == TRAINER_TEERTH
+     && !IsOnPlayerSide(battler)
+      && gBattlerPartyIndexes[battler] < 4)
+    {
+        static const u8 *const scripts[] = {
+            BattleScript_TeerthFaint1,
+            BattleScript_TeerthFaint2,
+            BattleScript_TeerthFaint4,
+            BattleScript_TeerthFaint5,
+        };
+        u8 partyIndex = gBattlerPartyIndexes[battler];
+        if (!(gBattleStruct->teerthFaintSlidesShown & (1u << partyIndex)))
+        {
+            gBattleStruct->teerthFaintSlidesShown |= 1u << partyIndex;
+            BattleScriptPush(cmd->nextInstr);
+            gBattlescriptCurrInstr = scripts[partyIndex];
+        }
+        else
+        {
+            gBattlescriptCurrInstr = cmd->nextInstr;
+        }
+        return;
+    }
 
     switch (battler)
     {

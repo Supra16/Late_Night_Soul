@@ -356,7 +356,16 @@ static enum StatChangeResult DecreaseStat(struct BattleCalcValues *cv, struct St
         }
 
         StatChanged(cv, st, FALSE);
-        st->script = BattleScript_DecreaseStatChangeMessage;
+        // Queued secondary stat changes run through trystatchanges with
+        // cv->move set to MOVE_NONE; identify Peg's own effect by its script.
+        if (gCurrentMove == MOVE_PEG
+         && gBattlescriptCurrInstr == BattleScript_MoveEffectStatChange
+         && st->stat == STAT_SPEED
+         && cv->battlerDef == gBattlerTarget && !st->passiveStatChange
+         && !st->ignoreMirrorArmored)
+            st->script = BattleScript_PegStatChangeMessage;
+        else
+            st->script = BattleScript_DecreaseStatChangeMessage;
         TryPlayStatChangeAnimation(cv, st);
     }
 

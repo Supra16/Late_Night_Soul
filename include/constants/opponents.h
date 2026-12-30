@@ -859,9 +859,25 @@
 #define TRAINER_SUPRA_SRI3                        852
 #define TRAINER_SUPRA_PRINEET         853
 #define TRAINER_SUPRA_EAST_DELEGATE          854
-#define TRAINER_NIHAAL                      855
+#define TRAINER_RED                         874
+#define TRAINER_LEAF                        875
+// Unused placeholder reclaimed for a repeatable front-sprite demonstration.
+#define TRAINER_ELECTIVIRE_TESTER           876
+#define TRAINER_BRENDAN_PLACEHOLDER         TRAINER_ELECTIVIRE_TESTER
+#define TRAINER_MAY_PLACEHOLDER             877
+#define TRAINER_NIHAAL                      878
+#define TRAINER_TEERTH_CAR_1                879
+#define TRAINER_TEERTH_CAR_2                880
+#define TRAINER_TEERTH_CAR_3                881
+#define TRAINER_TEERTH                      882
+#define TRAINER_TEERTH_PROJECTOR_ASHNA      883
+#define TRAINER_TEERTH_KUMON_HIRSH          884
+#define TRAINER_TECH_TRAINER_M              885
+#define TRAINER_TECH_TRAINER_F              886
 
-// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
+
+// NOTE: Emerald IDs 0-863 now fill the reserved trainer-flag capacity.
+// Do not add trainer 864 without first reviewing the save flag allocation.
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
@@ -887,8 +903,8 @@
 #define TRAINER_GALLERY_ROUTE111_1          872
 #define TRAINER_GALLERY_ROUTE111_2          873
 
-#define TRAINERS_COUNT_EMERALD     874
-#define MAX_TRAINERS_COUNT_EMERALD 874
+#define TRAINERS_COUNT_EMERALD     887
+#define MAX_TRAINERS_COUNT_EMERALD 887
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

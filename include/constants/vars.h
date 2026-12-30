@@ -97,7 +97,8 @@
 #define VAR_POKELOT_RND1                                 0x404B // Unused if OW_USE_DAILY_SEED_FOR_VANILLA_VARIABLES is TRUE
 #define VAR_POKELOT_RND2                                 0x404C // Unused if OW_USE_DAILY_SEED_FOR_VANILLA_VARIABLES is TRUE
 #define VAR_POKELOT_PRIZE_PLACE                          0x404D
-#define VAR_UNUSED_0x404E                                0x404E // Unused Var
+#define VAR_UNUSED_0x404E                                0x404E // Unused Var (reserved; do not redefine)
+#define VAR_RUSTBORO_CRASH_BLOCK                         0x404E // Route 116 crash roadblock trigger gate (always 0)
 #define VAR_LOTAD_SIZE_RECORD                            0x404F
 #define VAR_LITTLEROOT_TOWN_STATE                        0x4050
 #define VAR_OLDALE_TOWN_STATE                            0x4051
@@ -281,6 +282,7 @@
 #define VAR_LAB_OPENING_PLAYED      VAR_UNUSED_0x40F9 // 1 once SAKSHAM's entrance scene has played.
 #define VAR_LAB_DUO_BEATEN          VAR_UNUSED_0x40FA // 1 once ALYSSA and NICOLE's double battle is won.
 #define VAR_LAB_SIDDANTH_STOPPED    VAR_UNUSED_0x40FB // 1 once SIDDANTH has stopped the player with his rule.
+#define VAR_LAB_SAKSHAM_DEFEATED    VAR_UNUSED_0x40FC // 1 once SAKSHAM is beaten (Claude Max cancelled; LAVARIDGE humans talk human again).
 
 #define VAR_TODD_STORY_STATE VAR_UNUSED_0x40FC
 #define VAR_SID_SLATEPORT_ARRIVAL VAR_UNUSED_0x40FD

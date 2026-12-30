@@ -8,12 +8,14 @@
 #include "battle_switch_in.h"
 #include "battle_controllers.h"
 #include "config_changes.h"
+#include "lns_trainer_custom.h"
 #include "constants/battle.h"
 #include "constants/moves.h"
 #include "constants/map_groups.h"
 #include "constants/opponents.h"
 
 extern const u8 BattleScript_NihaalGymSpeedDrop[];
+extern const u8 BattleScript_SakshamRotomSendOut[];
 
 static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues);
 static bool32 TryHazardsOnSwitchIn(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect, enum Hazards hazardType);
@@ -218,6 +220,10 @@ static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues)
 
     switch (gBattleStruct->eventState.battlerSwitchIn)
     {
+    case FIRST_EVENT_BLOCK_SAKSHAM_ROTOM:
+        gBattleStruct->eventState.battlerSwitchIn++;
+        // Send-out line now plays before printstring STRINGID_SWITCHINMON in battle scripts.
+        break;
     case FIRST_EVENT_BLOCK_NIHAAL_GYM:
         gBattleStruct->eventState.battlerSwitchIn++;
         if (gBattleStruct->battlerState[battler].switchIn

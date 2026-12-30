@@ -1,12 +1,85 @@
+TechTrainers_EventScript_Male::
+	lock
+	faceplayer
+	getpartysize
+	goto_if_eq VAR_RESULT, 0, TechTrainers_EventScript_NoPokemon
+	msgbox TechTrainers_Text_MaleIntro, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, TechTrainers_EventScript_Done
+	trainerbattle_no_intro TRAINER_TECH_TRAINER_M, TechTrainers_Text_MaleDefeat
+	msgbox TechTrainers_Text_Rematch, MSGBOX_DEFAULT
+	release
+	end
+
+TechTrainers_EventScript_Female::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, CountPartyAliveNonEggMons
+	goto_if_eq VAR_RESULT, 0, TechTrainers_EventScript_NoPokemon
+	msgbox TechTrainers_Text_FemaleIntro, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, TechTrainers_EventScript_Done
+	closemessage
+	@ The tech trainers were removed from Brendan's bedroom; May's Tech Girl
+	@ remains. Bind the actual interacting sprite and allow repeat battles.
+	goto_if_eq VAR_LAST_TALKED, LOCALID_MAYS_BEDROOM_TECH_GIRL, TechTrainers_FemaleBattleMay
+	goto TechTrainers_EventScript_Done
+TechTrainers_FemaleBattleMay:
+	trainerbattle LOCALID_MAYS_BEDROOM_TECH_GIRL, TRAINER_TECH_TRAINER_F, NULL, TechTrainers_Text_FemaleDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, FALSE, TRUE
+TechTrainers_FemaleAfterBattle:
+	msgbox TechTrainers_Text_Rematch, MSGBOX_DEFAULT
+	release
+	end
+
+TechTrainers_EventScript_NoPokemon:
+	msgbox TechTrainers_Text_NoPokemon, MSGBOX_DEFAULT
+TechTrainers_EventScript_Done:
+	release
+	end
+
+TechTrainers_Text_MaleIntro:
+	.string "TECH GUY: I've been debugging my\n"
+	.string "battle strategy. Want to test it?$"
+
+TechTrainers_Text_FemaleIntro:
+	.string "TECH GIRL: My only POKéMON is\n"
+	.string "ELECTIVIRE. Want to see it Mega Evolve?\p"
+	.string "It only uses CELEBRATE, so you can\n"
+	.string "take a good look at it.$"
+
+TechTrainers_Text_NoPokemon:
+	.string "Bring a POKéMON, then we can\n"
+	.string "test our teams together!$"
+
+TechTrainers_Text_MaleDefeat:
+	.string "Looks like my strategy needs\n"
+	.string "another patch!$"
+
+TechTrainers_Text_FemaleDefeat:
+	.string "Okay, that test found a few bugs!$"
+
+TechTrainers_Text_Rematch:
+	.string "Thanks for the battle! Talk to me\n"
+	.string "whenever you want another test.$"
+
 LittlerootTown_BrendansHouse_2F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_BrendansHouse_2F_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, LittlerootTown_BrendansHouse_2F_OnWarp
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, LateNightOpening_2F_OnFrame
+	map_script MAP_SCRIPT_ON_RESUME, ElectivireTester_BedroomResume
 	.byte 0
 
 LateNightOpening_2F_OnFrame:
+	map_script_2 VAR_TEMP_2, 0, ElectivireTester_BedroomFrame
 	map_script_2 VAR_TEMP_1, 0, LateNightOpening_EventScript_GroupChat
 	.2byte 0
+
+ElectivireTester_BedroomResume:
+	setvar VAR_TEMP_2, 0
+	end
+
+ElectivireTester_BedroomFrame:
+	setvar VAR_TEMP_2, 1
+	special ElectivireTester_EnsureObject
+	end
 
 LateNightOpening_EventScript_GroupChat::
 	setvar VAR_TEMP_1, 1
@@ -32,6 +105,7 @@ LateNightOpening_Text_GroupChat:
 	.string "Is he asleep?$"
 
 LittlerootTown_BrendansHouse_2F_OnTransition:
+	setvar VAR_TEMP_2, 0
 	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_POKE_BALL
 	call_if_lt VAR_LITTLEROOT_RIVAL_STATE, 2, LittlerootTown_BrendansHouse_2F_EventScript_CheckSetReadyToMeetBrendan
 	call_if_ge VAR_LITTLEROOT_RIVAL_STATE, 3, LittlerootTown_BrendansHouse_2F_EventScript_CheckShouldUpdateBrendanPos

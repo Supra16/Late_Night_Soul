@@ -11,6 +11,7 @@
 #include "battle_setup.h"
 #include "data.h"
 #include "item.h"
+#include "lns_trainer_custom.h"
 #include "party_menu.h"
 #include "pokemon.h"
 #include "random.h"
@@ -2623,21 +2624,21 @@ u32 GetMostSuitableMonToSwitchInto(enum BattlerId battler, enum SwitchType switc
     if (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SEQUENCE_SWITCHING)
     {
         bestMonId = GetNextMonInParty(party, lastId, battler, battlerIn1, battlerIn2);
-        return bestMonId;
+        return LNS_AdjustSakshamSwitchIn(battler, bestMonId, lastId, battlerIn1, battlerIn2);
     }
 
     // Only use better mon selection if AI_FLAG_SMART_MON_CHOICES is set for the trainer.
     if (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SMART_MON_CHOICES && !IsDoubleBattle()) // Double Battles aren't included in AI_FLAG_SMART_MON_CHOICE. Defaults to regular switch in logic
     {
         bestMonId = GetBestMonIntegrated(party, lastId, battler, opposingBattler, battlerIn1, battlerIn2, switchType);
-        return bestMonId;
+        return LNS_AdjustSakshamSwitchIn(battler, bestMonId, lastId, battlerIn1, battlerIn2);
     }
 
     // This all handled by the GetBestMonIntegrated function if the AI_FLAG_SMART_MON_CHOICES flag is set
     else
     {
         bestMonId = GetBestMonVanilla(party, lastId, battler, opposingBattler, battlerIn1, battlerIn2, switchType);
-        return bestMonId;
+        return LNS_AdjustSakshamSwitchIn(battler, bestMonId, lastId, battlerIn1, battlerIn2);
     }
 }
 

@@ -159,6 +159,13 @@ static enum CancelerResult CancelerAsleepOrFrozen(struct BattleCalcValues *cv)
                 {
                     result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
                 }
+                else if (cv->abilities[cv->battlerAtk] == ABILITY_DREAMERS_COURAGE)
+                {
+                    // Sleep still counts down normally and remains a real
+                    // status. Only its prevention of this action is bypassed.
+                    RecordAbilityBattle(cv->battlerAtk, ABILITY_DREAMERS_COURAGE);
+                    result = CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
+                }
                 else
                 {
                     gBattlescriptCurrInstr = BattleScript_MoveUsedIsAsleep;
@@ -4058,7 +4065,9 @@ static enum MoveEndResult MoveEndMultihitMove(struct BattleCalcValues *cv)
 
             if (gBattleMons[cv->battlerAtk].hp
              && gBattleMons[cv->battlerDef].hp
-             && (IsUsableWhileAsleepEffect(chosenEffect) || !(gBattleMons[cv->battlerAtk].status1 & STATUS1_SLEEP))
+             && (IsUsableWhileAsleepEffect(chosenEffect)
+              || cv->abilities[cv->battlerAtk] == ABILITY_DREAMERS_COURAGE
+              || !(gBattleMons[cv->battlerAtk].status1 & STATUS1_SLEEP))
              && !(gBattleMons[cv->battlerAtk].status1 & STATUS1_FREEZE))
             {
                 if (gSpecialStatuses[cv->battlerAtk].parentalBondState)

@@ -551,6 +551,34 @@ static const struct SpriteFrameImage sPicTable_Nihaal[] = {
     overworld_ascending_frames(gObjectEventPic_Nihaal, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Teerth[] = {
+    overworld_ascending_frames(gObjectEventPic_Teerth, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_TechTrainerM[] = {
+    overworld_ascending_frames(gObjectEventPic_TechTrainerM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SuryaSoccerBall[] = {
+    overworld_frame(gObjectEventPic_SuryaSoccerBall, 2, 2, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_MonitorGuard[] = {
+    overworld_frame(gObjectEventPic_MonitorGuard, 2, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_MonitorOperator[] = {
+    overworld_frame(gObjectEventPic_MonitorOperator, 4, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_TechTrainerF[] = {
+    overworld_ascending_frames(gObjectEventPic_TechTrainerF, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_TeerthPartner[] = {
+    overworld_ascending_frames(gObjectEventPic_TeerthPartner, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_SupraPassedOut[] = {
     overworld_frame(gObjectEventPic_SupraPassedOut, 4, 4, 0),
 };
@@ -625,6 +653,24 @@ static const struct SpriteFrameImage sPicTable_Alyssa[] = {
     overworld_frame(gObjectEventPic_Alyssa, 2, 4, 1),
     overworld_frame(gObjectEventPic_Alyssa, 2, 4, 2),
     overworld_frame(gObjectEventPic_Alyssa, 2, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_ScientistF[] = {
+    overworld_frame(gObjectEventPic_ScientistF, 2, 4, 0),
+    overworld_frame(gObjectEventPic_ScientistF, 2, 4, 1),
+    overworld_frame(gObjectEventPic_ScientistF, 2, 4, 2),
+    overworld_frame(gObjectEventPic_ScientistF, 2, 4, 3),
+    overworld_frame(gObjectEventPic_ScientistF, 2, 4, 3),
+    overworld_frame(gObjectEventPic_ScientistF, 2, 4, 4),
+    overworld_frame(gObjectEventPic_ScientistF, 2, 4, 4),
+    overworld_frame(gObjectEventPic_ScientistF, 2, 4, 5),
+    overworld_frame(gObjectEventPic_ScientistF, 2, 4, 5),
+    overworld_frame(gObjectEventPic_ScientistF, 2, 4, 6),
+    overworld_frame(gObjectEventPic_ScientistF, 2, 4, 6),
+    overworld_frame(gObjectEventPic_ScientistF, 2, 4, 7),
+    overworld_frame(gObjectEventPic_ScientistF, 2, 4, 7),
+    overworld_frame(gObjectEventPic_ScientistF, 2, 4, 8),
+    overworld_frame(gObjectEventPic_ScientistF, 2, 4, 8),
 };
 
 static const struct SpriteFrameImage sPicTable_LabRobot2[] = {
@@ -1268,6 +1314,30 @@ static const struct SpriteFrameImage sPicTable_Brandon[] = {
 
 static const struct SpriteFrameImage sPicTable_Yart[] = {
     overworld_frame(gObjectEventPic_Yart, 2, 2, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_TeerthCar[] = {
+    obj_frame_tiles(gObjectEventPic_TeerthCar),
+};
+
+static const struct SpriteFrameImage sPicTable_TeerthDrivingBrown[] = {
+    obj_frame_tiles(gObjectEventPic_TeerthDrivingBrown),
+};
+
+static const struct SpriteFrameImage sPicTable_TeerthDrivingRed[] = {
+    obj_frame_tiles(gObjectEventPic_TeerthDrivingRed),
+};
+
+static const struct SpriteFrameImage sPicTable_TeerthVan[] = {
+    obj_frame_tiles(gObjectEventPic_TeerthVan),
+};
+
+static const struct SpriteFrameImage sPicTable_TeerthMinivan[] = {
+    obj_frame_tiles(gObjectEventPic_TeerthMinivan),
+};
+
+static const struct SpriteFrameImage sPicTable_Route116Crash[] = {
+    obj_frame_tiles(gObjectEventPic_Route116Crash),
 };
 
 // LNS: SAKSHAM LAB liquor bottle (16x16, one frame).

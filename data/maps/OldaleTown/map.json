@@ -42,7 +42,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OldaleTown_EventScript_Girl",
-      "flag": "0"
+      "flag": "FLAG_HIDE_OLDALE_GIRL",
+      "local_id": "LOCALID_OLDALE_RETIRED_GIRL"
     },
     {
       "local_id": "LOCALID_OLDALE_MART_EMPLOYEE",
@@ -70,7 +71,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OldaleTown_EventScript_FootprintsMan",
-      "flag": "0"
+      "flag": "FLAG_HIDE_OLDALE_FOOTPRINTS_MAN"
     },
     {
       "local_id": "LOCALID_OLDALE_RIVAL",
@@ -85,6 +86,62 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OldaleTown_EventScript_Rival",
       "flag": "FLAG_HIDE_OLDALE_TOWN_RIVAL"
+    },
+    {
+      "local_id": "LOCALID_SCENIC_GALLERY_NIHAAL",
+      "graphics_id": "OBJ_EVENT_GFX_NIHAAL",
+      "x": 15,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NihaalGallery_EventScript_Remote",
+      "flag": "FLAG_NIHAAL_GALLERY_HIDE_CAST"
+    },
+    {
+      "local_id": "LOCALID_SCENIC_GALLERY_OPERATIVE",
+      "graphics_id": "OBJ_EVENT_GFX_MAGMA_MEMBER_M",
+      "x": 17,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_NIHAAL_GALLERY_HIDE_CAST"
+    },
+    {
+      "local_id": "LOCALID_SCENIC_GALLERY_DUGTRIO",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(DUGTRIO)",
+      "x": 15,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_NIHAAL_GALLERY_HIDE_CAST"
+    },
+    {
+      "local_id": "LOCALID_SCENIC_GALLERY_JT",
+      "graphics_id": "OBJ_EVENT_GFX_BOY_3",
+      "x": 6,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_NIHAAL_GALLERY_HIDE_CAST"
     }
   ],
   "warp_events": [
@@ -118,15 +175,6 @@
     }
   ],
   "coord_events": [
-    {
-      "type": "trigger",
-      "x": 0,
-      "y": 10,
-      "elevation": 3,
-      "var": "VAR_OLDALE_TOWN_STATE",
-      "var_value": "0",
-      "script": "OldaleTown_EventScript_BlockedPath"
-    },
     {
       "type": "trigger",
       "x": 8,

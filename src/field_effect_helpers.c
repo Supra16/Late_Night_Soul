@@ -343,6 +343,11 @@ u32 FldEff_Shadow(void)
     const struct ObjectEventGraphicsInfo *graphicsInfo;
     u8 spriteId;
     s32 i;
+    // This indoor study uses artwork-only contact shading. Do not attach the
+    // weather-palette cast-shadow sprites to its actors or movable crate.
+    if (gFieldEffectArguments[1] == MAP_NUM(MAP_SURYA_CALENDAR)
+     && gFieldEffectArguments[2] == MAP_GROUP(MAP_SURYA_CALENDAR))
+        return 0;
     for (i = MAX_SPRITES - 1; i > -1; i--) // Search backwards, because of CreateSpriteAtEnd
     {
         // Return early if a shadow sprite already exists
@@ -403,7 +408,9 @@ void UpdateShadowFieldEffect(struct Sprite *sprite)
             objectEvent->jumpDone = FALSE;
         }
         if (!objectEvent->active
-         || objectEvent->noShadow
+          || objectEvent->noShadow
+          || (sprite->sMapNum == MAP_NUM(MAP_SURYA_CALENDAR)
+           && sprite->sMapGroup == MAP_GROUP(MAP_SURYA_CALENDAR))
          || objectEvent->inHotSprings
          || objectEvent->inSandPile
          || gWeatherPtr->noShadows

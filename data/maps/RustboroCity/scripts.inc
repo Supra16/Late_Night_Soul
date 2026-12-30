@@ -909,3 +909,33 @@ RustboroCity_Text_GalleryDoorLocked:
 RustboroCity_Text_GallerySign:
 	.string "GALLERY MONITORING STATION\p"
 	.string "AUTHORIZED PERSONNEL ONLY.$"
+RustboroCity_EventScript_Victoria::
+	lock
+	faceplayer
+	msgbox RustboroCity_Text_VictoriaCrash, MSGBOX_DEFAULT
+	release
+	end
+
+RustboroCity_EventScript_Parth::
+	lock
+	faceplayer
+	msgbox RustboroCity_Text_ParthCrash, MSGBOX_DEFAULT
+	release
+	end
+
+RustboroCity_EventScript_Vedh::
+	lock
+	faceplayer
+	msgbox RustboroCity_Text_VedhCrash, MSGBOX_DEFAULT
+	release
+	end
+
+RustboroCity_Text_VictoriaCrash:
+	.string "VICTORIA: Oh my god, oh my god!\n"
+	.string "I'm calling the cops right now!$"
+
+RustboroCity_Text_ParthCrash:
+	.string "PARTH: My uncle's gonna kill me man$"
+
+RustboroCity_Text_VedhCrash:
+	.string "VEDH: This dumb bitch$"

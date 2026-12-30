@@ -1,0 +1,1804 @@
+{
+  "width": 20,
+  "height": 30,
+  "tile_count": 470,
+  "metatile_count": 157,
+  "palette_count": 6,
+  "entrance_carpet": {
+    "bounds": [
+      144,
+      464,
+      176,
+      480
+    ],
+    "source": "data/tilesets/secondary/generic_building",
+    "source_metatiles": [
+      844,
+      845
+    ],
+    "recolor": "neutral gray"
+  },
+  "entry": [
+    9,
+    28
+  ],
+  "stairs": [
+    8,
+    10,
+    12,
+    12
+  ],
+  "rack_banks": [
+    [
+      1,
+      14,
+      2
+    ],
+    [
+      16,
+      14,
+      2
+    ],
+    [
+      5,
+      14,
+      3
+    ],
+    [
+      11,
+      14,
+      3
+    ],
+    [
+      3,
+      19,
+      2
+    ],
+    [
+      7,
+      19,
+      2
+    ],
+    [
+      12,
+      19,
+      2
+    ],
+    [
+      16,
+      19,
+      2
+    ],
+    [
+      1,
+      23,
+      1
+    ],
+    [
+      6,
+      24,
+      6
+    ],
+    [
+      18,
+      23,
+      1
+    ]
+  ],
+  "placements": [
+    {
+      "name": "world monitor",
+      "bounds": [
+        120,
+        8,
+        200,
+        56
+      ],
+      "collision": null
+    },
+    {
+      "name": "surveillance monitor",
+      "bounds": [
+        64,
+        4,
+        88,
+        28
+      ],
+      "collision": null
+    },
+    {
+      "name": "surveillance monitor",
+      "bounds": [
+        64,
+        28,
+        88,
+        52
+      ],
+      "collision": null
+    },
+    {
+      "name": "surveillance monitor",
+      "bounds": [
+        88,
+        4,
+        112,
+        28
+      ],
+      "collision": null
+    },
+    {
+      "name": "surveillance monitor",
+      "bounds": [
+        88,
+        28,
+        112,
+        52
+      ],
+      "collision": null
+    },
+    {
+      "name": "surveillance monitor",
+      "bounds": [
+        208,
+        4,
+        232,
+        28
+      ],
+      "collision": null
+    },
+    {
+      "name": "surveillance monitor",
+      "bounds": [
+        208,
+        28,
+        232,
+        52
+      ],
+      "collision": null
+    },
+    {
+      "name": "surveillance monitor",
+      "bounds": [
+        232,
+        4,
+        256,
+        28
+      ],
+      "collision": null
+    },
+    {
+      "name": "surveillance monitor",
+      "bounds": [
+        232,
+        28,
+        256,
+        52
+      ],
+      "collision": null
+    },
+    {
+      "name": "left camera",
+      "bounds": [
+        24,
+        16,
+        40,
+        32
+      ],
+      "collision": null
+    },
+    {
+      "name": "right camera",
+      "bounds": [
+        280,
+        16,
+        296,
+        32
+      ],
+      "collision": null
+    },
+    {
+      "name": "command console",
+      "bounds": [
+        96,
+        56,
+        224,
+        104
+      ],
+      "collision": [
+        6,
+        3,
+        14,
+        6
+      ]
+    },
+    {
+      "name": "command desk",
+      "bounds": [
+        128,
+        112,
+        192,
+        144
+      ],
+      "collision": [
+        8,
+        7,
+        12,
+        9
+      ]
+    },
+    {
+      "name": "deck railing",
+      "bounds": [
+        16,
+        160,
+        64,
+        192
+      ],
+      "collision": [
+        1,
+        10,
+        4,
+        12
+      ]
+    },
+    {
+      "name": "deck railing",
+      "bounds": [
+        64,
+        160,
+        112,
+        192
+      ],
+      "collision": [
+        4,
+        10,
+        7,
+        12
+      ]
+    },
+    {
+      "name": "deck railing",
+      "bounds": [
+        112,
+        160,
+        128,
+        192
+      ],
+      "collision": [
+        7,
+        10,
+        8,
+        12
+      ]
+    },
+    {
+      "name": "deck railing",
+      "bounds": [
+        192,
+        160,
+        240,
+        192
+      ],
+      "collision": [
+        12,
+        10,
+        15,
+        12
+      ]
+    },
+    {
+      "name": "deck railing",
+      "bounds": [
+        240,
+        160,
+        288,
+        192
+      ],
+      "collision": [
+        15,
+        10,
+        18,
+        12
+      ]
+    },
+    {
+      "name": "deck railing",
+      "bounds": [
+        256,
+        160,
+        304,
+        192
+      ],
+      "collision": [
+        16,
+        10,
+        19,
+        12
+      ]
+    },
+    {
+      "name": "central stairs",
+      "bounds": [
+        128,
+        160,
+        192,
+        192
+      ],
+      "collision": null
+    },
+    {
+      "name": "power coils",
+      "bounds": [
+        64,
+        184,
+        96,
+        224
+      ],
+      "collision": [
+        4,
+        12,
+        6,
+        14
+      ]
+    },
+    {
+      "name": "drum",
+      "bounds": [
+        16,
+        192,
+        32,
+        216
+      ],
+      "collision": [
+        1,
+        12,
+        2,
+        14
+      ]
+    },
+    {
+      "name": "drum",
+      "bounds": [
+        288,
+        192,
+        304,
+        216
+      ],
+      "collision": [
+        18,
+        12,
+        19,
+        14
+      ]
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        52,
+        208,
+        60,
+        224
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        52,
+        224,
+        60,
+        240
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        52,
+        240,
+        60,
+        256
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        52,
+        256,
+        60,
+        272
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        52,
+        272,
+        60,
+        288
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        52,
+        288,
+        60,
+        304
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        52,
+        304,
+        60,
+        320
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        52,
+        320,
+        60,
+        336
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        52,
+        336,
+        60,
+        352
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        52,
+        352,
+        60,
+        368
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        52,
+        368,
+        60,
+        384
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        52,
+        384,
+        60,
+        400
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        52,
+        400,
+        60,
+        416
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        52,
+        416,
+        60,
+        432
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        116,
+        192,
+        124,
+        208
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        116,
+        208,
+        124,
+        224
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        116,
+        224,
+        124,
+        240
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        116,
+        240,
+        124,
+        256
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        116,
+        256,
+        124,
+        272
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        116,
+        272,
+        124,
+        288
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        116,
+        288,
+        124,
+        304
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        116,
+        304,
+        124,
+        320
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        116,
+        320,
+        124,
+        336
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        116,
+        336,
+        124,
+        352
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        116,
+        352,
+        124,
+        368
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        116,
+        368,
+        124,
+        384
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        212,
+        192,
+        220,
+        208
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        212,
+        208,
+        220,
+        224
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        212,
+        224,
+        220,
+        240
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        212,
+        240,
+        220,
+        256
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        212,
+        256,
+        220,
+        272
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        212,
+        272,
+        220,
+        288
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        212,
+        288,
+        220,
+        304
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        212,
+        304,
+        220,
+        320
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        212,
+        320,
+        220,
+        336
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        212,
+        336,
+        220,
+        352
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        212,
+        352,
+        220,
+        368
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        212,
+        368,
+        220,
+        384
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        212,
+        384,
+        220,
+        400
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        276,
+        256,
+        284,
+        272
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        276,
+        272,
+        284,
+        288
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        276,
+        288,
+        284,
+        304
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        276,
+        304,
+        284,
+        320
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        276,
+        320,
+        284,
+        336
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        276,
+        336,
+        284,
+        352
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        276,
+        352,
+        284,
+        368
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        276,
+        368,
+        284,
+        384
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        276,
+        384,
+        284,
+        400
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        276,
+        400,
+        284,
+        416
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        276,
+        416,
+        284,
+        432
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        276,
+        432,
+        284,
+        448
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        112,
+        224,
+        144,
+        232
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        144,
+        224,
+        176,
+        232
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        176,
+        224,
+        208,
+        232
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        80,
+        352,
+        112,
+        360
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        112,
+        352,
+        144,
+        360
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor cable",
+      "bounds": [
+        144,
+        352,
+        176,
+        360
+      ],
+      "collision": null
+    },
+    {
+      "name": "cable elbow",
+      "bounds": [
+        192,
+        224,
+        208,
+        240
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        16,
+        224,
+        32,
+        272
+      ],
+      "collision": [
+        1,
+        14,
+        2,
+        17
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        16,
+        272,
+        32,
+        276
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        32,
+        224,
+        48,
+        272
+      ],
+      "collision": [
+        2,
+        14,
+        3,
+        17
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        32,
+        272,
+        48,
+        276
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        256,
+        224,
+        272,
+        272
+      ],
+      "collision": [
+        16,
+        14,
+        17,
+        17
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        256,
+        272,
+        272,
+        276
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        272,
+        224,
+        288,
+        272
+      ],
+      "collision": [
+        17,
+        14,
+        18,
+        17
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        272,
+        272,
+        288,
+        276
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        80,
+        224,
+        96,
+        272
+      ],
+      "collision": [
+        5,
+        14,
+        6,
+        17
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        80,
+        272,
+        96,
+        276
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        96,
+        224,
+        112,
+        272
+      ],
+      "collision": [
+        6,
+        14,
+        7,
+        17
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        96,
+        272,
+        112,
+        276
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        112,
+        224,
+        128,
+        272
+      ],
+      "collision": [
+        7,
+        14,
+        8,
+        17
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        112,
+        272,
+        128,
+        276
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        176,
+        224,
+        192,
+        272
+      ],
+      "collision": [
+        11,
+        14,
+        12,
+        17
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        176,
+        272,
+        192,
+        276
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        192,
+        224,
+        208,
+        272
+      ],
+      "collision": [
+        12,
+        14,
+        13,
+        17
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        192,
+        272,
+        208,
+        276
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        208,
+        224,
+        224,
+        272
+      ],
+      "collision": [
+        13,
+        14,
+        14,
+        17
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        208,
+        272,
+        224,
+        276
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        48,
+        304,
+        64,
+        352
+      ],
+      "collision": [
+        3,
+        19,
+        4,
+        22
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        48,
+        352,
+        64,
+        356
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        64,
+        304,
+        80,
+        352
+      ],
+      "collision": [
+        4,
+        19,
+        5,
+        22
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        64,
+        352,
+        80,
+        356
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        112,
+        304,
+        128,
+        352
+      ],
+      "collision": [
+        7,
+        19,
+        8,
+        22
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        112,
+        352,
+        128,
+        356
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        128,
+        304,
+        144,
+        352
+      ],
+      "collision": [
+        8,
+        19,
+        9,
+        22
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        128,
+        352,
+        144,
+        356
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        192,
+        304,
+        208,
+        352
+      ],
+      "collision": [
+        12,
+        19,
+        13,
+        22
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        192,
+        352,
+        208,
+        356
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        208,
+        304,
+        224,
+        352
+      ],
+      "collision": [
+        13,
+        19,
+        14,
+        22
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        208,
+        352,
+        224,
+        356
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        256,
+        304,
+        272,
+        352
+      ],
+      "collision": [
+        16,
+        19,
+        17,
+        22
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        256,
+        352,
+        272,
+        356
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        272,
+        304,
+        288,
+        352
+      ],
+      "collision": [
+        17,
+        19,
+        18,
+        22
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        272,
+        352,
+        288,
+        356
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        16,
+        368,
+        32,
+        416
+      ],
+      "collision": [
+        1,
+        23,
+        2,
+        26
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        16,
+        416,
+        32,
+        420
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        96,
+        384,
+        112,
+        432
+      ],
+      "collision": [
+        6,
+        24,
+        7,
+        27
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        96,
+        432,
+        112,
+        436
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        112,
+        384,
+        128,
+        432
+      ],
+      "collision": [
+        7,
+        24,
+        8,
+        27
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        112,
+        432,
+        128,
+        436
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        128,
+        384,
+        144,
+        432
+      ],
+      "collision": [
+        8,
+        24,
+        9,
+        27
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        128,
+        432,
+        144,
+        436
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        144,
+        384,
+        160,
+        432
+      ],
+      "collision": [
+        9,
+        24,
+        10,
+        27
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        144,
+        432,
+        160,
+        436
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        160,
+        384,
+        176,
+        432
+      ],
+      "collision": [
+        10,
+        24,
+        11,
+        27
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        160,
+        432,
+        176,
+        436
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        176,
+        384,
+        192,
+        432
+      ],
+      "collision": [
+        11,
+        24,
+        12,
+        27
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        176,
+        432,
+        192,
+        436
+      ],
+      "collision": null
+    },
+    {
+      "name": "server rack",
+      "bounds": [
+        288,
+        368,
+        304,
+        416
+      ],
+      "collision": [
+        18,
+        23,
+        19,
+        26
+      ]
+    },
+    {
+      "name": "hazard marking",
+      "bounds": [
+        288,
+        416,
+        304,
+        420
+      ],
+      "collision": null
+    },
+    {
+      "name": "terminal",
+      "bounds": [
+        32,
+        320,
+        48,
+        352
+      ],
+      "collision": [
+        2,
+        20,
+        3,
+        22
+      ]
+    },
+    {
+      "name": "terminal",
+      "bounds": [
+        272,
+        320,
+        288,
+        352
+      ],
+      "collision": [
+        17,
+        20,
+        18,
+        22
+      ]
+    },
+    {
+      "name": "floor vent",
+      "bounds": [
+        32,
+        192,
+        48,
+        208
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor vent",
+      "bounds": [
+        272,
+        192,
+        288,
+        208
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor vent",
+      "bounds": [
+        48,
+        272,
+        64,
+        288
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor vent",
+      "bounds": [
+        256,
+        272,
+        272,
+        288
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor vent",
+      "bounds": [
+        32,
+        432,
+        48,
+        448
+      ],
+      "collision": null
+    },
+    {
+      "name": "floor vent",
+      "bounds": [
+        272,
+        432,
+        288,
+        448
+      ],
+      "collision": null
+    },
+    {
+      "name": "wall control",
+      "bounds": [
+        16,
+        416,
+        32,
+        432
+      ],
+      "collision": [
+        1,
+        26,
+        2,
+        27
+      ]
+    },
+    {
+      "name": "wall control",
+      "bounds": [
+        16,
+        464,
+        32,
+        480
+      ],
+      "collision": [
+        1,
+        29,
+        2,
+        30
+      ]
+    },
+    {
+      "name": "wall control",
+      "bounds": [
+        288,
+        416,
+        304,
+        432
+      ],
+      "collision": [
+        18,
+        26,
+        19,
+        27
+      ]
+    },
+    {
+      "name": "wall control",
+      "bounds": [
+        288,
+        464,
+        304,
+        480
+      ],
+      "collision": [
+        18,
+        29,
+        19,
+        30
+      ]
+    },
+    {
+      "name": "left entry gate",
+      "bounds": [
+        32,
+        424,
+        80,
+        448
+      ],
+      "collision": [
+        2,
+        26,
+        5,
+        27
+      ]
+    },
+    {
+      "name": "right entry gate",
+      "bounds": [
+        240,
+        424,
+        288,
+        448
+      ],
+      "collision": [
+        15,
+        26,
+        18,
+        27
+      ]
+    },
+    {
+      "name": "gray entrance carpet",
+      "bounds": [
+        144,
+        464,
+        176,
+        480
+      ],
+      "collision": null
+    }
+  ],
+  "source": "References/Monitor/monitor-ref.jpeg",
+  "source_hashes": {
+    "Gemini_Generated_Image_f5cc0986622e46d7 (1).png": "a2a4fef86e22325019d0d4a97bb8e31d9cb965ddb040c2306de4034c0e6c0891",
+    "Gemini_Generated_Image_f5cc0986622e46d7 (2).png": "a012241be9bb728f05fde7822cea9f3ee79e41d8abb9c62d37717360328c949a",
+    "Gemini_Generated_Image_f5cc0986622e46d7 (3).png": "6c97a2a8bfc69ef14fc079acadc380423e958ace031fc47a765fb5689aa95356",
+    "Gemini_Generated_Image_f5cc0986622e46d7 (4).png": "58a735267a011db5ce3320827cef3a5f23eaa37106a82ccef13fe8c6f4765105",
+    "Gemini_Generated_Image_f5cc0986622e46d7.png": "d544d5e5d32161f5ba6e55413e5eb1ab7b78a462d6c8239c71fe02af39b435b5",
+    "monitor-ref.jpeg": "7692d8dbed4cbdd68a4bcf230b92450711ab2041b12af29d1b26c961c6a02950"
+  }
+}

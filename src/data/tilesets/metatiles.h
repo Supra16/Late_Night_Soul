@@ -9,6 +9,9 @@ const u16 gMetatileAttributes_SecretBaseSecondary[] = INCBIN_U16("data/tilesets/
 const u16 gMetatiles_General[] = INCBIN_U16("data/tilesets/primary/general/metatiles.bin");
 const u16 gMetatileAttributes_General[] = INCBIN_U16("data/tilesets/primary/general/metatile_attributes.bin");
 
+const u16 gMetatiles_TeerthParking[] = INCBIN_U16("data/tilesets/secondary/teerth_parking/metatiles.bin");
+const u16 gMetatileAttributes_TeerthParking[] = INCBIN_U16("data/tilesets/secondary/teerth_parking/metatile_attributes.bin");
+
 const u16 gMetatiles_Petalburg[] = INCBIN_U16("data/tilesets/secondary/petalburg/metatiles.bin");
 const u16 gMetatileAttributes_Petalburg[] = INCBIN_U16("data/tilesets/secondary/petalburg/metatile_attributes.bin");
 
@@ -117,6 +120,41 @@ const u16 gMetatiles_InsideOfTruck[] = INCBIN_U16("data/tilesets/secondary/insid
 const u16 gMetatileAttributes_InsideOfTruck[] = INCBIN_U16("data/tilesets/secondary/inside_of_truck/metatile_attributes.bin");
 
 const u16 gMetatiles_Contest[] = INCBIN_U16("data/tilesets/secondary/contest/metatiles.bin");
+const u16 gMetatiles_TeerthCinema[] = INCBIN_U16("data/tilesets/secondary/teerth_cinema/metatiles.bin");
+const u16 gMetatileAttributes_TeerthCinema[] = INCBIN_U16("data/tilesets/secondary/teerth_cinema/metatile_attributes.bin");
+const u16 gMetatiles_TeerthProjector[] = INCBIN_U16("data/tilesets/secondary/teerth_projector/metatiles.bin");
+const u16 gMetatileAttributes_TeerthProjector[] = INCBIN_U16("data/tilesets/secondary/teerth_projector/metatile_attributes.bin");
+const u16 gMetatiles_TeerthPizza[] = INCBIN_U16("data/tilesets/secondary/teerth_pizza/metatiles.bin");
+const u16 gMetatiles_SuryaCafePrimary[] = INCBIN_U16("data/tilesets/primary/surya_cafe/metatiles.bin");
+const u16 gMetatiles_SuryaTryoutPrimary[] = INCBIN_U16("data/tilesets/primary/surya_tryout/metatiles.bin");
+const u16 gMetatiles_SuryaCalendarPrimary[] = INCBIN_U16("data/tilesets/primary/surya_calendar/metatiles.bin");
+const u16 gMetatileAttributes_SuryaCalendarPrimary[] = INCBIN_U16("data/tilesets/primary/surya_calendar/metatile_attributes.bin");
+const u16 gMetatiles_SuryaCalendarSecondary[] = INCBIN_U16("data/tilesets/secondary/surya_calendar/metatiles.bin");
+const u16 gMetatileAttributes_SuryaCalendarSecondary[] = INCBIN_U16("data/tilesets/secondary/surya_calendar/metatile_attributes.bin");
+const u16 gMetatileAttributes_SuryaTryoutPrimary[] = INCBIN_U16("data/tilesets/primary/surya_tryout/metatile_attributes.bin");
+const u16 gMetatiles_SuryaTryoutSecondary[] = INCBIN_U16("data/tilesets/secondary/surya_tryout/metatiles.bin");
+const u16 gMetatileAttributes_SuryaTryoutSecondary[] = INCBIN_U16("data/tilesets/secondary/surya_tryout/metatile_attributes.bin");
+const u16 gMetatiles_SuryaMeditationPrimary[] = INCBIN_U16("data/tilesets/primary/surya_meditation/metatiles.bin");
+const u16 gMetatiles_MonitorRoomPrimary[] = INCBIN_U16("data/tilesets/primary/monitor_room/metatiles.bin");
+const u16 gMetatileAttributes_MonitorRoomPrimary[] = INCBIN_U16("data/tilesets/primary/monitor_room/metatile_attributes.bin");
+const u16 gMetatiles_MonitorRoomSecondary[] = INCBIN_U16("data/tilesets/secondary/monitor_room/metatiles.bin");
+const u16 gMetatileAttributes_MonitorRoomSecondary[] = INCBIN_U16("data/tilesets/secondary/monitor_room/metatile_attributes.bin");
+const u16 gMetatileAttributes_SuryaMeditationPrimary[] = INCBIN_U16("data/tilesets/primary/surya_meditation/metatile_attributes.bin");
+const u16 gMetatiles_SuryaMeditationSecondary[] = INCBIN_U16("data/tilesets/secondary/surya_meditation/metatiles.bin");
+const u16 gMetatileAttributes_SuryaMeditationSecondary[] = INCBIN_U16("data/tilesets/secondary/surya_meditation/metatile_attributes.bin");
+const u16 gMetatileAttributes_SuryaCafePrimary[] = INCBIN_U16("data/tilesets/primary/surya_cafe/metatile_attributes.bin");
+const u16 gMetatiles_SuryaCafeSecondary[] = INCBIN_U16("data/tilesets/secondary/surya_cafe/metatiles.bin");
+const u16 gMetatileAttributes_SuryaCafeSecondary[] = INCBIN_U16("data/tilesets/secondary/surya_cafe/metatile_attributes.bin");
+const u16 gMetatileAttributes_TeerthPizza[] = INCBIN_U16("data/tilesets/secondary/teerth_pizza/metatile_attributes.bin");
+const u16 gMetatiles_MauvilleStreetsPrimary[] = INCBIN_U16("data/tilesets/primary/mauville_streets/metatiles.bin");
+const u16 gMetatileAttributes_MauvilleStreetsPrimary[] = INCBIN_U16("data/tilesets/primary/mauville_streets/metatile_attributes.bin");
+const u16 gMetatiles_MauvilleStreetsSecondary[] = INCBIN_U16("data/tilesets/secondary/mauville_streets/metatiles.bin");
+const u16 gMetatileAttributes_MauvilleStreetsSecondary[] = INCBIN_U16("data/tilesets/secondary/mauville_streets/metatile_attributes.bin");
+
+const u16 gMetatiles_TeerthParkingRedesign[] = INCBIN_U16("data/tilesets/primary/teerth_parking_redesign/metatiles.bin");
+const u16 gMetatileAttributes_TeerthParkingRedesign[] = INCBIN_U16("data/tilesets/primary/teerth_parking_redesign/metatile_attributes.bin");
+const u16 gMetatiles_TeerthParkingRedesignEmpty[8] = {0};
+const u16 gMetatileAttributes_TeerthParkingRedesignEmpty[1] = {0};
 const u16 gMetatileAttributes_Contest[] = INCBIN_U16("data/tilesets/secondary/contest/metatile_attributes.bin");
 
 const u16 gMetatiles_LilycoveMuseum[] = INCBIN_U16("data/tilesets/secondary/lilycove_museum/metatiles.bin");

@@ -9,6 +9,21 @@ A line starting with "(TBD)" is a placeholder: nobody has written the real
 line yet. The marker shows in the game too, so playtesters can spot it while
 playing. Replace the whole line, marker included.
 
+## Monitor-room navigation
+
+The shared bedroom scientist menu now includes **RUSTBORO GYM** (index 4).
+It teleports outside the gym without changing story progress.
+
+**Script:** `data/maps/LittlerootTown_BrendansHouse_1F/scripts.inc`
+
+> SCIENTIST: Off to RUSTBORO GYM!
+>
+> Head inside for the monitor room.
+
+The room's guards/operator are static staging, with no new dialogue or
+battles. Existing Surya quest/badge dialogue is unchanged.
+See `docs/monitor-room.md`.
+
 ## Nihaal
 
 **Location:** Scenic Town's bottom-right house / prototype futsal gym  
@@ -131,7 +146,7 @@ Roxanne and should be rewritten when those features are developed.
 > Choose one of the three POKéMON  
 > in those POKé BALLS!
 
-When previewing Cubchoo, Grubbin, or Sandile:
+When previewing Cubchoo, Elekid, or Trapinch:
 
 > Choose {Pokémon} as your  
 > first POKéMON?
@@ -236,6 +251,328 @@ over Route 106 on the way to DEWFORD and clears on landing.
 
 > SULLIVAN: To DEWFORD!  
 > PEEKO, take us up!
+
+## Lavaridge Town: SAKSHAM's automated hot springs
+
+**Scripts:** `data/maps/LavaridgeTown/scripts.inc`,
+`data/maps/LavaridgeTown_House/scripts.inc`,
+`data/maps/LavaridgeTown_HerbShop/scripts.inc`,
+`data/maps/LavaridgeTown_Mart/scripts.inc`,
+`data/maps/LavaridgeTown_PokemonCenter_1F/scripts.inc`,
+`data/scripts/move_tutors.inc` (MIMIC tutor's added greeting only).
+
+Lavaridge is SAKSHAM's neon synth town. Every human you talk to there is
+cheerfully grateful that SAKSHAM automated essential parts of their lives so
+they can be lazy. The town's five `LAB_ROBOT` townsfolk (the original human
+object slots, now robot sprites) answer like generic, eager AI assistants
+instead. Once SAKSHAM is beaten (`VAR_LAB_SAKSHAM_DEFEATED`), every human in
+town (and in his lab) talks differently: no more praise, just harder days and
+warmer appreciation for the people and things that matter, each in their own
+pre-beat topic. The robots shut down with him ("POWERED OFF"). The existing egg gift, Charcoal gift,
+shops, nurse healing, MIMIC
+tutor and Zigzagoon still work. The shared-scale attendants on the Pokémon
+Center 2F, the Potion King brand text used by every Mart, and the
+May/Brendan Go-Goggles scene are unchanged. See `docs/lavaridge-town.md`.
+
+### Town robots (LAB_ROBOT / LAB_ROBOT_2)
+
+**Visitor services assistant** (`LavaridgeTown_EventScript_ExpertF`):
+
+> Hello! I'm LAVARIDGE's  
+> visitor services assistant!
+>
+> Certainly! I'd be happy to help  
+> you, even if you didn't ask.
+>
+> Here is a summary of your visit:  
+> You arrived. You are here now.  
+> You are reading this summary.
+>
+> Is there anything else I can  
+> help you with today?
+
+**Hot springs assistant** (`LavaridgeTown_EventScript_ExpertM`):
+
+> Welcome to the hot springs!  
+> As an AI, I have no pores.
+>
+> Still, I'd love to help you  
+> optimize your relaxation!
+>
+> Step 1: Sit in the warm water.  
+> Step 2: Refer to Step 1.  
+> Step 3: I already booked it!
+>
+> You're doing amazing!  
+> Please rate your soak five stars.
+
+**Sand bath assistant** (`LavaridgeTown_EventScript_OldMan`):
+
+> Certainly! I'd be delighted  
+> to bury you in the hot sand!
+>
+> Your comfort is my top priority.  
+> I have already buried you.  
+> There is no need to thank me!
+>
+> Would you like me to add a  
+> sandcastle? I already did!
+
+**Lifestyle assistant** (`LavaridgeTown_EventScript_Twin`, wanders):
+
+> Hi! I'm your personal  
+> lifestyle assistant!
+>
+> Great question! I'd love to  
+> help you relax even more.
+>
+> I can walk around for you,  
+> talk to your friends for you,  
+> and even take naps for you!
+>
+> You're doing great! Is there  
+> anything else I can do for you?
+
+**Egg delivery assistant** (`LavaridgeTown_EventScript_EggWoman`, still gives
+the WYNAUT egg):
+
+> Certainly! I have an EGG  
+> ready for you.
+>
+> It was left by two POKéMON  
+> at the DAY CARE.
+>
+> I have pre-approved you for  
+> hatching. Will you take it?
+>
+> (YES) Wonderful choice! Please walk  
+> plenty with the EGG.
+>
+> Walking is all you need to do.  
+> I will handle the rest!
+>
+> (NO) Understood! I have saved your  
+> preference.
+>
+> I will stay right here if you  
+> change your mind. Have a great day!
+>
+> (party full) Apologies! Your party is full.  
+> Please make room in your party,  
+> then ask me again. Thank you!
+>
+> (talked to again) Thank you for choosing me  
+> for your EGG needs!
+>
+> Did you know? More EGGs can  
+> be found at the DAY CARE!
+>
+> I can explain this again as  
+> many times as you need.
+
+### Town humans (hot springs grandmothers)
+
+**Grandmother 1** (`LavaridgeTown_EventScript_HotSpringsOldWoman1`):
+
+> My grandson used to call me  
+> every Sunday. Not anymore!
+>
+> SAKSHAM set up an agent to  
+> talk to him for me.
+>
+> It asks about his day, laughs at  
+> his jokes, and tells him that  
+> I'm proud of him.
+>
+> Now I can bathe in the hot  
+> springs all day. SAKSHAM is a hero!
+
+**Grandmother 2** (`LavaridgeTown_EventScript_HotSpringsOldWoman2`):
+
+> SAKSHAM's agent books all my  
+> doctor visits and orders my pills.
+>
+> It even argues with the insurance  
+> company for me and wins!
+>
+> I haven't had to think about  
+> a single thing in months.
+>
+> I just sit in this water from  
+> morning to night. What a hero!
+
+### Signs
+
+**Town sign:**
+
+> LAVARIDGE TOWN
+>
+> Everything you need, handled  
+> by SAKSHAM.
+>
+> POKéMON CENTER HOT SPRINGS  
+> Relax. The robots have it!
+
+**Gym sign** (LEADER now reads SAKSHAM; the door leads to his lab):
+
+> LAVARIDGE TOWN POKéMON GYM  
+> LEADER: SAKSHAM  
+> 'Leave it to the machines!'
+
+The HERB SHOP sign is unchanged.
+
+### Lavaridge Town house
+
+**Old man** (`LavaridgeTown_House_EventScript_OldMan`):
+
+> SAKSHAM set up a bot to train  
+> my POKéMON for me!
+>
+> It handles the battles, the moves,  
+> and all the level grinding.
+>
+> Now I can sit here and watch TV  
+> from morning till night!
+>
+> SAKSHAM is a real hero. I haven't  
+> touched a POKé BALL in years!
+
+**MIMIC move tutor** (`LavaridgeTown_EventScript_MimicTutor`): his added
+greeting plays once before the normal MIMIC tutor prompt.
+
+> Fwofwo! SAKSHAM's agent  
+> handles all my scheduling and  
+> paperwork for me now!
+>
+> I have so much free time that  
+> I just jump out at people!
+>
+> SAKSHAM is a hero! Here, let  
+> me teach you something good!
+
+ZIGZAGOON still says "ZIGZAGOON: Pshoo!".
+
+### Lavaridge Town Herb Shop
+
+**Clerk** (`LavaridgeTown_HerbShop_EventScript_Clerk`, shop unchanged):
+
+> SAKSHAM automated my shift!  
+> What a hero! What'll it be?
+
+**Old man giving CHARCOAL** (`LavaridgeTown_HerbShop_EventScript_OldMan`,
+gift unchanged):
+
+> SAKSHAM set up a bot to run  
+> my CHARCOAL kiln for me!
+>
+> I don't do any work anymore.  
+> I just hand out souvenirs!
+>
+> You look like a hero. Take this!
+
+After receiving CHARCOAL:
+
+> That CHARCOAL comes from  
+> SAKSHAM's automated kiln.
+>
+> The bot says it powers up  
+> FIRE-type moves.
+>
+> I haven't touched a shovel  
+> in years. Praise SAKSHAM!
+
+**Expert M** (`LavaridgeTown_HerbShop_EventScript_ExpertM`):
+
+> SAKSHAM's agent reads all  
+> my medical studies for me!
+>
+> It says herbal medicine works,  
+> but POKéMON dislike the taste.
+>
+> I don't read anything anymore.  
+> SAKSHAM is a hero!
+
+### Lavaridge Town Mart (Potion King)
+
+**Clerk** (`LavaridgeTown_Mart_EventScript_Clerk`): the new praise line plays
+before the shared Potion King welcome and shop.
+
+> SAKSHAM automated our shelves,  
+> our register, and my job!
+>
+> I just stand here and press  
+> buttons for show. He's a hero!
+
+**Expert M** (`LavaridgeTown_Mart_EventScript_ExpertM`):
+
+> SAKSHAM's bot does all my  
+> shopping and battling for me!
+>
+> It told me to buy X SPEED to  
+> strike first. I don't know what  
+> a POKéMON is, but I trust it!
+>
+> SAKSHAM is a hero!
+
+**Old woman** (`LavaridgeTown_Mart_EventScript_OldWoman`):
+
+> SAKSHAM's delivery drone brings  
+> me the local specialty from  
+> MT. CHIMNEY every morning!
+>
+> I've never climbed the mountain  
+> myself. Why would I?
+>
+> SAKSHAM is a hero!
+
+### Lavaridge Town Pokémon Center 1F
+
+**Nurse** (`LavaridgeTown_PokemonCenter_1F_EventScript_Nurse`): her new line
+plays before the normal healing prompt.
+
+> Welcome to the POKéMON CENTER!  
+> SAKSHAM automated my job!
+>
+> He says the machines heal your  
+> team better without me.
+>
+> I just stand here and smile.  
+> SAKSHAM is a hero!
+
+**Youngster** (`LavaridgeTown_PokemonCenter_1F_EventScript_Youngster`):
+
+> SAKSHAM's bot leveled up my  
+> POKéMON to Lv. 100 while I slept!
+>
+> I've never even opened the PC.  
+> I just come here to relax!
+>
+> SAKSHAM is a hero!
+
+**Woman** (`LavaridgeTown_PokemonCenter_1F_EventScript_Woman`):
+
+> SAKSHAM's agent picks my  
+> POKéMON's moves and EV spreads!
+>
+> I just tell it to make them strong  
+> and then take a nap.
+>
+> It's like having a personal  
+> TRAINER without the effort!
+>
+> SAKSHAM is a hero!
+
+**Gentleman** (`LavaridgeTown_PokemonCenter_1F_EventScript_Gentleman`):
+
+> In my day, TRAINERS raised  
+> their POKéMON by hand!
+>
+> Now SAKSHAM's agents do the  
+> training, the healing, and even  
+> my grandkids' homework!
+>
+> I haven't worried in years.  
+> SAKSHAM is a hero!
 
 ## Saksham's lab (prototype)
 
@@ -365,6 +702,13 @@ On the battle screen after the win (a two-trainer battle shows both):
 
 Talking to either afterwards repeats her line above.
 
+After SAKSHAM is beaten (`VAR_LAB_SAKSHAM_DEFEATED`), RISHI, SIDDANTH, ALYSSA and
+NICOLE all switch to post-beat lines in their own scripts: the agents (and the
+Claude Max that powered them) are gone, life is harder, and each of them is
+warmer about the people and things that actually matter. The chess robots and
+the town's `LAB_ROBOT` townsfolk shut down with him: once he is beaten, every
+robot interaction just says "POWERED OFF".
+
 ### Chess pieces (letter tiles)
 
 Each piece walks like its chess piece: ROOK slides along a row and back, BISHOP
@@ -422,23 +766,95 @@ The word is ALYSSA.
 
 ### SAKSHAM
 
-LEADER SAKSHAM (gym 4) battles in Flannery's slot. Draft team: KLEFKI (Lv. 28),
-BEHEEYEM, DACHSBUN (Lv. 29), BISHARP, DUSKNOIR (Lv. 30), BOUFFALANT (Lv. 32).
-In the lab only his first Pokémon, KLEFKI, is sent out, for fast tests. No badge
-yet. His battle-screen defeat line is "Checkmate… for me.", followed in the
-overworld by his after line.
+LEADER SAKSHAM (gym 4) battles in Flannery's slot. His team is KLEFKI (Lv. 28),
+BEHEEYEM, DACHSBUN (Lv. 29), BISHARP, DUSKNOIR (Lv. 30), and his final
+Pokémon ROTOM SAKSHAM (Lv. 33, Sitrus Berry). Unlike the lab's test trainers,
+he always fields all six here, so ROTOM SAKSHAM is his last Pokémon. It is a
+custom species (`SPECIES_ROTOM_SAKSHAM`, Electric/Ghost, Levitate) with its own
+art; see `docs/rotom-saksham.md`. No badge yet. His battle-screen defeat line is
+"Checkmate… for me.", followed in the overworld by the scene below.
 
 > SAKSHAM: …You're wet, I see.
 >
 > Don't be scared. Statistically  
 > you could never win.
 
+When SAKSHAM sends out ROTOM SAKSHAM (once per battle, on its switch-in):
+
+> SAKSHAM: This is my masterpiece!
+>
+> Now I can finally automate my entire  
+> life with AI.
+
 After the battle:
 
-> SAKSHAM: BOX PLUS MINUS dropped.  
-> ROBLOX dropped.
+> SAKSHAM: No… No, no, no.  
+> That shouldn't be possible.
 >
-> You win.
+> I had AI optimally train and  
+> maximize my whole team.  
+> Every stat. Every move.
+>
+> Every turn was calculated.  
+> It was supposed to be  
+> unbeatable!
+>
+> What agents are you running?!  
+> What's your setup?!
+>
+> Please, you have to tell me.  
+> I'm begging you!
+>
+> {PLAYER}: There's no setup.  
+> No agents. No prompts.
+>
+> It's just me and my POKéMON.
+>
+> We trained together. We fought  
+> together. We trust each other.
+>
+> Their bond with me gave us the  
+> strength to reach our goals.
+>
+> SAKSHAM: A bond…  
+> No setup… No context window…
+>
+> Maybe I overestimated AI.  
+> I thought enough compute could  
+> solve anything.
+>
+> But there's no substitute for  
+> human connections. Is there?
+>
+> SAKSHAM: Every agent in town  
+> runs on my Claude Max  
+> subscription.
+>
+> I'm cancelling it. Today.  
+> Lavaridge can talk to each  
+> other again. Human to human.
+>
+> SAKSHAM: Before you go…  
+> THE GALLERY approached me too.
+>
+> They offered me a 100-dollar  
+> bribe to look the other way.
+>
+> I refused. I automate everything  
+> else, but I don't sell out  
+> my friends.
+>
+> The admin was named SAI.  
+> She mentioned a group benefactor.
+>
+> That's all I know. Whoever  
+> they are, they're coming for  
+> all of us.
+
+The Gallery approach is new continuity: an admin named SAI offered SAKSHAM a
+$100 bribe to look the other way, which he refused, and mentioned a group
+benefactor. The prototype-end prompt and warp-home flow follow this scene
+unchanged.
 
 ## Sid (gym 2)
 
@@ -633,3 +1049,184 @@ XATU returns and every gate trainer must be fought again.
 >
 > Come back when you can average  
 > a 400 krillion.
+
+## Local Surya café chapter — current, unmerged dialogue
+
+This extends the earlier Surya test battle described above. The scripts are
+`data/maps/SuryaTryout/scripts.inc`, `data/scripts/surya_calendar.inc`, and
+`data/scripts/surya_quest.inc`. Both minigames require the appointment slip
+and Surya's subsequent perfect-focus excuse; obtaining the slip alone does
+not unlock them. Earlier earned progress remains preserved.
+
+### Simi — introduction
+
+> SIMI: When I met SURYA, he told me he played varsity soccer.
+>
+> He said he had to drop it for higher-level pursuits.
+>
+> Want a chance to battle him? Prove your skills on the pitch.
+
+Rules (one two-line page), followed by a YES/NO start prompt:
+
+> You've got 2 minutes to score in goals 1, 2, and 3, in that order.
+>
+> Ready to start?
+
+After the course's approving-nod message:
+
+> SIMI: Impressive! You might be better than SURYA.
+>
+> Truth is, he got dropped after freshman year.
+>
+> I'll go bother him for you.
+
+### Steph Santizo — already investigating the rumors
+
+> STEPH SANTIZO: I've heard the rumors SURYA's been spreading.
+>
+> He claims I wanted him to take me to prom.
+>
+> I snuck in here to find evidence that proves him wrong.
+>
+> His shared calendar is in here. NIHAAL can help us reach it.
+
+### Nihaal — defending his husband
+
+> NIHAAL: I've heard the rumors about my husband, SURYA.
+>
+> I'm jealous, okay? But I refuse to believe he's cheating on me.
+>
+> Help me find our shared calendar. I want to prove those rumors wrong.
+
+FOLLOW:
+
+> NIHAAL: Lead the way. We're clearing my husband's name.
+
+WAIT:
+
+> NIHAAL: I'll stay right here. This is not a trial separation.
+
+Study guidance (revised):
+
+> Work with NIHAAL to activate the pressure plates and reach the calendar.
+
+The lever message ends after “Go back for NIHAAL. Bring him through the east
+door with you.” There is no additional solution walkthrough.
+
+Once both partners enter the final section, Nihaal interjects once:
+
+> NIHAAL: Three plates? We'll need something else here for the third.
+
+All three final plates accept the player, Nihaal, or the crate interchangeably.
+
+## Nihaal victory: the first Gallery hit
+
+Implemented in `data/scripts/nihaal_gallery.inc`, in Scenic Town outside
+Nihaal's existing house. Mahika is a mutual, not part of the friend group.
+
+> {PLAYER}: There's still nothing in the group chat. No one's answering your texts.
+>
+> NIHAAL: We have to go find these guys in person. That's the only way we can get a response. This could be our last bool.
+>
+> NIHAAL: Hold up, I'm getting a text.
+>
+> {PLAYER}: Who was it?
+>
+> NIHAAL: It's MAHIKA. She told me to come outside.
+>
+> {PLAYER}: What? Are you sure about th--
+
+Nihaal runs from his real position all the way out of the gym, with the camera
+following him and no black-screen repositioning. The player's unfinished
+textbox stays open until acknowledged.
+
+> {PLAYER}: This idiot.
+
+The player runs after him into Scenic Town. There is no separate Mahika-text
+popup. While Nihaal calls for Mahika, a Magma-grunt placeholder Gallery operative
+walks behind the house with Dugtrio. The girl previously standing there is hidden.
+
+> GALLERY OPERATIVE: DUGTRIO! Use EARTHQUAKE!
+>
+The screen shakes, the back fence breaks, and both attackers run away.
+The camera pans back to the player and Nihaal before his reaction and JT's
+approach, and remains there throughout the exposition.
+>
+> JT: I saw what happened. I have an explanation. I was a second too late to stop them.
+>
+> JT: THE GALLERY. I've been hunting them down. They're targeting all of you.
+>
+> They're organized. They know your plans, and they want to stop the bool.
+
+JT's external-operative status is background context only, not spoken
+exposition. The player and Nihaal face him before he speaks. Every dialogue,
+including “This idiot” and “MAHIKA, where are you?”, requires a button press.
+
+JT only explains; he does not scare dogs or help repair anything. Nihaal stays
+home to repair the fence before his parents return and offers remote support.
+
+> NIHAAL: Get to the others before THE GALLERY targets them.
+>
+> Head to DEWFORD. You've got to save SID. Get to him first.
+
+Sullivan and Peeko at the Route 104 cottage remain the lead for reaching
+Dewford. There is no separate yard map.
+
+Scientist teleport menu: **NIHAAL STORY SCENE**
+
+> SCIENTIST: Skipping to after the BUZZWOLE and GROWLITHE fight!
+>
+> NIHAAL's story scene will start. This option also lets you replay it.
+
+## Scientist gift: Mega Electivire
+
+The teleport scientist now gives a level-100 Electivire holding Electivirite,
+plus a Mega Ring if needed. This is a new one-time gift on older saves too;
+previously received Mewtwo and the separate secret-fridge gift are untouched.
+
+> {PLAYER} received a Lv. 100 ELECTIVIRE holding ELECTIVIRITE!
+>
+> Use its Mega Stone and the MEGA RING to Mega Evolve it in battle.
+
+### Repeatable front-sprite preview trainer
+
+The existing bedroom **Tech Girl** now uses a single level-100 Electivire
+holding Electivirite. She Mega Evolves it on turn one; it only knows Celebrate.
+Her location and sprite are unchanged, and the Tech Guy keeps his original team.
+
+> TECH GIRL: My only POKéMON is ELECTIVIRE. Want to see it Mega Evolve?
+>
+> It only uses CELEBRATE, so you can take a good look at it.
+
+A trainer stands downstairs in the starting house at `(7,6)`. Their sole
+level-100 Electivire holds Electivirite and Mega Evolves on its first turn.
+It only knows Celebrate, allowing the player to inspect the front sprite.
+
+An additional, easy-to-find copy stands upstairs at `(6,3)`, beside the
+scientists and just below-left of the stairs. Both offer the same repeatable test.
+
+> MEGA TESTER: Want to see my ELECTIVIRE Mega Evolve from the front?
+>
+> It only uses CELEBRATE, so take your time checking out its new look.
+
+## Petalburg: Teerth's parked red car
+
+Teerth's red car blocks the left parking entrance; the right lane is closed.
+Walking nearby makes the player approach the car before this plays once:
+
+> TEERTH: Oh, hey, {PLAYER}! What's up?
+>
+> GIRLFRIEND: TEERTH! You're supposed to focus on me!
+>
+> TEERTH: Right! Sorry!
+>
+> I can't talk right now, {PLAYER}. Come back later, okay?
+
+Speaking to the car afterward:
+
+> TEERTH: Not right now, {PLAYER}. Come back later, okay?
+
+The Wally catching tutorial and Norman introduction no longer run.
+Scientist option **PETALBURG ENTRANCE**:
+
+> SCIENTIST: One step from PETALBURG! Head left to enter the city.

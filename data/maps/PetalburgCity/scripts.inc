@@ -1,13 +1,16 @@
 PetalburgCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, PetalburgCity_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, PetalburgCity_OnFrame
+	map_script MAP_SCRIPT_ON_RESUME, PetalburgCity_OnResume
+	map_script MAP_SCRIPT_ON_RETURN_TO_FIELD, PetalburgCity_OnReturnToField
 	.byte 0
 
 PetalburgCity_OnTransition:
+	setvar VAR_TEMP_0, 0
+	setvar VAR_TEMP_2, 0
+	special PetalburgIntro_PrepareMap
 	setflag FLAG_VISITED_PETALBURG_CITY
-	call_if_eq VAR_PETALBURG_CITY_STATE, 0, PetalburgCity_EventScript_MoveGymBoyToWestEntrance
-	call_if_eq VAR_PETALBURG_CITY_STATE, 2, PetalburgCity_EventScript_DisableMapNameAndMusic
-	call_if_eq VAR_PETALBURG_CITY_STATE, 4, PetalburgCity_EventScript_DisableMapNameAndMusic
+	setflag FLAG_HIDE_PETALBURG_GYM_BOY
 	call_if_eq VAR_PETALBURG_GYM_STATE, 8, PetalburgCity_EventScript_SetGymDoorsUnlocked
 	end
 
@@ -25,59 +28,8 @@ PetalburgCity_EventScript_SetGymDoorsUnlocked::
 	return
 
 PetalburgCity_OnFrame:
-	map_script_2 VAR_PETALBURG_CITY_STATE, 2, PetalburgCity_EventScript_WallyTutorial
-	map_script_2 VAR_PETALBURG_CITY_STATE, 4, PetalburgCity_EventScript_WalkToWallyHouse
+	map_script_2 VAR_TEMP_2, 0, PetalburgCity_EventScript_InitCar
 	.2byte 0
-
-PetalburgCity_EventScript_WallyTutorial::
-	lockall
-	special SavePlayerParty
-	special LoadWallyZigzagoon
-	applymovement LOCALID_PETALBURG_WALLY, PetalburgCity_Movement_WallyTutorialWally
-	applymovement LOCALID_PLAYER, PetalburgCity_Movement_WallyTutorialPlayer
-	waitmovement 0
-	msgbox Route102_Text_WatchMeCatchPokemon, MSGBOX_DEFAULT
-	special StartWallyTutorialBattle
-	msgbox Route102_Text_WallyIDidIt, MSGBOX_DEFAULT
-	applymovement LOCALID_PETALBURG_WALLY, Common_Movement_WalkInPlaceFasterLeft, MAP_PETALBURG_CITY
-	waitmovement LOCALID_PETALBURG_WALLY, MAP_PETALBURG_CITY
-	msgbox Route102_Text_LetsGoBack, MSGBOX_DEFAULT
-	closemessage
-	clearflag FLAG_HIDE_MAP_NAME_POPUP
-	setvar VAR_PETALBURG_CITY_STATE, 3
-	fadedefaultbgm
-	clearflag FLAG_DONT_TRANSITION_MUSIC
-	special LoadPlayerParty
-	setvar VAR_PETALBURG_GYM_STATE, 1
-	warp MAP_PETALBURG_CITY_GYM, 4, 108
-	waitstate
-	releaseall
-	end
-
-PetalburgCity_EventScript_WalkToWallyHouse::
-	lockall
-	setflag FLAG_HIDE_MAP_NAME_POPUP
-	applymovement LOCALID_PETALBURG_WALLYS_DAD, PetalburgCity_Movement_WalkToWallyHouseWallysDad
-	applymovement LOCALID_PLAYER, PetalburgCity_Movement_WalkToWallyHousePlayer
-	waitmovement 0
-	setvar VAR_0x8004, 7
-	setvar VAR_0x8005, 5
-	opendoor VAR_0x8004, VAR_0x8005
-	waitdooranim
-	applymovement LOCALID_PETALBURG_WALLYS_DAD, PetalburgCity_Movement_WalkInsideHouseWallysDad
-	applymovement LOCALID_PLAYER, PetalburgCity_Movement_WalkInsideHousePlayer
-	waitmovement 0
-	setflag FLAG_HIDE_PETALBURG_CITY_WALLYS_DAD
-	hideobjectat LOCALID_PLAYER, MAP_PETALBURG_CITY
-	closedoor VAR_0x8004, VAR_0x8005
-	waitdooranim
-	clearflag FLAG_HIDE_MAP_NAME_POPUP
-	fadedefaultbgm
-	clearflag FLAG_DONT_TRANSITION_MUSIC
-	warp MAP_PETALBURG_CITY_WALLYS_HOUSE, 2, 4
-	waitstate
-	releaseall
-	end
 
 PetalburgCity_EventScript_Boy::
 	lock
@@ -543,3 +495,338 @@ PetalburgCity_Text_CitySign:
 
 PetalburgCity_Text_WallyHouseSign:
 	.string "WALLY'S HOUSE$"
+
+PetalburgCity_EventScript_ClosedParking::
+
+
+
+	msgbox PetalburgCity_Text_ClosedParking, MSGBOX_SIGN
+
+
+
+	end
+
+
+
+
+
+
+
+PetalburgCity_Text_ClosedParking:
+
+
+
+	.string "The parking entrance is closed.$"
+
+PetalburgCity_EventScript_FinishCarIntro::
+
+
+
+	setflag FLAG_TEERTH_PETALBURG_INTRO_DONE
+
+
+
+	setvar VAR_TEMP_1, 1
+
+
+
+	return
+
+
+
+
+
+
+
+PetalburgCity_EventScript_TeerthCarBusy:
+
+
+
+	msgbox PetalburgCity_Text_TeerthBusy, MSGBOX_DEFAULT
+
+
+
+	releaseall
+
+
+
+	end
+
+
+
+
+
+
+
+PetalburgCity_Text_TeerthHi:
+
+
+
+	.string "TEERTH: Oh, hey, {PLAYER}!\n"
+
+
+
+	.string "What's up?$"
+
+
+
+
+
+
+
+PetalburgCity_Text_GirlfriendInterruption:
+
+
+
+	.string "GIRLFRIEND: TEERTH!\n"
+
+
+
+	.string "You're supposed to focus on me!$"
+
+
+
+
+
+
+
+PetalburgCity_Text_TeerthComeBack:
+
+
+
+	.string "TEERTH: Right! Sorry!\p"
+
+
+
+	.string "I can't talk right now, {PLAYER}.\n"
+
+
+
+	.string "Come back later, okay?$"
+
+
+
+
+
+
+
+PetalburgCity_Text_TeerthBusy:
+
+
+
+	.string "TEERTH: Not right now, {PLAYER}.\n"
+
+
+
+	.string "Come back later, okay?$"
+
+
+
+
+
+
+
+PetalburgCity_Text_CarPathBlocked:
+
+
+
+	.string "There's no clear path to the car.$"
+
+PetalburgCity_EventScript_InitCar::
+
+
+
+	setvar VAR_TEMP_2, 1
+
+
+
+	setvar VAR_TEMP_1, 0
+
+
+
+	call_if_set FLAG_TEERTH_PETALBURG_INTRO_DONE, PetalburgCity_EventScript_CarAlreadyMet
+
+
+
+	special PetalburgIntro_EnsureCar
+
+
+
+	specialvar VAR_RESULT, PetalburgIntro_PlayerNeedsRecovery
+
+
+
+	goto_if_eq VAR_RESULT, TRUE, PetalburgCity_EventScript_RecoverClosedEntrance
+
+
+
+	end
+
+
+
+
+
+
+
+PetalburgCity_EventScript_CarAlreadyMet:
+
+
+
+	setvar VAR_TEMP_1, 1
+
+
+
+	return
+
+
+
+
+
+
+
+PetalburgCity_EventScript_RecoverClosedEntrance:
+
+
+
+	warp MAP_PETALBURG_CITY, 14, 10
+
+
+
+	waitstate
+
+
+
+	end
+
+PetalburgCity_EventScript_ParkingArch::
+
+
+
+	lockall
+
+
+
+	msgbox PetalburgCity_Text_ClosedParking, MSGBOX_DEFAULT
+
+
+
+	releaseall
+
+
+
+	end
+
+PetalburgCity_EventScript_TeerthCar::
+
+
+
+	lockall
+
+
+
+	goto_if_set FLAG_TEERTH_PETALBURG_INTRO_DONE, PetalburgCity_EventScript_TeerthCarBusy
+
+
+
+	goto PetalburgCity_EventScript_TeerthCarGreeting
+
+PetalburgCity_EventScript_TeerthCarApproach::
+
+
+
+	lockall
+
+
+
+	goto_if_set FLAG_TEERTH_PETALBURG_INTRO_DONE, PetalburgCity_EventScript_TeerthCarDone
+
+
+
+	specialvar VAR_RESULT, PetalburgIntro_StartApproach
+
+
+
+	goto_if_eq VAR_RESULT, FALSE, PetalburgCity_EventScript_CarPathBlocked
+
+
+
+	waitmovement LOCALID_PLAYER
+
+
+
+	turnobject LOCALID_PLAYER, DIR_NORTH
+
+
+
+	goto PetalburgCity_EventScript_TeerthCarGreeting
+
+
+
+
+
+
+
+PetalburgCity_EventScript_CarPathBlocked:
+
+
+
+	msgbox PetalburgCity_Text_CarPathBlocked, MSGBOX_DEFAULT
+
+
+
+	releaseall
+
+
+
+	end
+
+PetalburgCity_EventScript_TeerthCarGreeting::
+
+
+
+	goto_if_set FLAG_TEERTH_PETALBURG_INTRO_DONE, PetalburgCity_EventScript_TeerthCarDone
+
+
+
+	msgbox PetalburgCity_Text_TeerthHi, MSGBOX_DEFAULT
+
+
+
+	msgbox PetalburgCity_Text_GirlfriendInterruption, MSGBOX_DEFAULT
+
+
+
+	msgbox PetalburgCity_Text_TeerthComeBack, MSGBOX_DEFAULT
+
+
+
+	call PetalburgCity_EventScript_FinishCarIntro
+
+
+
+PetalburgCity_EventScript_TeerthCarDone:
+
+
+
+	setvar VAR_TEMP_1, 1
+
+
+
+	releaseall
+
+
+
+	end
+
+PetalburgCity_OnResume:
+	@ Sprite reconstruction has not happened yet.
+	setflag FLAG_HIDE_PETALBURG_GYM_BOY
+	setvar VAR_TEMP_2, 0
+	special PetalburgIntro_PrepareMap
+	end
+
+PetalburgCity_OnReturnToField:
+	special PetalburgCity_ClearRoadblock
+	special PetalburgIntro_EnsureCar
+	end
+

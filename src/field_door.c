@@ -524,6 +524,14 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .palettes = sDoorAnimPalettes_Mauville
     },
     {
+        .metatileNum = METATILE_Mauville_Door_HaltersCycles,
+        .tileset = &gTileset_Mauville,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Mauville,
+        .palettes = sDoorAnimPalettes_Mauville
+    },
+    {
         .metatileNum = METATILE_MauvilleFireStation_Door_HaltersCycles,
         .tileset = &gTileset_MauvilleFireStation,
         .sound = DOOR_SOUND_NORMAL,

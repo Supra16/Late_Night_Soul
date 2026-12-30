@@ -5339,6 +5339,9 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 
 #if P_GEN_4_CROSS_EVOS
     const u32 gMonFrontPic_Electivire[] = INCGFX_U32("graphics/pokemon/electivire/anim_front.png", ".4bpp.smol");
+    const u32 gMonFrontPic_ElectivireMega[] = INCGFX_U32("graphics/pokemon/electivire/mega/front.png", ".4bpp.smol");
+    const u32 gMonBackPic_ElectivireMega[] = INCGFX_U32("graphics/pokemon/electivire/mega/back.png", ".4bpp.smol");
+    const u16 gMonPalette_ElectivireMega[] = INCGFX_U16("graphics/pokemon/electivire/mega/normal.pal", ".gbapal");
     const u16 gMonPalette_Electivire[] = INCGFX_U16("graphics/pokemon/electivire/normal.pal", ".gbapal");
     const u32 gMonBackPic_Electivire[] = INCGFX_U32("graphics/pokemon/electivire/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Electivire[] = INCGFX_U16("graphics/pokemon/electivire/shiny.pal", ".gbapal");
@@ -15761,6 +15764,11 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_RotomMow[] = INCGFX_U32("graphics/pokemon/rotom/mow/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_RotomMow[] = INCGFX_U16("graphics/pokemon/rotom/mow/shiny.pal", ".gbapal");
     const u8 gMonIcon_RotomMow[] = INCGFX_U8("graphics/pokemon/rotom/mow/icon.png", ".4bpp");
+
+    const u32 gMonFrontPic_RotomSaksham[] = INCGFX_U32("graphics/pokemon/rotom/saksham/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_RotomSaksham[] = INCGFX_U16("graphics/pokemon/rotom/saksham/normal.pal", ".gbapal");
+    const u32 gMonBackPic_RotomSaksham[] = INCGFX_U32("graphics/pokemon/rotom/saksham/back.png", ".4bpp.smol");
+    const u8 gMonIcon_RotomSaksham[] = INCGFX_U8("graphics/pokemon/rotom/saksham/icon.png", ".4bpp");
 
 #if OW_POKEMON_OBJECT_EVENTS
     const u32 gObjectEventPic_Rotom[] = INCGFX_COMP("graphics/pokemon/rotom/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");

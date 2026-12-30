@@ -131,6 +131,66 @@ const u8 *LNS_GetMegaReactingString(enum BattlerId battler)
     return NULL;
 }
 
+extern const u8 BattleScript_SakshamRotomSendOut[];
+
+// Saksham lab: SAKSHAM's final Pokémon, Sakbot (SPECIES_ROTOM_SAKSHAM), gets a
+// one-time send-out line before it enters battle.
+bool32 LNS_IsSakshamRotomSendOut(enum BattlerId battler)
+{
+    return (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+        && GetOpposingTrainerId(battler) == TRAINER_FLANNERY_1
+        && gBattleMons[battler].species == SPECIES_ROTOM_SAKSHAM;
+}
+
+static void TrySakshamRotomPreSendOut(enum BattlerId battler)
+{
+    // Cmd_callnative is 1 opcode byte + 4-byte function pointer and leaves
+    // gBattlescriptCurrInstr pointing at itself; advance before returning or calling.
+    gBattlescriptCurrInstr += 5;
+    if (!gBattleStruct->sakshamRotomSendOutShown && LNS_IsSakshamRotomSendOut(battler))
+    {
+        gBattleStruct->sakshamRotomSendOutShown = TRUE;
+        gBattleScripting.battler = battler;
+        BattleScriptCall(BattleScript_SakshamRotomSendOut);
+    }
+}
+
+void LNS_TrySakshamRotomSendOutFainted(void)
+{
+    TrySakshamRotomPreSendOut(gBattlerFainted);
+}
+
+void LNS_TrySakshamRotomSendOutAttacker(void)
+{
+    TrySakshamRotomPreSendOut(gBattlerAttacker);
+}
+
+u32 LNS_AdjustSakshamSwitchIn(enum BattlerId battler, u32 chosenMonId, s32 lastId, enum BattlerId battlerIn1, enum BattlerId battlerIn2)
+{
+    struct Pokemon *party;
+    u32 i;
+
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+        || GetOpposingTrainerId(battler) != TRAINER_FLANNERY_1
+        || chosenMonId >= (u32)lastId)
+        return chosenMonId;
+
+    party = GetBattlerParty(battler);
+    if (GetMonData(&party[chosenMonId], MON_DATA_SPECIES) != SPECIES_ROTOM_SAKSHAM)
+        return chosenMonId;
+
+    for (i = 0; i < (u32)lastId; i++)
+    {
+        if (i == chosenMonId)
+            continue;
+        if (GetMonData(&party[i], MON_DATA_SPECIES) == SPECIES_ROTOM_SAKSHAM)
+            continue;
+        if (IsValidForBattle(&party[i]) && i != gBattlerPartyIndexes[battlerIn1] && i != gBattlerPartyIndexes[battlerIn2])
+            return i;
+    }
+    return chosenMonId;
+}
+
 // Saksham lab: ALYSSA (CINDY_2's slot) and NICOLE (KAYLEE's slot) both think SAKSHAM
 // asked them to play WORD HUNT. In their double battle against the player they only
 // attack each other: while the partner stands, a random usable single-target attack
@@ -153,8 +213,7 @@ static bool32 IsInfightingTrainer(enum BattlerId battler)
 }
 
 bool32 LNS_TryChooseInfightingMove(enum BattlerId battler, u32 *moveIndex, enum BattlerId *target)
-{
-    enum BattlerId partner = GetPartnerBattler(battler);
+{    enum BattlerId partner = GetPartnerBattler(battler);
     bool32 attackPartner = IsBattlerAlive(partner);
     u32 i, count = 0, unusable;
     u8 options[MAX_MON_MOVES];
@@ -179,6 +238,43 @@ bool32 LNS_TryChooseInfightingMove(enum BattlerId battler, u32 *moveIndex, enum 
     return TRUE;
 }
 
+#define LNS_INFIGHTING_INSULT_COUNT 12
+
+s32 LNS_GetInfightingInsultIndex(enum BattlerId battler)
+{
+    enum BattlerId partner;
+
+    if (!IsInfightingTrainer(battler))
+        return -1;
+    partner = GetPartnerBattler(battler);
+    if (!IsBattlerAlive(partner) || !IsBattlerAlive(battler))
+        return -1;
+    // ALYSSA always opens a pair and NICOLE answers in the same turn.
+    return (s32)((gBattleStruct->infightingInsultIndex + (GetOpposingTrainerId(battler) == TRAINER_KAYLEE ? LNS_INFIGHTING_INSULT_COUNT : 0)) % (LNS_INFIGHTING_INSULT_COUNT * 2));
+}
+
+void LNS_AdvanceInfightingInsults(void)
+{
+    // Called after NICOLE's reply: move on to the next pair.
+    if (GetOpposingTrainerId(gBattlerAttacker) == TRAINER_KAYLEE)
+        gBattleStruct->infightingInsultIndex = (gBattleStruct->infightingInsultIndex + 1) % LNS_INFIGHTING_INSULT_COUNT;
+}
+
+// Battle-script hook (callnative before BattleScript_Attackstring): ALYSSA and
+// NICOLE trade an insult pair while attacking each other, cycling pair by pair.
+extern const u8 BattleScript_InfightingInsults[];
+
+void LNS_TryInfightingInsults(void)
+{
+    gBattlescriptCurrInstr += 5; // Step past this callnative (see TrySakshamRotomPreSendOut).
+    if (LNS_GetInfightingInsultIndex(gBattlerAttacker) >= 0)
+    {
+        gBattleCommunication[MULTISTRING_CHOOSER] = (u16)LNS_GetInfightingInsultIndex(gBattlerAttacker);
+        BattleScriptCall(BattleScript_InfightingInsults);
+        LNS_AdvanceInfightingInsults();
+    }
+}
+
 
 // Gym Tester runs only: the tester NPC is removed for release, so real players
 // never have this flag and always face SID's full team.
@@ -187,9 +283,11 @@ void LNS_TryShortenTestParty(struct Pokemon *party, u16 trainerNum)
     u32 i;
 
     // Saksham lab prototype: every trainer sends out only their first Pokémon,
-    // so test runs through the lab stay fast.
+    // so test runs through the lab stay fast. SAKSHAM himself always fields
+    // his full six-mon team, ending with ROTOM SAKSHAM.
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SAKSHAM_LAB_PROTO)
-     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SAKSHAM_LAB_PROTO))
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SAKSHAM_LAB_PROTO)
+     && trainerNum != TRAINER_FLANNERY_1)
     {
         for (i = 1; i < PARTY_SIZE; i++)
             ZeroMonData(&party[i]);

@@ -1465,6 +1465,16 @@ static const u16 sChandelureFormSpeciesIdTable[] = {
 };
 #endif //P_FAMILY_LITWICK
 
+#if P_FAMILY_ELECTABUZZ && P_GEN_4_CROSS_EVOS
+static const u16 sElectivireFormSpeciesIdTable[] = {
+    SPECIES_ELECTIVIRE,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_ELECTIVIRE_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+#endif
+
 #if P_FAMILY_CUBCHOO
 // Late Night Soul: ICEBEARD is Beartic's Mega Evolution.
 static const u16 sBearticFormSpeciesIdTable[] = {

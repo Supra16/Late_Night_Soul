@@ -1,9 +1,26 @@
 PetalburgCity_Gym_MapScripts::
-	map_script MAP_SCRIPT_ON_LOAD, PetalburgCity_Gym_OnLoad
-	map_script MAP_SCRIPT_ON_TRANSITION, PetalburgCity_Gym_OnTransition
-	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, PetalburgCity_Gym_OnWarp
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, PetalburgCity_Gym_OnFrame
+	map_script MAP_SCRIPT_ON_TRANSITION, PetalburgCity_Gym_RetiredOnEntry
+	map_script MAP_SCRIPT_ON_RESUME, PetalburgCity_Gym_RetiredOnEntry
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PetalburgCity_Gym_RetiredOnFrame
 	.byte 0
+
+@ The exterior now leads to Teerth's parking gym. Recover legacy saves that
+@ were inside Norman's retired introduction without running its old scenes.
+PetalburgCity_Gym_RetiredOnEntry:
+	setvar VAR_TEMP_0, 0
+	end
+
+PetalburgCity_Gym_RetiredOnFrame:
+	map_script_2 VAR_TEMP_0, 0, PetalburgCity_Gym_EventScript_LeaveRetiredGym
+	.2byte 0
+
+PetalburgCity_Gym_EventScript_LeaveRetiredGym:
+	lockall
+	setvar VAR_TEMP_0, 1
+	warp MAP_PETALBURG_CITY, 14, 10
+	waitstate
+	releaseall
+	end
 
 PetalburgCity_Gym_OnLoad:
 	goto_if_eq VAR_PETALBURG_GYM_STATE, 6, PetalburgCity_Gym_EventScript_OpenUnlockedDoors

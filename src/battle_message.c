@@ -194,6 +194,37 @@ static const u8 sText_TerrainReturnedToNormal[] = _("The terrain returned to nor
 
 const u8 *const gBattleStringsTable[STRINGID_COUNT] =
 {
+    [STRINGID_PEG_LIMP] = COMPOUND_STRING("That was rough!\n{B_SCR_NAME_WITH_PREFIX} has a limp!"),
+    [STRINGID_SAKSHAM_ROTOM_SENDOUT] = COMPOUND_STRING("SAKSHAM: This is my masterpiece!\pNow I can finally automate my entire\nlife with AI."),
+    // Saksham lab: ALYSSA/NICOLE insult pairs, cycled as they attack each other.
+    [STRINGID_INFIGHTING_1A] = COMPOUND_STRING("ALYSSA: Saksham is mine!"),
+    [STRINGID_INFIGHTING_1B] = COMPOUND_STRING("NICOLE: No! Saksham is MINE!"),
+    [STRINGID_INFIGHTING_2A] = COMPOUND_STRING("ALYSSA: Take that, you bitch!"),
+    [STRINGID_INFIGHTING_2B] = COMPOUND_STRING("NICOLE: You attacked me, HOE?!"),
+    [STRINGID_INFIGHTING_3A] = COMPOUND_STRING("ALYSSA: He called ME first!"),
+    [STRINGID_INFIGHTING_3B] = COMPOUND_STRING("NICOLE: He texts ME back!"),
+    [STRINGID_INFIGHTING_4A] = COMPOUND_STRING("ALYSSA: Hands off my Saksham!"),
+    [STRINGID_INFIGHTING_4B] = COMPOUND_STRING("NICOLE: Make me, delusional!"),
+    [STRINGID_INFIGHTING_5A] = COMPOUND_STRING("ALYSSA: You're just jealous!"),
+    [STRINGID_INFIGHTING_5B] = COMPOUND_STRING("NICOLE: Of what, your haircut?"),
+    [STRINGID_INFIGHTING_6A] = COMPOUND_STRING("ALYSSA: He loves MY ideas!"),
+    [STRINGID_INFIGHTING_6B] = COMPOUND_STRING("NICOLE: He loves MINE more!"),
+    [STRINGID_INFIGHTING_7A] = COMPOUND_STRING("ALYSSA: Back off, copycat!"),
+    [STRINGID_INFIGHTING_7B] = COMPOUND_STRING("NICOLE: Says the copycat!"),
+    [STRINGID_INFIGHTING_8A] = COMPOUND_STRING("ALYSSA: You're so annoying!"),
+    [STRINGID_INFIGHTING_8B] = COMPOUND_STRING("NICOLE: Takes one to know one!"),
+    [STRINGID_INFIGHTING_9A] = COMPOUND_STRING("ALYSSA: Pick a lane, HOE!"),
+    [STRINGID_INFIGHTING_9B] = COMPOUND_STRING("NICOLE: I AM the lane, bitch!"),
+    [STRINGID_INFIGHTING_10A] = COMPOUND_STRING("ALYSSA: He'd pick ME!"),
+    [STRINGID_INFIGHTING_10B] = COMPOUND_STRING("NICOLE: Dream on, loser!"),
+    [STRINGID_INFIGHTING_11A] = COMPOUND_STRING("ALYSSA: Stop stealing him!"),
+    [STRINGID_INFIGHTING_11B] = COMPOUND_STRING("NICOLE: Stop chasing him!"),
+    [STRINGID_INFIGHTING_12A] = COMPOUND_STRING("ALYSSA: Mine, mine, MINE!"),
+    [STRINGID_INFIGHTING_12B] = COMPOUND_STRING("NICOLE: Ours? NO. MINE!"),
+    [STRINGID_TEERTH_FAINT_1] = COMPOUND_STRING("TEERTH: Seriously? Come on!\pGIRL: It's okay, baby. Have another gummy."),
+    [STRINGID_TEERTH_FAINT_2] = COMPOUND_STRING("TEERTH: Hey, that'sh not fair!\pGIRL: Calm down, Teerth. Have another gummy."),
+    [STRINGID_TEERTH_FAINT_4] = COMPOUND_STRING("TEERTH: Blorble… glirpy florp?!\pGIRL: There, there. Have another gummy."),
+    [STRINGID_TEERTH_FAINT_5] = COMPOUND_STRING("GIRL: You've left me with no choice.\pNow I'll have to do to you what I just finished doing to Teerth!"),
     [STRINGID_TRAINER1LOSETEXT]                     = COMPOUND_STRING("{B_TRAINER1_LOSE_TEXT}"),
     [STRINGID_PKMNGAINEDEXP]                        = COMPOUND_STRING("{B_BUFF1} gained{B_BUFF2} {B_BUFF3} Exp. Points!\p"),
     [STRINGID_PKMNGREWTOLV]                         = COMPOUND_STRING("{B_BUFF1} grew to Lv. {B_BUFF2}!{WAIT_SE}\p"),
@@ -912,6 +943,23 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
 const u16 gTrainerUsedItemStringIds[] =
 {
     STRINGID_PLAYERUSEDITEM, STRINGID_TRAINER1USEDITEM
+};
+
+// Saksham lab: insult pairs in play order (ALYSSA line, then NICOLE's reply).
+const u16 gInfightingInsultStringIds[] =
+{
+    STRINGID_INFIGHTING_1A, STRINGID_INFIGHTING_1B,
+    STRINGID_INFIGHTING_2A, STRINGID_INFIGHTING_2B,
+    STRINGID_INFIGHTING_3A, STRINGID_INFIGHTING_3B,
+    STRINGID_INFIGHTING_4A, STRINGID_INFIGHTING_4B,
+    STRINGID_INFIGHTING_5A, STRINGID_INFIGHTING_5B,
+    STRINGID_INFIGHTING_6A, STRINGID_INFIGHTING_6B,
+    STRINGID_INFIGHTING_7A, STRINGID_INFIGHTING_7B,
+    STRINGID_INFIGHTING_8A, STRINGID_INFIGHTING_8B,
+    STRINGID_INFIGHTING_9A, STRINGID_INFIGHTING_9B,
+    STRINGID_INFIGHTING_10A, STRINGID_INFIGHTING_10B,
+    STRINGID_INFIGHTING_11A, STRINGID_INFIGHTING_11B,
+    STRINGID_INFIGHTING_12A, STRINGID_INFIGHTING_12B,
 };
 
 const u16 gZEffectStringIds[] =

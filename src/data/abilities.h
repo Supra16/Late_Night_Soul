@@ -2565,4 +2565,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 8,
         .breakable = TRUE,
     },
+
+    [ABILITY_DREAMERS_COURAGE] =
+    {
+        .name = _("Dreamer's Courage"),
+        .description = COMPOUND_STRING(
+            "Acts asleep. Attack/Speed\n"
+            "are boosted by 50% in sleep."),
+        .aiRating = 8,
+    },
 };

@@ -205,59 +205,96 @@ LavaridgeTown_EventScript_EnteredHotSprings::
 	incrementgamestat GAME_STAT_ENTERED_HOT_SPRINGS
 	end
 
+@ The five town robots below (objects 1-4 and 9) are LAB_ROBOT sprites.
+@ Once SAKSHAM is beaten they shut down: every interaction just says so.
+LavaridgeTown_EventScript_RobotOff::
+	lock
+	faceplayer
+	msgbox LavaridgeTown_Text_RobotOff, MSGBOX_DEFAULT
+	release
+	end
+
 LavaridgeTown_EventScript_ExpertM::
-	msgbox LavaridgeTown_Text_HotSpringsNeverRunDry, MSGBOX_NPC
+	goto_if_ne VAR_LAB_SAKSHAM_DEFEATED, 0, LavaridgeTown_EventScript_RobotOff
+	msgbox LavaridgeTown_Text_RobotSprings, MSGBOX_NPC
 	end
 
 LavaridgeTown_EventScript_OldMan::
-	msgbox LavaridgeTown_Text_PokemonNippedBackside, MSGBOX_SIGN
+	goto_if_ne VAR_LAB_SAKSHAM_DEFEATED, 0, LavaridgeTown_EventScript_RobotOff
+	msgbox LavaridgeTown_Text_RobotSandBath, MSGBOX_NPC
 	end
 
 LavaridgeTown_EventScript_Twin::
-	msgbox LavaridgeTown_Text_BatheInHotSpringsEveryDay, MSGBOX_NPC
+	goto_if_ne VAR_LAB_SAKSHAM_DEFEATED, 0, LavaridgeTown_EventScript_RobotOff
+	msgbox LavaridgeTown_Text_RobotLifestyle, MSGBOX_NPC
 	end
 
 LavaridgeTown_EventScript_HotSpringsOldWoman1::
-	msgbox LavaridgeTown_Text_IfPokemonInHotSprings, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_ne VAR_LAB_SAKSHAM_DEFEATED, 0, LavaridgeTown_EventScript_GrandmaGrandsonFree
+	msgbox LavaridgeTown_Text_GrandmaGrandsonAgent, MSGBOX_DEFAULT
+	release
+	end
+
+LavaridgeTown_EventScript_GrandmaGrandsonFree:
+	msgbox LavaridgeTown_Text_GrandmaGrandsonFree, MSGBOX_DEFAULT
+	release
 	end
 
 LavaridgeTown_EventScript_HotSpringsOldWoman2::
-	msgbox LavaridgeTown_Text_HotSpringsClaims, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_ne VAR_LAB_SAKSHAM_DEFEATED, 0, LavaridgeTown_EventScript_GrandmaHealthFree
+	msgbox LavaridgeTown_Text_GrandmaHealthAgent, MSGBOX_DEFAULT
+	release
+	end
+
+LavaridgeTown_EventScript_GrandmaHealthFree:
+	msgbox LavaridgeTown_Text_GrandmaHealthFree, MSGBOX_DEFAULT
+	release
 	end
 
 LavaridgeTown_EventScript_ExpertF::
-	msgbox LavaridgeTown_Text_OhYouLikeHotSprings, MSGBOX_NPC
+	goto_if_ne VAR_LAB_SAKSHAM_DEFEATED, 0, LavaridgeTown_EventScript_RobotOff
+	msgbox LavaridgeTown_Text_RobotGreeter, MSGBOX_NPC
 	end
 
 LavaridgeTown_EventScript_EggWoman::
 	lock
 	faceplayer
+	goto_if_ne VAR_LAB_SAKSHAM_DEFEATED, 0, LavaridgeTown_EventScript_RobotOff2
 	goto_if_set FLAG_RECEIVED_LAVARIDGE_EGG, LavaridgeTown_EventScript_ReceivedEgg
-	msgbox LavaridgeTown_Text_HaveEggWillYouTakeIt, MSGBOX_YESNO
+	msgbox LavaridgeTown_Text_EggBotOffer, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, LavaridgeTown_EventScript_DeclineEgg
 	getpartysize
 	goto_if_eq VAR_RESULT, PARTY_SIZE, LavaridgeTown_EventScript_NoRoomForEgg
-	msgbox LavaridgeTown_Text_HopeYoullWalkPlentyWithEgg, MSGBOX_DEFAULT
+	msgbox LavaridgeTown_Text_EggBotPleased, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_LAVARIDGE_EGG
 	playfanfare MUS_OBTAIN_ITEM
-	message LavaridgeTown_Text_ReceivedTheEgg
+	message LavaridgeTown_Text_EggBotReceived
 	waitfanfare
 	giveegg SPECIES_WYNAUT
 	release
 	end
 
+LavaridgeTown_EventScript_RobotOff2:
+	msgbox LavaridgeTown_Text_RobotOff, MSGBOX_DEFAULT
+	release
+	end
+
 LavaridgeTown_EventScript_ReceivedEgg::
-	msgbox LavaridgeTown_Text_EverySoOftenEggFoundAtDayCare, MSGBOX_DEFAULT
+	msgbox LavaridgeTown_Text_EggBotAfter, MSGBOX_DEFAULT
 	release
 	end
 
 LavaridgeTown_EventScript_NoRoomForEgg::
-	msgbox LavaridgeTown_Text_NoRoomForThisEgg, MSGBOX_DEFAULT
+	msgbox LavaridgeTown_Text_EggBotPartyFull, MSGBOX_DEFAULT
 	release
 	end
 
 LavaridgeTown_EventScript_DeclineEgg::
-	msgbox LavaridgeTown_Text_AsYouWishThen, MSGBOX_DEFAULT
+	msgbox LavaridgeTown_Text_EggBotDeclined, MSGBOX_DEFAULT
 	release
 	end
 
@@ -317,88 +354,141 @@ LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad:
 	.string "he really is tough.\p"
 	.string "See you around!$"
 
-LavaridgeTown_Text_HaveEggWillYouTakeIt:
-	.string "I have here an EGG.\p"
-	.string "I'd hoped to hatch it by covering it in\n"
-	.string "hot sand by the hot springs.\l"
-	.string "But that doesn't seem to be enough…\p"
-	.string "I've heard it would be best if it were\n"
-	.string "kept together with POKéMON and\l"
-	.string "carried about.\p"
-	.string "You are a TRAINER, yes?\n"
-	.string "And your POKéMON radiate vitality.\p"
-	.string "So, what say you?\n"
-	.string "Will you take this EGG to hatch?$"
+@
+@ Lavaridge Town dialogue: humans praise SAKSHAM for automating their lives;
+@ the town's LAB_ROBOT sprites answer like eager generic AI assistants.
+@
+LavaridgeTown_Text_EggBotOffer:
+	.string "Certainly! I have an EGG\n"
+	.string "ready for you.\p"
+	.string "It was left by two POKéMON\n"
+	.string "at the DAY CARE.\p"
+	.string "I have pre-approved you for\n"
+	.string "hatching. Will you take it?$"
 
-LavaridgeTown_Text_HopeYoullWalkPlentyWithEgg:
-	.string "Good! I hope you'll walk plenty with\n"
-	.string "this here EGG!$"
+LavaridgeTown_Text_EggBotPleased:
+	.string "Wonderful choice! Please walk\n"
+	.string "plenty with the EGG.\p"
+	.string "Walking is all you need to do.\n"
+	.string "I will handle the rest!$"
 
-LavaridgeTown_Text_ReceivedTheEgg:
+LavaridgeTown_Text_EggBotReceived:
 	.string "{PLAYER} received the EGG.$"
 
-LavaridgeTown_Text_NoRoomForThisEgg:
-	.string "Oh? You've too many POKéMON.\n"
-	.string "There's no room for this EGG…$"
+LavaridgeTown_Text_EggBotPartyFull:
+	.string "Apologies! Your party is full.\n"
+	.string "Please make room in your party,\l"
+	.string "then ask me again. Thank you!$"
 
-LavaridgeTown_Text_AsYouWishThen:
-	.string "As you wish, then…\p"
-	.string "If you have a change of heart about\n"
-	.string "hatching this EGG, I will be here.$"
+LavaridgeTown_Text_EggBotDeclined:
+	.string "Understood! I have saved your\n"
+	.string "preference.\p"
+	.string "I will stay right here if you\n"
+	.string "change your mind. Have a great day!$"
 
-LavaridgeTown_Text_EverySoOftenEggFoundAtDayCare:
-	.string "Every so often, an EGG will be found at\n"
-	.string "the POKéMON DAY CARE.\p"
-	.string "Or at least that's how the rumor goes.$"
+LavaridgeTown_Text_EggBotAfter:
+	.string "Thank you for choosing me\n"
+	.string "for your EGG needs!\p"
+	.string "Did you know? More EGGs can\n"
+	.string "be found at the DAY CARE!\p"
+	.string "I can explain this again as\n"
+	.string "many times as you need.$"
 
-LavaridgeTown_Text_HotSpringsNeverRunDry:
-	.string "We draw as much hot water as we need,\n"
-	.string "and yet the hot springs never run dry.\p"
-	.string "Isn't it magical?\p"
-	.string "These hot springs appear near active\n"
-	.string "volcanoes. Veins of water under the\l"
-	.string "ground are heated by magma to well up\l"
-	.string "as hot springs.$"
+LavaridgeTown_Text_RobotOff:
+	.string "POWERED OFF$"
 
-LavaridgeTown_Text_PokemonNippedBackside:
-	.string "Being buried in this hot sand is…\n"
-	.string "Sigh…\p"
-	.string "So warm and heavenly…\p"
-	.string "Eh? Gyaah! Ouch!\p"
-	.string "A POKéMON nipped my backside!$"
+LavaridgeTown_Text_RobotGreeter:
+	.string "Hello! I'm LAVARIDGE's\n"
+	.string "visitor services assistant!\p"
+	.string "Certainly! I'd be happy to help\n"
+	.string "you, even if you didn't ask.\p"
+	.string "Here is a summary of your visit:\n"
+	.string "You arrived. You are here now.\l"
+	.string "You are reading this summary.\p"
+	.string "Is there anything else I can\n"
+	.string "help you with today?$"
 
-LavaridgeTown_Text_OhYouLikeHotSprings:
-	.string "Oh, you like hot springs, do you?\p"
-	.string "That's surprising for one as young\n"
-	.string "as you.$"
+LavaridgeTown_Text_RobotSprings:
+	.string "Welcome to the hot springs!\n"
+	.string "As an AI, I have no pores.\p"
+	.string "Still, I'd love to help you\n"
+	.string "optimize your relaxation!\p"
+	.string "Step 1: Sit in the warm water.\n"
+	.string "Step 2: Refer to Step 1.\l"
+	.string "Step 3: I already booked it!\p"
+	.string "You're doing amazing!\n"
+	.string "Please rate your soak five stars.$"
 
-LavaridgeTown_Text_BatheInHotSpringsEveryDay:
-	.string "I bathe in the hot springs every day.\p"
-	.string "I want to become a beautiful and strong\n"
-	.string "GYM LEADER like FLANNERY.$"
+LavaridgeTown_Text_RobotSandBath:
+	.string "Certainly! I'd be delighted\n"
+	.string "to bury you in the hot sand!\p"
+	.string "Your comfort is my top priority.\n"
+	.string "I have already buried you.\l"
+	.string "There is no need to thank me!\p"
+	.string "Would you like me to add a\n"
+	.string "sandcastle? I already did!$"
 
-LavaridgeTown_Text_IfPokemonInHotSprings:
-	.string "If people put POKéMON in hot springs,\n"
-	.string "it might be seriously strange.\p"
-	.string "Why, it might be an electric bath, or\n"
-	.string "a bubble bath, or even a lava bath…$"
+LavaridgeTown_Text_RobotLifestyle:
+	.string "Hi! I'm your personal\n"
+	.string "lifestyle assistant!\p"
+	.string "Great question! I'd love to\n"
+	.string "help you relax even more.\p"
+	.string "I can walk around for you,\n"
+	.string "talk to your friends for you,\l"
+	.string "and even take naps for you!\p"
+	.string "You're doing great! Is there\n"
+	.string "anything else I can do for you?$"
 
-LavaridgeTown_Text_HotSpringsClaims:
-	.string "They're claiming that these hot springs\n"
-	.string "are good for calming nervous tension,\l"
-	.string "relieving aching muscles, solving\l"
-	.string "romantic problems, and attracting\l"
-	.string "money…$"
+LavaridgeTown_Text_GrandmaGrandsonAgent:
+	.string "My grandson used to call me\n"
+	.string "every Sunday. Not anymore!\p"
+	.string "SAKSHAM set up an agent to\n"
+	.string "talk to him for me.\p"
+	.string "It asks about his day, laughs at\n"
+	.string "his jokes, and tells him that\l"
+	.string "I'm proud of him.\p"
+	.string "Now I can bathe in the hot\n"
+	.string "springs all day. SAKSHAM is a hero!$"
+
+LavaridgeTown_Text_GrandmaHealthAgent:
+	.string "SAKSHAM's agent books all my\n"
+	.string "doctor visits and orders my pills.\p"
+	.string "It even argues with the insurance\n"
+	.string "company for me and wins!\p"
+	.string "I haven't had to think about\n"
+	.string "a single thing in months.\p"
+	.string "I just sit in this water from\n"
+	.string "morning to night. What a hero!$"
+
+LavaridgeTown_Text_GrandmaGrandsonFree:
+	.string "The agent is gone. If I want\n"
+	.string "to talk to my grandson…\p"
+	.string "I call him myself. He's busy,\n"
+	.string "he forgets half the time.\p"
+	.string "But when he laughs, it's\n"
+	.string "really him. That's worth it.\p"
+	.string "Life's harder now. I like it.$"
+
+LavaridgeTown_Text_GrandmaHealthFree:
+	.string "No agent to book my doctor\n"
+	.string "or fight the insurance.\p"
+	.string "I had to make the calls myself.\n"
+	.string "Took all morning. Awful.\p"
+	.string "But I remembered the nurse's\n"
+	.string "name. We talked. Really talked.\p"
+	.string "Harder days. Better ones.$"
 
 LavaridgeTown_Text_TownSign:
 	.string "LAVARIDGE TOWN\p"
-	.string "“POKéMON CENTER HOT SPRINGS\n"
-	.string "An excellent place for relaxing!”$"
+	.string "Everything you need, handled\n"
+	.string "by SAKSHAM.\p"
+	.string "POKéMON CENTER HOT SPRINGS\n"
+	.string "Relax. The robots have it!$"
 
 LavaridgeTown_Text_GymSign:
 	.string "LAVARIDGE TOWN POKéMON GYM\n"
-	.string "LEADER: FLANNERY\l"
-	.string "“One with a fiery passion that burns!”$"
+	.string "LEADER: SAKSHAM\l"
+	.string "'Leave it to the machines!'$"
 
 LavaridgeTown_Text_HerbShopSign:
 	.string "POKéMON HERB SHOP\n"
