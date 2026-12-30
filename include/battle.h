@@ -599,7 +599,8 @@ struct BattleStruct
     u8 expGetterMonId;
     u8 expOrderId:3;
     u8 teamGotExpMsgPrinted:1; // The 'Rest of your team got msg' has been printed.
-    u8 padding0:4;
+    u8 supraRoostQuoteShown:1;
+    u8 padding0:3;
     u8 givenExpMons[2]; // Bits for enemy party's Pokémon that gave exp to player's party.
     u8 expSentInMons; // As bits for player party mons - not including exp share mons.
     u8 wildVictorySong;
@@ -678,6 +679,8 @@ struct BattleStruct
     struct BattleGimmickData gimmick;
     const u8 *trainerSlideMsg;
     u8 teerthFaintSlidesShown; // One bit per party slot, reset with the battle.
+    u8 sakshamRotomSendOutShown; // Reset with the battle; set once the send-out line plays.
+    u8 infightingInsultIndex; // Saksham lab: next ALYSSA/NICOLE insult pair to play.
     enum Ability tracedAbility[MAX_BATTLERS_COUNT];
     struct Illusion illusion[MAX_BATTLERS_COUNT];
     enum BattlerId soulheartBattlerId;

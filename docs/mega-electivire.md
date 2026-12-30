@@ -11,14 +11,71 @@ the new level-100 scientist gift is excluded from that recovery.
 - Species: `SPECIES_ELECTIVIRE_MEGA = 1575`, appended after Icebeard (1573)
   and Glaciarr (1574). Existing actual species IDs are unchanged.
 - Stone: `ITEM_ELECTIVIRITE = 879`, appended after the existing custom items.
-- Type: Electric. Ability: Motor Drive. Both deliberately retain the base
-  Pokémon's identity rather than introducing unspecified typing/abilities.
+- Type: Electric. Base Electivire retains Motor Drive (and its existing hidden
+  ability). Mega Electivire now has **Dreamer's Courage**.
 - HP / Attack / Defense / Sp. Atk / Sp. Def / Speed:
-  **75 / 153 / 87 / 115 / 105 / 105**, a standard +100 total over Electivire
-  with unchanged HP.
+  **75 / 167 / 100 / 85 / 85 / 128**, BST **640**, a +100 total over
+  Electivire with unchanged HP.
 - The ordinary held-stone Mega Evolution path is used. The form reverts to
   Electivire upon fainting or battle end; it is not a permanent evolution.
-- Existing moves/learnsets, icon, footprint and follower art are reused.
+- Existing icon, footprint and follower art are reused.
+- Evolutions: **Elekid** evolves into Electabuzz at **Lv. 16** and
+  **Electabuzz** evolves into Electivire at **Lv. 36**, both with no other
+  conditions. Electivire learns **Rest** as an evolution move
+  (`LEVEL_UP_MOVE(0, MOVE_REST)` in `gen_9.h`).
+- Scientist gift: level-100 Electivire holding Electivirite with
+  **Thunder Punch / Ice Punch / Earthquake / Rest**.
+
+### Electivire-line balance and Dreamer's Courage
+
+Stats in HP / Attack / Defense / Sp. Atk / Sp. Def / Speed order:
+
+| Species | Stats | BST |
+| --- | --- | --- |
+| Elekid | 27 / 63 / 18 / 65 / 37 / 95 | 305 |
+| Electabuzz | 40 / 58 / 32 / 95 / 85 / 105 | 415 |
+| Electivire | 75 / 123 / 67 / 95 / 85 / 95 | 540 |
+| Mega Electivire | 75 / 167 / 100 / 85 / 85 / 128 | 640 |
+
+Electivire was already 540, so its base stats were not increased. Electabuzz's
+three lowest stats (HP/Attack/Defense) each lose 25. Elekid requires removing
+55 points, which cannot be split into three equal integers; the user approved
+HP -18, Defense -19, Sp. Defense -18. Mega gains Attack +34, Defense +33 and
+Speed +33, then transfers 10 Sp. Attack to Attack, for a net Attack +44.
+
+`ABILITY_DREAMERS_COURAGE = 320` is appended after existing ability 319.
+All three Mega ability slots use it; earlier forms retain their abilities.
+The full 17-character name is supported by `ABILITY_NAME_LENGTH = 17`.
+
+While **actually asleep**, Dreamer's Courage applies **1.5× Attack and Speed**
+and allows ordinary moves. These are conditional calculation modifiers, not
+stat-stage changes. Sleep counts down normally and waking/cures remove the
+bonuses immediately. Rest can activate it, but the ability does not put the
+Pokémon to sleep itself or make it permanently asleep. Special Attack is not
+boosted. Sleep Talk/Snore keep their own normal restrictions and behavior.
+Multi-hit attacks and ongoing multi-turn moves remain usable while asleep.
+
+Effective ability checks respect suppression (including Neutralizing Gas);
+suppression removes both bonuses and restores normal sleep prevention.
+Other status conditions do not activate the ability. The AI recognizes usable
+normal moves while the ability is active. No move immunity, guaranteed hit,
+priority bonus, immunity to flinching, or other status protection is granted.
+
+Relevant runtime files: `src/battle_main.c`, `src/battle_util.c`,
+`src/battle_move_resolution.c`, `src/battle_ai_util.c`, and
+`src/data/abilities.h`. Tests live in `test/lns/lns_dreamers_courage.c` and
+`tools/lns/test_dreamers_courage.py`. Existing stored Elekid/Electabuzz stats
+use normal game stat-recalculation events; no save data or party members are
+rewritten by this balance change.
+
+This balance update is built separately in
+`/root/nihaal-dreamers-courage-build`, using published checkpoint `2e476bd291`
+plus only its 13 source/test/documentation files. Concurrent monitor-room work
+in the Windows workspace/shared build tree is preserved and is not part of
+this feature ROM. The dedicated snapshot helper is
+`C:\Users\supra\AppData\Local\Temp\opencode\sync_dreamers_courage.py`;
+do not broadly resync or delete another feature's build files to resolve a
+temporary mismatch. Logs use `/root/dreamers-courage-isolated-*.log`.
 
 The user-provided `mega_elec_front.png` and `mega_elec_back.png` remain
 untouched in `Desktop/Pokemon Late Night Soul`. Their hashes are recorded in

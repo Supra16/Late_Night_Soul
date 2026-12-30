@@ -5,15 +5,18 @@ Prepared: **2026-12-27**
 Purpose: let another agent begin a different game feature without losing the
 current story, assets, save compatibility, or local work.
 
-**Published checkpoint:** all game work inventoried here was committed as
+**Published checkpoint:** the original game work through the Petalburg car
+approach was committed as
 `9ac0aa1c558ae4f1253d1b355514a774a8e26e4d` and pushed to
 `integrate-teerth-main`. Pull request
 [#16](https://github.com/Supra16/Late_Night_Soul/pull/16) is open against `main`.
-This handoff update is included on the same branch. The PR has not been merged.
+The published handoff update is included on the same branch. The PR has not
+been merged. Later Electivire balance notes in section 5.9 describe subsequent
+work; check current HEAD/status before assuming those changes are in a clone.
 
 ## 1. Read this first
 
-**The current source is committed and available on GitHub's
+**The Petalburg checkpoint source is committed and available on GitHub's
 `integrate-teerth-main` branch. A fresh clone can obtain the complete checkpoint
 by checking out that branch; `main` does not include this PR until it is merged.
 Check the actual HEAD and working-tree status before editing.**
@@ -474,12 +477,22 @@ Current custom form:
 
 - `SPECIES_ELECTIVIRE_MEGA = 1575`.
 - `ITEM_ELECTIVIRITE = 879`.
-- Electric type; Motor Drive.
+- Electric type; base Electivire retains Motor Drive. Mega Electivire now uses
+  **Dreamer's Courage** (ability 320).
 - Stats in HP / Atk / Def / SpA / SpD / Speed order:
-  **75 / 153 / 87 / 115 / 105 / 105**.
+  **75 / 167 / 100 / 85 / 85 / 128**, BST **640**.
 - Standard held-stone Mega Evolution; reverts on fainting/battle end.
 - No separate shiny artwork; same palette for normal/shiny Mega.
 - Existing icon, footprint, learnset and follower art reused.
+
+Later balance update: Elekid is **27/63/18/65/37/95** (BST 305);
+Electabuzz is **40/58/32/95/85/105** (415); Electivire remains
+**75/123/67/95/85/95** (540). Elekid uses the user-approved 18/19/18 rounding
+for reductions to HP/Defense/Sp. Defense. Dreamer's Courage gives Mega
+Electivire **1.5× Attack and Speed while actually asleep**, lets it use moves,
+and loses those conditional bonuses on waking, cure, or ability suppression.
+It does not add permanent stat stages or force sleep. See
+`docs/mega-electivire.md` for details and new ability tests.
 
 The scientist independently gives a **level-100 Electivire with Electivirite**,
 Thunder Punch / Ice Punch / Earthquake / Drain Punch, and a Mega Ring if needed.
@@ -592,6 +605,7 @@ Additional stable IDs:
 | Item 879 | Electivirite |
 | Species 1573 / 1574 | Icebeard / Glaciarr, pre-existing custom species |
 | Species 1575 | Mega Electivire |
+| Ability 320 | Dreamer's Courage; earlier ability IDs are unchanged |
 | Trainer 853 | Reclaimed Electivire tester placeholder slot |
 | Trainer 863 | Existing Tech Girl |
 

@@ -298,10 +298,13 @@ static const s8 sCenterToCornerVecXs[8] ={-32, -16, -16, -32, -32};
 // [TRAINER_CLASS_XYZ] = { _("name"), <money=5>, <ball=BALL_POKE> }
 const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
 {
+    [TRAINER_CLASS_EX] = { _("EX"), 20, BALL_POKE },
+    [TRAINER_CLASS_GALLERY_GRUNT] = { _("GALLERY") },
+    [TRAINER_CLASS_GALLERY_ADMIN] = { _("ADMIN"), 12 },
     [TRAINER_CLASS_PKMN_TRAINER_1] = { _("{PKMN} TRAINER") },
     [TRAINER_CLASS_PKMN_TRAINER_2] = { _("{PKMN} TRAINER") },
     [TRAINER_CLASS_HIKER] = { _("HIKER"), 10, B_TRAINER_CLASS_POKE_BALLS >= GEN_8 ? BALL_ULTRA : BALL_POKE },
-    [TRAINER_CLASS_TEAM_AQUA] = { _("TEAM AQUA") },
+    [TRAINER_CLASS_TEAM_AQUA] = { _("GALLERY") },
     [TRAINER_CLASS_PKMN_BREEDER] = { _("{PKMN} BREEDER"), 10, B_TRAINER_CLASS_POKE_BALLS >= GEN_8 ? BALL_HEAL : BALL_FRIEND },
     [TRAINER_CLASS_COOLTRAINER] = { _("COOLTRAINER"), 12, BALL_ULTRA },
     [TRAINER_CLASS_BIRD_KEEPER] = { _("BIRD KEEPER"), 8 },
@@ -309,9 +312,9 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_SWIMMER_M] = { _("SWIMMER♂"), 2, BALL_DIVE },
     [TRAINER_CLASS_TEAM_MAGMA] = { _("TEAM MAGMA") },
     [TRAINER_CLASS_EXPERT] = { _("EXPERT"), 10 },
-    [TRAINER_CLASS_AQUA_ADMIN] = { _("AQUA ADMIN"), 10 },
+    [TRAINER_CLASS_AQUA_ADMIN] = { _("ADMIN"), 10 },
     [TRAINER_CLASS_BLACK_BELT] = { _("BLACK BELT"), 8, BALL_ULTRA },
-    [TRAINER_CLASS_AQUA_LEADER] = { _("AQUA LEADER"), 20, BALL_MASTER },
+    [TRAINER_CLASS_AQUA_LEADER] = { _("GALLERY BOSS"), 20, BALL_MASTER },
     [TRAINER_CLASS_HEX_MANIAC] = { _("HEX MANIAC"), 6 },
     [TRAINER_CLASS_AROMA_LADY] = { _("AROMA LADY"), 10 },
     [TRAINER_CLASS_RUIN_MANIAC] = { _("RUIN MANIAC"), 15 },
@@ -1734,10 +1737,85 @@ static void CB2_HandleStartMultiBattle(void)
     }
 }
 
+static void BuildBattleOamBuffer(void)
+{
+    struct
+    {
+        struct Sprite *sprite;
+        struct OamData oam;
+        s8 cornerX;
+        s8 cornerY;
+    } scaled[MAX_BATTLERS_COUNT] = {0};
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        const struct BattleSpriteInfo *info = &gBattleSpritesDataPtr->battlerData[battler];
+        u8 spriteId = gBattlerSpriteIds[battler];
+
+        if (spriteId >= MAX_SPRITES || info->behindSubstitute || !IsBattlerSpritePresent(battler))
+            continue;
+
+        struct Sprite *sprite = &gSprites[spriteId];
+        enum Species species = info->transformSpecies ? info->transformSpecies : sprite->data[2];
+
+        if (!sprite->inUse || sprite->invisible || species != SPECIES_FLYGON_MEGA)
+            continue;
+
+        u8 matrixNum = AllocOamMatrix();
+        if (matrixNum >= OAM_MATRIX_COUNT)
+            continue;
+
+        struct OamMatrix base = { .a = 256, .d = 256 };
+        if (sprite->oam.affineMode & ST_OAM_AFFINE_ON_MASK)
+            base = gOamMatrices[sprite->oam.matrixNum];
+        else
+        {
+            if (sprite->oam.matrixNum & ST_OAM_HFLIP)
+                base.a = -base.a;
+            if (sprite->oam.matrixNum & ST_OAM_VFLIP)
+                base.d = -base.d;
+        }
+
+        scaled[battler].sprite = sprite;
+        scaled[battler].oam = sprite->oam;
+        scaled[battler].cornerX = sprite->centerToCornerVecX;
+        scaled[battler].cornerY = sprite->centerToCornerVecY;
+        // Frame the back sprite like Flygon's close-up, with its tail behind the textbox.
+        bool32 backView = IsOnPlayerSide(battler);
+        s16 inverseX = backView ? 192 : 208;
+        s16 inverseY = backView ? 164 : 208;
+        gOamMatrices[matrixNum] = (struct OamMatrix)
+        {
+            .a = base.a * inverseX / 256,
+            .b = base.b * inverseY / 256,
+            .c = base.c * inverseX / 256,
+            .d = base.d * inverseY / 256,
+        };
+        sprite->oam.matrixNum = matrixNum;
+        sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
+        CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, sprite->oam.affineMode);
+    }
+
+    BuildOamBuffer();
+
+    // The next animation frame still uses the original sprite and affine matrix.
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        struct Sprite *sprite = scaled[battler].sprite;
+
+        if (sprite != NULL)
+        {
+            FreeOamMatrix(sprite->oam.matrixNum);
+            sprite->oam = scaled[battler].oam;
+            sprite->centerToCornerVecX = scaled[battler].cornerX;
+            sprite->centerToCornerVecY = scaled[battler].cornerY;
+        }
+    }
+}
+
 void BattleMainCB2(void)
 {
     AnimateSprites();
-    BuildOamBuffer();
+    BuildBattleOamBuffer();
     RunTextPrinters();
     UpdatePaletteFade();
     RunTasks();
@@ -3590,7 +3668,8 @@ static void HandleEndTurn_ContinueBattle(void)
         for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
         {
             gBattleMons[battler].volatiles.flinched = FALSE;
-            if ((gBattleMons[battler].status1 & STATUS1_SLEEP) && (gBattleMons[battler].volatiles.multipleTurns))
+            if ((gBattleMons[battler].status1 & STATUS1_SLEEP) && (gBattleMons[battler].volatiles.multipleTurns)
+             && GetBattlerAbility(battler) != ABILITY_DREAMERS_COURAGE)
                 CancelMultiTurnMoves(battler);
         }
         gBattleStruct->eventState.endTurnBlock = 0;
@@ -3681,7 +3760,7 @@ u8 IsRunningFromBattleImpossible(enum BattlerId battler)
     enum HoldEffect holdEffect;
     u32 i;
 
-    if (FlagGet(WE_FLAG_NO_RUNNING))
+    if (FlagGet(WE_FLAG_NO_RUNNING) || LNS_IsTitosLudicoloBattle())
     {
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CANT_ESCAPE;
         return BATTLE_RUN_FORBIDDEN;
@@ -4403,6 +4482,8 @@ u32 GetBattlerTotalSpeedStat(enum BattlerId battler, enum Ability ability, enum 
 
     // other abilities
     if (ability == ABILITY_QUICK_FEET && gBattleMons[battler].status1 & STATUS1_ANY)
+        speed = (speed * 150) / 100;
+    else if (ability == ABILITY_DREAMERS_COURAGE && (gBattleMons[battler].status1 & STATUS1_SLEEP))
         speed = (speed * 150) / 100;
     else if (ability == ABILITY_SURGE_SURFER && gFieldTimers.terrain == B_TERRAIN_ELECTRIC)
         speed *= 2;
@@ -5826,7 +5907,7 @@ void ScriptSetTotemBoost(struct ScriptContext *ctx)
 
 bool32 IsWildMonSmart(void)
 {
-    return (FlagGet(WE_SMART_WILD_AI_FLAG));
+    return FlagGet(WE_SMART_WILD_AI_FLAG) || LNS_IsAdhyaBattle() || LNS_IsTitosLudicoloBattle();
 }
 
 s32 Factorial(s32 n)

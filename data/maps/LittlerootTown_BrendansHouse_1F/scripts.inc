@@ -27,6 +27,8 @@ LateNight_EventScript_MauvilleWarp:
 	goto_if_eq VAR_RESULT, 1, LateNight_EventScript_TeleportTeerth
 	goto_if_eq VAR_RESULT, 2, LateNight_EventScript_TeleportNihaalScene
 	goto_if_eq VAR_RESULT, 3, LateNight_EventScript_TeleportPetalburgEntrance
+	goto_if_eq VAR_RESULT, 4, LateNight_EventScript_TeleportRustboroGym
+	goto_if_eq VAR_RESULT, 5, LateNight_EventScript_TeleportLavaridge
 	release
 	end
 
@@ -36,7 +38,7 @@ LateNight_EventScript_GiveMegaRing:
 
 @ Message-free helper, also exercised by the engine party/PC gift tests.
 LateNight_EventScript_GiveElectivireMon::
-	givemon SPECIES_ELECTIVIRE, 100, item=ITEM_ELECTIVIRITE, move1=MOVE_THUNDER_PUNCH, move2=MOVE_ICE_PUNCH, move3=MOVE_EARTHQUAKE, move4=MOVE_DRAIN_PUNCH
+	givemon SPECIES_ELECTIVIRE, 100, item=ITEM_ELECTIVIRITE, move1=MOVE_THUNDER_PUNCH, move2=MOVE_ICE_PUNCH, move3=MOVE_EARTHQUAKE, move4=MOVE_REST
 	return
 
 LateNight_EventScript_NoMegaRingSpace:
@@ -105,6 +107,35 @@ LateNight_EventScript_TeleportPetalburgEntrance:
 LateNight_Text_PetalburgEntranceWarp:
 	.string "SCIENTIST: One step from PETALBURG!\n"
 	.string "Head left to enter the city.$"
+
+LateNight_EventScript_TeleportRustboroGym:
+	msgbox LateNight_Text_RustboroGymWarp, MSGBOX_DEFAULT
+	warp MAP_RUSTBORO_CITY, 27, 20
+	waitstate
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	release
+	end
+
+@ Post-SAKSHAM shortcut for testing the town's new dialogue: puts the game in
+@ the state as if SAKSHAM had already been beaten (VAR_LAB_SAKSHAM_DEFEATED),
+@ then warps to LAVARIDGE, any time.
+LateNight_EventScript_TeleportLavaridge:
+	setvar VAR_LAB_SAKSHAM_DEFEATED, 1
+	msgbox LateNight_Text_LavaridgeWarp, MSGBOX_DEFAULT
+	@ On the path right in front of the GYM entrance.
+	warp MAP_LAVARIDGE_TOWN, 18, 17
+	waitstate
+	release
+	end
+
+LateNight_Text_RustboroGymWarp:
+	.string "SCIENTIST: Off to RUSTBORO GYM!\n"
+	.string "Head inside for the monitor room.$"
+
+LateNight_Text_LavaridgeWarp:
+	.string "SCIENTIST: Off to LAVARIDGE TOWN!\n"
+	.string "The agents are gone. Enjoy it.$"
 
 LateNight_Text_MauvilleScientist:
 	.string "SCIENTIST: I have a powerful partner\n"

@@ -13,6 +13,7 @@
 #include "battle_special.h"
 #include "battle_tv.h"
 #include "battle_z_move.h"
+#include "lns_trainer_custom.h"
 #include "bg.h"
 #include "data.h"
 #include "frontier_util.h"
@@ -558,6 +559,7 @@ static void OpponentHandleChoosePokemon(enum BattlerId battler)
                  && !IsPartyMonOnFieldOrChosenToSwitch(battler, chosenMonId, battler1, battler2))
                     break;
             }
+            chosenMonId = LNS_AdjustSakshamSwitchIn(battler, chosenMonId, lastId, battler1, battler2);
         }
 
         gBattleStruct->monToSwitchIntoId[battler] = chosenMonId;

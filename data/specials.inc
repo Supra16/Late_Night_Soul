@@ -675,3 +675,6 @@ gSpecials::
 	def_special PetalburgIntro_EnsureCar
 	def_special PetalburgIntro_StartApproach
 	def_special PetalburgIntro_PlayerNeedsRecovery
+	def_special FireStation_PrepareAdhya
+	def_special FireStation_CheckBracePassword
+	def_special MonitorRoom_RefreshStaging

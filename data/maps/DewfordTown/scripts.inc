@@ -4,6 +4,8 @@ DewfordTown_MapScripts::
 
 DewfordTown_OnTransition:
 	setflag FLAG_VISITED_DEWFORD_TOWN
+	setflag FLAG_TEMP_13
+	call_if_set FLAG_DEFEATED_DEWFORD_GYM, DewfordTown_ShowSidAtDock
 	end
 
 DewfordTown_EventScript_Briney::
@@ -28,9 +30,7 @@ DewfordTown_EventScript_ChoosePetalburg::
 	end
 
 DewfordTown_EventScript_ChooseSlateport::
-	msgbox DewfordTown_Text_SlateportWereSettingSail, MSGBOX_DEFAULT
-	closemessage
-	goto DewfordTown_EventScript_SailToSlateport
+	msgbox DewfordTown_Text_SidHandlesSlateport, MSGBOX_DEFAULT
 	release
 	end
 
@@ -141,52 +141,6 @@ DewfordTown_EventScript_SailToPetalburg::
 	waitstate
 	release
 	end
-
-DewfordTown_EventScript_SailToSlateport::
-	call EventScript_BackupMrBrineyLocation
-	setobjectsubpriority LOCALID_DEWFORD_BRINEY, MAP_DEWFORD_TOWN, 0
-	setobjectsubpriority LOCALID_PLAYER, MAP_DEWFORD_TOWN, 1
-	applymovement LOCALID_DEWFORD_BRINEY, DewfordTown_Movement_BrineyBoardBoat
-	waitmovement 0
-	removeobject LOCALID_DEWFORD_BRINEY
-	applymovement LOCALID_PLAYER, DewfordTown_Movement_PlayerBoardBoat
-	waitmovement 0
-	hideobjectat LOCALID_PLAYER, MAP_DEWFORD_TOWN
-	call Common_EventScript_PlayBrineysBoatMusic
-	applymovement LOCALID_DEWFORD_BOAT, DewfordTown_Movement_SailToSlateport
-	applymovement LOCALID_PLAYER, DewfordTown_Movement_SailToSlateport
-	waitmovement 0
-	call Common_EventScript_StopBrineysBoatMusic
-	showobjectat LOCALID_PLAYER, MAP_ROUTE109
-	applymovement LOCALID_PLAYER, DewfordTown_Movement_ExitBoatSlateport
-	waitmovement 0
-	setobjectxyperm LOCALID_ROUTE109_BRINEY, 21, 26
-	addobject LOCALID_ROUTE109_BRINEY
-	setobjectsubpriority LOCALID_ROUTE109_BRINEY, MAP_ROUTE109, 0
-	applymovement LOCALID_ROUTE109_BRINEY, DewfordTown_Movement_BrineyExitBoat
-	waitmovement 0
-	clearflag FLAG_HIDE_ROUTE_109_MR_BRINEY
-	addobject LOCALID_ROUTE109_BOAT
-	clearflag FLAG_HIDE_ROUTE_109_MR_BRINEY_BOAT
-	setflag FLAG_HIDE_MR_BRINEY_BOAT_DEWFORD_TOWN
-	hideobjectat LOCALID_DEWFORD_BOAT, MAP_DEWFORD_TOWN
-	call_if_unset FLAG_DELIVERED_DEVON_GOODS, DewfordTown_EventScript_LandedSlateportDeliverGoods
-	call_if_set FLAG_DELIVERED_DEVON_GOODS, DewfordTown_EventScript_LandedSlateport
-	closemessage
-	copyvar VAR_BRINEY_LOCATION, VAR_0x8008
-	resetobjectsubpriority LOCALID_PLAYER, MAP_DEWFORD_TOWN
-	resetobjectsubpriority LOCALID_ROUTE109_BRINEY, MAP_ROUTE109
-	copyobjectxytoperm LOCALID_ROUTE109_BRINEY
-	release
-	end
-
-DewfordTown_EventScript_LandedSlateportDeliverGoods::
-	msgbox DewfordTown_Text_BrineyLandedInSlateportDeliverGoods, MSGBOX_DEFAULT
-	return
-
-DewfordTown_EventScript_LandedSlateport::
-	msgbox DewfordTown_Text_BrineyLandedInSlateport, MSGBOX_DEFAULT
-	return
 
 DewfordTown_Movement_SailToPetalburg:
 	walk_up
@@ -789,3 +743,66 @@ DewfordTown_Text_YeahDefinitionOfInRightNow:
 	.string "Yeah, absolutely right!\p"
 	.string "“{STR_VAR_1}” is the\n"
 	.string "definition of “in” right now.$"
+
+DewfordTown_ShowSidAtDock:
+	clearflag FLAG_TEMP_13
+	return
+
+DewfordTown_EventScript_SidFlight::
+	lockall
+	applymovement LOCALID_DEWFORD_DOCK_SID, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox DewfordTown_Text_SidFlightOffer, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, DewfordTown_EventScript_SidWait
+	closemessage
+	playmoncry SPECIES_ALTARIA, CRY_MODE_NORMAL
+	applymovement LOCALID_PLAYER, DewfordTown_Movement_PlayerMountAltaria
+	applymovement LOCALID_DEWFORD_DOCK_ALTARIA, DewfordTown_Movement_AltariaTakeoff
+	waitmovement 0
+	waitmoncry
+	call_if_unset FLAG_SID_FLOWN_TO_SLATEPORT, DewfordTown_EventScript_MarkSidArrival
+	setflag FLAG_SID_FLOWN_TO_SLATEPORT
+	call_if_unset FLAG_DELIVERED_DEVON_GOODS, DewfordTown_EventScript_ReadyGalleryRaid
+	warp MAP_SLATEPORT_CITY, 17, 53
+	waitstate
+	releaseall
+	end
+
+DewfordTown_EventScript_MarkSidArrival:
+	setvar VAR_SID_SLATEPORT_ARRIVAL, 1
+	return
+
+DewfordTown_EventScript_ReadyGalleryRaid:
+	setflag FLAG_DOCK_REJECTED_DEVON_GOODS
+	setflag FLAG_HIDE_SLATEPORT_CITY_TEAM_AQUA
+	clearflag FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_AQUA_GRUNTS
+	clearflag FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_CAPTAIN_STERN
+	return
+
+DewfordTown_EventScript_SidWait:
+	msgbox DewfordTown_Text_SidWait, MSGBOX_DEFAULT
+	releaseall
+	end
+
+DewfordTown_Movement_PlayerMountAltaria::
+	jump_in_place_up
+	step_end
+
+DewfordTown_Movement_AltariaTakeoff::
+	face_up
+	jump_in_place_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+DewfordTown_Text_SidFlightOffer:
+	.string "SID: Ready to fly to SLATEPORT?\n"
+	.string "ALTARIA can take both of us.$"
+
+DewfordTown_Text_SidWait:
+	.string "SID: All right. I'll be here. And\n"
+	.string "send that Splitwise reminder.$"
+
+DewfordTown_Text_SidHandlesSlateport:
+	.string "SULLIVAN: Talk to SID down the\n"
+	.string "dock if you're headed to SLATEPORT.$"

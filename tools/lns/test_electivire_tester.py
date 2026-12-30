@@ -26,7 +26,7 @@ class ElectivireTesterTests(unittest.TestCase):
         self.assertEqual(len(room["warp_events"]),3)
 
     def test_tester_has_one_lv100_electivire_and_will_not_attack_the_player(self):
-        party=text("src/data/trainers.party").split("=== TRAINER_ELECTIVIRE_TESTER ===",1)[1].split("=== TRAINER_MAY_PLACEHOLDER ===",1)[0]
+        party=text("src/data/trainers.party").split("=== TRAINER_ELECTIVIRE_TESTER ===",1)[1].split("=== TRAINER_SUPRA_SRI3 ===",1)[0]
         self.assertIn("Electivire @ Electivirite",party)
         self.assertIn("Level: 100",party)
         self.assertIn("AI: Basic Trainer",party)
@@ -34,9 +34,9 @@ class ElectivireTesterTests(unittest.TestCase):
         self.assertEqual(sum(s.startswith("- ") for s in party.splitlines()),1)
         self.assertNotIn("Groudon",party)
         ids=text("include/constants/opponents.h")
-        self.assertRegex(ids,r"#define TRAINER_ELECTIVIRE_TESTER\s+853\b")
-        self.assertRegex(ids,r"#define TRAINERS_COUNT_EMERALD\s+864\b")
-        self.assertRegex(ids,r"#define MAX_TRAINERS_COUNT_EMERALD\s+864\b")
+        self.assertRegex(ids,r"#define TRAINER_ELECTIVIRE_TESTER\s+876\b")
+        self.assertRegex(ids,r"#define TRAINERS_COUNT_EMERALD\s+887\b")
+        self.assertRegex(ids,r"#define MAX_TRAINERS_COUNT_EMERALD\s+887\b")
 
     def test_repeatable_battle_binds_real_object_and_has_no_progression_rewards(self):
         script=text("data/maps/LittlerootTown_BrendansHouse_1F/scripts.inc")
@@ -88,16 +88,20 @@ class ElectivireTesterTests(unittest.TestCase):
 
     def test_bedroom_copy_is_beside_scientists_and_accessible_from_stairs(self):
         room=json.loads(text("data/maps/LittlerootTown_BrendansHouse_2F/map.json"))
-        self.assertEqual(len(room["object_events"]),21)
-        tester=room["object_events"][20]
+        self.assertEqual(len(room["object_events"]),19)
+        tester=room["object_events"][18]
         self.assertEqual(tester["local_id"],"LOCALID_BEDROOM_ELECTIVIRE_TESTER")
         self.assertEqual((tester["x"],tester["y"]),(6,3))
         self.assertEqual(tester["script"],"ElectivireTester_EventScript_Bedroom")
         self.assertEqual(tester["flag"],"0")
-        # Existing teleport scientist and tech trainers are unchanged.
+        # Both scientists stay; the tech trainers are gone from this bedroom.
         self.assertEqual(room["object_events"][15]["script"],"LateNight_EventScript_MauvilleScientist")
-        self.assertEqual(room["object_events"][18]["script"],"TechTrainers_EventScript_Male")
-        self.assertEqual(room["object_events"][19]["script"],"TechTrainers_EventScript_Female")
+        self.assertEqual(room["object_events"][17]["script"],"GymTester_EventScript_Tester")
+        scripts=[o["script"] for o in room["object_events"]]
+        self.assertNotIn("TechTrainers_EventScript_Male",scripts)
+        self.assertNotIn("TechTrainers_EventScript_Female",scripts)
+        graphics=[o["graphics_id"] for o in room["object_events"]]
+        self.assertEqual(graphics.count("OBJ_EVENT_GFX_SCIENTIST_1"),2)
         self.assertNotIn((7,3),{(o["x"],o["y"]) for o in room["object_events"]})
         layout=next(l for l in json.loads(text("data/layouts/layouts.json"))["layouts"]
                     if l["id"]==room["layout"])
@@ -117,7 +121,7 @@ class ElectivireTesterTests(unittest.TestCase):
         self.assertIn("map_script_2 VAR_TEMP_2, 0, ElectivireTester_BedroomFrame",upstairs)
         self.assertIn("special ElectivireTester_EnsureObject",upstairs)
         native=text("src/electivire_tester.c")
-        self.assertIn("slot = 20;",native)
+        self.assertIn("slot = 18;",native)
         self.assertIn("localId = LOCALID_BEDROOM_ELECTIVIRE_TESTER",native)
 
 

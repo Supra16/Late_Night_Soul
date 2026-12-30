@@ -12343,6 +12343,12 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gShinyOverworldPalette_Flygon[] = INCGFX_U16("graphics/pokemon/flygon/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
+#if P_MEGA_EVOLUTIONS
+    const u32 gMonFrontPic_FlygonMega[] = INCGFX_U32("graphics/pokemon/flygon/mega/front.png", ".4bpp.smol");
+    const u32 gMonBackPic_FlygonMega[] = INCGFX_U32("graphics/pokemon/flygon/mega/back.png", ".4bpp.smol");
+    const u16 gMonPalette_FlygonMega[] = INCGFX_U16("graphics/pokemon/flygon/mega/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_FlygonMega[] = INCGFX_U16("graphics/pokemon/flygon/mega/shiny.pal", ".gbapal");
+#endif //P_MEGA_EVOLUTIONS
 #endif //P_FAMILY_TRAPINCH
 
 #if P_FAMILY_CACNEA
@@ -15758,6 +15764,11 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_RotomMow[] = INCGFX_U32("graphics/pokemon/rotom/mow/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_RotomMow[] = INCGFX_U16("graphics/pokemon/rotom/mow/shiny.pal", ".gbapal");
     const u8 gMonIcon_RotomMow[] = INCGFX_U8("graphics/pokemon/rotom/mow/icon.png", ".4bpp");
+
+    const u32 gMonFrontPic_RotomSaksham[] = INCGFX_U32("graphics/pokemon/rotom/saksham/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_RotomSaksham[] = INCGFX_U16("graphics/pokemon/rotom/saksham/normal.pal", ".gbapal");
+    const u32 gMonBackPic_RotomSaksham[] = INCGFX_U32("graphics/pokemon/rotom/saksham/back.png", ".4bpp.smol");
+    const u8 gMonIcon_RotomSaksham[] = INCGFX_U8("graphics/pokemon/rotom/saksham/icon.png", ".4bpp");
 
 #if OW_POKEMON_OBJECT_EVENTS
     const u32 gObjectEventPic_Rotom[] = INCGFX_COMP("graphics/pokemon/rotom/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");

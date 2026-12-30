@@ -18,8 +18,8 @@ class PetalburgExitTests(unittest.TestCase):
         self.assertEqual(sum(e["script"]=="PetalburgCity_EventScript_ParkingArch"
                              for e in room["coord_events"]),0)
         self.assertEqual(sum(e["script"].startswith("PetalburgCity_EventScript_Scott")
-                             for e in room["coord_events"]),4)
-        self.assertFalse(any("ShowGymToPlayer" in e["script"] for e in room["coord_events"]))
+                             for e in room["coord_events"]),0)  # Scott scene retired by main; ShowGymToPlayer triggers replace it
+        self.assertEqual(sum("ShowGymToPlayer" in e["script"] for e in room["coord_events"]),4)  # main re-added vanilla gym-tour triggers; coexist with Scott/car triggers
         self.assertEqual(room["warp_events"][2]["dest_map"],"MAP_TEERTH_PARKING")
         self.assertTrue(any(c["map"]=="MAP_ROUTE104" and c["direction"]=="left"
                             for c in room["connections"]))

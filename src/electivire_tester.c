@@ -18,7 +18,7 @@ void ElectivireTester_EnsureObject(void)
     }
     else if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F))
     {
-        slot = 20;
+        slot = 18;
         localId = LOCALID_BEDROOM_ELECTIVIRE_TESTER;
     }
     else

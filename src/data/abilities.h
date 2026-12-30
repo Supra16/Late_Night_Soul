@@ -2556,4 +2556,22 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Aura Guard"),
         .description = COMPOUND_STRING("Unimplemented."),
     },
+
+    [ABILITY_SAND_SHIELD] =
+    {
+        .name = _("Sand Shield"),
+        .description = COMPOUND_STRING("Immune to Ground.\n"
+            "Ground moves get STAB."),
+        .aiRating = 8,
+        .breakable = TRUE,
+    },
+
+    [ABILITY_DREAMERS_COURAGE] =
+    {
+        .name = _("Dreamer's Courage"),
+        .description = COMPOUND_STRING(
+            "Acts asleep. Attack/Speed\n"
+            "are boosted by 50% in sleep."),
+        .aiRating = 8,
+    },
 };

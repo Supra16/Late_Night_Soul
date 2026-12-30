@@ -24,7 +24,7 @@
 #define FLAG_TEMP_B      (TEMP_FLAGS_START + 0xB)  // Unused Flag
 #define FLAG_TEMP_C      (TEMP_FLAGS_START + 0xC)  // Unused Flag
 #define FLAG_TEMP_D      (TEMP_FLAGS_START + 0xD)  // Unused Flag
-#define FLAG_TEMP_E      (TEMP_FLAGS_START + 0xE)  // When set, follower Pokémon won't be spawned
+#define FLAG_TEMP_E      (TEMP_FLAGS_START + 0xE)  // When set, follower PokÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â©mon won't be spawned
 #define FLAG_TEMP_F      (TEMP_FLAGS_START + 0xF)  // Unused Flag
 #define FLAG_TEMP_10     (TEMP_FLAGS_START + 0x10) // Unused Flag
 #define FLAG_TEMP_11     (TEMP_FLAGS_START + 0x11)
@@ -83,6 +83,10 @@
 #define FLAG_UNUSED_0x03D    0x3D // Unused Flag
 #define FLAG_UNUSED_0x03E    0x3E // Unused Flag
 #define FLAG_UNUSED_0x03F    0x3F // Unused Flag
+#define FLAG_FIRE_STATION_BRACE_COLLECTED FLAG_UNUSED_0x03B
+#define FLAG_ITEM_MAUVILLE_BRAVE_BIRD FLAG_UNUSED_0x03C
+#define FLAG_HIDE_FIRE_STATION_ADHYA FLAG_UNUSED_0x03D
+#define FLAG_FIRE_STATION_ADHYA_REMATCH_WON FLAG_UNUSED_0x03E
 #define FLAG_UNUSED_0x040    0x40 // Unused Flag
 #define FLAG_UNUSED_0x041    0x41 // Unused Flag
 #define FLAG_UNUSED_0x042    0x42 // Unused Flag
@@ -115,7 +119,7 @@
 #define FLAG_GYM2_LUGIA_GONE           FLAG_UNUSED_0x04B // LUGIA was caught or defeated, so it never returns.
 #define FLAG_GYM2_TESTER_ONESHOT_GIVEN FLAG_UNUSED_0x04C // Gym Tester handed out the one-shot LAPRAS lead.
 
-// Late Night Soul: 0x031-0x03F are reserved for the SAKSHAM LAB prototype (throwaway spike).
+// Late Night Soul: 0x031-0x03A are reserved for the SAKSHAM LAB prototype (throwaway spike).
 // The three letter tiles are the chess trainers' own defeated flags (KIRK, SHAWN, BEN).
 #define FLAG_LAB_WORDLE_SOLVED      FLAG_UNUSED_0x031 // Wordle terminal solved; gate 1 open.
 #define FLAG_LAB_SAKSHAM_INTRO_GONE FLAG_UNUSED_0x032 // Hides SAKSHAM's entrance-scene object once he has run off.
@@ -166,7 +170,7 @@
 #define FLAG_UNUSED_RS_LEGENDARY_BATTLE_DONE 0x71 // Unused Flag. Used in R/S to indicate whether player defeated or caught Groudon/Kyogre in Cave of Origin.
 #define FLAG_SCOTT_CALL_BATTLE_FRONTIER      0x72 // Used in order to activate a phone call from Scott, inviting the player to the SS Tidal.
 #define FLAG_RECEIVED_METEORITE              0x73
-#define FLAG_ADVENTURE_STARTED               0x74 // RECEIVED Pokédex.
+#define FLAG_ADVENTURE_STARTED               0x74 // RECEIVED PokÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â©dex.
 #define FLAG_DEFEATED_MAGMA_SPACE_CENTER     0x75 // Set when Team Magma is defeated at Mossdeep's Space Center.
 #define FLAG_MET_HIDDEN_POWER_GIVER          0x76
 
@@ -714,72 +718,129 @@
 #define FLAG_UNUSED_0x27A  0x27A // Unused Flag
 #define FLAG_UNUSED_0x27B  0x27B // Unused Flag
 #define FLAG_UNUSED_0x27C  0x27C // Unused Flag
-#define FLAG_LNS_ELECTIVIRE_GIFT_RECEIVED  0x27D
-#define FLAG_HIDE_OLDALE_GIRL  0x27E
-#define FLAG_NIHAAL_GALLERY_HIDE_CAST  0x27F
-// Late Night Soul: 0x280-0x29F are reserved for Teerth's gym.
-// Do not alias the old 0x034-0x04F IDs here: main uses them for the lab and Sid.
-#define FLAG_TEERTH_GUMMIES_RECEIVED_LEGACY  0x280
-#define FLAG_TEERTH_HIDE_LEADER              0x281
-#define FLAG_TEERTH_HIDE_PARTNER             0x282
-#define FLAG_TEERTH_DEFEATED                 0x283
-#define FLAG_TEERTH_HIDE_THEATER_GIRL        0x284
-#define FLAG_TEERTH_HIDE_PARKING_TRAINER_1   0x285
-#define FLAG_TEERTH_HIDE_PARKING_TRAINER_2   0x286
-#define FLAG_TEERTH_HIDE_MEW                 0x287
-#define FLAG_TEERTH_MEW_DEFEATED             0x288
-#define FLAG_TEERTH_PROJECTOR_FIXED          0x289
-#define FLAG_TEERTH_GAME_BALL_RECEIVED       0x28A
-#define FLAG_TEERTH_HIRSH_DEFEATED           0x28B
-#define FLAG_TEERTH_ASHNA_DEFEATED           0x28C
-#define FLAG_TEERTH_HIDE_MAGNETON            0x28D
-#define FLAG_TEERTH_USHER_SCENE_DONE         0x28E
-#define FLAG_TEERTH_PROJECTIONIST_SHOUT_DONE 0x28F
-#define FLAG_TEERTH_STEEB_DISTRACTED         0x290
-#define FLAG_TEERTH_ALCREMIE_CLEARED         0x291
-#define FLAG_TEERTH_PIZZA_PREPARED           0x292
-#define FLAG_TEERTH_HIDE_ALCREMIE            0x293
-#define FLAG_TEERTH_HIDE_PIZZA_WORKER        0x294
-#define FLAG_TEERTH_NEED_UNIBROW             0x295
-#define FLAG_TEERTH_UNIBROW_DRAWN            0x296
-#define FLAG_TEERTH_GUMMIES_RECEIVED         0x297
-#define FLAG_TEERTH_CAR_KEYS_RECEIVED        0x298
-#define FLAG_TEERTH_THEATER_ALERT_DONE       0x299
-#define FLAG_TEERTH_MEWTWO_GIFT_RECEIVED     0x29A
-#define FLAG_TEERTH_RETURN_TO_MAUVILLE       0x29B
-#define FLAG_TEERTH_RETURN_TO_PETALBURG      0x29C
-// Reserved for future Teerth quest steps.
-#define FLAG_TEERTH_PETALBURG_INTRO_DONE  0x29D
+#define FLAG_LNS_ELECTIVIRE_GIFT_RECEIVED              0x27D
+#define FLAG_HIDE_OLDALE_GIRL                          0x27E
+#define FLAG_TEERTH_GUMMIES_RECEIVED_LEGACY            0x280
+#define FLAG_TEERTH_HIDE_LEADER                        0x281
+#define FLAG_TEERTH_HIDE_PARTNER                       0x282
+#define FLAG_TEERTH_DEFEATED                           0x283
+#define FLAG_TEERTH_HIDE_THEATER_GIRL                  0x284
+#define FLAG_TEERTH_HIDE_PARKING_TRAINER_1             0x285
+#define FLAG_TEERTH_HIDE_PARKING_TRAINER_2             0x286
+#define FLAG_TEERTH_HIDE_MEW                           0x287
+#define FLAG_TEERTH_MEW_DEFEATED                       0x288
+#define FLAG_TEERTH_PROJECTOR_FIXED                    0x289
+#define FLAG_TEERTH_GAME_BALL_RECEIVED                 0x28A
+#define FLAG_TEERTH_HIRSH_DEFEATED                     0x28B
+#define FLAG_TEERTH_ASHNA_DEFEATED                     0x28C
+#define FLAG_TEERTH_HIDE_MAGNETON                      0x28D
+#define FLAG_TEERTH_USHER_SCENE_DONE                   0x28E
+#define FLAG_TEERTH_PROJECTIONIST_SHOUT_DONE           0x28F
+#define FLAG_TEERTH_STEEB_DISTRACTED                   0x2A1
+#define FLAG_TEERTH_ALCREMIE_CLEARED                   0x2A2
+#define FLAG_TEERTH_PIZZA_PREPARED                     0x2A3
+#define FLAG_TEERTH_HIDE_ALCREMIE                      0x2A4
+#define FLAG_TEERTH_HIDE_PIZZA_WORKER                  0x2A5
+#define FLAG_TEERTH_NEED_UNIBROW                       0x2A6
+#define FLAG_TEERTH_UNIBROW_DRAWN                      0x2AF
+#define FLAG_TEERTH_GUMMIES_RECEIVED                   0x2B0
+#define FLAG_TEERTH_CAR_KEYS_RECEIVED                  0x2B4
+#define FLAG_TEERTH_THEATER_ALERT_DONE                 0x2B5
+#define FLAG_TEERTH_MEWTWO_GIFT_RECEIVED               0x2B6
+#define FLAG_TEERTH_RETURN_TO_MAUVILLE                 0x2B7
+#define FLAG_TEERTH_RETURN_TO_PETALBURG                0x2B8
+#define FLAG_TEERTH_PETALBURG_INTRO_DONE               0x2B9
+#define FLAG_TITOS_TRAINER_FLAGS_START            0x505 // trainer defeated-flag block (merge renumber)
+#define FLAG_GALLERY_GRANITE_FLAGS_START          0x506 // trainer defeated-flag block (merge renumber)
+#define FLAG_GALLERY_ROUTE111_FLAGS_START         0x507 // trainer defeated-flag block (merge renumber)
+#define FLAG_UNUSED_0x2AB                          0x508 // Unused Flag (slot renamed for merge; aliased by FLAG_TODD_BONUS_CLAIMED)
+#define FLAG_UNUSED_0x2AE                          0x509 // Unused Flag (slot renamed for merge; aliased by FLAG_TODD_STATS_REPAIRED)
+#define FLAG_UNUSED_0x2A0                           0x50A // Unused Flag (slot restored after merge renumber)
+#define FLAG_UNUSED_0x2A7                           0x50B // Unused Flag (slot restored after merge renumber)
+#define FLAG_UNUSED_0x2A8                           0x50C // Unused Flag (slot restored after merge renumber)
+#define FLAG_UNUSED_0x2A9                           0x50D // Unused Flag (slot restored after merge renumber)
+#define FLAG_UNUSED_0x2AA                           0x50E // Unused Flag (slot restored after merge renumber)
+#define FLAG_UNUSED_0x2AC                           0x50F // Unused Flag (slot restored after merge renumber)
+#define FLAG_UNUSED_0x2AD                           0x510 // Unused Flag (slot restored after merge renumber)
+#define FLAG_UNUSED_0x2B1                           0x511 // Unused Flag (slot restored after merge renumber)
+#define FLAG_UNUSED_0x2B2                           0x512 // Unused Flag (slot restored after merge renumber)
+#define FLAG_UNUSED_0x2B3                           0x513 // Unused Flag (slot restored after merge renumber)
+
+#define FLAG_NIHAAL_GALLERY_HIDE_CAST                  0x500
+#define FLAG_SURYA_APPOINTMENT_REQUESTED               0x501
+#define FLAG_SURYA_APPOINTMENT_RECEIVED                0x502
+#define FLAG_SURYA_FOCUS_EXCUSE                        0x503
+#define FLAG_SURYA_RIA_RECRUITED                       0x468
+#define FLAG_SURYA_SIMI_RECRUITED                      0x504
+#define FLAG_SURYA_STEPH_RECRUITED                     0x470
+#define FLAG_SURYA_SCENE_DONE                          0x472
+#define FLAG_SURYA_QUEST_DEFEATED                      0x479
+#define FLAG_SURYA_HIDE_MED_RIA                        0x493
+#define FLAG_SURYA_HIDE_MED_SIMI                       0x494
+#define FLAG_SURYA_HIDE_MED_STEPH                      0x495
+#define FLAG_SURYA_REMATCH_BOOKED                      0x496
+#define FLAG_SURYA_TRYOUT_ROUND_1                      0x497
+#define FLAG_SURYA_TRYOUT_ROUND_2                      0x498
+#define FLAG_SURYA_TRYOUT_ROUND_3                      0x499
+#define FLAG_SURYA_TRYOUT_HIDE_BALL                    0x49A
+#define FLAG_SURYA_BOOKSHELF_OPEN                      0x49B
+#define FLAG_SURYA_CALENDAR_GATE_1                     0x49C
+#define FLAG_SURYA_CALENDAR_GATE_2                     0x49D
+#define FLAG_SURYA_CALENDAR_OBTAINED                   0x49E
+#define FLAG_SURYA_NIHAAL_INTRO                        0x49F
+#define FLAG_SURYA_CALENDAR_GATE_3                     0x4A0
+#define FLAG_HIDE_OLDALE_FOOTPRINTS_MAN                0x4A1
+#define FLAG_SURYA_CALENDAR_FINAL_HINT                 0x4A2
+#define FLAG_HIDE_PETALBURG_GYM_BOY                    0x4A3
+#define FLAG_NIHAAL_GALLERY_PENDING                    0x4A4
+#define FLAG_NIHAAL_GALLERY_DONE                       0x4A5
+#define FLAG_NIHAAL_GALLERY_CHECKPOINT                 0x4A6
+#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
+#define FLAG_UNUSED_0x290  0x290 // Unused Flag
+#define FLAG_UNUSED_0x291  0x291 // Unused Flag
+#define FLAG_UNUSED_0x292  0x292 // Unused Flag
+#define FLAG_UNUSED_0x293  0x293 // Unused Flag
+#define FLAG_UNUSED_0x294  0x294 // Unused Flag
+#define FLAG_UNUSED_0x295  0x295 // Unused Flag
+#define FLAG_UNUSED_0x296  0x296 // Unused Flag
+#define FLAG_UNUSED_0x297  0x297 // Unused Flag
+#define FLAG_UNUSED_0x298  0x298 // Unused Flag
+#define FLAG_UNUSED_0x299  0x299 // Unused Flag
+#define FLAG_UNUSED_0x29A  0x29A // Unused Flag
+#define FLAG_UNUSED_0x29B  0x29B // Unused Flag
+
+#define FLAG_SUPRA_COUCH_SOLVED       FLAG_UNUSED_0x290
+#define FLAG_SUPRA_SARAH_WON          FLAG_UNUSED_0x291
+#define FLAG_SUPRA_ADVAIT_STARTED     FLAG_UNUSED_0x292
+#define FLAG_SUPRA_FOUND_LANYARD      FLAG_UNUSED_0x293
+#define FLAG_SUPRA_FOUND_WINDOWS      FLAG_UNUSED_0x294
+#define FLAG_SUPRA_MANUSHRI_WON       FLAG_UNUSED_0x295
+#define FLAG_SUPRA_FUNCTION_INTRO     FLAG_UNUSED_0x296
+#define FLAG_SUPRA_SRI1_WON           FLAG_UNUSED_0x297
+#define FLAG_SUPRA_SRI2_WON           FLAG_UNUSED_0x298
+#define FLAG_SUPRA_SRI3_WON           FLAG_UNUSED_0x299
+#define FLAG_SUPRA_DOUBLE_WON         FLAG_UNUSED_0x29A
+#define FLAG_SUPRA_BADGE_WON          FLAG_UNUSED_0x29B
+#define FLAG_SUPRA_TESTER_ACCESS     FLAG_UNUSED_0x29C
+#define FLAG_SUPRA_JUNGLE_JUICE_GIVEN FLAG_UNUSED_0x29D
+#define FLAG_SUPRA_GENGARITE_FOUND   FLAG_UNUSED_0x29E
+#define FLAG_BRAEBURN_LUXIO_RECEIVED FLAG_UNUSED_0x29F
+#define FLAG_SUPRA_CURTAIN_OPEN      FLAG_UNUSED_0x2A0
+#define FLAG_TITOS_GREEN_EARNED     FLAG_UNUSED_0x2A7
+#define FLAG_TITOS_GREEN_CLAIMED    FLAG_UNUSED_0x2A8
+#define FLAG_TITOS_RED_EARNED       FLAG_UNUSED_0x2A9
+#define FLAG_TITOS_RED_CLAIMED      FLAG_UNUSED_0x2AA
+#define FLAG_TODD_BONUS_CLAIMED FLAG_UNUSED_0x2AB
+#define FLAG_TODD_GUARD_LEFT FLAG_UNUSED_0x2AC
+#define FLAG_TODD_PEEKO_RESCUED FLAG_UNUSED_0x2AD
+#define FLAG_TODD_STATS_REPAIRED FLAG_UNUSED_0x2AE
+#define FLAG_SID_FLOWN_TO_SLATEPORT FLAG_UNUSED_0x2B1
+#define FLAG_GALLERY_SCOUT_LEFT FLAG_UNUSED_0x2B2
+#define FLAG_ROUTE111_BRUSHFIRE_CLEARED FLAG_UNUSED_0x2B3
+#define FLAG_UNUSED_0x29C  0x29C // Unused Flag
+#define FLAG_UNUSED_0x29D  0x29D // Unused Flag
 #define FLAG_UNUSED_0x29E  0x29E // Unused Flag
 #define FLAG_UNUSED_0x29F  0x29F // Unused Flag
-#define FLAG_SURYA_APPOINTMENT_REQUESTED 0x2A0
-#define FLAG_SURYA_APPOINTMENT_RECEIVED  0x2A1
-#define FLAG_SURYA_FOCUS_EXCUSE          0x2A2
-#define FLAG_SURYA_RIA_RECRUITED         0x2A3
-#define FLAG_SURYA_SIMI_RECRUITED        0x2A4
-#define FLAG_SURYA_STEPH_RECRUITED       0x2A5
-#define FLAG_SURYA_SCENE_DONE           0x2A6
-#define FLAG_SURYA_QUEST_DEFEATED        0x2A7
-#define FLAG_SURYA_HIDE_MED_RIA         0x2A8
-#define FLAG_SURYA_HIDE_MED_SIMI        0x2A9
-#define FLAG_SURYA_HIDE_MED_STEPH       0x2AA
-#define FLAG_SURYA_REMATCH_BOOKED       0x2AB
-#define FLAG_SURYA_TRYOUT_ROUND_1        0x2AC
-#define FLAG_SURYA_TRYOUT_ROUND_2        0x2AD
-#define FLAG_SURYA_TRYOUT_ROUND_3        0x2AE
-#define FLAG_SURYA_TRYOUT_HIDE_BALL      0x2AF
-#define FLAG_SURYA_BOOKSHELF_OPEN       0x2B0
-#define FLAG_SURYA_CALENDAR_GATE_1      0x2B1
-#define FLAG_SURYA_CALENDAR_GATE_2      0x2B2
-#define FLAG_SURYA_CALENDAR_OBTAINED    0x2B3
-#define FLAG_SURYA_NIHAAL_INTRO         0x2B4
-#define FLAG_SURYA_CALENDAR_GATE_3      0x2B5
-#define FLAG_HIDE_OLDALE_FOOTPRINTS_MAN  0x2B6
-#define FLAG_SURYA_CALENDAR_FINAL_HINT  0x2B7
-#define FLAG_HIDE_PETALBURG_GYM_BOY  0x2B8
-#define FLAG_NIHAAL_GALLERY_PENDING  0x2B9
-#define FLAG_NIHAAL_GALLERY_DONE     0x2BA
-#define FLAG_NIHAAL_GALLERY_CHECKPOINT  0x2BB
 
 // Event Flags
 #define FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG                      0x2BC
@@ -1206,7 +1267,6 @@
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL                 0x465 // Unused Flag, leftover from the Ruby Magma hideout
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR                  0x466 // Unused Flag, leftover from the Ruby Magma hideout
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL                   0x467 // Unused Flag, leftover from the Ruby Magma hideout
-#define FLAG_UNUSED_0x468                                           0x468 // Unused Flag
 #define FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL                             0x469
 #define FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE                            0x46A
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_WEST_MAX_REVIVE                 0x46B
@@ -1214,16 +1274,13 @@
 #define FLAG_ITEM_MOSSDEEP_STEVENS_HOUSE_HM08                       0x46D // Unused Flag, leftover from R/S. HM08 is given to the player directly in Emerald
 #define FLAG_ITEM_ROUTE_119_NUGGET                                  0x46E
 #define FLAG_ITEM_ROUTE_104_POTION                                  0x46F
-#define FLAG_UNUSED_0x470                                           0x470 // Unused Flag
 #define FLAG_ITEM_ROUTE_103_PP_UP                                   0x471
-#define FLAG_UNUSED_0x472                                           0x472 // Unused Flag
 #define FLAG_ITEM_ROUTE_108_STAR_PIECE                              0x473
 #define FLAG_ITEM_ROUTE_109_POTION                                  0x474
 #define FLAG_ITEM_ROUTE_110_ELIXIR                                  0x475
 #define FLAG_ITEM_ROUTE_111_ELIXIR                                  0x476
 #define FLAG_ITEM_ROUTE_113_HYPER_POTION                            0x477
 #define FLAG_ITEM_ROUTE_115_HEAL_POWDER                             0x478
-#define FLAG_UNUSED_0x479                                           0x479 // Unused Flag
 #define FLAG_ITEM_ROUTE_116_POTION                                  0x47A
 #define FLAG_ITEM_ROUTE_119_ELIXIR_2                                0x47B
 #define FLAG_ITEM_ROUTE_120_REVIVE                                  0x47C
@@ -1250,26 +1307,6 @@
 #define FLAG_ITEM_SAFARI_ZONE_NORTH_EAST_NUGGET                     0x491
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_EAST_BIG_PEARL                  0x492
 
-#define FLAG_UNUSED_0x493                                           0x493 // Unused Flag
-#define FLAG_UNUSED_0x494                                           0x494 // Unused Flag
-#define FLAG_UNUSED_0x495                                           0x495 // Unused Flag
-#define FLAG_UNUSED_0x496                                           0x496 // Unused Flag
-#define FLAG_UNUSED_0x497                                           0x497 // Unused Flag
-#define FLAG_UNUSED_0x498                                           0x498 // Unused Flag
-#define FLAG_UNUSED_0x499                                           0x499 // Unused Flag
-#define FLAG_UNUSED_0x49A                                           0x49A // Unused Flag
-#define FLAG_UNUSED_0x49B                                           0x49B // Unused Flag
-#define FLAG_UNUSED_0x49C                                           0x49C // Unused Flag
-#define FLAG_UNUSED_0x49D                                           0x49D // Unused Flag
-#define FLAG_UNUSED_0x49E                                           0x49E // Unused Flag
-#define FLAG_UNUSED_0x49F                                           0x49F // Unused Flag
-#define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
-#define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
-#define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag
-#define FLAG_UNUSED_0x4A3                                           0x4A3 // Unused Flag
-#define FLAG_UNUSED_0x4A4                                           0x4A4 // Unused Flag
-#define FLAG_UNUSED_0x4A5                                           0x4A5 // Unused Flag
-#define FLAG_UNUSED_0x4A6                                           0x4A6 // Unused Flag
 #define FLAG_UNUSED_0x4A7                                           0x4A7 // Unused Flag
 #define FLAG_UNUSED_0x4A8                                           0x4A8 // Unused Flag
 #define FLAG_UNUSED_0x4A9                                           0x4A9 // Unused Flag
@@ -1369,7 +1406,8 @@
 // See constants/opponents.h. The values there + FLAG_TRAINER_FLAG_START are the flag IDs
 
 #define TRAINER_FLAGS_START                                         0x500
-#define TRAINER_FLAGS_END                                           (TRAINER_FLAGS_START + MAX_TRAINERS_COUNT - 1) // 0x85F
+// Keep the original system flag offsets. Additional trainer flags are mapped separately.
+#define TRAINER_FLAGS_END                                           0x85F
 
 // System Flags
 

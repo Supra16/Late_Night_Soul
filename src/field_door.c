@@ -63,6 +63,9 @@ static const u8 sDoorAnimTiles_Gym[] = INCGFX_U8("graphics/door_anims/gym.png", 
 // Late Night Soul: written by tools/lns/lavaridge_synth.py with the same remaps as the map tiles.
 static const u8 sDoorAnimTiles_LavaridgeSynthHouse[] = INCGFX_U8("graphics/door_anims/lavaridge_synth_house.png", ".4bpp");
 static const u8 sDoorAnimTiles_LavaridgeSynthGym[] = INCGFX_U8("graphics/door_anims/lavaridge_synth_gym.png", ".4bpp");
+static const u8 sDoorAnimTiles_MauvilleWawa[] = INCGFX_U8("graphics/door_anims/mauville_wawa.png", ".4bpp");
+static const u8 sDoorAnimTiles_MauvillePotionKing[] = INCGFX_U8("graphics/door_anims/mauville_potion_king.png", ".4bpp");
+static const u8 sDoorAnimTiles_FireStation46[] = INCGFX_U8("graphics/door_anims/fire_station_46.png", ".4bpp");
 static const u8 sDoorAnimTiles_PokeMart[] = INCGFX_U8("graphics/door_anims/poke_mart.png", ".4bpp");
 static const u8 sDoorAnimTiles_PotionKing[] = INCGFX_U8("graphics/door_anims/potion_king.png", ".4bpp");
 static const u8 sDoorAnimTiles_Wawa[] = INCGFX_U8("graphics/door_anims/wawa.png", ".4bpp");
@@ -272,6 +275,8 @@ static const u8 sDoorAnimPalettes_LavaridgeSynth[] = {12, 12, 12, 12, 12, 12, 12
 static const u8 sDoorAnimPalettes_PokeMart[] = {0, 0, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PotionKing[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_Wawa[] = {12, 12, 12, 12, 12, 12, 12, 12};
+static const u8 sDoorAnimPalettes_MauvilleStorefront[] = { 6, 6, 6, 6, 6, 6, 6, 6 };
+static const u8 sDoorAnimPalettes_FireStation46[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_Littleroot[] = {10, 10, 6, 6, 6, 6, 6, 6};
 static const u8 sDoorAnimPalettes_BirchsLab[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_RustboroTan[] = {11, 11, 11, 11, 11, 11, 11, 11};
@@ -389,6 +394,30 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .palettes = sDoorAnimPalettes_DewfordSkyGym
     },
     {
+        .metatileNum = METATILE_MauvilleFireStation_Door_Wawa,
+        .tileset = &gTileset_MauvilleFireStation,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_MauvilleWawa,
+        .palettes = sDoorAnimPalettes_MauvilleStorefront
+    },
+    {
+        .metatileNum = METATILE_MauvilleFireStation_Door_PotionKing,
+        .tileset = &gTileset_MauvilleFireStation,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_MauvillePotionKing,
+        .palettes = sDoorAnimPalettes_MauvilleStorefront
+    },
+    {
+        .metatileNum = METATILE_MauvilleFireStation_Door,
+        .tileset = &gTileset_MauvilleFireStation,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_FireStation46,
+        .palettes = sDoorAnimPalettes_FireStation46,
+    },
+    {
         .metatileNum = METATILE_General_Door_Gym,
         .tileset = &gTileset_General,
         .sound = DOOR_SOUND_SLIDING,
@@ -497,6 +526,14 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
     {
         .metatileNum = METATILE_Mauville_Door_HaltersCycles,
         .tileset = &gTileset_Mauville,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Mauville,
+        .palettes = sDoorAnimPalettes_Mauville
+    },
+    {
+        .metatileNum = METATILE_MauvilleFireStation_Door_HaltersCycles,
+        .tileset = &gTileset_MauvilleFireStation,
         .sound = DOOR_SOUND_NORMAL,
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_Mauville,
@@ -1297,9 +1334,19 @@ static const struct DoorAnimFrame *GetLastDoorFrame(const struct DoorAnimFrame *
 
 static const struct DoorGraphics *GetDoorGraphics(const struct DoorGraphics *gfx, u16 metatileNum)
 {
+    const struct Tileset *secondary = gMapHeader.mapLayout->secondaryTileset;
+
     while (gfx->tiles != NULL)
     {
-        if (gfx->metatileNum == metatileNum && (gfx->tileset == gMapHeader.mapLayout->primaryTileset || gfx->tileset == gMapHeader.mapLayout->secondaryTileset))
+        if (gfx->metatileNum == metatileNum
+         && (gfx->tileset == gMapHeader.mapLayout->primaryTileset
+          || gfx->tileset == secondary
+          || (gfx->tileset == &gTileset_Mauville
+           && (secondary == &gTileset_MauvilleFireStation
+            || secondary == &gTileset_MauvilleRoute110
+            || secondary == &gTileset_MauvilleRoute111
+            || secondary == &gTileset_MauvilleRoute117
+            || secondary == &gTileset_MauvilleRoute118))))
             return gfx;
         gfx++;
     }

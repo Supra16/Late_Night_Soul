@@ -526,6 +526,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_QuintyPlump,           OBJ_EVENT_PAL_TAG_QUINTY_PLUMP},
     {gObjectEventPal_QuintyPlumpReflection, OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION},
     {gObjectEventPal_Truck,                 OBJ_EVENT_PAL_TAG_TRUCK},
+    {gObjectEventPal_FireTruck,             OBJ_EVENT_PAL_TAG_FIRE_TRUCK},
     {gObjectEventPal_Vigoroth,              OBJ_EVENT_PAL_TAG_VIGOROTH},
     {gObjectEventPal_EnemyZigzagoon,        OBJ_EVENT_PAL_TAG_ZIGZAGOON},
     {gObjectEventPal_May,                   OBJ_EVENT_PAL_TAG_MAY},
@@ -546,6 +547,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Lugia,                 OBJ_EVENT_PAL_TAG_LUGIA},
     {gObjectEventPal_RubySapphireBrendan,   OBJ_EVENT_PAL_TAG_RS_BRENDAN},
     {gObjectEventPal_RubySapphireMay,       OBJ_EVENT_PAL_TAG_RS_MAY},
+    {gObjectEventPal_NpcWhite,              OBJ_EVENT_PAL_TAG_NPC_WHITE},
 #if IS_FRLG
     {gObjectEventPal_PlayerFrlg,            OBJ_EVENT_PAL_TAG_PLAYER_RED},
     {gObjectEventPal_PlayerReflectionFrlg,  OBJ_EVENT_PAL_TAG_PLAYER_RED_REFLECTION},
@@ -554,7 +556,6 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_NpcBlue,               OBJ_EVENT_PAL_TAG_NPC_BLUE},
     {gObjectEventPal_NpcPink,               OBJ_EVENT_PAL_TAG_NPC_PINK},
     {gObjectEventPal_NpcGreen,              OBJ_EVENT_PAL_TAG_NPC_GREEN},
-    {gObjectEventPal_NpcWhite,              OBJ_EVENT_PAL_TAG_NPC_WHITE},
     {gObjectEventPal_NpcBlueReflection,     OBJ_EVENT_PAL_TAG_NPC_BLUE_REFLECTION},
     {gObjectEventPal_NpcPinkReflection,     OBJ_EVENT_PAL_TAG_NPC_PINK_REFLECTION},
     {gObjectEventPal_NpcGreenReflection,    OBJ_EVENT_PAL_TAG_NPC_GREEN_REFLECTION},
@@ -604,6 +605,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_LabBottle,             OBJ_EVENT_PAL_TAG_LAB_BOTTLE}, // LNS
     {gObjectEventPal_TechTrainerM,          OBJ_EVENT_PAL_TAG_TECH_TRAINER_M},
     {gObjectEventPal_SuryaSoccerBall,       OBJ_EVENT_PAL_TAG_SURYA_SOCCER_BALL},
+    {gObjectEventPal_MonitorRoom,           OBJ_EVENT_PAL_TAG_MONITOR_ROOM},
+    {gObjectEventPal_Route116Crash,         OBJ_EVENT_PAL_TAG_ROUTE116_CRASH},
     {gObjectEventPal_TechTrainerF,          OBJ_EVENT_PAL_TAG_TECH_TRAINER_F},
 #ifdef BUGFIX
     {gObjectEventPal_Surya,                 OBJ_EVENT_PAL_TAG_SURYA},
@@ -613,6 +616,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Siddanth,               OBJ_EVENT_PAL_TAG_SIDDANTH}, // LNS
     {gObjectEventPal_Nicole,                 OBJ_EVENT_PAL_TAG_NICOLE}, // LNS
     {gObjectEventPal_Alyssa,                 OBJ_EVENT_PAL_TAG_ALYSSA}, // LNS
+    {gObjectEventPal_ScientistF,             OBJ_EVENT_PAL_TAG_SCIENTIST_F}, // LNS: fe-sci
     {gObjectEventPal_LabRobot2,              OBJ_EVENT_PAL_TAG_LAB_ROBOT_2}, // LNS
     {gObjectEventPal_LabRobot,               OBJ_EVENT_PAL_TAG_LAB_ROBOT}, // LNS
     {gObjectEventPal_Saksham,                OBJ_EVENT_PAL_TAG_SAKSHAM}, // LNS
@@ -620,6 +624,15 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Caroline,               OBJ_EVENT_PAL_TAG_CAROLINE}, // LNS
     {gObjectEventPal_IndoHuzz,               OBJ_EVENT_PAL_TAG_INDO_HUZZ}, // LNS
     {gObjectEventPal_Sid,                    OBJ_EVENT_PAL_TAG_SID}, // LNS
+    {gObjectEventPal_SupraCouch,           OBJ_EVENT_PAL_TAG_SUPRA_COUCH},
+    {gObjectEventPal_Supra, OBJ_EVENT_PAL_TAG_SUPRA},
+    {gObjectEventPal_Sri1, OBJ_EVENT_PAL_TAG_SRI1},
+    {gObjectEventPal_Sri2, OBJ_EVENT_PAL_TAG_SRI2},
+    {gObjectEventPal_Sri3, OBJ_EVENT_PAL_TAG_SRI3},
+    {gObjectEventPal_Prineet, OBJ_EVENT_PAL_TAG_PRINEET},
+    {gObjectEventPal_Nipun,                OBJ_EVENT_PAL_TAG_NIPUN},
+    {gObjectEventPal_Antra,                OBJ_EVENT_PAL_TAG_ANTRA},
+    {gObjectEventPal_Ananya,                OBJ_EVENT_PAL_TAG_ANANYA},
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else
     {}, // BUG: FindObjectEventPaletteIndexByTag looks for OBJ_EVENT_PAL_TAG_NONE and not 0x0.
@@ -1579,6 +1592,10 @@ static bool8 TemplateIsObstacleAndVisibleFromConnectingMap(const struct ObjectEv
 
 static bool8 ShouldInitObjectEventStateFromTemplate(const struct ObjectEventTemplate *template, bool8 isClone, s16 x, s16 y)
 {
+    // Preserve the map's object indices and ignore Scott slots in older saves.
+    if (template->graphicsId == OBJ_EVENT_GFX_SCOTT)
+        return FALSE;
+
     if (isClone && !TemplateIsObstacleAndWithinView(template, x, y))
         return FALSE;
 
@@ -3031,7 +3048,9 @@ void SpawnObjectEventsOnReturnToField(s16 x, s16 y)
     ClearPlayerAvatarInfo();
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
-        if (gObjectEvents[i].active)
+        if (gObjectEvents[i].graphicsId == OBJ_EVENT_GFX_SCOTT)
+            gObjectEvents[i].active = FALSE;
+        else if (gObjectEvents[i].active)
             SpawnObjectEventOnReturnToField(i, x, y);
     }
     CreateReflectionEffectSprites();
@@ -3268,7 +3287,7 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
     if (graphicsId & OBJ_EVENT_MON)
         return SpeciesToGraphicsInfo(graphicsId & OBJ_EVENT_MON_SPECIES_MASK, graphicsId & OBJ_EVENT_MON_SHINY, graphicsId & OBJ_EVENT_MON_FEMALE);
 
-    if (graphicsId >= NUM_OBJ_EVENT_GFX)
+    if (graphicsId >= NUM_OBJ_EVENT_GFX || gObjectEventGraphicsInfoPointers[graphicsId] == NULL)
         graphicsId = OBJ_EVENT_GFX_NINJA_BOY;
 
     return gObjectEventGraphicsInfoPointers[graphicsId];

@@ -434,6 +434,7 @@ struct PlayerAvatar
 struct Camera
 {
     bool8 active:1;
+    bool8 invalidateView:1;
     s32 x;
     s32 y;
 };

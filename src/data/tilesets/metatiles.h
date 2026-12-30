@@ -28,6 +28,8 @@ const u16 gMetatileAttributes_Slateport[] = INCBIN_U16("data/tilesets/secondary/
 
 const u16 gMetatiles_Mauville[] = INCBIN_U16("data/tilesets/secondary/mauville/metatiles.bin");
 const u16 gMetatileAttributes_Mauville[] = INCBIN_U16("data/tilesets/secondary/mauville/metatile_attributes.bin");
+const u16 gMetatiles_MauvilleFireStation[] = INCBIN_U16("data/tilesets/secondary/mauville_fire_station/metatiles.bin");
+const u16 gMetatileAttributes_MauvilleFireStation[] = INCBIN_U16("data/tilesets/secondary/mauville_fire_station/metatile_attributes.bin");
 
 const u16 gMetatiles_Lavaridge[] = INCBIN_U16("data/tilesets/secondary/lavaridge/metatiles.bin");
 const u16 gMetatileAttributes_Lavaridge[] = INCBIN_U16("data/tilesets/secondary/lavaridge/metatile_attributes.bin");
@@ -133,6 +135,10 @@ const u16 gMetatileAttributes_SuryaTryoutPrimary[] = INCBIN_U16("data/tilesets/p
 const u16 gMetatiles_SuryaTryoutSecondary[] = INCBIN_U16("data/tilesets/secondary/surya_tryout/metatiles.bin");
 const u16 gMetatileAttributes_SuryaTryoutSecondary[] = INCBIN_U16("data/tilesets/secondary/surya_tryout/metatile_attributes.bin");
 const u16 gMetatiles_SuryaMeditationPrimary[] = INCBIN_U16("data/tilesets/primary/surya_meditation/metatiles.bin");
+const u16 gMetatiles_MonitorRoomPrimary[] = INCBIN_U16("data/tilesets/primary/monitor_room/metatiles.bin");
+const u16 gMetatileAttributes_MonitorRoomPrimary[] = INCBIN_U16("data/tilesets/primary/monitor_room/metatile_attributes.bin");
+const u16 gMetatiles_MonitorRoomSecondary[] = INCBIN_U16("data/tilesets/secondary/monitor_room/metatiles.bin");
+const u16 gMetatileAttributes_MonitorRoomSecondary[] = INCBIN_U16("data/tilesets/secondary/monitor_room/metatile_attributes.bin");
 const u16 gMetatileAttributes_SuryaMeditationPrimary[] = INCBIN_U16("data/tilesets/primary/surya_meditation/metatile_attributes.bin");
 const u16 gMetatiles_SuryaMeditationSecondary[] = INCBIN_U16("data/tilesets/secondary/surya_meditation/metatiles.bin");
 const u16 gMetatileAttributes_SuryaMeditationSecondary[] = INCBIN_U16("data/tilesets/secondary/surya_meditation/metatile_attributes.bin");
@@ -455,3 +461,27 @@ const u16 gMetatiles_HallOfFame[] = INCBIN_U16("data/tilesets/secondary/hall_of_
 const u16 gMetatileAttributes_HallOfFame[] = INCBIN_U16("data/tilesets/secondary/hall_of_fame_frlg/metatile_attributes.bin");
 
 #endif // IS_FRLG
+
+const u16 gMetatiles_MauvilleRoute110[] = INCBIN_U16("data/tilesets/secondary/mauville_route_110/metatiles.bin");
+const u16 gMetatileAttributes_MauvilleRoute110[] = INCBIN_U16("data/tilesets/secondary/mauville_route_110/metatile_attributes.bin");
+
+const u16 gMetatiles_MauvilleRoute111[] = INCBIN_U16("data/tilesets/secondary/mauville_route_111/metatiles.bin");
+const u16 gMetatileAttributes_MauvilleRoute111[] = INCBIN_U16("data/tilesets/secondary/mauville_route_111/metatile_attributes.bin");
+
+const u16 gMetatiles_MauvilleRoute117[] = INCBIN_U16("data/tilesets/secondary/mauville_route_117/metatiles.bin");
+const u16 gMetatileAttributes_MauvilleRoute117[] = INCBIN_U16("data/tilesets/secondary/mauville_route_117/metatile_attributes.bin");
+
+const u16 gMetatiles_MauvilleRoute118[] = INCBIN_U16("data/tilesets/secondary/mauville_route_118/metatiles.bin");
+const u16 gMetatileAttributes_MauvilleRoute118[] = INCBIN_U16("data/tilesets/secondary/mauville_route_118/metatile_attributes.bin");
+
+const u16 gMetatiles_SupraGym[] = INCBIN_U16("data/tilesets/secondary/supra_gym/metatiles.bin");
+const u16 gMetatileAttributes_SupraGym[] = INCBIN_U16("data/tilesets/secondary/supra_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_SupraApartment[] = INCBIN_U16("data/tilesets/secondary/supra_apartment/metatiles.bin");
+const u16 gMetatileAttributes_SupraApartment[] = INCBIN_U16("data/tilesets/secondary/supra_apartment/metatile_attributes.bin");
+
+const u16 gMetatiles_TitosVerdanturf[] = INCBIN_U16("data/tilesets/secondary/titos_verdanturf/metatiles.bin");
+const u16 gMetatileAttributes_TitosVerdanturf[] = INCBIN_U16("data/tilesets/secondary/titos_verdanturf/metatile_attributes.bin");
+
+const u16 gMetatiles_TitosDeli[] = INCBIN_U16("data/tilesets/secondary/titos_deli/metatiles.bin");
+const u16 gMetatileAttributes_TitosDeli[] = INCBIN_U16("data/tilesets/secondary/titos_deli/metatile_attributes.bin");

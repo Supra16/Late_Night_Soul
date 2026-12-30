@@ -177,7 +177,7 @@
 #define TRAINER_FRANKLIN                    170
 #define TRAINER_KEVIN                       171
 #define TRAINER_JACK                        172
-#define TRAINER_DUDLEY                      173
+#define TRAINER_SUPRA_SHREYA_DASARI                      173
 #define TRAINER_CHAD                        174
 #define TRAINER_TONY_2                      175
 #define TRAINER_TONY_3                      176
@@ -489,8 +489,8 @@
 #define TRAINER_AMY_AND_LIV_2               482
 #define TRAINER_GINA_AND_MIA_1              483
 #define TRAINER_MIU_AND_YUKI                484
-#define TRAINER_AMY_AND_LIV_3               485
-#define TRAINER_GINA_AND_MIA_2              486
+#define TRAINER_SUPRA_ALEX_RUAN             485
+#define TRAINER_SUPRA_WEST_DELEGATE          486
 #define TRAINER_AMY_AND_LIV_4               487
 #define TRAINER_AMY_AND_LIV_5               488
 #define TRAINER_AMY_AND_LIV_6               489
@@ -855,29 +855,56 @@
 #define TRAINER_MARIELA                     848
 #define TRAINER_ALVARO                      849
 #define TRAINER_EVERETT                     850
-#define TRAINER_RED                         851
-#define TRAINER_LEAF                        852
+#define TRAINER_SUPRA_SRI2                         851
+#define TRAINER_SUPRA_SRI3                        852
+#define TRAINER_SUPRA_PRINEET         853
+#define TRAINER_SUPRA_EAST_DELEGATE          854
+#define TRAINER_RED                         874
+#define TRAINER_LEAF                        875
 // Unused placeholder reclaimed for a repeatable front-sprite demonstration.
-#define TRAINER_ELECTIVIRE_TESTER          853
+#define TRAINER_ELECTIVIRE_TESTER           876
 #define TRAINER_BRENDAN_PLACEHOLDER         TRAINER_ELECTIVIRE_TESTER
-#define TRAINER_MAY_PLACEHOLDER             854
-#define TRAINER_NIHAAL                      855
-#define TRAINER_TEERTH_CAR_1                856
-#define TRAINER_TEERTH_CAR_2                857
-#define TRAINER_TEERTH_CAR_3                858
-#define TRAINER_TEERTH                      859
-#define TRAINER_TEERTH_PROJECTOR_ASHNA      860
-#define TRAINER_TEERTH_KUMON_HIRSH          861
-#define TRAINER_TECH_TRAINER_M              862
-#define TRAINER_TECH_TRAINER_F              863
+#define TRAINER_MAY_PLACEHOLDER             877
+#define TRAINER_NIHAAL                      878
+#define TRAINER_TEERTH_CAR_1                879
+#define TRAINER_TEERTH_CAR_2                880
+#define TRAINER_TEERTH_CAR_3                881
+#define TRAINER_TEERTH                      882
+#define TRAINER_TEERTH_PROJECTOR_ASHNA      883
+#define TRAINER_TEERTH_KUMON_HIRSH          884
+#define TRAINER_TECH_TRAINER_M              885
+#define TRAINER_TECH_TRAINER_F              886
+
 
 // NOTE: Emerald IDs 0-863 now fill the reserved trainer-flag capacity.
 // Do not add trainer 864 without first reviewing the save flag allocation.
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     864
-#define MAX_TRAINERS_COUNT_EMERALD 864
+#define TRAINER_ANANYA                      856
+#define TRAINER_ANTRA                       857
+#define TRAINER_ADHYA                       858
+#define TRAINER_NIPUN                       859
+#define TRAINER_FLYGON_TESTER               860
+
+#define TRAINER_SUPRA_MANUSHRI              861
+#define TRAINER_SUPRA_AADI                  862
+#define TRAINER_SUPRA_LEADER                863
+
+#define TRAINER_TITOS_GREEN_1              864
+#define TRAINER_TITOS_GREEN_2              865
+#define TRAINER_TITOS_GREEN_3              866
+#define TRAINER_TITOS_RED_1                867
+#define TRAINER_TITOS_RED_2                868
+#define TRAINER_TITOS_RED_3                869
+
+#define TRAINER_GALLERY_GRANITE_SCOUT       870
+#define TRAINER_GALLERY_WILL_DAWSON         871
+#define TRAINER_GALLERY_ROUTE111_1          872
+#define TRAINER_GALLERY_ROUTE111_2          873
+
+#define TRAINERS_COUNT_EMERALD     887
+#define MAX_TRAINERS_COUNT_EMERALD 887
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

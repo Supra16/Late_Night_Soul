@@ -62,9 +62,18 @@ LateNightOpening_Text_ProfessorAfterStarter:
 	.string "Battle!$"
 
 LateNightOpening_EventScript_Cubchoo::
-	setvar VAR_TEMP_0, SPECIES_CUBCHOO
+	setvar VAR_TEMP_0, SPECIES_TRAPINCH
+	setvar VAR_TEMP_1, 0
 	goto LateNightOpening_EventScript_PreviewStarter
 
+LateNightOpening_EventScript_Grubbin::
+	setvar VAR_TEMP_0, SPECIES_CUBCHOO
+	setvar VAR_TEMP_1, 1
+	goto LateNightOpening_EventScript_PreviewStarter
+
+LateNightOpening_EventScript_Sandile::
+	setvar VAR_TEMP_0, SPECIES_ELEKID
+	setvar VAR_TEMP_1, 2
 LateNightOpening_EventScript_Elekid::
 	setvar VAR_TEMP_0, SPECIES_ELEKID
 	goto LateNightOpening_EventScript_PreviewStarter
@@ -100,6 +109,7 @@ LateNightOpening_EventScript_BagFull::
 
 LateNightOpening_EventScript_StarterReceived::
 	copyvar VAR_UNUSED_0x40F7, VAR_TEMP_0
+	copyvar VAR_STARTER_MON, VAR_TEMP_1
 	setflag FLAG_SYS_POKEMON_GET
 	setflag FLAG_RESCUED_BIRCH
 	setvar VAR_LITTLEROOT_TOWN_STATE, 4
@@ -320,8 +330,6 @@ LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex::
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_RIVAL
 	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2
-	setvar VAR_SCOTT_BF_CALL_STEP_COUNTER, 0
-	setflag FLAG_SCOTT_CALL_BATTLE_FRONTIER
 	releaseall
 	end
 
@@ -771,14 +779,6 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Book::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_BookTooHardToRead, MSGBOX_SIGN
 	end
 
-LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall::
-	lockall
-	pokenavcall LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall
-	waitmessage
-	clearflag FLAG_SCOTT_CALL_BATTLE_FRONTIER
-	releaseall
-	end
-
 LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork:
 	.string "Hunh? PROF. RAMA BULUSU?\p"
 	.string "The PROF's away on fieldwork.\n"
@@ -1100,20 +1100,3 @@ LittlerootTown_ProfessorBirchsLab_Text_BrendanHaveYouGoneToBattleFrontier:
 	.string "BRENDAN: Hey, {PLAYER}!\n"
 	.string "Have you gone out to that place,\l"
 	.string "the BATTLE FRONTIER?$"
-
-LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
-	.string "… … … … … …\n"
-	.string "… … … … … Beep!\p"
-	.string "SCOTT: Hi, hi, {PLAYER}!\n"
-	.string "It's me, SCOTT.\p"
-	.string "I'm aboard the S.S. TIDAL now.\n"
-	.string "It feels great to be on the sea!\p"
-	.string "By the way…\p"
-	.string "There's this place that I'd like to\n"
-	.string "invite you to for a visit.\p"
-	.string "If you're interested, board a ferry\n"
-	.string "at either SLATEPORT or LILYCOVE.\p"
-	.string "I'll fill you in on the details when\n"
-	.string "we meet. I'll be waiting!\p"
-	.string "… … … … … …\n"
-	.string "… … … … … Click!$"

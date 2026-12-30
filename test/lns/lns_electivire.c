@@ -14,8 +14,8 @@ TEST("LNS: Mega Electivire has unique IDs and a standard plus-100 stat budget")
 {
     const struct SpeciesInfo *base = &gSpeciesInfo[SPECIES_ELECTIVIRE];
     const struct SpeciesInfo *mega = &gSpeciesInfo[SPECIES_ELECTIVIRE_MEGA];
-    EXPECT_EQ(SPECIES_ELECTIVIRE_MEGA, 1575);
-    EXPECT_EQ(ITEM_ELECTIVIRITE, 879);
+    EXPECT_EQ(SPECIES_ELECTIVIRE_MEGA, 1576);
+    EXPECT_EQ(ITEM_ELECTIVIRITE, 884);
     EXPECT(mega->isMegaEvolution);
     EXPECT_EQ((u32)mega->natDexNum, (u32)base->natDexNum);
     EXPECT_EQ(mega->types[0], TYPE_ELECTRIC);
@@ -61,7 +61,7 @@ TEST("LNS: scientist's real gift helper gives Lv100 Electivire holding Electivir
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE1), MOVE_THUNDER_PUNCH);
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE2), MOVE_ICE_PUNCH);
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE3), MOVE_EARTHQUAKE);
-    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE4), MOVE_DRAIN_PUNCH);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE4), MOVE_REST);
 }
 
 TEST("LNS: scientist's Electivire can go to the PC without replacing a full party")
@@ -111,5 +111,33 @@ SINGLE_BATTLE_TEST("LNS: Electivire Mega Evolves in battle with the custom stone
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, player);
     } THEN {
         EXPECT_EQ(player->species, SPECIES_ELECTIVIRE_MEGA);
+        EXPECT_EQ(player->ability, ABILITY_DREAMERS_COURAGE);
     }
+}
+
+TEST("LNS: Elekid and Electabuzz evolve by level only and Electivire learns Rest on evolution")
+{
+    const struct Evolution *elekidEvo = GetSpeciesEvolutions(SPECIES_ELEKID);
+    const struct Evolution *buzzEvo = GetSpeciesEvolutions(SPECIES_ELECTABUZZ);
+    const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(SPECIES_ELECTIVIRE);
+    bool32 foundEvoRest = FALSE;
+
+    EXPECT_EQ(elekidEvo[0].method, EVO_LEVEL);
+    EXPECT_EQ(elekidEvo[0].param, 16);
+    EXPECT_EQ(elekidEvo[0].targetSpecies, SPECIES_ELECTABUZZ);
+    EXPECT_EQ(elekidEvo[0].params, NULL);
+    EXPECT_EQ(elekidEvo[1].method, EVOLUTIONS_END);
+
+    EXPECT_EQ(buzzEvo[0].method, EVO_LEVEL);
+    EXPECT_EQ(buzzEvo[0].param, 36);
+    EXPECT_EQ(buzzEvo[0].targetSpecies, SPECIES_ELECTIVIRE);
+    EXPECT_EQ(buzzEvo[0].params, NULL);
+    EXPECT_EQ(buzzEvo[1].method, EVOLUTIONS_END);
+
+    for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+    {
+        if (learnset[i].level == 0 && learnset[i].move == MOVE_REST)
+            foundEvoRest = TRUE;
+    }
+    EXPECT(foundEvoRest);
 }

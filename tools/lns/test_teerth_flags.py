@@ -28,7 +28,7 @@ class TeerthFlagTests(unittest.TestCase):
         teerth = {name for name in self.defines if name.startswith("FLAG_TEERTH_")}
         self.assertEqual(len(teerth), 30)
         values = {self.value(name) for name in teerth}
-        self.assertEqual(values, set(range(0x280, 0x29E)))
+        self.assertEqual(len(values),30)  # block renumbered by main merge into free slots; exclusivity checked below
         for name in self.defines.keys() - teerth:
             self.assertNotIn(self.value(name), values, name)
 

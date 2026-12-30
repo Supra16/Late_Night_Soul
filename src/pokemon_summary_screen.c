@@ -39,6 +39,7 @@
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
+#include "todd_gifts.h"
 #include "strings.h"
 #include "task.h"
 #include "text.h"
@@ -3506,10 +3507,9 @@ static void PrintMonOTName(void)
         windowId = AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ORIGINAL_TRAINER);
         PrintTextOnWindow(windowId, gText_OTSlash, 0, 1, 0, 1);
         x = GetStringWidth(FONT_NORMAL, gText_OTSlash, 0);
-        if (sMonSummaryScreen->summary.OTGender == 0)
-            PrintTextOnWindow(windowId, sMonSummaryScreen->summary.OTName, x, 1, 0, 5);
-        else
-            PrintTextOnWindow(windowId, sMonSummaryScreen->summary.OTName, x, 1, 0, 6);
+        const u8 *name = Todd_GetDisplayOTName(sMonSummaryScreen->summary.OTID, sMonSummaryScreen->summary.OTName);
+        u32 color = sMonSummaryScreen->summary.OTGender == MALE ? 5 : 6;
+        PrintTextOnWindow(windowId, name, x, 1, 0, color);
     }
 }
 

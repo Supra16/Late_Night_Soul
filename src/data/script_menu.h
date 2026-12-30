@@ -1146,6 +1146,8 @@ static const struct MenuAction sMultichoiceList_LateNightTeleport[] =
     {COMPOUND_STRING("TEERTH'S CAR")},
     {COMPOUND_STRING("NIHAAL STORY SCENE")},
     {COMPOUND_STRING("PETALBURG ENTRANCE")},
+    {COMPOUND_STRING("RUSTBORO GYM")},
+    {COMPOUND_STRING("LAVARIDGE TOWN")},
     {gText_Cancel2},
 };
 

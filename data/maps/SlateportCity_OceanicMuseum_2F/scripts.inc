@@ -2,11 +2,10 @@ SlateportCity_OceanicMuseum_2F_MapScripts::
 	.byte 0
 
 SlateportCity_OceanicMuseum_2F_EventScript_CaptStern::
-	lock
+	lockall
 	faceplayer
-	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYouForTheParts, MSGBOX_DEFAULT
+	msgbox SlateportCity_OceanicMuseum_2F_Text_SternReportsRaid, MSGBOX_DEFAULT
 	closemessage
-	playbgm MUS_ENCOUNTER_AQUA, TRUE
 	addobject LOCALID_OCEANIC_MUSEUM_2F_GRUNT_1
 	applymovement LOCALID_OCEANIC_MUSEUM_2F_GRUNT_1, SlateportCity_OceanicMuseum_2F_Movement_FirstGruntEnter
 	waitmovement 0
@@ -18,10 +17,10 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern::
 	waitmovement 0
 	call_if_eq VAR_FACING, DIR_SOUTH, SlateportCity_OceanicMuseum_2F_EventScript_PlayerFaceGrunts
 	call_if_eq VAR_FACING, DIR_EAST, SlateportCity_OceanicMuseum_2F_EventScript_PlayerFaceGrunts
-	msgbox SlateportCity_OceanicMuseum_2F_Text_WellTakeThoseParts, MSGBOX_DEFAULT
+	msgbox SlateportCity_OceanicMuseum_2F_Text_GuardTheDoor, MSGBOX_DEFAULT
 	call_if_ne VAR_FACING, DIR_EAST, SlateportCity_OceanicMuseum_2F_EventScript_SternFaceGrunts
 	msgbox SlateportCity_OceanicMuseum_2F_Text_SternWhoAreYou, MSGBOX_DEFAULT
-	msgbox SlateportCity_OceanicMuseum_2F_Text_WereTeamAqua, MSGBOX_DEFAULT
+	msgbox SlateportCity_OceanicMuseum_2F_Text_WereTheGallery, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_OCEANIC_MUSEUM_2F_GRUNT_2, SlateportCity_OceanicMuseum_2F_Movement_GruntApproachToBattle
 	waitmovement 0
@@ -44,20 +43,26 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern::
 	msgbox SlateportCity_OceanicMuseum_2F_Text_MeddlingKid, MSGBOX_DEFAULT
 	closemessage
 	delay 35
-	addobject LOCALID_OCEANIC_MUSEUM_2F_ARCHIE
-	applymovement LOCALID_OCEANIC_MUSEUM_2F_ARCHIE, SlateportCity_OceanicMuseum_2F_Movement_ArchieEnter
-	applymovement LOCALID_OCEANIC_MUSEUM_2F_GRUNT_2, SlateportCity_OceanicMuseum_2F_Movement_GruntMoveForArchie
+	addobject LOCALID_OCEANIC_MUSEUM_2F_WILL
+	applymovement LOCALID_OCEANIC_MUSEUM_2F_WILL, SlateportCity_OceanicMuseum_2F_Movement_WillEnter
+	applymovement LOCALID_OCEANIC_MUSEUM_2F_GRUNT_2, SlateportCity_OceanicMuseum_2F_Movement_GruntMoveForWill
 	waitmovement 0
 	msgbox SlateportCity_OceanicMuseum_2F_Text_CameToSeeWhatsTakingSoLong, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_OCEANIC_MUSEUM_2F_ARCHIE, SlateportCity_OceanicMuseum_2F_Movement_ArchieApproachPlayer
+	applymovement LOCALID_OCEANIC_MUSEUM_2F_WILL, SlateportCity_OceanicMuseum_2F_Movement_WillApproachPlayer
 	waitmovement 0
-	msgbox SlateportCity_OceanicMuseum_2F_Text_ArchieWarning, MSGBOX_DEFAULT
+	applymovement LOCALID_OCEANIC_MUSEUM_2F_WILL, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox SlateportCity_OceanicMuseum_2F_Text_WillChallenge, MSGBOX_DEFAULT
 	closemessage
-	savebgm MUS_DUMMY
-	fadedefaultbgm
+	setvar VAR_LAST_TALKED, LOCALID_OCEANIC_MUSEUM_2F_WILL
+	trainerbattle_no_intro TRAINER_GALLERY_WILL_DAWSON, SlateportCity_OceanicMuseum_2F_Text_WillDefeat
+	msgbox SlateportCity_OceanicMuseum_2F_Text_WillStalled, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_OCEANIC_MUSEUM_2F_WILL, SlateportCity_OceanicMuseum_2F_Movement_WillEscape
+	waitmovement 0
 	fadescreen FADE_TO_BLACK
-	removeobject LOCALID_OCEANIC_MUSEUM_2F_ARCHIE
+	removeobject LOCALID_OCEANIC_MUSEUM_2F_WILL
 	removeobject LOCALID_OCEANIC_MUSEUM_2F_GRUNT_1
 	removeobject LOCALID_OCEANIC_MUSEUM_2F_GRUNT_2
 	fadescreen FADE_FROM_BLACK
@@ -66,8 +71,8 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern::
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	msgbox SlateportCity_OceanicMuseum_2F_Text_SternThankYouForSavingUs, MSGBOX_DEFAULT
-	setvar VAR_0x8004, ITEM_DEVON_PARTS
-	call Common_EventScript_PlayerHandedOverTheItem
+	checkitem ITEM_DEVON_PARTS
+	call_if_eq VAR_RESULT, TRUE, SlateportCity_OceanicMuseum_2F_EventScript_HandSternParts
 	msgbox SlateportCity_OceanicMuseum_2F_Text_SternIveGotToGo, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -77,18 +82,13 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern::
 	callnative UpdateFollowingPokemon
 	removeobject LOCALID_OCEANIC_MUSEUM_2F_CAPT_STERN
 	setflag FLAG_HIDE_ROUTE_110_TEAM_AQUA
-	call_if_eq VAR_REGISTER_BIRCH_STATE, 0, SlateportCity_OceanicMuseum_2F_EventScript_ReadyRegisterBirch
 	setflag FLAG_DELIVERED_DEVON_GOODS
 	clearflag FLAG_HIDE_ROUTE_116_DEVON_EMPLOYEE
 	setflag FLAG_HIDE_RUSTBORO_CITY_DEVON_CORP_3F_EMPLOYEE
-	setvar VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 1
+	setvar VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 3
 	fadescreen FADE_FROM_BLACK
-	release
+	releaseall
 	end
-
-SlateportCity_OceanicMuseum_2F_EventScript_ReadyRegisterBirch::
-	setvar VAR_REGISTER_BIRCH_STATE, 1
-	return
 
 SlateportCity_OceanicMuseum_2F_EventScript_PlayerFaceGrunts::
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
@@ -140,11 +140,25 @@ SlateportCity_OceanicMuseum_2F_Movement_Unused:
 	delay_8
 	step_end
 
-SlateportCity_OceanicMuseum_2F_Movement_ArchieApproachPlayer:
+SlateportCity_OceanicMuseum_2F_Movement_WillApproachPlayer:
 	walk_right
 	step_end
 
-SlateportCity_OceanicMuseum_2F_Movement_ArchieEnter:
+SlateportCity_OceanicMuseum_2F_EventScript_HandSternParts:
+	setvar VAR_0x8004, ITEM_DEVON_PARTS
+	call Common_EventScript_PlayerHandedOverTheItem
+	return
+
+SlateportCity_OceanicMuseum_2F_Movement_WillEscape:
+	.rept 5
+	walk_fast_left
+	.endr
+	.rept 5
+	walk_fast_up
+	.endr
+	step_end
+
+SlateportCity_OceanicMuseum_2F_Movement_WillEnter:
 	walk_down
 	walk_down
 	walk_down
@@ -196,7 +210,7 @@ SlateportCity_OceanicMuseum_2F_Movement_SecondGruntApproach:
 	walk_right
 	step_end
 
-SlateportCity_OceanicMuseum_2F_Movement_GruntMoveForArchie:
+SlateportCity_OceanicMuseum_2F_Movement_GruntMoveForWill:
 	delay_16
 	delay_16
 	delay_16
@@ -268,98 +282,74 @@ SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron3::
 	release
 	end
 
-SlateportCity_OceanicMuseum_2F_Text_ThankYouForTheParts:
-	.string "Yes? If you're looking for STERN,\n"
-	.string "that would be me.\p"
-	.string "Ah! Those must be the parts I ordered\n"
-	.string "from MR. STONE of DEVON.\p"
-	.string "Thank you! That's great!\n"
-	.string "We can prepare for our expedition now.$"
+SlateportCity_OceanicMuseum_2F_Text_SternReportsRaid:
+	.string "CAPT. STERN: Can you help?\p"
+	.string "Someone forced the locks on the\n"
+	.string "maritime rescue exhibit. The staff\l"
+	.string "heard people moving in the back.$"
 
-SlateportCity_OceanicMuseum_2F_Text_WellTakeThoseParts:
-	.string "Hehehe, hold it!\n"
-	.string "We'll take those parts!$"
+SlateportCity_OceanicMuseum_2F_Text_GuardTheDoor:
+	.string "GALLERY GRUNT: You weren't on\n"
+	.string "the lookout's list. Stay back.$"
 
 SlateportCity_OceanicMuseum_2F_Text_SternWhoAreYou:
-	.string "CAPT. STERN: Wh-what?\n"
-	.string "Who are you people?$"
+	.string "CAPT. STERN: What are you doing\n"
+	.string "with those FLAMETHROWERS?$"
 
-SlateportCity_OceanicMuseum_2F_Text_WereTeamAqua:
-	.string "We're TEAM AQUA!\p"
-	.string "Our BOSS wants those parts!\n"
-	.string "Shut your yap and fork them over!$"
+SlateportCity_OceanicMuseum_2F_Text_WereTheGallery:
+	.string "GALLERY GRUNT: The Gallery needs\n"
+	.string "them for our next job. Your crew\l"
+	.string "has been meeting up again, right?\p"
+	.string "Keep packing. I'll handle them.$"
 
 SlateportCity_OceanicMuseum_2F_Text_Grunt1Defeat:
-	.string "Awaaaah!\n"
-	.string "A kid beat me!$"
+	.string "I was supposed to be on lookout…$"
 
 SlateportCity_OceanicMuseum_2F_Text_BossGoingToBeFurious:
-	.string "Oh, man, what a disaster…\n"
-	.string "The BOSS is going to be furious…$"
+	.string "GALLERY GRUNT: The cases aren't\n"
+	.string "even out yet. Stall them!$"
 
 SlateportCity_OceanicMuseum_2F_Text_LetMeTakeCareOfThis:
-	.string "Humph, sniveling wimp!\n"
-	.string "Let me take care of this!$"
+	.string "GALLERY GRUNT: Fine. I'll keep\n"
+	.string "them here. Find out who sent them.$"
 
 SlateportCity_OceanicMuseum_2F_Text_Grunt2Defeat:
-	.string "What?!\n"
-	.string "I lost, too!$"
+	.string "That didn't buy much time.$"
 
 SlateportCity_OceanicMuseum_2F_Text_MeddlingKid:
-	.string "Now what? If we don't get the parts,\n"
-	.string "we're in for it!\p"
-	.string "Arrgh, I didn't count on being meddled\n"
-	.string "with by some meddling kid!$"
+	.string "GALLERY GRUNT: Where's WILL?\n"
+	.string "He said he'd be right behind us!$"
 
 SlateportCity_OceanicMuseum_2F_Text_CameToSeeWhatsTakingSoLong:
-	.string "I came to see what was taking so\n"
-	.string "long to snatch some parts, and you\l"
-	.string "simps are held up by a mere child?$"
+	.string "WILL DAWSON: I'm here. The rest of\n"
+	.string "the crew needs another minute.\p"
+	.string "If anyone asks, you were just\n"
+	.string "here to see the exhibits.$"
 
-SlateportCity_OceanicMuseum_2F_Text_ArchieWarning:
-	.string "We are TEAM AQUA,\n"
-	.string "and we love the sea!\p"
-	.string "And I am TEAM AQUA's leader,\n"
-	.string "ARCHIE!\p"
-	.string "What makes you interfere with us?\p"
-	.string "…No! You can't be!\n"
-	.string "You're not one of TEAM MAGMA?\p"
-	.string "Wait, that can't be right.\n"
-	.string "You're not dressed for the part.\p"
-	.string "… … … … … …\n"
-	.string "… … … … … …\p"
-	.string "POKéMON, people… All life depends on\n"
-	.string "the sea.\p"
-	.string "So, TEAM AQUA is dedicated to\n"
-	.string "the expansion of the sea.\p"
-	.string "Don't you agree? What we are doing\n"
-	.string "is a magnificent undertaking.\p"
-	.string "Ah, fine…\n"
-	.string "You're still too young to understand\l"
-	.string "our noble objective.\p"
-	.string "But, I warn you, don't even consider\n"
-	.string "interfering with our plans again.\p"
-	.string "The consequences will cost you\n"
-	.string "dearly!\p"
-	.string "And don't you forget it!$"
+SlateportCity_OceanicMuseum_2F_Text_WillChallenge:
+	.string "WILL DAWSON: You got through both\n"
+	.string "of them? Fine. I'm WILL DAWSON,\l"
+	.string "an admin with the Gallery.\p"
+	.string "Let's see how long you take with me.$"
+
+SlateportCity_OceanicMuseum_2F_Text_WillDefeat:
+	.string "Huh. That'll do.$"
+
+SlateportCity_OceanicMuseum_2F_Text_WillStalled:
+	.string "WILL DAWSON: I've stalled long\n"
+	.string "enough. The cases are already gone.\p"
+	.string "We're out of here.$"
 
 SlateportCity_OceanicMuseum_2F_Text_SternThankYouForSavingUs:
-	.string "CAPT. STERN: You're…\n"
-	.string "Ah, okay, you're {PLAYER}{KUN}…\p"
-	.string "Anyway, that was a tense situation!\n"
-	.string "Thank you for saving us!\p"
-	.string "Oh, yes, I almost forgot that you\n"
-	.string "even brought the parts from DEVON!$"
+	.string "CAPT. STERN: The back room's empty.\n"
+	.string "They really got away with them.\p"
+	.string "Thanks for holding them here long\n"
+	.string "enough for the staff to get out.$"
 
 SlateportCity_OceanicMuseum_2F_Text_SternIveGotToGo:
-	.string "CAPT. STERN: Whoops!\n"
-	.string "There's no time to lose!\p"
-	.string "We have to set out on our ocean-floor\n"
-	.string "expedition really soon.\p"
-	.string "Thanks again, but now I've got\n"
-	.string "to go!\p"
-	.string "Feel free to wander around and check\n"
-	.string "out our facilities, though.$"
+	.string "CAPT. STERN: I'll let the harbor\n"
+	.string "know what they took. If you're\l"
+	.string "heading north, the road is clear.$"
 
 SlateportCity_OceanicMuseum_2F_Text_RemindsMeOfAbandonedShip:
 	.string "I saw a model of a ship here.\p"

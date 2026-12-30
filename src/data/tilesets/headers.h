@@ -120,6 +120,17 @@ const struct Tileset gTileset_Mauville =
     .callback = InitTilesetAnim_Mauville,
 };
 
+const struct Tileset gTileset_MauvilleFireStation =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MauvilleFireStation,
+    .palettes = gTilesetPalettes_MauvilleFireStation,
+    .metatiles = gMetatiles_MauvilleFireStation,
+    .metatileAttributes = gMetatileAttributes_MauvilleFireStation,
+    .callback = InitTilesetAnim_MauvilleFireStation,
+};
+
 const struct Tileset gTileset_Lavaridge =
 {
     .isCompressed = TRUE,
@@ -614,6 +625,28 @@ const struct Tileset gTileset_SuryaMeditationPrimary =
     .palettes = gTilesetPalettes_SuryaMeditation,
     .metatiles = gMetatiles_SuryaMeditationPrimary,
     .metatileAttributes = gMetatileAttributes_SuryaMeditationPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_MonitorRoomPrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_MonitorRoomPrimary,
+    .palettes = gTilesetPalettes_MonitorRoom,
+    .metatiles = gMetatiles_MonitorRoomPrimary,
+    .metatileAttributes = gMetatileAttributes_MonitorRoomPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_MonitorRoomSecondary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MonitorRoomSecondary,
+    .palettes = gTilesetPalettes_MonitorRoom,
+    .metatiles = gMetatiles_MonitorRoomSecondary,
+    .metatileAttributes = gMetatileAttributes_MonitorRoomSecondary,
     .callback = NULL,
 };
 
@@ -1787,3 +1820,91 @@ const struct Tileset gTileset_HallOfFame =
 };
 
 #endif // IS_FRLG
+
+const struct Tileset gTileset_MauvilleRoute110 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MauvilleRoute110,
+    .palettes = (const u16 (*)[16])gTilesetPalettes_MauvilleRoute110,
+    .metatiles = gMetatiles_MauvilleRoute110,
+    .metatileAttributes = gMetatileAttributes_MauvilleRoute110,
+    .callback = InitTilesetAnim_MauvilleFireStation,
+};
+
+const struct Tileset gTileset_MauvilleRoute111 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MauvilleRoute111,
+    .palettes = (const u16 (*)[16])gTilesetPalettes_MauvilleRoute111,
+    .metatiles = gMetatiles_MauvilleRoute111,
+    .metatileAttributes = gMetatileAttributes_MauvilleRoute111,
+    .callback = InitTilesetAnim_MauvilleFireStation,
+};
+
+const struct Tileset gTileset_MauvilleRoute117 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MauvilleRoute117,
+    .palettes = (const u16 (*)[16])gTilesetPalettes_MauvilleRoute117,
+    .metatiles = gMetatiles_MauvilleRoute117,
+    .metatileAttributes = gMetatileAttributes_MauvilleRoute117,
+    .callback = InitTilesetAnim_MauvilleFireStation,
+};
+
+const struct Tileset gTileset_MauvilleRoute118 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MauvilleRoute118,
+    .palettes = (const u16 (*)[16])gTilesetPalettes_MauvilleRoute118,
+    .metatiles = gMetatiles_MauvilleRoute118,
+    .metatileAttributes = gMetatileAttributes_MauvilleRoute118,
+    .callback = InitTilesetAnim_MauvilleFireStation,
+};
+
+const struct Tileset gTileset_SupraGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SupraGym,
+    .palettes = gTilesetPalettes_SupraGym,
+    .metatiles = gMetatiles_SupraGym,
+    .metatileAttributes = gMetatileAttributes_SupraGym,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SupraApartment =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SupraApartment,
+    .palettes = gTilesetPalettes_SupraApartment,
+    .metatiles = gMetatiles_SupraApartment,
+    .metatileAttributes = gMetatileAttributes_SupraApartment,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TitosVerdanturf =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TitosVerdanturf,
+    .palettes = gTilesetPalettes_TitosVerdanturf,
+    .metatiles = gMetatiles_TitosVerdanturf,
+    .metatileAttributes = gMetatileAttributes_TitosVerdanturf,
+    .callback = InitTilesetAnim_Mauville,
+};
+
+const struct Tileset gTileset_TitosDeli =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TitosDeli,
+    .palettes = gTilesetPalettes_TitosDeli,
+    .metatiles = gMetatiles_TitosDeli,
+    .metatileAttributes = gMetatileAttributes_TitosDeli,
+    .callback = NULL,
+};

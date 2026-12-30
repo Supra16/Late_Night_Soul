@@ -1,0 +1,38 @@
+# Exclude heavy non-logic directories from AI indexing
+build/
+graphics/
+sound/
+art/
+
+# Exclude compiler/ROM tool binaries and helpers under tools/,
+# while keeping project-specific scripts and tests in tools/lns/
+tools/*
+!tools/lns/
+
+# Compiled binaries, ROMs, saves, and packed assets
+*.gba
+*.elf
+*.o
+*.i
+*.a
+*.map
+*.sym
+*.exe
+*.sgm
+*.sa1
+*.ss[0-9]
+*.sg1
+*.1bpp
+*.4bpp
+*.8bpp
+*.gbapal
+*.lz
+*.smol
+*.fastSmol
+*.smolTM
+*.rl
+*.mid
+*.aif
+*.wav
+*.pcm
+__pycache__/

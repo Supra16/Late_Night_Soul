@@ -1,3 +1,14 @@
+#if P_FAMILY_TRAPINCH
+static const u16 sFlygonFormSpeciesIdTable[] =
+{
+    SPECIES_FLYGON,
+#if P_MEGA_EVOLUTIONS
+    SPECIES_FLYGON_MEGA,
+#endif
+    FORM_SPECIES_END,
+};
+#endif
+
 #if P_FAMILY_BULBASAUR
 static const u16 sVenusaurFormSpeciesIdTable[] = {
     SPECIES_VENUSAUR,

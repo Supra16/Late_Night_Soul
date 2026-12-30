@@ -1,19 +1,19 @@
+	.set MYSTERY_EVENTS_BATTLE_PENDING, 4
+
 SootopolisCity_MysteryEventsHouse_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SootopolisCity_MysteryEventsHouse_1F_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, SootopolisCity_MysteryEventsHouse_1F_OnFrame
 	.byte 0
 
 SootopolisCity_MysteryEventsHouse_1F_OnTransition:
+	setmaplayoutindex LAYOUT_SOOTOPOLIS_CITY_MYSTERY_EVENTS_HOUSE_1F_STAIRS_UNBLOCKED
 	frontier_checkvisittrainer
-	call_if_eq VAR_RESULT, 0, SootopolisCity_MysteryEventsHouse_1F_EventScript_SetTrainerVisitingLayout
+	call_if_eq VAR_RESULT, 0, SootopolisCity_MysteryEventsHouse_1F_EventScript_TrainerAvailable
 	call_if_ne VAR_SOOTOPOLIS_MYSTERY_EVENTS_STATE, 0, SootopolisCity_MysteryEventsHouse_1F_EventScript_MoveOldManToDoor
 	end
 
-SootopolisCity_MysteryEventsHouse_1F_EventScript_SetTrainerVisitingLayout::
+SootopolisCity_MysteryEventsHouse_1F_EventScript_TrainerAvailable:
 	setvar VAR_TEMP_1, 1
-	setobjectxyperm LOCALID_MYSTERY_EVENTS_OLD_MAN, 3, 2
-	setobjectmovementtype LOCALID_MYSTERY_EVENTS_OLD_MAN, MOVEMENT_TYPE_FACE_DOWN
-	setmaplayoutindex LAYOUT_SOOTOPOLIS_CITY_MYSTERY_EVENTS_HOUSE_1F_STAIRS_UNBLOCKED
 	return
 
 SootopolisCity_MysteryEventsHouse_1F_EventScript_MoveOldManToDoor::
@@ -68,15 +68,16 @@ SootopolisCity_MysteryEventsHouse_1F_Movement_OldManWalkBehindPlayer:
 SootopolisCity_MysteryEventsHouse_1F_EventScript_OldMan::
 	lock
 	faceplayer
-	frontier_checkvisittrainer
-	goto_if_eq VAR_RESULT, 1, SootopolisCity_MysteryEventsHouse_1F_EventScript_InvalidVisitingTrainer
+	goto_if_set FLAG_BRAEBURN_LUXIO_RECEIVED, SootopolisCity_MysteryEventsHouse_1F_EventScript_VisitorInfo
+	msgbox SootopolisCity_MysteryEventsHouse_1F_Text_LuxioDescendant, MSGBOX_DEFAULT
+SootopolisCity_MysteryEventsHouse_1F_EventScript_VisitorInfo:
 	goto_if_eq VAR_TEMP_1, 1, SootopolisCity_MysteryEventsHouse_1F_EventScript_TrainerVisiting
-	msgbox SootopolisCity_MysteryEventsHouse_1F_Text_OnlyAmusementWatchingBattles, MSGBOX_DEFAULT
+	goto_if_set FLAG_BRAEBURN_LUXIO_RECEIVED, SootopolisCity_MysteryEventsHouse_1F_EventScript_LuxioReceived
 	release
 	end
 
-SootopolisCity_MysteryEventsHouse_1F_EventScript_InvalidVisitingTrainer::
-	msgbox SootopolisCity_MysteryEventsHouse_1F_Text_OnlyAmusementWatchingBattles, MSGBOX_DEFAULT
+SootopolisCity_MysteryEventsHouse_1F_EventScript_LuxioReceived:
+	msgbox SootopolisCity_MysteryEventsHouse_1F_Text_LuxioReceived, MSGBOX_DEFAULT
 	release
 	end
 
@@ -96,9 +97,7 @@ SootopolisCity_MysteryEventsHouse_1F_EventScript_TrainerVisiting::
 	special ReducePlayerPartyToSelectedMons
 	msgbox SootopolisCity_MysteryEventsHouse_1F_Text_HopeToSeeGoodMatch, MSGBOX_DEFAULT
 	closemessage
-	call_if_eq VAR_FACING, DIR_NORTH, SootopolisCity_MysteryEventsHouse_1F_EventScript_EnterBasementNorth
-	call_if_eq VAR_FACING, DIR_EAST, SootopolisCity_MysteryEventsHouse_1F_EventScript_EnterBasementEast
-	call_if_eq VAR_FACING, DIR_WEST, SootopolisCity_MysteryEventsHouse_1F_EventScript_EnterBasementWest
+	setvar VAR_SOOTOPOLIS_MYSTERY_EVENTS_STATE, MYSTERY_EVENTS_BATTLE_PENDING
 	warp MAP_SOOTOPOLIS_CITY_MYSTERY_EVENTS_HOUSE_B1F, 3, 1
 	waitstate
 	release
@@ -116,58 +115,18 @@ SootopolisCity_MysteryEventsHouse_1F_EventScript_ChooseParty::
 	special ChooseHalfPartyForBattle
 	return
 
-SootopolisCity_MysteryEventsHouse_1F_EventScript_EnterBasementNorth::
-	applymovement VAR_LAST_TALKED, SootopolisCity_MysteryEventsHouse_1F_Movement_OldManMoveAsideLeft
-	applymovement LOCALID_PLAYER, SootopolisCity_MysteryEventsHouse_1F_Movement_PlayerEnterBasementNorth
-	waitmovement 0
-	return
+SootopolisCity_MysteryEventsHouse_1F_Text_LuxioDescendant:
+	.string "There's a LUXIO downstairs. Have\n"
+	.string "you ever seen one that color?\p"
+	.string "Its ancestor was one of SUPRA's\n"
+	.string "most trusted POKéMON on an earlier\l"
+	.string "journey. Saved him more than once.\p"
+	.string "Go say hello. I think it's ready\n"
+	.string "for a journey of its own.$"
 
-SootopolisCity_MysteryEventsHouse_1F_EventScript_EnterBasementEast::
-	applymovement VAR_LAST_TALKED, SootopolisCity_MysteryEventsHouse_1F_Movement_OldManMoveAsideRight
-	applymovement LOCALID_PLAYER, SootopolisCity_MysteryEventsHouse_1F_Movement_PlayerEnterBasementEast
-	waitmovement 0
-	return
-
-SootopolisCity_MysteryEventsHouse_1F_EventScript_EnterBasementWest::
-	applymovement VAR_LAST_TALKED, SootopolisCity_MysteryEventsHouse_1F_Movement_OldManMoveAsideLeft
-	applymovement LOCALID_PLAYER, SootopolisCity_MysteryEventsHouse_1F_Movement_PlayerEnterBasementWest
-	waitmovement 0
-	return
-
-SootopolisCity_MysteryEventsHouse_1F_Movement_PlayerEnterBasementNorth:
-	delay_16
-	walk_up
-	walk_up
-	step_end
-
-SootopolisCity_MysteryEventsHouse_1F_Movement_PlayerEnterBasementEast:
-	delay_16
-	walk_right
-	walk_up
-	step_end
-
-SootopolisCity_MysteryEventsHouse_1F_Movement_PlayerEnterBasementWest:
-	delay_16
-	walk_left
-	walk_up
-	step_end
-
-SootopolisCity_MysteryEventsHouse_1F_Movement_OldManMoveAsideLeft:
-	walk_left
-	walk_in_place_faster_right
-	step_end
-
-SootopolisCity_MysteryEventsHouse_1F_Movement_OldManMoveAsideRight:
-	walk_right
-	walk_in_place_faster_left
-	step_end
-
-SootopolisCity_MysteryEventsHouse_1F_Text_OnlyAmusementWatchingBattles:
-	.string "When I was young, I traveled the world\n"
-	.string "as a POKéMON TRAINER.\p"
-	.string "Now that I've become an old buzzard,\n"
-	.string "my only amusement is watching young\l"
-	.string "TRAINERS battle.$"
+SootopolisCity_MysteryEventsHouse_1F_Text_LuxioReceived:
+	.string "I hope LUXIO looks after you the way\n"
+	.string "its ancestor looked after SUPRA.$"
 
 SootopolisCity_MysteryEventsHouse_1F_Text_DoorAppearsToBeLocked:
 	.string "The door appears to be locked.$"

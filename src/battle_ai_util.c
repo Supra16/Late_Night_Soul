@@ -3127,7 +3127,8 @@ bool32 HasMoveUsableWhileAsleep(enum BattlerId battler)
     {
         if (IsMoveUnusable(moveIndex, moves[moveIndex], moveLimitations))
             continue;
-        if (IsUsableWhileAsleepEffect(GetMoveEffect(moves[moveIndex])))
+        if (gAiLogicData->abilities[battler] == ABILITY_DREAMERS_COURAGE
+         || IsUsableWhileAsleepEffect(GetMoveEffect(moves[moveIndex])))
             return TRUE;
     }
     return FALSE;
@@ -3610,7 +3611,8 @@ bool32 IsBattlerIncapacitated(enum BattlerId battler, enum Ability ability)
     if ((gBattleMons[battler].status1 & STATUS1_FREEZE) && !HasThawingMove(battler))
         return TRUE;    // if battler has thawing move we assume they will definitely use it, and thus being frozen should be neglected
 
-    if (gBattleMons[battler].status1 & STATUS1_SLEEP && !HasMoveUsableWhileAsleep(battler))
+    if ((gBattleMons[battler].status1 & STATUS1_SLEEP)
+     && ability != ABILITY_DREAMERS_COURAGE && !HasMoveUsableWhileAsleep(battler))
         return TRUE;
 
     if (gBattleMons[battler].volatiles.rechargeTimer > 0 || (ability == ABILITY_TRUANT && gBattleMons[battler].volatiles.truantCounter != 0))

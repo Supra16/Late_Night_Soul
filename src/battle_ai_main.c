@@ -235,6 +235,14 @@ static u64 GetWildAiFlags(void)
     if (IsDoubleBattle())
         avgLevel = (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_LEVEL) + GetMonData(&gParties[B_TRAINER_OPPONENT_A][1], MON_DATA_LEVEL)) / 2;
 
+    if (LNS_IsTitosLudicoloBattle())
+    {
+        flags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY;
+        if (avgLevel >= 40)
+            flags |= AI_FLAG_TRY_TO_FAINT | AI_FLAG_HP_AWARE;
+        return flags;
+    }
+
     flags |= AI_FLAG_CHECK_BAD_MOVE;
     if (avgLevel >= 20)
         flags |= AI_FLAG_CHECK_VIABILITY;
@@ -991,13 +999,14 @@ static struct ChosenAction ChooseMoveOrAction_Singles(enum BattlerId battler)
 
     DoAIScoreProcessing(battler, opposingBattler);
 
-    // Nihaal's final Spinda deliberately uses its full-health Sturdy/Counter
-    // strategy when Counter is available, rather than choosing randomly.
-    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
-     && TRAINER_BATTLE_PARAM.opponentA == TRAINER_NIHAAL
-     && !IsOnPlayerSide(battler)
-     && gBattlerPartyIndexes[battler] == 3
-     && gBattleMons[battler].hp == gBattleMons[battler].maxHP)
+    // Nihaal's Spinda and Adhya use Counter while their one-hit protection is intact.
+    if (!IsOnPlayerSide(battler)
+     && gBattleMons[battler].hp == gBattleMons[battler].maxHP
+     && (((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+       && TRAINER_BATTLE_PARAM.opponentA == TRAINER_NIHAAL
+       && gBattlerPartyIndexes[battler] == 3)
+      || (LNS_IsAdhyaBattle() && gBattleMons[battler].item == ITEM_FOCUS_SASH
+       && !IS_BATTLER_OF_TYPE(opposingBattler, TYPE_GHOST))))
     {
         for (u32 i = 0; i < MAX_MON_MOVES; i++)
         {
@@ -2340,7 +2349,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     case EFFECT_LASER_FOCUS:
         if (gBattleMons[battlerAtk].volatiles.laserFocusTimer > 0)
             ADJUST_SCORE(-10);
-        else if (aiData->abilities[battlerDef] == ABILITY_SHELL_ARMOR || aiData->abilities[battlerDef] == ABILITY_BATTLE_ARMOR)
+        else if (AbilityBlocksCriticalHits(aiData->abilities[battlerDef]))
             ADJUST_SCORE(-8);
         break;
     case EFFECT_SKETCH:
@@ -3532,6 +3541,7 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 break;  // handled in AI_HPAware
             case ABILITY_LEVITATE:
             case ABILITY_EELEVATE:
+            case ABILITY_SAND_SHIELD:
                 if (moveType != TYPE_GROUND)
                     isMoveAffectedByPartnerAbility = FALSE;
                 break;
@@ -6100,6 +6110,7 @@ static s32 AI_ForceSetupFirstTurn(enum BattlerId battlerAtk, enum BattlerId batt
     case EFFECT_WEATHER_AND_SWITCH:
     case EFFECT_CEASELESS_EDGE:
     case EFFECT_STONE_AXE:
+    case EFFECT_STOCKPILE:
         ADJUST_SCORE(DECENT_EFFECT);
         break;
     default:

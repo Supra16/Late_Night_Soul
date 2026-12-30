@@ -52,7 +52,8 @@
     F(SKILL_SWAP) \
     F(SNATCH) \
     F(OVERHEAT) \
-    F(CLOSE_COMBAT)
+    F(CLOSE_COMBAT) \
+    F(BRAVE_BIRD)
 
 #define FOREACH_HM(F) \
     F(CUT) \

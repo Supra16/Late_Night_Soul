@@ -1,84 +1,199 @@
 RustboroCity_DevonCorp_3F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, RustboroCity_DevonCorp_3F_OnTransition
-	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, RustboroCity_DevonCorp_3F_OnWarp
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, RustboroCity_DevonCorp_3F_OnFrame
+	map_script MAP_SCRIPT_ON_TRANSITION, Todd_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Todd_OnFrame
 	.byte 0
 
-RustboroCity_DevonCorp_3F_OnTransition:
-	call_if_eq VAR_DEVON_CORP_3F_STATE, 0, RustboroCity_DevonCorp_3F_EventScript_SetEmployeePos
-	end
-
-RustboroCity_DevonCorp_3F_EventScript_SetEmployeePos::
-	setobjectxyperm LOCALID_DEVON_CORP_3F_EMPLOYEE, 3, 2
-	setobjectmovementtype LOCALID_DEVON_CORP_3F_EMPLOYEE, MOVEMENT_TYPE_FACE_LEFT
+Todd_OnTransition:
+	setflag FLAG_TEMP_13
+	call_if_eq VAR_TODD_STORY_STATE, TODD_STORY_ESCORT, Todd_ShowSurya
 	return
 
-RustboroCity_DevonCorp_3F_OnWarp:
-	map_script_2 VAR_DEVON_CORP_3F_STATE, 0, RustboroCity_DevonCorp_3F_EventScript_PlayerFaceEast
+Todd_ShowSurya:
+	clearflag FLAG_TEMP_13
+	return
+
+Todd_OnFrame:
+	map_script_2 VAR_TODD_STORY_STATE, TODD_STORY_ESCORT, Todd_EventScript_Escort
 	.2byte 0
 
-RustboroCity_DevonCorp_3F_EventScript_PlayerFaceEast::
-	turnobject LOCALID_PLAYER, DIR_EAST
-	end
-
-RustboroCity_DevonCorp_3F_OnFrame:
-	map_script_2 VAR_DEVON_CORP_3F_STATE, 0, RustboroCity_DevonCorp_3F_EventScript_MeetPresident
-	.2byte 0
-
-RustboroCity_DevonCorp_3F_EventScript_MeetPresident::
+Todd_EventScript_Escort::
 	lockall
-	msgbox RustboroCity_DevonCorp_3F_Text_ThisIs3rdFloorWaitHere, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_DEVON_CORP_3F_EMPLOYEE, RustboroCity_DevonCorp_3F_Movement_EmployeeWalkOffscreen
+	setvar VAR_TODD_STORY_STATE, TODD_STORY_INTERVIEW
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
 	waitmovement 0
-	delay 80
-	applymovement LOCALID_DEVON_CORP_3F_EMPLOYEE, RustboroCity_DevonCorp_3F_Movement_EmployeeReturnToPlayer
+	applymovement LOCALID_TODD_SURYA, Todd_Movement_SuryaLead
+	applymovement LOCALID_PLAYER, Todd_Movement_PlayerFollow
 	waitmovement 0
-	msgbox RustboroCity_DevonCorp_3F_Text_WordWithPresidentComeWithMe, MSGBOX_DEFAULT
-	closemessage
-	playbgm MUS_FOLLOW_ME, FALSE
-	applymovement LOCALID_DEVON_CORP_3F_EMPLOYEE, RustboroCity_DevonCorp_3F_Movement_LeadPlayerToPresident
-	applymovement LOCALID_PLAYER, RustboroCity_DevonCorp_3F_Movement_PlayerFollowToPresident
+	applymovement LOCALID_TODD_SURYA, Common_Movement_FaceDown
+	applymovement LOCALID_PLAYER, Todd_Movement_PlayerApproachDesk
 	waitmovement 0
-	msgbox RustboroCity_DevonCorp_3F_Text_PleaseGoAhead, MSGBOX_DEFAULT
+	msgbox Todd_Text_SuryaExplains, MSGBOX_DEFAULT
 	closemessage
-	fadedefaultbgm
-	applymovement LOCALID_DEVON_CORP_3F_EMPLOYEE, RustboroCity_DevonCorp_3F_Movement_EmployeeFaceDesk
-	applymovement LOCALID_PLAYER, RustboroCity_DevonCorp_3F_Movement_PlayerApproachDesk
+	goto Todd_EventScript_Offer
+
+Todd_EventScript_Ceo::
+	lockall
+	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
 	waitmovement 0
-	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneIHaveFavor, MSGBOX_DEFAULT
-	giveitem ITEM_LETTER
-	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneWantYouToHaveThis, MSGBOX_DEFAULT
-	playfanfare MUS_OBTAIN_ITEM
-	message RustboroCity_DevonCorp_3F_Text_ReceivedPokenav
-	waitfanfare
-	setflag FLAG_SYS_POKENAV_GET
-	setflag FLAG_RECEIVED_POKENAV
-	setflag FLAG_HIDE_RUSTBORO_CITY_POKEMON_SCHOOL_SCOTT
-	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenavRestUp, MSGBOX_DEFAULT
-	closemessage
-	call Common_EventScript_OutOfCenterPartyHeal
-	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneGoWithCautionAndCare, MSGBOX_DEFAULT
-	setflag FLAG_HIDE_ROUTE_116_WANDAS_BOYFRIEND
-	clearflag FLAG_HIDE_RUSTURF_TUNNEL_WANDAS_BOYFRIEND
-	clearflag FLAG_HIDE_RUSTURF_TUNNEL_WANDA
-	clearflag FLAG_HIDE_BRINEYS_HOUSE_MR_BRINEY
-	clearflag FLAG_HIDE_BRINEYS_HOUSE_PEEKO
-	setvar VAR_BRINEY_LOCATION, 1
-	clearflag FLAG_HIDE_RUSTBORO_CITY_RIVAL
-	setvar VAR_DEVON_CORP_3F_STATE, 1
-	setvar VAR_RUSTBORO_CITY_STATE, 6
+	goto_if_eq VAR_TODD_STORY_STATE, TODD_STORY_HIRED, Todd_EventScript_CeoHired
+	goto_if_eq VAR_TODD_STORY_STATE, TODD_STORY_INTERVIEW, Todd_EventScript_Offer
+	goto_if_set FLAG_RECEIVED_EXP_SHARE, RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor
+	goto_if_set FLAG_DELIVERED_STEVEN_LETTER, RustboroCity_DevonCorp_3F_EventScript_GiveExpShare
+	msgbox Todd_Text_OfficeIdle, MSGBOX_DEFAULT
 	releaseall
 	end
 
-RustboroCity_DevonCorp_3F_Movement_Unused:
-	walk_up
-	walk_up
-	walk_up
-	walk_in_place_faster_left
+Todd_EventScript_Offer:
+	msgbox Todd_Text_Offer, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Todd_EventScript_Declined
+	call_if_unset FLAG_TEMP_13, Todd_EventScript_Referral
+	giveitem ITEM_GALLERY_KEY
+	goto_if_eq VAR_RESULT, FALSE, Todd_EventScript_KeyBagFull
+	setvar VAR_TODD_STORY_STATE, TODD_STORY_HIRED
+	goto_if_set FLAG_TODD_BONUS_CLAIMED, Todd_EventScript_EndInterview
+	msgbox Todd_Text_ExplainBonus, MSGBOX_DEFAULT
+	closemessage
+	goto Todd_EventScript_ChooseGift
+
+Todd_EventScript_Referral:
+	msgbox Todd_Text_Hired, MSGBOX_DEFAULT
+	closemessage
+	return
+
+Todd_EventScript_Declined:
+	msgbox Todd_Text_Declined, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Todd_EventScript_KeyBagFull:
+	msgbox Todd_Text_KeyBagFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Todd_EventScript_CeoHired:
+	goto_if_unset FLAG_TODD_BONUS_CLAIMED, Todd_EventScript_ChooseGift
+	goto_if_set FLAG_RECEIVED_EXP_SHARE, RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor
+	goto_if_set FLAG_DELIVERED_STEVEN_LETTER, RustboroCity_DevonCorp_3F_EventScript_GiveExpShare
+	msgbox Todd_Text_OfficeIdle, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Todd_EventScript_ChooseGift:
+	msgbox Todd_Text_WhichPokemon, MSGBOX_DEFAULT
+	dynmultipush Todd_Text_Feebas, 0
+	dynmultipush Todd_Text_Darumaka, 1
+	dynmultipush Todd_Text_Bellsprout, 2
+	dynmultipush Todd_Text_Later, 3
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, NULL
+	goto_if_ge VAR_RESULT, 3, Todd_EventScript_EndInterview
+	callnative Todd_GiveSigningBonus, TRUE
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Todd_EventScript_NoGiftRoom
+	setflag FLAG_TODD_BONUS_CLAIMED
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Todd_EventScript_GiftInPc
+	msgbox Todd_Text_GiftReceived, MSGBOX_DEFAULT
+	goto Todd_EventScript_EndInterview
+
+Todd_EventScript_GiftInPc:
+	msgbox Todd_Text_GiftInPc, MSGBOX_DEFAULT
+	goto Todd_EventScript_EndInterview
+
+Todd_EventScript_NoGiftRoom:
+	msgbox Todd_Text_NoGiftRoom, MSGBOX_DEFAULT
+
+Todd_EventScript_EndInterview:
+	goto_if_set FLAG_TEMP_13, Todd_EventScript_Release
+	msgbox Todd_Text_SuryaPeeko, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_TODD_SURYA, Todd_Movement_SuryaLeaves
+	waitmovement 0
+	removeobject LOCALID_TODD_SURYA
+	setflag FLAG_TEMP_13
+
+Todd_EventScript_Release:
+	releaseall
+	end
+
+Todd_Movement_SuryaLeaves:
+	.rept 9
+	walk_fast_left
+	.endr
 	step_end
 
-RustboroCity_DevonCorp_3F_Movement_LeadPlayerToPresident:
+Todd_Text_SuryaExplains:
+	.string "SURYA: The Gallery took PEEKO.\n"
+	.string "We know where they're keeping her,\l"
+	.string "but the door's locked.\p"
+	.string "You still have the spare key?$"
+
+Todd_Text_Offer:
+	.string "TODD CEO: I do. But it won't be free.\p"
+	.string "{PLAYER}: What's the price?\p"
+	.string "TODD CEO: We're looking to hire a\n"
+	.string "growth specialist at TODD.\p"
+	.string "Take the job and the key's yours.$"
+
+Todd_Text_Declined:
+	.string "TODD CEO: Fair enough. The offer's\n"
+	.string "open if you change your mind.$"
+
+Todd_Text_KeyBagFull:
+	.string "TODD CEO: No room for the key?\n"
+	.string "Make some room and come back.$"
+
+Todd_Text_Hired:
+	.string "TODD CEO: We usually put people\n"
+	.string "through a more rigorous process.\p"
+	.string "But when someone as talented as\n"
+	.string "Surya brings you in, I can make\l"
+	.string "an exception.\p"
+	.string "SURYA: I just brought them upstairs.\p"
+	.string "TODD CEO: And I appreciate the\n"
+	.string "referral.$"
+
+Todd_Text_ExplainBonus:
+	.string "TODD CEO: The key is yours. You\n"
+	.string "also get a POKéMON as a signing\l"
+	.string "bonus. Feebas, Darumaka, or\l"
+	.string "Bellsprout.\p"
+	.string "Each one knows a special move.\n"
+	.string "They're all a little extreme for a\l"
+	.string "new hire, but I think you'll manage.$"
+
+Todd_Text_WhichPokemon:
+	.string "TODD CEO: Which one do you want?$"
+
+Todd_Text_Feebas:
+	.string "Mavis (Feebas)$"
+
+Todd_Text_Darumaka:
+	.string "Damage (Darumaka)$"
+
+Todd_Text_Bellsprout:
+	.string "Shmurda (Bellsprout)$"
+
+Todd_Text_Later:
+	.string "Decide later$"
+
+Todd_Text_GiftReceived:
+	.string "{PLAYER} received {STR_VAR_1}!$"
+
+Todd_Text_GiftInPc:
+	.string "{STR_VAR_1} was sent to the PC.$"
+
+Todd_Text_NoGiftRoom:
+	.string "TODD CEO: Your party and PC are\n"
+	.string "full. Come back for your bonus\l"
+	.string "when you have room.$"
+
+Todd_Text_SuryaPeeko:
+	.string "SURYA: Let's get PEEKO.\n"
+	.string "You can start work tomorrow.$"
+
+Todd_Text_OfficeIdle:
+	.string "TODD CEO: I've got a meeting in\n"
+	.string "five minutes. Catch me later.$"
+
+Todd_Movement_SuryaLead:
 	walk_right
 	walk_right
 	walk_right
@@ -95,34 +210,7 @@ RustboroCity_DevonCorp_3F_Movement_LeadPlayerToPresident:
 	walk_in_place_faster_left
 	step_end
 
-RustboroCity_DevonCorp_3F_Movement_EmployeeFaceDesk:
-	delay_16
-	walk_in_place_faster_down
-	step_end
-
-RustboroCity_DevonCorp_3F_Movement_EmployeeWalkOffscreen:
-	walk_right
-	walk_right
-	walk_right
-	walk_down
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	step_end
-
-RustboroCity_DevonCorp_3F_Movement_EmployeeReturnToPlayer:
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_up
-	walk_left
-	walk_left
-	walk_left
-	step_end
-
-RustboroCity_DevonCorp_3F_Movement_PlayerFollowToPresident:
+Todd_Movement_PlayerFollow:
 	walk_right
 	walk_right
 	walk_right
@@ -138,7 +226,7 @@ RustboroCity_DevonCorp_3F_Movement_PlayerFollowToPresident:
 	walk_right
 	step_end
 
-RustboroCity_DevonCorp_3F_Movement_PlayerApproachDesk:
+Todd_Movement_PlayerApproachDesk:
 	delay_16
 	delay_16
 	walk_down
@@ -146,28 +234,21 @@ RustboroCity_DevonCorp_3F_Movement_PlayerApproachDesk:
 	walk_in_place_faster_right
 	step_end
 
-RustboroCity_DevonCorp_3F_EventScript_MrStone::
-	lock
-	faceplayer
-	goto_if_set FLAG_RECEIVED_EXP_SHARE, RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor
-	goto_if_set FLAG_DELIVERED_STEVEN_LETTER, RustboroCity_DevonCorp_3F_EventScript_GiveExpShare
-	msgbox RustboroCity_DevonCorp_3F_Text_CountingOnYou, MSGBOX_DEFAULT
-	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
-	end
-
 RustboroCity_DevonCorp_3F_EventScript_GiveExpShare::
 	msgbox RustboroCity_DevonCorp_3F_Text_ThankYouForDeliveringLetter, MSGBOX_DEFAULT
 	giveitem ITEM_EXP_SHARE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	goto_if_eq VAR_RESULT, FALSE, Todd_EventScript_ExpShareBagFull
 	setflag FLAG_RECEIVED_EXP_SHARE
 	msgbox RustboroCity_DevonCorp_3F_Text_ExplainExpShare, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	waitmovement 0
-	release
+	releaseall
+	end
+
+Todd_EventScript_ExpShareBagFull:
+	msgbox Todd_Text_KeyBagFull, MSGBOX_DEFAULT
+	releaseall
 	end
 
 RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor::
@@ -175,7 +256,7 @@ RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor::
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	waitmovement 0
-	release
+	releaseall
 	end
 
 RustboroCity_DevonCorp_3F_EventScript_Employee::
@@ -230,7 +311,7 @@ RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenavRestUp:
 	.string "You can check the locations of\n"
 	.string "DEWFORD and SLATEPORT easily!\p"
 	.string "By the way, I've heard that sinister\n"
-	.string "criminals--MAGMA and AQUA, I believe--\l"
+	.string "criminals--MAGMA and the GALLERY--\l"
 	.string "have been making trouble far and wide.\p"
 	.string "I think it would be best if you rested\n"
 	.string "up before you go on your way.$"

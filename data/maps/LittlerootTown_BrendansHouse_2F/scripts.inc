@@ -18,14 +18,10 @@ TechTrainers_EventScript_Female::
 	msgbox TechTrainers_Text_FemaleIntro, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, TechTrainers_EventScript_Done
 	closemessage
-	@ The existing Tech Girl has different local IDs in the two bedrooms.
-	@ Bind the actual interacting sprite and always permit repeat battles.
-	goto_if_eq VAR_LAST_TALKED, LOCALID_BEDROOM_TECH_GIRL, TechTrainers_FemaleBattleBrendan
+	@ The tech trainers were removed from Brendan's bedroom; May's Tech Girl
+	@ remains. Bind the actual interacting sprite and allow repeat battles.
 	goto_if_eq VAR_LAST_TALKED, LOCALID_MAYS_BEDROOM_TECH_GIRL, TechTrainers_FemaleBattleMay
 	goto TechTrainers_EventScript_Done
-TechTrainers_FemaleBattleBrendan:
-	trainerbattle LOCALID_BEDROOM_TECH_GIRL, TRAINER_TECH_TRAINER_F, NULL, TechTrainers_Text_FemaleDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, FALSE, TRUE
-	goto TechTrainers_FemaleAfterBattle
 TechTrainers_FemaleBattleMay:
 	trainerbattle LOCALID_MAYS_BEDROOM_TECH_GIRL, TRAINER_TECH_TRAINER_F, NULL, TechTrainers_Text_FemaleDefeat, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, FALSE, TRUE
 TechTrainers_FemaleAfterBattle:

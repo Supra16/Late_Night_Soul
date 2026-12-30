@@ -301,7 +301,6 @@
 #define METATILE_General_YellowCaveIndent      0x1A8
 #define METATILE_General_YellowCaveOpen        0x1A9
 
-
 // gTileset_GenericBuilding
 #define METATILE_GenericBuilding_TableEdge               0x2F1
 #define METATILE_GenericBuilding_TrickHouse_Door_Closed  0x21B
@@ -374,6 +373,10 @@
 #define METATILE_Mauville_DeepSand_Center     0x251
 #define METATILE_Mauville_Door                0x2AC
 #define METATILE_Mauville_Door_HaltersCycles  0x2CB
+#define METATILE_MauvilleFireStation_Door     0x33D
+#define METATILE_MauvilleFireStation_Door_PotionKing 0x38F
+#define METATILE_MauvilleFireStation_Door_HaltersCycles 0x215
+#define METATILE_MauvilleFireStation_Door_Wawa 0x311
 #define METATILE_Mauville_Door_BattleTent     0x3D4
 #define METATILE_Mauville_Door_CyclingRoad    0x289
 #define METATILE_Mauville_Door_Verdanturf     0x3A1
@@ -397,6 +400,20 @@
 #define METATILE_Mauville_MirageTower_TileF   0x3E3
 
 // gTileset_MauvilleGym
+#define METATILE_MauvilleGym_OpenBarrier     0x287
+#define METATILE_MauvilleGym_OpenLocker      0x28A
+#define METATILE_MauvilleGym_FirePole        0x285
+#define METATILE_MauvilleGym_CrewFloor       0x277
+#define METATILE_MauvilleGym_DrillStripe     0x27B
+#define METATILE_MauvilleGym_CrewDivider     0x278
+#define METATILE_MauvilleGym_CrewPlate       0x205
+#define METATILE_MauvilleGym_PromPhoto           0x2A8
+#define METATILE_MauvilleGym_PlaylistBoard       0x2A9
+#define METATILE_MauvilleGym_CoffeeTVOff         0x2AA
+#define METATILE_MauvilleGym_CoffeeTVFrame1      0x2AB
+#define METATILE_MauvilleGym_CoffeeTVFrame2      0x2AC
+#define METATILE_MauvilleGym_PumpPanelOff        0x2AD
+#define METATILE_MauvilleGym_PumpPanelOn         0x2AE
 #define METATILE_MauvilleGym_FloorTile        0x21A
 #define METATILE_MauvilleGym_GreenBeamH1_Off  0x230
 #define METATILE_MauvilleGym_GreenBeamH1_On   0x220

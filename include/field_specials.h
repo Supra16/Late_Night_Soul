@@ -2,6 +2,7 @@
 #define GUARD_FIELD_SPECIALS_H
 
 void PetalburgIntro_PrepareMap(void);
+u16 MonitorRoom_RefreshStaging(void);
 void PetalburgIntro_EnsureCar(void);
 u16 PetalburgIntro_StartApproach(void);
 u16 PetalburgIntro_PlayerNeedsRecovery(void);

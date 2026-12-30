@@ -1,5 +1,6 @@
 #include "global.h"
 #include "overworld.h"
+#include "todd_gifts.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
 #include "battle_util.h"
@@ -2206,6 +2207,7 @@ void CB2_ContinueSavedGame(void)
         return;
     }
 
+    Todd_RepairSavedSigningBonus();
     LoadSaveblockMapHeader();
     ClearDiveAndHoleWarps();
     trainerHillMapId = GetCurrentTrainerHillMapId();

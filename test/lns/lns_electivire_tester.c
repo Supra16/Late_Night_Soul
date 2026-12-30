@@ -9,7 +9,7 @@ TEST("LNS: home Mega tester uses a safe existing trainer slot and appended objec
 {
     const struct MapHeader *house = Overworld_GetMapHeaderByGroupAndId(
         MAP_GROUP(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F), MAP_NUM(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F));
-    EXPECT_EQ(TRAINER_ELECTIVIRE_TESTER, 853);
+    EXPECT_EQ(TRAINER_ELECTIVIRE_TESTER, 876);
     EXPECT(TRAINER_ELECTIVIRE_TESTER < TRAINERS_COUNT);
     EXPECT(TRAINERS_COUNT <= MAX_TRAINERS_COUNT);
     EXPECT_EQ(LOCALID_HOME_ELECTIVIRE_TESTER, 9);
@@ -38,12 +38,12 @@ TEST("LNS: upstairs preview trainer is beside the scientists with a unique local
 {
     const struct MapHeader *room = Overworld_GetMapHeaderByGroupAndId(
         MAP_GROUP(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F), MAP_NUM(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F));
-    EXPECT_EQ(room->events->objectEventCount, 21);
-    EXPECT_EQ(LOCALID_BEDROOM_ELECTIVIRE_TESTER, 21);
-    EXPECT_EQ(room->events->objectEvents[20].localId, LOCALID_BEDROOM_ELECTIVIRE_TESTER);
-    EXPECT_EQ(room->events->objectEvents[20].x, 6);
-    EXPECT_EQ(room->events->objectEvents[20].y, 3);
-    EXPECT_EQ(room->events->objectEvents[20].flagId, 0);
+    EXPECT_EQ(room->events->objectEventCount, 19);
+    EXPECT_EQ(LOCALID_BEDROOM_ELECTIVIRE_TESTER, 19);
+    EXPECT_EQ(room->events->objectEvents[18].localId, LOCALID_BEDROOM_ELECTIVIRE_TESTER);
+    EXPECT_EQ(room->events->objectEvents[18].x, 6);
+    EXPECT_EQ(room->events->objectEvents[18].y, 3);
+    EXPECT_EQ(room->events->objectEvents[18].flagId, 0);
     EXPECT(LOCALID_BEDROOM_ELECTIVIRE_TESTER != LOCALID_HOME_ELECTIVIRE_TESTER);
 }
 
@@ -62,17 +62,22 @@ AI_SINGLE_BATTLE_TEST("LNS: Tech Girl's single Electivire configuration automati
     }
 }
 
-TEST("LNS: original Tech Girl sprites retain their bedroom local IDs")
+TEST("LNS: Tech Girl remains only in May's bedroom after Brendan's tech trainers were removed")
 {
     const struct MapHeader *brendan = Overworld_GetMapHeaderByGroupAndId(
         MAP_GROUP(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F), MAP_NUM(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F));
     const struct MapHeader *may = Overworld_GetMapHeaderByGroupAndId(
         MAP_GROUP(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F), MAP_NUM(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F));
-    EXPECT_EQ(LOCALID_BEDROOM_TECH_GIRL, 20);
-    EXPECT_EQ(LOCALID_MAYS_BEDROOM_TECH_GIRL, 18);
-    EXPECT_EQ(brendan->events->objectEvents[19].localId, 20);
-    EXPECT_EQ(may->events->objectEvents[17].localId, 18);
-    EXPECT_EQ(brendan->events->objectEvents[19].graphicsId, OBJ_EVENT_GFX_TECH_TRAINER_F);
-    EXPECT_EQ(may->events->objectEvents[17].graphicsId, OBJ_EVENT_GFX_TECH_TRAINER_F);
-    EXPECT_EQ(TRAINER_TECH_TRAINER_F, 863);
+    u32 i, found = 0;
+    for (i = 0; i < brendan->events->objectEventCount; i++)
+    {
+        if (brendan->events->objectEvents[i].graphicsId == OBJ_EVENT_GFX_TECH_TRAINER_F
+            || brendan->events->objectEvents[i].graphicsId == OBJ_EVENT_GFX_TECH_TRAINER_M)
+            found = 1;
+    }
+    EXPECT_EQ(found, 0);
+    EXPECT_EQ(LOCALID_MAYS_BEDROOM_TECH_GIRL, 19);
+    EXPECT_EQ(may->events->objectEvents[18].localId, 19);
+    EXPECT_EQ(may->events->objectEvents[18].graphicsId, OBJ_EVENT_GFX_TECH_TRAINER_F);
+    EXPECT_EQ(TRAINER_TECH_TRAINER_F, 886);
 }

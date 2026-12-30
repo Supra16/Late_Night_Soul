@@ -5806,9 +5806,14 @@ u16 LateNightFindOriginalStarter(void)
     {
         switch (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES))
         {
+        case SPECIES_TRAPINCH:
+        case SPECIES_VIBRAVA:
+        case SPECIES_FLYGON:
+        case SPECIES_FLYGON_MEGA:
+            return SPECIES_TRAPINCH;
         case SPECIES_CUBCHOO:
-        case SPECIES_BEARTIC:
         case SPECIES_GLACIARR:
+        case SPECIES_BEARTIC:
         case SPECIES_ICEBEARD:
             return SPECIES_CUBCHOO;
         case SPECIES_GRUBBIN:
@@ -5828,10 +5833,6 @@ u16 LateNightFindOriginalStarter(void)
         case SPECIES_KROKOROK:
         case SPECIES_KROOKODILE:
             return SPECIES_SANDILE;
-        case SPECIES_TRAPINCH:
-        case SPECIES_VIBRAVA:
-        case SPECIES_FLYGON:
-            return SPECIES_TRAPINCH;
         }
     }
     return SPECIES_NONE;
@@ -5866,10 +5867,40 @@ void LateNightUpdateMewtwoMoves(void)
     }
 }
 
-// Late Night Soul: name a scripted wild Pokémon so battle text uses its name
+// Late Night Soul: name a scripted wild PokÃ©mon so battle text uses its name
 // ("Wild SNOWY appeared!"). Call it after setwildbattle and before dowildbattle,
 // with the name in STR_VAR_1 and the enemy party slot (0 or 1) in VAR_0x8004.
 void LNS_NameWildMon(struct ScriptContext *ctx)
 {
     SetMonData(&gParties[B_TRAINER_OPPONENT_A][gSpecialVar_0x8004], MON_DATA_NICKNAME, gStringVar1);
+}
+
+void FireStation_PrepareAdhya(void)
+{
+    static const u8 nickname[POKEMON_NAME_LENGTH + 1] = _("Adhya");
+    const u8 abilitySlot = NUM_NORMAL_ABILITY_SLOTS; // Thick Fat.
+    struct Pokemon *adhya = &gParties[B_TRAINER_OPPONENT_A][0];
+
+    SetMonData(adhya, MON_DATA_NICKNAME, nickname);
+    SetMonData(adhya, MON_DATA_ABILITY_NUM, &abilitySlot);
+    SetMonMoveSlot(adhya, MOVE_COUNTER, 0);
+    SetMonMoveSlot(adhya, MOVE_QUICK_ATTACK, 1);
+    SetMonMoveSlot(adhya, MOVE_SUPER_FANG, 2);
+    SetMonMoveSlot(adhya, MOVE_CRUNCH, 3);
+}
+
+u16 FireStation_CheckBracePassword(void)
+{
+    static const u8 password[] = _("JAYSON");
+
+    for (u32 i = 0; i < sizeof(password) - 1; i++)
+    {
+        u8 letter = gStringVar2[i];
+        if (letter >= CHAR_a && letter <= CHAR_z)
+            letter -= CHAR_a - CHAR_A;
+        if (letter != password[i])
+            return FALSE;
+    }
+
+    return gStringVar2[sizeof(password) - 1] == EOS;
 }

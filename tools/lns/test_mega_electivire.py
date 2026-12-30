@@ -26,8 +26,9 @@ class ElectivireTests(unittest.TestCase):
 
     def test_rival_uses_updated_trio_and_recognizes_legacy_choices(self):
         rival=text("data/maps/Route103/scripts.inc")
-        self.assertIn("SPECIES_ELEKID, Route103_EventScript_SuryaCubchoo",rival)
-        self.assertIn("SPECIES_GRUBBIN, Route103_EventScript_SuryaCubchoo",rival)
+        self.assertIn("SPECIES_TRAPINCH, Route103_EventScript_SuryaCubchoo",rival)
+        self.assertIn("SPECIES_ELEKID, Route103_EventScript_SuryaTrapinch",rival)
+        self.assertIn("SPECIES_CUBCHOO, Route103_EventScript_SuryaElekid",rival)
         parties=text("src/data/trainers.party")
         self.assertIn("\nTrapinch\nLevel: 10",parties)
         self.assertIn("\nElekid\nLevel: 10",parties)
@@ -38,11 +39,11 @@ class ElectivireTests(unittest.TestCase):
 
     def test_ids_append_without_reusing_existing_custom_species_items_or_flags(self):
         species=text("include/constants/species.h")
-        for name,value in (("ICEBEARD",1573),("GLACIARR",1574),("ELECTIVIRE_MEGA",1575)):
+        for name,value in (("ICEBEARD",1573),("GLACIARR",1574),("ELECTIVIRE_MEGA",1576)):
             self.assertRegex(species,rf"SPECIES_{name}\s*=\s*{value}\b")
         items=text("include/constants/items.h")
-        self.assertIn("ITEM_ELECTIVIRITE = 879",items)
-        self.assertIn("ITEM_SURYA_SHARED_CALENDAR = 878",items)
+        self.assertIn("ITEM_ELECTIVIRITE = 884",items)
+        self.assertIn("ITEM_SURYA_SHARED_CALENDAR = 883",items)
         flags=text("include/constants/flags.h")
         self.assertRegex(flags,r"FLAG_LNS_ELECTIVIRE_GIFT_RECEIVED\s+0x27D\b")
         self.assertNotIn("FLAG_UNUSED_0x27D",flags)

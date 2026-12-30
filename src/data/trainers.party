@@ -225,10 +225,10 @@ Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_PETALBURG_WOODS ===
-Name: GRUNT
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
+Name: LUCI
+Class: Gallery Grunt
+Pic: Aqua Grunt F
+Gender: Female
 Music: Aqua
 Double Battle: No
 AI: Check Bad Move
@@ -317,7 +317,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_RUSTURF_TUNNEL ===
 Name: GRUNT
-Class: Team Aqua
+Class: Gallery Grunt
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
@@ -2178,8 +2178,9 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 /* Late Night Soul: ALYSSA, SAKSHAM LAB. Reuses the never-placed CINDY_2 slot. She and
    NICOLE (KAYLEE's slot) battle the player together, and src/lns_trainer_custom.c
-   makes them attack each other. One Pokémon each: three single-target attacks for
+   makes them attack each other. One PokÃƒÆ’Ã‚Â©mon each: three single-target attacks for
    the partner, and HONE CLAWS for once the partner faints (so the player is never hit). */
+
 === TRAINER_CINDY_2 ===
 Name: ALYSSA
 Class: Cooltrainer
@@ -3071,26 +3072,22 @@ Gyarados
 Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_DUDLEY ===
-Name: DUDLEY
-Class: Swimmer M
-Pic: Swimmer M
-Gender: Male
-Music: Swimmer
+=== TRAINER_SUPRA_SHREYA_DASARI ===
+Name: SHREYA D.
+Class: Lady
+Pic: Lady
+Gender: Female
+Music: Female
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Check Viability
 
-Tentacool
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Wingull
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Tentacruel
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Bastiodon @ Leftovers
+Level: 50
+Ability: Sturdy
+- Iron Head
+- Body Press
+- Stealth Rock
+- Roar
 
 === TRAINER_CHAD ===
 Name: CHAD
@@ -3171,6 +3168,7 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 /* Late Night Soul: gym 2 quiz, gate 2 event trainer: "5/10 UPENN INDO HUZZ".
    Reuses Takao's slot (an old Dewford Gym trainer). Placeholder team and lines. */
+
 === TRAINER_TAKAO ===
 Name: INDO HUZZ
 Class: Upenn Huzz
@@ -4857,6 +4855,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Rollout
 
 /* The fourth Spinda's Sturdy is applied by battle_switch_in.c. */
+
 === TRAINER_NIHAAL ===
 Name: NIHAAL
 Class: Leader
@@ -4904,6 +4903,7 @@ Ability: Own Tempo
    Slaking's Wonder Guard is applied by src/lns_trainer_custom.c.
    Drifblim is the helium balloon: hit, its Air Balloon pops and Unburden doubles
    its Speed (and Acrobatics' power). */
+
 === TRAINER_BRAWLY_1 ===
 Name: SID
 Class: Leader
@@ -5053,13 +5053,13 @@ IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Will-O-Wisp
 - Pain Split
 
-Bouffalant @ Sitrus Berry
-Level: 32
+Rotom Saksham @ Sitrus Berry
+Level: 33
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Head Charge
-- Wild Charge
-- Rock Slide
-- Revenge
+- Thunderbolt
+- Shadow Ball
+- Will O Wisp
+- Hex
 
 === TRAINER_NORMAN_1 ===
 Name: NORMAN
@@ -6093,8 +6093,8 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_JOSH ===
 Name: JOSH
-Class: Youngster
-Pic: Youngster
+Class: Scientist Frlg
+Pic: Scientist Frlg
 Gender: Male
 Music: Male
 Double Battle: No
@@ -6107,10 +6107,10 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_TOMMY ===
 Name: TOMMY
-Class: Youngster
-Pic: Youngster
+Class: Team Aqua
+Pic: Aqua Grunt M
 Gender: Male
-Music: Male
+Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
@@ -7954,6 +7954,7 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 /* Late Night Soul: gym 2 quiz, gate 1 event trainer: KIMONO GIRL CAROLINE.
    Reuses Jocelyn's slot (an old Dewford Gym trainer). Placeholder team. */
+
 === TRAINER_JOCELYN ===
 Name: CAROLINE
 Class: Kimono Girl
@@ -7970,6 +7971,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 /* Late Night Soul: gym 2 quiz, gate 3 event trainer: MIKA FREITOR, who is a
    Drilbur. Class "MIKA" + name "FREITOR" shows as "MIKA FREITOR". Reuses
    Laura's slot (an old Dewford Gym trainer). */
+
 === TRAINER_LAURA ===
 Name: FREITOR
 Class: Mika
@@ -8540,6 +8542,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 /* Late Night Soul: NICOLE, SAKSHAM LAB. Reuses the never-placed KAYLEE slot; see ALYSSA
    (CINDY_2) above. */
+
 === TRAINER_KAYLEE ===
 Name: NICOLE
 Class: Lass
@@ -8959,43 +8962,47 @@ Dustox
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_AMY_AND_LIV_3 ===
-Name: AMY & LIV
-Class: Twins
-Pic: Twins
+=== TRAINER_SUPRA_ALEX_RUAN ===
+Name: ALEX RUAN
+Class: Expert
+Pic: Expert M
 Gender: Male
-Music: Twins
-Double Battle: Yes
-AI: Check Bad Move
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability
 
-Plusle
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Mr. Mime @ Light Clay
+Level: 49
+Ability: Filter
+- Reflect
+- Light Screen
+- Psychic
+- Encore
 
-Minun
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Meowscarada
+Level: 50
+Ability: Overgrow
+- Flower Trick
+- Night Slash
+- U-turn
+- Play Rough
 
-=== TRAINER_GINA_AND_MIA_2 ===
-Name: GINA & MIA
-Class: Twins
-Pic: Twins
+=== TRAINER_SUPRA_WEST_DELEGATE ===
+Name: DELEGATE
+Class: Gentleman
+Pic: Gentleman
 Gender: Male
-Music: Twins
-Double Battle: Yes
-AI: Check Bad Move
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability
 
-Duskull
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Night Shade
-- Disable
-
-Shroomish
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Absorb
-- Leech Seed
+Indeedee
+Level: 48
+Ability: Psychic Surge
+- Psychic
+- Hyper Voice
+- Dazzling Gleam
+- Reflect
 
 === TRAINER_AMY_AND_LIV_4 ===
 Name: AMY & LIV
@@ -9644,25 +9651,38 @@ Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BRENDAN_ROUTE_110_MUDKIP ===
-Name: BRENDAN
+Name: SURYA
 Class: Rival
-Pic: Brendan
+Pic: Leader Roxanne
 Gender: Male
 Music: Male
+Items: Potion / Potion
 Double Battle: No
 AI: Basic Trainer
 
-Slugma
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Wingull
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Grovyle
-Level: 20
+Matcha (SPECIES_POLTCHAGEIST)
+Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Astonish
+- Mega Drain
+- Withdraw
+- Aromatic Mist
+
+Servine
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Vine Whip
+- Leaf Tornado
+- Tackle
+- Growth
+
+Vibrava
+Level: 20
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Dragon Breath
+- Bulldoze
+- Bug Bite
+- Feint
 
 === TRAINER_BRENDAN_ROUTE_119_MUDKIP ===
 Name: BRENDAN
@@ -9694,30 +9714,43 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Force Setup First Turn
 
-Elekid
+Cubchoo
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BRENDAN_ROUTE_110_TREECKO ===
-Name: BRENDAN
+Name: SURYA
 Class: Rival
-Pic: Brendan
+Pic: Leader Roxanne
 Gender: Male
 Music: Male
+Items: Potion / Potion
 Double Battle: No
 AI: Basic Trainer
 
-Wingull
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Lombre
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Combusken
-Level: 20
+Matcha (SPECIES_POLTCHAGEIST)
+Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Astonish
+- Mega Drain
+- Withdraw
+- Aromatic Mist
+
+Servine
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Vine Whip
+- Leaf Tornado
+- Tackle
+- Growth
+
+SPECIES_GLACIARR
+Level: 20
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Icy Wind
+- Powder Snow
+- Rock Smash
+- Brine
 
 === TRAINER_BRENDAN_ROUTE_119_TREECKO ===
 Name: BRENDAN
@@ -9749,30 +9782,43 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Cubchoo
+Elekid
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BRENDAN_ROUTE_110_TORCHIC ===
-Name: BRENDAN
+Name: SURYA
 Class: Rival
-Pic: Brendan
+Pic: Leader Roxanne
 Gender: Male
 Music: Male
+Items: Potion / Potion
 Double Battle: No
 AI: Basic Trainer
 
-Lombre
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Slugma
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Marshtomp
-Level: 20
+Matcha (SPECIES_POLTCHAGEIST)
+Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Astonish
+- Mega Drain
+- Withdraw
+- Aromatic Mist
+
+Servine
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Vine Whip
+- Leaf Tornado
+- Tackle
+- Growth
+
+Elekid
+Level: 20
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Thunder Punch
+- Quick Attack
+- Low Kick
+- Swift
 
 === TRAINER_BRENDAN_ROUTE_119_TORCHIC ===
 Name: BRENDAN
@@ -9809,25 +9855,38 @@ Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_MAY_ROUTE_110_MUDKIP ===
-Name: MAY
+Name: SURYA
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: Leader Roxanne
+Gender: Male
+Music: Male
+Items: Potion / Potion
 Double Battle: No
 AI: Basic Trainer
 
-Wingull
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Slugma
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Grovyle
-Level: 20
+Matcha (SPECIES_POLTCHAGEIST)
+Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Astonish
+- Mega Drain
+- Withdraw
+- Aromatic Mist
+
+Servine
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Vine Whip
+- Leaf Tornado
+- Tackle
+- Growth
+
+Vibrava
+Level: 20
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Dragon Breath
+- Bulldoze
+- Bug Bite
+- Feint
 
 === TRAINER_MAY_ROUTE_119_MUDKIP ===
 Name: MAY
@@ -9864,25 +9923,38 @@ Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_MAY_ROUTE_110_TREECKO ===
-Name: MAY
+Name: SURYA
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: Leader Roxanne
+Gender: Male
+Music: Male
+Items: Potion / Potion
 Double Battle: No
 AI: Basic Trainer
 
-Wingull
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Lombre
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Combusken
-Level: 20
+Matcha (SPECIES_POLTCHAGEIST)
+Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Astonish
+- Mega Drain
+- Withdraw
+- Aromatic Mist
+
+Servine
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Vine Whip
+- Leaf Tornado
+- Tackle
+- Growth
+
+SPECIES_GLACIARR
+Level: 20
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Icy Wind
+- Powder Snow
+- Rock Smash
+- Brine
 
 === TRAINER_MAY_ROUTE_119_TREECKO ===
 Name: MAY
@@ -9919,25 +9991,38 @@ Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_MAY_ROUTE_110_TORCHIC ===
-Name: MAY
+Name: SURYA
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: Leader Roxanne
+Gender: Male
+Music: Male
+Items: Potion / Potion
 Double Battle: No
 AI: Basic Trainer
 
-Lombre
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Slugma
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Marshtomp
-Level: 20
+Matcha (SPECIES_POLTCHAGEIST)
+Level: 17
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Astonish
+- Mega Drain
+- Withdraw
+- Aromatic Mist
+
+Servine
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Vine Whip
+- Leaf Tornado
+- Tackle
+- Growth
+
+Elekid
+Level: 20
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Thunder Punch
+- Quick Attack
+- Low Kick
+- Swift
 
 === TRAINER_MAY_ROUTE_119_TORCHIC ===
 Name: MAY
@@ -10689,11 +10774,11 @@ Level: 22
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_MARC ===
-Name: MARC
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Hiker
+Name: MAGATHI
+Class: Cooltrainer
+Pic: Scientist F
+Gender: Female
+Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
@@ -16962,17 +17047,22 @@ Wobbuffet
 Level: 41
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_RED ===
-Name: RED
-Class: Rival
-Pic: Red
+=== TRAINER_SUPRA_SRI2 ===
+Name: SRI 2
+Class: Cooltrainer
+Pic: Sri2
 Gender: Male
 Music: Male
 Double Battle: No
+AI: Check Bad Move / Check Viability
 
-Charmander
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Gliscor
+Level: 50
+Ability: Hyper Cutter
+- Earthquake
+- Acrobatics
+- Knock Off
+- Roost
 
 === TRAINER_LEAF ===
 Name: LEAF
@@ -17000,16 +17090,437 @@ Level: 100
 Ability: Motor Drive
 - Celebrate
 
-=== TRAINER_MAY_PLACEHOLDER ===
-Name: MAY
-Class: RS Protag
-Pic: RS May
-Gender: Female
+=== TRAINER_SUPRA_SRI3 ===
+Name: SRI 3
+Class: Cooltrainer
+Pic: Sri3
+Gender: Male
 Music: Male
 Double Battle: No
+AI: Check Bad Move / Check Viability
 
-Kyogre
-Level: 5
+Snorlax
+Level: 50
+Ability: Thick Fat
+- Body Slam
+- Crunch
+- Rest
+- Sleep Talk
+
+=== TRAINER_SUPRA_PRINEET ===
+Name: PRINEET
+Class: Cooltrainer
+Pic: Prineet
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+Bouffalant
+Level: 52
+Ability: Reckless
+- Head Charge
+- Rock Slide
+- High Horsepower
+- Protect
+
+=== TRAINER_SUPRA_EAST_DELEGATE ===
+Name: DELEGATE
+Class: Lady
+Pic: Lady
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+Chatot
+Level: 49
+Ability: Tangled Feet
+- Hyper Voice
+- Air Slash
+- Encore
+- U-turn
+
+=== TRAINER_ANANYA ===
+Name: ANANYA
+Class: EX
+Pic: Ananya
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Check Viability / Try To Faint
+
+Diggersby @ Silk Scarf
+Level: 21
+Ability: Huge Power
+- Earthquake
+- Body Slam
+- Quick Attack
+- Fire Punch
+
+=== TRAINER_ANTRA ===
+Name: ANTRA
+Class: EX
+Pic: Antra
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Check Viability / Force Setup First Turn
+
+Swalot @ Black Sludge
+Level: 22
+Ability: Liquid Ooze
+- Stockpile
+- Sludge Bomb
+- Earthquake
+- Pain Split
+
+=== TRAINER_NIPUN ===
+Name: NIPUN
+Class: Leader
+Pic: Nipun
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability / Ace Pokemon
+
+Guzzlord @ Assault Vest
+Level: 23
+Ability: Beast Boost
+- Knock Off
+- Dragon Tail
+- Heavy Slam
+- Flamethrower
+
+Weezing-Galar @ Black Sludge
+Level: 24
+Ability: Levitate
+- Strange Steam
+- Sludge Bomb
+- Will-O-Wisp
+- Pain Split
+
+Nikki (Jynx) @ Focus Sash
+Level: 24
+Ability: Dry Skin
+- Lovely Kiss
+- Nasty Plot
+- Ice Beam
+- Psychic
+
+Venusaur @ Venusaurite
+Level: 25
+Ability: Overgrow
+- Giga Drain
+- Sludge Bomb
+- Earth Power
+- Synthesis
+
+=== TRAINER_FLYGON_TESTER ===
+Name: TESTER
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+Umbreon
+Level: 60
+Ability: Synchronize
+- Bite
+- Moonlight
+- Swift
+- Quick Attack
+
+=== TRAINER_SUPRA_MANUSHRI ===
+Name: MANUSHRI
+Class: Lady
+Pic: Lady
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+Roserade
+Level: 50
+Ability: Natural Cure
+- Giga Drain
+- Sludge Bomb
+- Shadow Ball
+- Stun Spore
+
+Gardevoir
+Level: 51
+Ability: Trace
+- Psychic
+- Moonblast
+- Calm Mind
+- Shadow Ball
+
+=== TRAINER_SUPRA_AADI ===
+Name: AADI
+Class: Gentleman
+Pic: Gentleman
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability
+
+Torkoal
+Level: 52
+Ability: White Smoke
+- Heat Wave
+- Yawn
+- Body Press
+- Protect
+
+=== TRAINER_SUPRA_LEADER ===
+Name: SUPRA
+Class: Leader
+Pic: Supra
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Check Viability / Try To Faint / Force Setup First Turn / Smart Switching / Ace Pokemon
+
+Orthworm @ Leftovers
+Level: 54
+Ability: Earth Eater
+Nature: Impish
+EVs: 252 HP / 252 Def / 4 SpD
+- Spikes
+- Iron Defense
+- Body Press
+- Iron Head
+
+Rhydon @ Eviolite
+Level: 55
+Ability: Rock Head
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Earthquake
+- Stone Edge
+- Ice Punch
+- Megahorn
+
+Monty Mole (Excadrill) @ Air Balloon
+Level: 56
+Ability: Mold Breaker
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Earthquake
+- Iron Head
+- Rapid Spin
+- Swords Dance
+
+Corviknight @ Rocky Helmet
+Level: 56
+Ability: Pressure
+Nature: Impish
+EVs: 252 HP / 252 Def / 4 SpD
+- Brave Bird
+- Body Press
+- U-turn
+- Roost
+
+Gengar @ Gengarite
+Level: 57
+Ability: Cursed Body
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Shadow Ball
+- Sludge Wave
+- Focus Blast
+- Taunt
+
+LeBron (Gouging Fire) @ Lum Berry
+Level: 59
+Ability: Protosynthesis
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Dragon Dance
+- Flare Blitz
+- Dragon Claw
+- Morning Sun
+
+=== TRAINER_TITOS_GREEN_1 ===
+Name: TITO
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Check Bad Move / Check Viability
+
+Ludicolo
+Level: 22
+Ability: Own Tempo
+- Teeter Dance
+- Bubble Beam
+- Fake Out
+- Astonish
+
+Ludicolo
+Level: 23
+Ability: Own Tempo
+- Teeter Dance
+- Mega Drain
+- Knock Off
+- Growl
+
+=== TRAINER_TITOS_GREEN_2 ===
+Name: TITO
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Check Bad Move / Check Viability
+
+Ludicolo
+Level: 24
+Ability: Swift Swim
+- Swords Dance
+- Razor Leaf
+- Fake Out
+- Water Pulse
+
+Ludicolo
+Level: 24
+Ability: Rain Dish
+- Drain Punch
+- Knock Off
+- Ice Punch
+- Protect
+
+=== TRAINER_TITOS_GREEN_3 ===
+Name: TITO
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Check Bad Move / Check Viability
+
+Ludicolo @ Mystic Water
+Level: 26
+Ability: Swift Swim
+- Rain Dance
+- Water Pulse
+- Giga Drain
+- Fake Out
+
+Ludicolo @ Sitrus Berry
+Level: 27
+Ability: Rain Dish
+- Giga Drain
+- Bubble Beam
+- Ice Beam
+- Protect
+
+=== TRAINER_TITOS_RED_1 ===
+Name: TITO
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Check Bad Move / Check Viability / Try To Faint / HP Aware
+
+Ludicolo @ Focus Sash
+Level: 52
+Ability: Own Tempo
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Teeter Dance
+- Fake Out
+- Scald
+- Encore
+
+Ludicolo @ Leftovers
+Level: 53
+Ability: Own Tempo
+Nature: Calm
+EVs: 252 HP / 4 Def / 252 SpD
+- Icy Wind
+- Helping Hand
+- Leech Seed
+- Giga Drain
+
+=== TRAINER_TITOS_RED_2 ===
+Name: TITO
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Check Bad Move / Check Viability / Try To Faint / HP Aware
+
+Ludicolo @ Sitrus Berry
+Level: 54
+Ability: Rain Dish
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Fake Out
+- Drain Punch
+- Knock Off
+- Ice Punch
+
+Ludicolo @ Life Orb
+Level: 54
+Ability: Swift Swim
+Nature: Adamant
+EVs: 4 HP / 252 Atk / 252 Spe
+- Swords Dance
+- Waterfall
+- Seed Bomb
+- Protect
+
+=== TRAINER_TITOS_RED_3 ===
+Name: TITO
+Class: Pokefan
+Pic: Pokefan M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Check Bad Move / Check Viability / Try To Faint / HP Aware
+
+Ludicolo @ Damp Rock
+Level: 55
+Ability: Swift Swim
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Rain Dance
+- Fake Out
+- Muddy Water
+- Encore
+
+Ludicolo @ Life Orb
+Level: 56
+Ability: Swift Swim
+Nature: Modest
+EVs: 4 HP / 252 SpA / 252 Spe
+- Hydro Pump
+- Giga Drain
+- Ice Beam
+- Protect
+
+=== TRAINER_GALLERY_GRANITE_SCOUT ===
+Name: SCOUT
+Class: Gallery Grunt
+Pic: Aqua Grunt M
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Check Bad Move
+
+Woobat
+Level: 14
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+Sableye
+Level: 15
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEERTH_CAR_1 ===
@@ -17134,3 +17645,62 @@ Electivire @ Electivirite
 Level: 100
 Ability: Motor Drive
 - Celebrate
+
+=== TRAINER_GALLERY_WILL_DAWSON ===
+Name: W. DAWSON
+Class: Gallery Admin
+Pic: Aqua Admin M
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Houndour
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Flame Charge
+- Snarl
+- Bite
+- Substitute
+
+Magmar
+Level: 21
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Flame Burst
+- Smokescreen
+- Clear Smog
+- Thunder Punch
+
+=== TRAINER_GALLERY_ROUTE111_1 ===
+Name: GRUNT
+Class: Gallery Grunt
+Pic: Aqua Grunt M
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Check Bad Move
+
+Numel
+Level: 21
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Carvanha
+Level: 22
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== TRAINER_GALLERY_ROUTE111_2 ===
+Name: GRUNT
+Class: Gallery Grunt
+Pic: Aqua Grunt F
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Check Bad Move
+
+Koffing
+Level: 22
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Salandit
+Level: 22
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe

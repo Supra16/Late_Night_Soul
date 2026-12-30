@@ -1,0 +1,254 @@
+{
+  "source": "C:\\Users\\supra\\Desktop\\Pokemon Late Night Soul\\rotom_saksham.webp",
+  "sources": {
+    "rotom_saksham.webp": "dce04cbc26fc27cc2919c884aa2b21fa024a9e7a295adcb78274ced10fe2055e"
+  },
+  "size": [
+    64,
+    64
+  ],
+  "palette_entries": 16,
+  "transparent_index": 0,
+  "palette": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      16,
+      24
+    ],
+    [
+      48,
+      32,
+      32
+    ],
+    [
+      88,
+      40,
+      32
+    ],
+    [
+      136,
+      72,
+      48
+    ],
+    [
+      176,
+      112,
+      72
+    ],
+    [
+      208,
+      64,
+      24
+    ],
+    [
+      248,
+      104,
+      48
+    ],
+    [
+      248,
+      152,
+      72
+    ],
+    [
+      248,
+      208,
+      144
+    ],
+    [
+      216,
+      168,
+      112
+    ],
+    [
+      16,
+      96,
+      160
+    ],
+    [
+      40,
+      144,
+      192
+    ],
+    [
+      88,
+      232,
+      232
+    ],
+    [
+      184,
+      200,
+      208
+    ],
+    [
+      240,
+      248,
+      248
+    ]
+  ],
+  "icon": {
+    "file": "icon.png",
+    "size": [
+      32,
+      64
+    ],
+    "icon_pal_index": 0,
+    "icon_palette": [
+      [
+        98,
+        156,
+        131
+      ],
+      [
+        131,
+        131,
+        115
+      ],
+      [
+        189,
+        189,
+        189
+      ],
+      [
+        255,
+        255,
+        255
+      ],
+      [
+        189,
+        164,
+        65
+      ],
+      [
+        246,
+        246,
+        41
+      ],
+      [
+        213,
+        98,
+        65
+      ],
+      [
+        246,
+        148,
+        41
+      ],
+      [
+        139,
+        123,
+        255
+      ],
+      [
+        98,
+        74,
+        205
+      ],
+      [
+        238,
+        115,
+        156
+      ],
+      [
+        255,
+        180,
+        164
+      ],
+      [
+        164,
+        197,
+        255
+      ],
+      [
+        106,
+        172,
+        156
+      ],
+      [
+        98,
+        98,
+        90
+      ],
+      [
+        65,
+        65,
+        65
+      ]
+    ],
+    "role_map": [
+      15,
+      14,
+      14,
+      4,
+      4,
+      6,
+      7,
+      7,
+      11,
+      7,
+      9,
+      8,
+      3,
+      2,
+      3
+    ],
+    "frames": 2,
+    "hover_pixels": 1
+  },
+  "front_framing": {
+    "source_opaque_bbox": [
+      153,
+      77,
+      883,
+      934
+    ],
+    "front_height": 62,
+    "bbox": [
+      5,
+      1,
+      58,
+      63
+    ],
+    "frames": 2,
+    "hover_pixels": 1
+  },
+  "back_framing": {
+    "derived_from_front": true,
+    "ellipse": [
+      363.0,
+      575.0,
+      252.0,
+      178.0
+    ],
+    "reflect_y": 880.0,
+    "sample_y": [
+      250,
+      420
+    ],
+    "ring_pixels": 12.0,
+    "bbox": [
+      5,
+      1,
+      58,
+      63
+    ]
+  },
+  "conversion": {
+    "resize": "lanczos",
+    "edge_sharpen_percent": 90,
+    "alpha_threshold": 112,
+    "palette": "role-based-brown-orange-cyan-skin-white",
+    "dither": false
+  },
+  "outputs": {
+    "anim_front.png": "782e4d41decde400e9a069e2a338ba05eb523430c3c1a2791f4d0f86a575c5e4",
+    "back.png": "754ba9f13c1ede1f5e96d8bbf839d9d87be5f01ceabca35203998c9139609962",
+    "normal.pal": "39a0fd19e58afd564c6c595f7b2163a83a91a7264f49a0629daf5998e8fbcf6a",
+    "icon.png": "d2afd628f84983c022e1fa3a96adc866a2bfee29e3944350579517768482989c"
+  }
+}

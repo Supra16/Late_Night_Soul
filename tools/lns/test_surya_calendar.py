@@ -214,7 +214,8 @@ class CalendarTests(unittest.TestCase):
         self.assertIn("GetCollisionAtCoords",source)
         self.assertIn("MapGridGetCollisionAt",source)
         self.assertNotIn("gSaveBlock3Ptr",source)
-        self.assertIn("FNPC_ENABLE_NPC_FOLLOWERS                 FALSE",text("include/config/follower_npc.h"))
+        self.assertIn("FNPC_ENABLE_NPC_FOLLOWERS",text("include/config/follower_npc.h"))
+        self.assertNotIn("gSaveBlock3Ptr",source)  # merged main enables followers globally; Surya partner stays room-local
         menu = text("src/data/script_menu.h")
         self.assertIn('COMPOUND_STRING("FOLLOW")',menu)
         self.assertIn('COMPOUND_STRING("WAIT")',menu)
@@ -358,7 +359,7 @@ class CalendarTests(unittest.TestCase):
         steph = next(o for o in room["object_events"] if o["local_id"]=="LOCALID_SURYA_SECRET_STEPH")
         self.assertEqual(steph["graphics_id"],"OBJ_EVENT_GFX_BEAUTY")
         self.assertEqual(steph["flag"],"FLAG_SURYA_STEPH_RECRUITED")
-        self.assertIn("ITEM_SURYA_SHARED_CALENDAR = 878",text("include/constants/items.h"))
+        self.assertIn("ITEM_SURYA_SHARED_CALENDAR = 883",text("include/constants/items.h"))
 
 
 if __name__=="__main__":

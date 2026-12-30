@@ -131,8 +131,23 @@ SakshamLabProto_EventScript_Nothing::
 @ His lines are final (no "").
 
 SakshamLabProto_EventScript_Rishi::
+	lock
+	faceplayer
+	goto_if_ne VAR_LAB_SAKSHAM_DEFEATED, 0, SakshamLabProto_EventScript_RishiFree
+	goto_if_defeated TRAINER_GRUNT_UNUSED, SakshamLabProto_EventScript_RishiRematchDone
 	trainerbattle_single TRAINER_GRUNT_UNUSED, SakshamLabProto_Text_RishiIntro, SakshamLabProto_Text_RishiDefeat
 	msgbox SakshamLabProto_Text_RishiAfter, MSGBOX_AUTOCLOSE
+	release
+	end
+
+SakshamLabProto_EventScript_RishiRematchDone:
+	msgbox SakshamLabProto_Text_RishiAfter, MSGBOX_AUTOCLOSE
+	release
+	end
+
+SakshamLabProto_EventScript_RishiFree:
+	msgbox SakshamLabProto_Text_RishiFree, MSGBOX_DEFAULT
+	release
 	end
 
 @ ---------------------------------------------------------------- Part 1: WORDLE
@@ -222,9 +237,15 @@ SakshamLabProto_EventScript_PlayerFacesLeft::
 SakshamLabProto_EventScript_Siddanth::
 	lock
 	faceplayer
+	goto_if_ne VAR_LAB_SAKSHAM_DEFEATED, 0, SakshamLabProto_EventScript_SiddanthFree
 	goto_if_set FLAG_LAB_BOTTLES_SOLVED, SakshamLabProto_EventScript_SiddanthAfter
 	setvar VAR_LAB_SIDDANTH_STOPPED, 1
 	msgbox SakshamLabProto_Text_Siddanth, MSGBOX_DEFAULT
+	release
+	end
+
+SakshamLabProto_EventScript_SiddanthFree:
+	msgbox SakshamLabProto_Text_SiddanthFree, MSGBOX_DEFAULT
 	release
 	end
 
@@ -316,6 +337,7 @@ SakshamLabProto_EventScript_DuoTrigger::
 
 SakshamLabProto_EventScript_Alyssa::
 	lock
+	goto_if_ne VAR_LAB_SAKSHAM_DEFEATED, 0, SakshamLabProto_EventScript_AlyssaFree
 	goto_if_ne VAR_LAB_DUO_BEATEN, 0, SakshamLabProto_EventScript_AlyssaAfter
 	call SakshamLabProto_EventScript_DuoBattle
 	release
@@ -327,8 +349,15 @@ SakshamLabProto_EventScript_AlyssaAfter:
 	release
 	end
 
+SakshamLabProto_EventScript_AlyssaFree:
+	faceplayer
+	msgbox SakshamLabProto_Text_AlyssaFree, MSGBOX_DEFAULT
+	release
+	end
+
 SakshamLabProto_EventScript_Nicole::
 	lock
+	goto_if_ne VAR_LAB_SAKSHAM_DEFEATED, 0, SakshamLabProto_EventScript_NicoleFree
 	goto_if_ne VAR_LAB_DUO_BEATEN, 0, SakshamLabProto_EventScript_NicoleAfter
 	call SakshamLabProto_EventScript_DuoBattle
 	release
@@ -337,6 +366,12 @@ SakshamLabProto_EventScript_Nicole::
 SakshamLabProto_EventScript_NicoleAfter:
 	faceplayer
 	msgbox SakshamLabProto_Text_NicoleDefeat, MSGBOX_DEFAULT
+	release
+	end
+
+SakshamLabProto_EventScript_NicoleFree:
+	faceplayer
+	msgbox SakshamLabProto_Text_NicoleFree, MSGBOX_DEFAULT
 	release
 	end
 
@@ -356,7 +391,13 @@ SakshamLabProto_EventScript_DuoBattle:
 @ piece (MOVEMENT_TYPE_LNS_CHESS_*). They are SAKSHAM's robots, in never-placed trainer
 @ slots: ROOK is TRAINER_TERRY, BISHOP TRAINER_LUCAS_2, KNIGHT TRAINER_MIKE_1.
 
+@ Once SAKSHAM is beaten the chess robots shut down like the town bots.
+SakshamLabProto_EventScript_RobotOff:
+	msgbox SakshamLabProto_Text_RobotOff, MSGBOX_DEFAULT
+	end
+
 SakshamLabProto_EventScript_Rook::
+	goto_if_ne VAR_LAB_SAKSHAM_DEFEATED, 0, SakshamLabProto_EventScript_RobotOff
 	trainerbattle_single TRAINER_TERRY, SakshamLabProto_Text_RookIntro, SakshamLabProto_Text_RookDefeat, SakshamLabProto_EventScript_RookTile
 	msgbox SakshamLabProto_Text_RookDefeat, MSGBOX_AUTOCLOSE
 	end
@@ -366,6 +407,7 @@ SakshamLabProto_EventScript_RookTile::
 	goto SakshamLabProto_EventScript_GotTile
 
 SakshamLabProto_EventScript_Bishop::
+	goto_if_ne VAR_LAB_SAKSHAM_DEFEATED, 0, SakshamLabProto_EventScript_RobotOff
 	trainerbattle_single TRAINER_LUCAS_2, SakshamLabProto_Text_BishopIntro, SakshamLabProto_Text_BishopDefeat, SakshamLabProto_EventScript_BishopTile
 	msgbox SakshamLabProto_Text_BishopDefeat, MSGBOX_AUTOCLOSE
 	end
@@ -375,6 +417,7 @@ SakshamLabProto_EventScript_BishopTile::
 	goto SakshamLabProto_EventScript_GotTile
 
 SakshamLabProto_EventScript_Knight::
+	goto_if_ne VAR_LAB_SAKSHAM_DEFEATED, 0, SakshamLabProto_EventScript_RobotOff
 	trainerbattle_single TRAINER_MIKE_1, SakshamLabProto_Text_KnightIntro, SakshamLabProto_Text_KnightDefeat, SakshamLabProto_EventScript_KnightTile
 	msgbox SakshamLabProto_Text_KnightDefeat, MSGBOX_AUTOCLOSE
 	end
@@ -438,14 +481,20 @@ SakshamLabProto_EventScript_DoorIsOpen:
 
 @ ---------------------------------------------------------------- Part 4: SAKSHAM
 @ SAKSHAM is gym 4's leader, in Flannery's slot (TRAINER_FLANNERY_1). No badge yet.
-@ In this map only his first Pokémon is sent out (LNS_TryShortenTestParty).
+@ Unlike the lab's test trainers, he always fields his full six-Pokémon team,
+@ ending with ROTOM SAKSHAM, whose send-out line lives in the battle scripts.
 
 SakshamLabProto_EventScript_Saksham::
 	trainerbattle_single TRAINER_FLANNERY_1, SakshamLabProto_Text_SakshamIntro, SakshamLabProto_Text_SakshamDefeat, SakshamLabProto_EventScript_SakshamDefeated
 	goto SakshamLabProto_EventScript_ProtoOver
 
 SakshamLabProto_EventScript_SakshamDefeated::
+	setvar VAR_LAB_SAKSHAM_DEFEATED, 1
 	msgbox SakshamLabProto_Text_SakshamAfter, MSGBOX_DEFAULT
+	msgbox SakshamLabProto_Text_SakshamPlayerBond, MSGBOX_DEFAULT
+	msgbox SakshamLabProto_Text_SakshamAI, MSGBOX_DEFAULT
+	msgbox SakshamLabProto_Text_SakshamClaudeMax, MSGBOX_DEFAULT
+	msgbox SakshamLabProto_Text_SakshamGallery, MSGBOX_DEFAULT
 SakshamLabProto_EventScript_ProtoOver:
 	msgbox SakshamLabProto_Text_ProtoOver, MSGBOX_DEFAULT
 	msgbox SakshamLabProto_Text_WarpHome, MSGBOX_YESNO
@@ -499,6 +548,14 @@ SakshamLabProto_Text_RishiAfter:
 	.string "NPC VEMIREDDY: I still have\n"
 	.string "my 1600.$"
 
+SakshamLabProto_Text_RishiFree:
+	.string "NPC VEMIREDDY: SAKSHAM cancelled\n"
+	.string "his Claude Max. I heard him.\p"
+	.string "No more agents across town.\n"
+	.string "My life's harder now. But I'm\l"
+	.string "talking to a person again.\p"
+	.string "Bitter and human. I'll take it.$"
+
 SakshamLabProto_Text_WordleIntro:
 	.string "WORDLE.EXE: Guess the\n"
 	.string "5-letter word in 6 tries.\p"
@@ -535,6 +592,15 @@ SakshamLabProto_Text_Siddanth:
 SakshamLabProto_Text_SiddanthAfter:
 	.string "SKITTISH SIDDANTH: You kept them\n"
 	.string "all? SAKSHAM approves, I guess.$"
+
+SakshamLabProto_Text_SiddanthFree:
+	.string "SKITTISH SIDDANTH: The agents\n"
+	.string "are gone. All of them.\p"
+	.string "If the cops come now, that's\n"
+	.string "just my problem to worry about\l"
+	.string "myself. Feels… honest.\p"
+	.string "Still toss nothing. But now\n"
+	.string "it's my call.$"
 
 SakshamLabProto_Text_StickyNote:
 	.string "A sticky note:\n"
@@ -581,6 +647,9 @@ SakshamLabProto_Text_TileSL:
 SakshamLabProto_Text_TileAY:
 	.string "AY$"
 
+SakshamLabProto_Text_RobotOff:
+	.string "POWERED OFF$"
+
 SakshamLabProto_Text_TileAS:
 	.string "AS$"
 
@@ -613,6 +682,21 @@ SakshamLabProto_Text_AlyssaDefeat:
 SakshamLabProto_Text_NicoleDefeat:
 	.string "NICOLE: He was going to let\n"
 	.string "me win anyway.$"
+
+SakshamLabProto_Text_AlyssaFree:
+	.string "ALYSSA: He asked us both to\n"
+	.string "play WORD HUNT. Classic.\p"
+	.string "No agents now. I have to\n"
+	.string "actually call NICOLE myself.\p"
+	.string "Annoying. And weirdly nice.\n"
+	.string "I'll take it.$"
+
+SakshamLabProto_Text_NicoleFree:
+	.string "NICOLE: No more SPLITWISE\n"
+	.string "for our friendship.\p"
+	.string "If we argue, it's face to\n"
+	.string "face now. Harder. Better.\p"
+	.string "SETTLE UP in person.$"
 
 SakshamLabProto_Text_RookIntro:
 	.string "ROOK: SAKSHAM only talks to girls\n"
@@ -669,9 +753,59 @@ SakshamLabProto_Text_SakshamDefeat:
 	.string "Checkmate… for me.$"
 
 SakshamLabProto_Text_SakshamAfter:
-	.string "SAKSHAM: BOX PLUS MINUS dropped.\n"
-	.string "ROBLOX dropped.\p"
-	.string "You win.$"
+	.string "SAKSHAM: No… No, no, no.\n"
+	.string "That shouldn't be possible.\p"
+	.string "I had AI optimally train and\n"
+	.string "maximize my whole team.\p"
+	.string "Every stat. Every move.\n"
+	.string "Every turn was calculated.\p"
+	.string "It was supposed to be\n"
+	.string "unbeatable!\p"
+	.string "What agents are you running?!\n"
+	.string "What's your setup?!\p"
+	.string "Please, you have to tell me.\n"
+	.string "I'm begging you!$"
+
+SakshamLabProto_Text_SakshamPlayerBond:
+	.string "{PLAYER}: There's no setup.\n"
+	.string "No agents. No prompts.\p"
+	.string "It's just me and my POKéMON.\p"
+	.string "We trained together. We fought\n"
+	.string "together. We trust each other.\p"
+	.string "Their bond with me gave us the\n"
+	.string "strength to reach our goals.$"
+
+SakshamLabProto_Text_SakshamAI:
+	.string "SAKSHAM: A bond…\n"
+	.string "No setup… No context window…\p"
+	.string "Maybe I overestimated AI.\p"
+	.string "I thought enough compute could\n"
+	.string "solve anything.\p"
+	.string "But there's no substitute for\n"
+	.string "human connections. Is there?$"
+
+SakshamLabProto_Text_SakshamClaudeMax:
+	.string "SAKSHAM: Every agent in town\n"
+	.string "runs on my Claude Max\l"
+	.string "subscription.\p"
+	.string "I'm cancelling it. Today.\p"
+	.string "Lavaridge can talk to each\n"
+	.string "other again. Human to human.$"
+
+SakshamLabProto_Text_SakshamGallery:
+	.string "SAKSHAM: Before you go…\n"
+	.string "THE GALLERY approached me too.\p"
+	.string "They offered me a 100-dollar\n"
+	.string "bribe to look the other way.\p"
+	.string "I refused. I automate everything\n"
+	.string "else.\p"
+	.string "But I don't sell out\n"
+	.string "my friends.\p"
+	.string "The admin was named SAI.\n"
+	.string "She mentioned a group benefactor.\p"
+	.string "That's all I know.\p"
+	.string "Whoever they are, they're\n"
+	.string "coming for all of us.$"
 
 SakshamLabProto_Text_ProtoOver:
 	.string "This is the end of the\n"

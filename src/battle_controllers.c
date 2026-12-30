@@ -12,6 +12,8 @@
 #include "battle_setup.h"
 #include "battle_tv.h"
 #include "cable_club.h"
+#include "data.h"
+#include "decompress.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "item.h"
@@ -2514,6 +2516,12 @@ void BtlController_HandleDrawTrainerPic(enum BattlerId battler, enum TrainerPicI
     gBattlerControllerFuncs[battler] = Controller_WaitForTrainerPic;
 }
 
+static EWRAM_DATA u32 sNipunTrainerSlideGfx[MON_PIC_SIZE / sizeof(u32)] = {0};
+static const struct SpriteFrameImage sNipunTrainerSlideImage[] =
+{
+    { (const u8 *)sNipunTrainerSlideGfx, MON_PIC_SIZE },
+};
+
 void BtlController_HandleTrainerSlide(enum BattlerId battler, enum TrainerPicID trainerPicId)
 {
     if (IsOnPlayerSide(battler))
@@ -2534,8 +2542,18 @@ void BtlController_HandleTrainerSlide(enum BattlerId battler, enum TrainerPicID 
     }
     else
     {
-        DecompressTrainerFrontPic(trainerPicId, battler);
         SetMultiuseSpriteTemplateToTrainerFront(trainerPicId, GetBattlerPosition(battler));
+        if (trainerPicId == TRAINER_PIC_NIPUN)
+        {
+            // Venusaur is still on the field, so preserve its animation frames.
+            DecompressDataWithHeaderWram(GetTrainerFrontPicData(trainerPicId), sNipunTrainerSlideGfx);
+            LoadSpritePaletteWithTag(GetTrainerFrontPicPalette(trainerPicId), GetTrainerPicTag(trainerPicId, TRUE));
+            gMultiuseSpriteTemplate.images = sNipunTrainerSlideImage;
+        }
+        else
+        {
+            DecompressTrainerFrontPic(trainerPicId, battler);
+        }
         gBattleStruct->trainerSlideSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate, 176, 40, 0);
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.affineParam = trainerPicId;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(GetTrainerPicTag(trainerPicId, TRUE));

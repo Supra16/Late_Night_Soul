@@ -649,6 +649,27 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_FullRestore,
     },
 
+    [ITEM_JUNGLE_JUICE] =
+    {
+        .name = ITEM_NAME("Jungle Juice"),
+        .pluralName = ITEM_PLURAL_NAME("Jungle Juices"),
+        .price = 3000,
+        .holdEffectParam = 255,
+        .description = COMPOUND_STRING(
+            "Fully restores the\n"
+            "HP and status of a\n"
+            "Pokémon."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HEALTH_RECOVERY,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Medicine,
+        .battleUsage = EFFECT_ITEM_HEAL_AND_CURE_STATUS,
+        .effect = gItemEffect_FullRestore,
+        .flingPower = 30,
+        .iconPic = gItemIcon_Lemonade,
+        .iconPalette = gItemIconPalette_Lemonade,
+    },
+
     [ITEM_REVIVE] =
     {
         .name = ITEM_NAME("Revive"),
@@ -5698,6 +5719,24 @@ const struct ItemInfo gItemsInfo[] =
 
 // Mega Stones
 
+    [ITEM_FLYGONITE] =
+    {
+        .name = ITEM_NAME("Flygonite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "This stone enables\n"
+            "Flygon to Mega\n"
+            "Evolve in battle."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_Sceptilite,
+        .iconPalette = gItemIconPalette_Sceptilite,
+    },
+
     [ITEM_VENUSAURITE] =
     {
         .name = ITEM_NAME("Venusaurite"),
@@ -9395,6 +9434,30 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_ChoiceBand,
     },
 
+    [ITEM_ACL_BRACE] =
+    {
+        .name = ITEM_NAME("ACL Brace"),
+    #if I_PRICE >= GEN_9
+        .price = 100000,
+    #elif I_PRICE >= GEN_7
+        .price = 4000,
+    #else
+        .price = 100,
+    #endif
+        .holdEffect = HOLD_EFFECT_CHOICE_BAND,
+        .description = COMPOUND_STRING(
+            "Boosts Attack,\n"
+            "but permits\n"
+            "only one move."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_MachoBrace,
+        .iconPalette = gItemIconPalette_MachoBrace,
+    },
+
     [ITEM_CHOICE_SPECS] =
     {
         .name = ITEM_NAME("Choice Specs"),
@@ -10334,6 +10397,31 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Focus Sash"),
         .pluralName = ITEM_PLURAL_NAME("Focus Sashes"),
+    #if I_PRICE >= GEN_9
+        .price = 50000,
+    #elif I_PRICE >= GEN_7
+        .price = 4000,
+    #else
+        .price = 200,
+    #endif
+        .holdEffect = HOLD_EFFECT_FOCUS_SASH,
+        .description = COMPOUND_STRING(
+            "If the holder has\n"
+            "full HP, it endures\n"
+            "one KO with 1 HP."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_FocusSash,
+        .iconPalette = gItemIconPalette_FocusSash,
+    },
+
+    [ITEM_PREGNANCY_TEST] =
+    {
+        .name = ITEM_NAME("Pregnancy Test"),
+        .pluralName = ITEM_PLURAL_NAME("Pregnancy Tests"),
     #if I_PRICE >= GEN_9
         .price = 50000,
     #elif I_PRICE >= GEN_7
@@ -13116,7 +13204,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("TM52"),
         .price = 3000,
-        .description = COMPOUND_STRING("?????"), // Todo
+        .description = COMPOUND_STRING("A daring dive with\nrecoil damage."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14551,6 +14639,20 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_OldKey,
     },
 
+    [ITEM_GALLERY_KEY] =
+    {
+        .name = ITEM_NAME("Gallery Key"),
+        .description = COMPOUND_STRING(
+            "A spare key to the\n"
+            "Gallery's hideout\n"
+            "in Rustboro City."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_BasementKey,
+        .iconPalette = gItemIconPalette_OldKey,
+    },
     [ITEM_SCANNER] =
     {
         .name = ITEM_NAME("Scanner"),

@@ -53,6 +53,10 @@ VerdanturfTown_EventScript_WandasHouseSign::
 	msgbox VerdanturfTown_Text_WandasHouse, MSGBOX_SIGN
 	end
 
+VerdanturfTown_EventScript_TitosDeliSign::
+	msgbox VerdanturfTown_Text_TitosDeli, MSGBOX_SIGN
+	end
+
 VerdanturfTown_EventScript_BattleTentSign::
 	msgbox VerdanturfTown_Text_BattleTentSign, MSGBOX_SIGN
 	end
@@ -112,6 +116,10 @@ VerdanturfTown_Text_TownSign:
 
 VerdanturfTown_Text_WandasHouse:
 	.string "WANDA'S HOUSE$"
+
+VerdanturfTown_Text_TitosDeli:
+	.string "TITO'S MEXICAN DELI\n"
+	.string "Order at the counter.$"
 
 VerdanturfTown_Text_BattleTentSign:
 	.string "BATTLE TENT VERDANTURF SITE\n"

@@ -29,7 +29,7 @@
       "width": 40,
       "height": 20,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "secondary_tileset": "gTileset_MauvilleFireStation",
       "border_filepath": "data/layouts/MauvilleCity/border.bin",
       "blockdata_filepath": "data/layouts/MauvilleCity/map.bin",
       "layout_version": "emerald"
@@ -161,7 +161,7 @@
       "width": 20,
       "height": 20,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "secondary_tileset": "gTileset_TitosVerdanturf",
       "border_filepath": "data/layouts/VerdanturfTown/border.bin",
       "blockdata_filepath": "data/layouts/VerdanturfTown/map.bin",
       "layout_version": "emerald"
@@ -282,7 +282,7 @@
       "width": 40,
       "height": 100,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "secondary_tileset": "gTileset_MauvilleRoute110",
       "border_filepath": "data/layouts/Route110/border.bin",
       "blockdata_filepath": "data/layouts/Route110/map.bin",
       "layout_version": "emerald"
@@ -293,7 +293,7 @@
       "width": 40,
       "height": 140,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "secondary_tileset": "gTileset_MauvilleRoute111",
       "border_filepath": "data/layouts/Route111/border.bin",
       "blockdata_filepath": "data/layouts/Route111/map.bin",
       "layout_version": "emerald"
@@ -359,7 +359,7 @@
       "width": 60,
       "height": 20,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "secondary_tileset": "gTileset_MauvilleRoute117",
       "border_filepath": "data/layouts/Route117/border.bin",
       "blockdata_filepath": "data/layouts/Route117/map.bin",
       "layout_version": "emerald"
@@ -370,7 +370,7 @@
       "width": 80,
       "height": 20,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "secondary_tileset": "gTileset_MauvilleRoute118",
       "border_filepath": "data/layouts/Route118/border.bin",
       "blockdata_filepath": "data/layouts/Route118/map.bin",
       "layout_version": "emerald"
@@ -972,8 +972,8 @@
     {
       "id": "LAYOUT_MAUVILLE_CITY_GYM",
       "name": "MauvilleCity_Gym_Layout",
-      "width": 10,
-      "height": 21,
+      "width": 15,
+      "height": 15,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_MauvilleGym",
       "border_filepath": "data/layouts/MauvilleCity_Gym/border.bin",
@@ -1027,10 +1027,10 @@
     {
       "id": "LAYOUT_RUSTBORO_CITY_GYM",
       "name": "RustboroCity_Gym_Layout",
-      "width": 11,
-      "height": 20,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_RustboroGym",
+      "width": 20,
+      "height": 30,
+      "primary_tileset": "gTileset_MonitorRoomPrimary",
+      "secondary_tileset": "gTileset_MonitorRoomSecondary",
       "border_filepath": "data/layouts/RustboroCity_Gym/border.bin",
       "blockdata_filepath": "data/layouts/RustboroCity_Gym/map.bin",
       "layout_version": "emerald"
@@ -4308,7 +4308,7 @@
       "width": 40,
       "height": 140,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "secondary_tileset": "gTileset_MauvilleRoute111",
       "border_filepath": "data/layouts/Route111_NoMirageTower/border.bin",
       "blockdata_filepath": "data/layouts/Route111_NoMirageTower/map.bin",
       "layout_version": "emerald"
@@ -9432,6 +9432,72 @@
       "secondary_tileset": "gTileset_SuryaCalendarSecondary",
       "border_filepath": "data/layouts/SuryaCalendar/border.bin",
       "blockdata_filepath": "data/layouts/SuryaCalendar/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MAUVILLE_CITY_GYM_CREW_QUARTERS",
+      "name": "MauvilleCity_GymCrewQuarters_Layout",
+      "width": 15,
+      "height": 37,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_MauvilleGym",
+      "border_filepath": "data/layouts/MauvilleCity_GymCrewQuarters/border.bin",
+      "blockdata_filepath": "data/layouts/MauvilleCity_GymCrewQuarters/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SUPRA_GYM_ENTRY",
+      "name": "SupraGymEntry_Layout",
+      "width": 15,
+      "height": 11,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SupraGym",
+      "border_filepath": "data/layouts/SupraGymEntry/border.bin",
+      "blockdata_filepath": "data/layouts/SupraGymEntry/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SUPRA_GYM_COUCH",
+      "name": "SupraGymCouch_Layout",
+      "width": 17,
+      "height": 18,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SupraGym",
+      "border_filepath": "data/layouts/SupraGymCouch/border.bin",
+      "blockdata_filepath": "data/layouts/SupraGymCouch/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SUPRA_GYM_HOTEL",
+      "name": "SupraGymHotel_Layout",
+      "width": 31,
+      "height": 24,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SupraGym",
+      "border_filepath": "data/layouts/SupraGymHotel/border.bin",
+      "blockdata_filepath": "data/layouts/SupraGymHotel/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SUPRA_GYM_FUNCTION",
+      "name": "SupraGymFunction_Layout",
+      "width": 25,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SupraApartment",
+      "border_filepath": "data/layouts/SupraGymFunction/border.bin",
+      "blockdata_filepath": "data/layouts/SupraGymFunction/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TITOS_DELI",
+      "name": "TitosDeli_Layout",
+      "width": 21,
+      "height": 15,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TitosDeli",
+      "border_filepath": "data/layouts/TitosDeli/border.bin",
+      "blockdata_filepath": "data/layouts/TitosDeli/map.bin",
       "layout_version": "emerald"
     }
   ]

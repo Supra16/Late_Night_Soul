@@ -92,6 +92,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayAcroBike
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MaySurfing;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayFieldMove;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Truck;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FireTruck;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_VigorothCarryingBox;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_VigorothFacingAway;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BirchsBag;
@@ -391,6 +392,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SSAnne;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokeBall;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Yart;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TeerthCar;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Route116Crash;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TeerthDrivingBrown;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TeerthDrivingRed;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TeerthVan;
@@ -411,11 +413,27 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nihaal;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Teerth;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TechTrainerM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SuryaSoccerBall;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MonitorGuard;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MonitorOperator;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TechTrainerF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TeerthPartner;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SupraPassedOut;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Supra;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sri1;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sri2;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sri3;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Prineet;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nipun;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Antra;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SupraCouch;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SupraCouchSquare;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SupraCouchRight;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SupraCouchMiddle;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ananya;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Siddanth; // LNS
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nicole; // LNS
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Alyssa; // LNS
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ScientistF; // LNS: fe-sci
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LabRobot2; // LNS
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LabRobot; // LNS
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Saksham; // LNS
@@ -426,19 +444,36 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sid; // LNS
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_TECH_TRAINER_M] =            &gObjectEventGraphicsInfo_TechTrainerM,
     [OBJ_EVENT_GFX_SURYA_SOCCER_BALL] =         &gObjectEventGraphicsInfo_SuryaSoccerBall,
+    [OBJ_EVENT_GFX_MONITOR_GUARD] =             &gObjectEventGraphicsInfo_MonitorGuard,
+    [OBJ_EVENT_GFX_MONITOR_OPERATOR] =          &gObjectEventGraphicsInfo_MonitorOperator,
     [OBJ_EVENT_GFX_TECH_TRAINER_F] =            &gObjectEventGraphicsInfo_TechTrainerF,
+    [OBJ_EVENT_GFX_SITTING_BOY] = &gObjectEventGraphicsInfo_SittingBoy,
     [OBJ_EVENT_GFX_NIHAAL] =                   &gObjectEventGraphicsInfo_Nihaal,
     [OBJ_EVENT_GFX_TEERTH] =                   &gObjectEventGraphicsInfo_Teerth,
     [OBJ_EVENT_GFX_TEERTH_PARTNER] =           &gObjectEventGraphicsInfo_TeerthPartner,
     [OBJ_EVENT_GFX_SIDDANTH] =                 &gObjectEventGraphicsInfo_Siddanth, // LNS
     [OBJ_EVENT_GFX_NICOLE] =                   &gObjectEventGraphicsInfo_Nicole, // LNS
     [OBJ_EVENT_GFX_ALYSSA] =                   &gObjectEventGraphicsInfo_Alyssa, // LNS
+    [OBJ_EVENT_GFX_SCIENTIST_F] =                &gObjectEventGraphicsInfo_ScientistF, // LNS: fe-sci
     [OBJ_EVENT_GFX_LAB_ROBOT_2] =              &gObjectEventGraphicsInfo_LabRobot2, // LNS
     [OBJ_EVENT_GFX_LAB_ROBOT] =                &gObjectEventGraphicsInfo_LabRobot, // LNS
     [OBJ_EVENT_GFX_SAKSHAM] =                  &gObjectEventGraphicsInfo_Saksham, // LNS
     [OBJ_EVENT_GFX_CAROLINE] =                 &gObjectEventGraphicsInfo_Caroline, // LNS
     [OBJ_EVENT_GFX_INDO_HUZZ] =                &gObjectEventGraphicsInfo_IndoHuzz, // LNS
     [OBJ_EVENT_GFX_SID] =                      &gObjectEventGraphicsInfo_Sid, // LNS
+    [OBJ_EVENT_GFX_SUPRA_PASSED_OUT] = &gObjectEventGraphicsInfo_SupraPassedOut,
+    [OBJ_EVENT_GFX_SUPRA] = &gObjectEventGraphicsInfo_Supra,
+    [OBJ_EVENT_GFX_SRI1] = &gObjectEventGraphicsInfo_Sri1,
+    [OBJ_EVENT_GFX_SRI2] = &gObjectEventGraphicsInfo_Sri2,
+    [OBJ_EVENT_GFX_SRI3] = &gObjectEventGraphicsInfo_Sri3,
+    [OBJ_EVENT_GFX_PRINEET] = &gObjectEventGraphicsInfo_Prineet,
+    [OBJ_EVENT_GFX_NIPUN] =                   &gObjectEventGraphicsInfo_Nipun,
+    [OBJ_EVENT_GFX_SUPRA_COUCH] =              &gObjectEventGraphicsInfo_SupraCouch,
+    [OBJ_EVENT_GFX_SUPRA_COUCH_SQUARE] = &gObjectEventGraphicsInfo_SupraCouchSquare,
+    [OBJ_EVENT_GFX_SUPRA_COUCH_RIGHT] = &gObjectEventGraphicsInfo_SupraCouchRight,
+    [OBJ_EVENT_GFX_SUPRA_COUCH_MIDDLE] = &gObjectEventGraphicsInfo_SupraCouchMiddle,
+    [OBJ_EVENT_GFX_ANTRA] =                   &gObjectEventGraphicsInfo_Antra,
+    [OBJ_EVENT_GFX_ANANYA] =                   &gObjectEventGraphicsInfo_Ananya,
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
     [OBJ_EVENT_GFX_BRENDAN_MACH_BIKE] =        &gObjectEventGraphicsInfo_BrendanMachBike,
     [OBJ_EVENT_GFX_BRENDAN_SURFING] =          &gObjectEventGraphicsInfo_BrendanSurfing,
@@ -505,6 +540,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_TEERTH_DRIVING_RED] =       &gObjectEventGraphicsInfo_TeerthDrivingRed,
     [OBJ_EVENT_GFX_TEERTH_VAN] =               &gObjectEventGraphicsInfo_TeerthVan,
     [OBJ_EVENT_GFX_TEERTH_MINIVAN] =           &gObjectEventGraphicsInfo_TeerthMinivan,
+    [OBJ_EVENT_GFX_ROUTE116_CRASH] =           &gObjectEventGraphicsInfo_Route116Crash,
     [OBJ_EVENT_GFX_LAB_BOTTLE] =               &gObjectEventGraphicsInfo_LabBottle, // LNS
     [OBJ_EVENT_GFX_BERRY_TREE] =               &gObjectEventGraphicsInfo_BerryTree,
     [OBJ_EVENT_GFX_BERRY_TREE_EARLY_STAGES] =  &gObjectEventGraphicsInfo_BerryTreeEarlyStages,
@@ -541,6 +577,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MAY_SURFING] =              &gObjectEventGraphicsInfo_MaySurfing,
     [OBJ_EVENT_GFX_MAY_FIELD_MOVE] =           &gObjectEventGraphicsInfo_MayFieldMove,
     [OBJ_EVENT_GFX_TRUCK] =                    &gObjectEventGraphicsInfo_Truck,
+    [OBJ_EVENT_GFX_FIRE_TRUCK] =               &gObjectEventGraphicsInfo_FireTruck,
     [OBJ_EVENT_GFX_VIGOROTH_CARRYING_BOX] =    &gObjectEventGraphicsInfo_VigorothCarryingBox,
     [OBJ_EVENT_GFX_VIGOROTH_FACING_AWAY] =     &gObjectEventGraphicsInfo_VigorothFacingAway,
     [OBJ_EVENT_GFX_BIRCHS_BAG] =               &gObjectEventGraphicsInfo_BirchsBag,

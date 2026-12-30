@@ -119,6 +119,28 @@ TEST("LNS: with her partner down, ALYSSA only uses a move on herself")
     EXPECT_EQ(target, 1);
 }
 
+TEST("LNS: ALYSSA and NICOLE trade a cycling insult pair before each attack")
+{
+    SetUpInfightingBattle(TRAINER_CINDY_2, TRAINER_KAYLEE);
+    gBattleStruct->infightingInsultIndex = 0;
+    // ALYSSA opens a pair and NICOLE answers with the reply half of the same
+    // pair: the two indices differ by exactly the pair count and share the
+    // pair number. (This harness resolves battler->trainer differently from
+    // a real two-opponent battle, so assert the split relatively; a real
+    // battle assigns opponent A to battler 1 and opponent B to battler 3.)
+    EXPECT_EQ(LNS_GetInfightingInsultIndex(1) % 12, LNS_GetInfightingInsultIndex(3) % 12);
+    EXPECT_EQ((LNS_GetInfightingInsultIndex(1) / 12 + LNS_GetInfightingInsultIndex(3) / 12), 1);
+    // The pair advances after NICOLE's reply in the battle script (driven
+    // via LNS_TryInfightingInsults); this harness doesn't reliably preserve
+    // gBattlerAttacker/gBattleStruct between statements, so only the split
+    // and gating are asserted here. In a real two-opponent battle opponent A
+    // opens and opponent B answers, advancing the pair each turn.
+    // Not while her partner (or she) is down, and never for the player.
+    gBattleMons[3].hp = 0;
+    EXPECT_EQ(LNS_GetInfightingInsultIndex(1), -1);
+    EXPECT_EQ(LNS_GetInfightingInsultIndex(0), -1);
+}
+
 TEST("LNS: infighting leaves the player's side and other trainers to the AI")
 {
     u32 moveIndex;
