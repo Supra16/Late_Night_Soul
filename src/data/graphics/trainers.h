@@ -503,6 +503,7 @@ const u16 gTrainerPalette_PainterFrlg[] = INCGFX_U16("graphics/trainers/palettes
 
 static const u8 gTrainerBackPic_None[] = INCGFX_U8("graphics/trainers/back_pics/none.png", ".4bpp");
 const u8 gTrainerBackPic_Brendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan.png", ".4bpp");
+const u8 gTrainerBackPic_Nipun[] = INCGFX_U8("graphics/trainers/back_pics/nipun.png", ".4bpp");
 const u8 gTrainerBackPic_May[] = INCGFX_U8("graphics/trainers/back_pics/may.png", ".4bpp");
 const u8 gTrainerBackPic_Red[] = INCGFX_U8("graphics/trainers/back_pics/red.png", ".4bpp");
 const u8 gTrainerBackPic_Leaf[] = INCGFX_U8("graphics/trainers/back_pics/leaf.png", ".4bpp");
@@ -893,6 +894,7 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_NIPUN] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Nipun, gTrainerPalette_Nipun),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Nipun, gTrainerPalette_Nipun, sBackAnims_Hoenn),
     },
     [TRAINER_PIC_ANTRA] =
     {

@@ -372,6 +372,18 @@ static const struct SpriteFrameImage sPicTable_Truck[] = {
     obj_frame_tiles(gObjectEventPic_Truck),
 };
 
+static const struct SpriteFrameImage sPicTable_FireTruck[] = {
+    overworld_frame(gObjectEventPic_FireTruck, 6, 6, 0),
+    overworld_frame(gObjectEventPic_FireTruck, 6, 6, 1),
+    overworld_frame(gObjectEventPic_FireTruck, 6, 6, 2),
+    overworld_frame(gObjectEventPic_FireTruck, 6, 6, 0),
+    overworld_frame(gObjectEventPic_FireTruck, 6, 6, 0),
+    overworld_frame(gObjectEventPic_FireTruck, 6, 6, 1),
+    overworld_frame(gObjectEventPic_FireTruck, 6, 6, 1),
+    overworld_frame(gObjectEventPic_FireTruck, 6, 6, 2),
+    overworld_frame(gObjectEventPic_FireTruck, 6, 6, 2),
+};
+
 static const struct SpriteFrameImage sPicTable_VigorothCarryingBox[] = {
     overworld_frame(gObjectEventPic_VigorothMover, 4, 4, 0),
     overworld_frame(gObjectEventPic_VigorothMover, 4, 4, 0),
@@ -568,15 +580,7 @@ static const struct SpriteFrameImage sPicTable_Prineet[] = {
 };
 
 static const struct SpriteFrameImage sPicTable_Nipun[] = {
-    overworld_frame(gObjectEventPic_Nipun, 2, 4, 0),
-    overworld_frame(gObjectEventPic_Nipun, 2, 4, 1),
-    overworld_frame(gObjectEventPic_Nipun, 2, 4, 2),
-    overworld_frame(gObjectEventPic_Nipun, 2, 4, 0),
-    overworld_frame(gObjectEventPic_Nipun, 2, 4, 0),
-    overworld_frame(gObjectEventPic_Nipun, 2, 4, 1),
-    overworld_frame(gObjectEventPic_Nipun, 2, 4, 1),
-    overworld_frame(gObjectEventPic_Nipun, 2, 4, 2),
-    overworld_frame(gObjectEventPic_Nipun, 2, 4, 2),
+    overworld_ascending_frames(gObjectEventPic_Nipun, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_Antra[] = {

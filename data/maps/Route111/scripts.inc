@@ -8,7 +8,38 @@ Route111_MapScripts::
 Route111_OnLoad:
 	call_if_unset FLAG_REGI_DOORS_OPENED, Route111_EventScript_CloseDesertRuins
 	call_if_eq VAR_MIRAGE_TOWER_STATE, 1, Route111_EventScript_ShowTemporaryMirageTower
+	call_if_unset FLAG_ROUTE111_BRUSHFIRE_CLEARED, Route111_EventScript_SetBrushfire
 	end
+
+Route111_EventScript_SetBrushfire::
+	setmetatile 16, 99, 0x227, TRUE
+	setmetatile 17, 99, 0x227, TRUE
+	setmetatile 18, 99, 0x227, TRUE
+	setmetatile 19, 99, 0x227, TRUE
+	setmetatile 20, 99, 0x227, TRUE
+	setmetatile 21, 99, 0x227, TRUE
+	setmetatile 16, 100, 0x223, TRUE
+	setmetatile 17, 100, 0x223, TRUE
+	setmetatile 18, 100, 0x223, TRUE
+	setmetatile 19, 100, 0x223, TRUE
+	setmetatile 20, 100, 0x223, TRUE
+	setmetatile 21, 100, 0x223, TRUE
+	return
+
+Route111_EventScript_ClearBrushfire::
+	setmetatile 16, 99, 0x001, FALSE
+	setmetatile 17, 99, 0x001, FALSE
+	setmetatile 18, 99, 0x001, FALSE
+	setmetatile 19, 99, 0x001, FALSE
+	setmetatile 20, 99, 0x001, FALSE
+	setmetatile 21, 99, 0x001, FALSE
+	setmetatile 16, 100, 0x001, FALSE
+	setmetatile 17, 100, 0x001, FALSE
+	setmetatile 18, 100, 0x001, FALSE
+	setmetatile 19, 100, 0x001, FALSE
+	setmetatile 20, 100, 0x001, FALSE
+	setmetatile 21, 100, 0x001, FALSE
+	return
 
 Route111_EventScript_CloseDesertRuins::
 	setmetatile 29, 86, METATILE_General_RockWall_RockBase, TRUE
@@ -39,6 +70,11 @@ Route111_EventScript_ShowTemporaryMirageTower::
 
 Route111_OnTransition:
 	setvar VAR_TRAINER_HILL_IS_ACTIVE, 0
+	setflag FLAG_TEMP_11
+	setflag FLAG_TEMP_12
+	setflag FLAG_HIDE_ROUTE_111_ROCK_SMASH_TIP_GUY
+	setflag FLAG_TEMP_4
+	call_if_set FLAG_ROUTE111_BRUSHFIRE_CLEARED, Route111_EventScript_MarkBrushfireDone
 	special SetMirageTowerVisibility
 	call_if_unset FLAG_MIRAGE_TOWER_VISIBLE, Route111_EventScript_SetLayoutNoMirageTower
 	call_if_eq VAR_MIRAGE_TOWER_STATE, 1, Route111_EventScript_SetFallingPlayerGfx
@@ -83,6 +119,418 @@ Route111_EventScript_SetWinstratesNotDefeated::
 	cleartrainerflag TRAINER_VICTORIA
 	cleartrainerflag TRAINER_VIVI
 	end
+
+Route111_EventScript_MarkBrushfireDone::
+	setvar VAR_TEMP_4, 1
+	return
+
+Route111_EventScript_BrushfireTrigger_16::
+	setvar VAR_0x8008, 16
+	goto Route111_EventScript_BrushfireScene
+
+Route111_EventScript_BrushfireTrigger_17::
+	setvar VAR_0x8008, 17
+	goto Route111_EventScript_BrushfireScene
+
+Route111_EventScript_BrushfireTrigger_18::
+	setvar VAR_0x8008, 18
+	goto Route111_EventScript_BrushfireScene
+
+Route111_EventScript_BrushfireTrigger_19::
+	setvar VAR_0x8008, 19
+	goto Route111_EventScript_BrushfireScene
+
+Route111_EventScript_BrushfireTrigger_20::
+	setvar VAR_0x8008, 20
+	goto Route111_EventScript_BrushfireScene
+
+Route111_EventScript_BrushfireTrigger_21::
+	setvar VAR_0x8008, 21
+	goto Route111_EventScript_BrushfireScene
+
+Route111_EventScript_BrushfireScene::
+	lockall
+	goto_if_set FLAG_ROUTE111_BRUSHFIRE_CLEARED, Route111_EventScript_BrushfireAlreadyDone
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	goto_if_not_defeated TRAINER_NIPUN, Route111_EventScript_BrushfirePreNipun
+	call_if_eq VAR_0x8008, 16, Route111_EventScript_PlayerFrom16
+	call_if_eq VAR_0x8008, 17, Route111_EventScript_PlayerFrom17
+	call_if_eq VAR_0x8008, 18, Route111_EventScript_PlayerFrom18
+	call_if_eq VAR_0x8008, 19, Route111_EventScript_PlayerFrom19
+	call_if_eq VAR_0x8008, 20, Route111_EventScript_PlayerFrom20
+	call_if_eq VAR_0x8008, 21, Route111_EventScript_PlayerFrom21
+	applymovement LOCALID_ROUTE111_GALLERY_GRUNT_1, Common_Movement_ExclamationMark
+	applymovement LOCALID_ROUTE111_GALLERY_GRUNT_2, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox Route111_Text_GalleryRoadblock, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_TEMP_4
+	addobject LOCALID_ROUTE111_FIRE_TRUCK
+	playse SE_TRUCK_MOVE
+	applymovement LOCALID_ROUTE111_FIRE_TRUCK, Route111_Movement_FireTruckArrive
+	waitmovement 0
+	playse SE_TRUCK_STOP
+	waitse
+	applymovement LOCALID_ROUTE111_GALLERY_GRUNT_1, Common_Movement_ExclamationMark
+	applymovement LOCALID_ROUTE111_GALLERY_GRUNT_2, Common_Movement_ExclamationMark
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	waitmovement 0
+	playse SE_TRUCK_DOOR
+	addobject LOCALID_ROUTE111_NIPUN
+	applymovement LOCALID_ROUTE111_NIPUN, Route111_Movement_NipunStepUp
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox Route111_Text_NipunArrive, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	applymovement LOCALID_ROUTE111_NIPUN, Common_Movement_FaceUp
+	waitmovement 0
+	setvar VAR_LAST_TALKED, LOCALID_ROUTE111_GALLERY_GRUNT_1
+	multi_2_vs_2 TRAINER_GALLERY_ROUTE111_1, Route111_Text_GalleryGrunt1Defeat, TRAINER_GALLERY_ROUTE111_2, Route111_Text_GalleryGrunt2Defeat, PARTNER_NIPUN
+	switch VAR_RESULT
+	case 1, Route111_EventScript_BrushfireCleared
+	fadescreen FADE_TO_BLACK
+	special SetCB2WhiteOut
+
+Route111_EventScript_BrushfireCleared::
+	lockall
+	msgbox Route111_Text_GalleryRetreat, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ROUTE111_GALLERY_GRUNT_1, Route111_Movement_Grunt1Flee
+	applymovement LOCALID_ROUTE111_GALLERY_GRUNT_2, Route111_Movement_Grunt2Flee
+	waitmovement 0
+	removeobject LOCALID_ROUTE111_GALLERY_GRUNT_1
+	removeobject LOCALID_ROUTE111_GALLERY_GRUNT_2
+	msgbox Route111_Text_NipunHydroPump, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ROUTE111_NIPUN, Route111_Movement_NipunStepAside
+	applymovement LOCALID_PLAYER, Route111_Movement_PlayerStepAside
+	waitmovement 0
+	playse SE_M_HYDRO_PUMP
+	@ Water cannon jet sweeping straight up from the deck gun
+	setfieldeffectargument 0, 25
+	setfieldeffectargument 1, 111
+	dofieldeffect FLDEFF_BUBBLES
+	setfieldeffectargument 0, 25
+	setfieldeffectargument 1, 111
+	setfieldeffectargument 2, 3
+	setfieldeffectargument 3, 1
+	dofieldeffect FLDEFF_JUMP_BIG_SPLASH
+	delay 6
+	setfieldeffectargument 0, 25
+	setfieldeffectargument 1, 110
+	dofieldeffect FLDEFF_BUBBLES
+	setfieldeffectargument 0, 25
+	setfieldeffectargument 1, 110
+	setfieldeffectargument 2, 3
+	setfieldeffectargument 3, 1
+	dofieldeffect FLDEFF_JUMP_BIG_SPLASH
+	delay 6
+	setfieldeffectargument 0, 25
+	setfieldeffectargument 1, 109
+	dofieldeffect FLDEFF_BUBBLES
+	setfieldeffectargument 0, 25
+	setfieldeffectargument 1, 109
+	setfieldeffectargument 2, 3
+	setfieldeffectargument 3, 1
+	dofieldeffect FLDEFF_JUMP_BIG_SPLASH
+	delay 6
+	setfieldeffectargument 0, 25
+	setfieldeffectargument 1, 108
+	dofieldeffect FLDEFF_BUBBLES
+	setfieldeffectargument 0, 25
+	setfieldeffectargument 1, 108
+	setfieldeffectargument 2, 3
+	setfieldeffectargument 3, 1
+	dofieldeffect FLDEFF_JUMP_BIG_SPLASH
+	delay 6
+	@ Wave 1: center flames doused with water splash + steam
+	setfieldeffectargument 0, 25
+	setfieldeffectargument 1, 107
+	setfieldeffectargument 2, 3
+	setfieldeffectargument 3, 1
+	dofieldeffect FLDEFF_JUMP_BIG_SPLASH
+	setfieldeffectargument 0, 25
+	setfieldeffectargument 1, 107
+	setfieldeffectargument 2, 0
+	setfieldeffectargument 3, 1
+	dofieldeffect FLDEFF_ASH_PUFF
+	setfieldeffectargument 0, 24
+	setfieldeffectargument 1, 107
+	setfieldeffectargument 2, 3
+	setfieldeffectargument 3, 1
+	dofieldeffect FLDEFF_JUMP_BIG_SPLASH
+	setfieldeffectargument 0, 26
+	setfieldeffectargument 1, 107
+	setfieldeffectargument 2, 3
+	setfieldeffectargument 3, 1
+	dofieldeffect FLDEFF_JUMP_BIG_SPLASH
+	setmetatile 18, 100, 0x001, FALSE
+	setmetatile 18, 99, 0x001, FALSE
+	setmetatile 17, 100, 0x001, FALSE
+	setmetatile 19, 100, 0x001, FALSE
+	special DrawWholeMapView
+	delay 10
+	@ Wave 2: inner-side flames & smoke doused
+	playse SE_M_HYDRO_PUMP
+	setfieldeffectargument 0, 24
+	setfieldeffectargument 1, 106
+	setfieldeffectargument 2, 0
+	setfieldeffectargument 3, 1
+	dofieldeffect FLDEFF_ASH_PUFF
+	setfieldeffectargument 0, 26
+	setfieldeffectargument 1, 106
+	setfieldeffectargument 2, 0
+	setfieldeffectargument 3, 1
+	dofieldeffect FLDEFF_ASH_PUFF
+	setfieldeffectargument 0, 23
+	setfieldeffectargument 1, 107
+	setfieldeffectargument 2, 3
+	setfieldeffectargument 3, 1
+	dofieldeffect FLDEFF_JUMP_BIG_SPLASH
+	setfieldeffectargument 0, 27
+	setfieldeffectargument 1, 107
+	setfieldeffectargument 2, 3
+	setfieldeffectargument 3, 1
+	dofieldeffect FLDEFF_JUMP_BIG_SPLASH
+	setmetatile 17, 99, 0x001, FALSE
+	setmetatile 19, 99, 0x001, FALSE
+	setmetatile 16, 100, 0x001, FALSE
+	setmetatile 20, 100, 0x001, FALSE
+	special DrawWholeMapView
+	delay 10
+	@ Wave 3: outer edges extinguished
+	setfieldeffectargument 0, 23
+	setfieldeffectargument 1, 106
+	setfieldeffectargument 2, 0
+	setfieldeffectargument 3, 1
+	dofieldeffect FLDEFF_ASH_PUFF
+	setfieldeffectargument 0, 27
+	setfieldeffectargument 1, 106
+	setfieldeffectargument 2, 0
+	setfieldeffectargument 3, 1
+	dofieldeffect FLDEFF_ASH_PUFF
+	setfieldeffectargument 0, 28
+	setfieldeffectargument 1, 107
+	setfieldeffectargument 2, 3
+	setfieldeffectargument 3, 1
+	dofieldeffect FLDEFF_JUMP_BIG_SPLASH
+	setfieldeffectargument 0, 28
+	setfieldeffectargument 1, 106
+	setfieldeffectargument 2, 0
+	setfieldeffectargument 3, 1
+	dofieldeffect FLDEFF_ASH_PUFF
+	setmetatile 16, 99, 0x001, FALSE
+	setmetatile 20, 99, 0x001, FALSE
+	setmetatile 21, 100, 0x001, FALSE
+	setmetatile 21, 99, 0x001, FALSE
+	special DrawWholeMapView
+	waitse
+	delay 36
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+	applymovement LOCALID_ROUTE111_NIPUN, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox Route111_Text_NipunLeaves, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ROUTE111_NIPUN, Route111_Movement_NipunReturnToTruck
+	waitmovement 0
+	playse SE_TRUCK_DOOR
+	removeobject LOCALID_ROUTE111_NIPUN
+	waitse
+	applymovement LOCALID_ROUTE111_FIRE_TRUCK, Common_Movement_FaceDown
+	waitmovement 0
+	playse SE_TRUCK_MOVE
+	applymovement LOCALID_ROUTE111_FIRE_TRUCK, Route111_Movement_FireTruckDepart
+	waitmovement 0
+	removeobject LOCALID_ROUTE111_FIRE_TRUCK
+	setflag FLAG_ROUTE111_BRUSHFIRE_CLEARED
+	setflag FLAG_TEMP_4
+	setvar VAR_TEMP_4, 1
+	releaseall
+	end
+
+Route111_EventScript_BrushfirePreNipun::
+	msgbox Route111_Text_GalleryPreNipun, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+	releaseall
+	end
+
+Route111_EventScript_BrushfireAlreadyDone::
+	setvar VAR_TEMP_4, 1
+	releaseall
+	end
+
+Route111_EventScript_PlayerFrom16::
+	applymovement LOCALID_PLAYER, Route111_Movement_PlayerFrom16
+	waitmovement 0
+	return
+
+Route111_EventScript_PlayerFrom17::
+	applymovement LOCALID_PLAYER, Route111_Movement_PlayerFrom17
+	waitmovement 0
+	return
+
+Route111_EventScript_PlayerFrom18::
+	applymovement LOCALID_PLAYER, Route111_Movement_PlayerFrom18
+	waitmovement 0
+	return
+
+Route111_EventScript_PlayerFrom19::
+	applymovement LOCALID_PLAYER, Route111_Movement_PlayerFrom19
+	waitmovement 0
+	return
+
+Route111_EventScript_PlayerFrom20::
+	applymovement LOCALID_PLAYER, Route111_Movement_PlayerFrom20
+	waitmovement 0
+	return
+
+Route111_EventScript_PlayerFrom21::
+	applymovement LOCALID_PLAYER, Route111_Movement_PlayerFrom21
+	waitmovement 0
+	return
+
+Route111_Movement_PlayerFrom16:
+	walk_right
+	walk_right
+	walk_up
+	step_end
+
+Route111_Movement_PlayerFrom17:
+	walk_right
+	walk_up
+	step_end
+
+Route111_Movement_PlayerFrom18:
+	walk_up
+	step_end
+
+Route111_Movement_PlayerFrom19:
+	walk_left
+	walk_up
+	step_end
+
+Route111_Movement_PlayerFrom20:
+	walk_left
+	walk_left
+	walk_up
+	step_end
+
+Route111_Movement_PlayerFrom21:
+	walk_left
+	walk_left
+	walk_left
+	walk_up
+	step_end
+
+Route111_Movement_FireTruckArrive:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+Route111_Movement_FireTruckDepart:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+Route111_Movement_NipunStepUp:
+	walk_up
+	walk_up
+	walk_up
+	face_right
+	step_end
+
+Route111_Movement_Grunt1Flee:
+	walk_fast_left
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+Route111_Movement_Grunt2Flee:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+Route111_Movement_NipunStepAside:
+	walk_left
+	face_up
+	step_end
+
+Route111_Movement_PlayerStepAside:
+	walk_right
+	face_up
+	step_end
+
+Route111_Movement_NipunReturnToTruck:
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	face_right
+	step_end
+
+Route111_Text_GalleryPreNipun:
+	.string "GALLERY GRUNT: Road's closed!\p"
+	.string "Good luck getting Station 46\n"
+	.string "out here to put this out.$"
+
+Route111_Text_GalleryRoadblock:
+	.string "GALLERY GRUNT: Hold it right there!\n"
+	.string "We still got one of the flamethrower\l"
+	.string "rigs from SLATEPORT warm.\p"
+	.string "Nobody's getting past this brushfire!$"
+
+Route111_Text_NipunArrive:
+	.string "NIPUN: Dispatch just called a\n"
+	.string "flare-up right as I was wrapping\l"
+	.string "up my shift.\p"
+	.string "These Gallery clowns again?\n"
+	.string "Alright, Weezing, let's back\l"
+	.string "them up.$"
+
+Route111_Text_GalleryGrunt1Defeat:
+	.string "How'd he get here so fast?\n"
+	.string "Shouldn't he be resting his knee?!$"
+
+Route111_Text_GalleryGrunt2Defeat:
+	.string "Wow… the power of\n"
+	.string "late night fun…$"
+
+Route111_Text_GalleryRetreat:
+	.string "GALLERY GRUNT: Forget this!\n"
+	.string "We slowed them down enough.\l"
+	.string "Fall back!$"
+
+Route111_Text_NipunHydroPump:
+	.string "NIPUN: Alright, hit the deck gun!\n"
+	.string "Let's drown this brushfire!$"
+
+Route111_Text_NipunLeaves:
+	.string "NIPUN: That takes care of the road.\p"
+	.string "I gotta head back to Station 46 and\n"
+	.string "deal with my own mess... Ananya,\l"
+	.string "Antra, the whole shift.\p"
+	.string "Keep chasing the Gallery.\n"
+	.string "Catch you later.$"
 
 Route111_EventScript_SetLayoutNoMirageTower::
 	setmaplayoutindex LAYOUT_ROUTE111_NO_MIRAGE_TOWER
