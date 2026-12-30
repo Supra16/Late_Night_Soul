@@ -5844,7 +5844,7 @@ void LateNightUpdateMewtwoMoves(void)
     u32 i, slot;
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        struct Pokemon *mon = &gPlayerParty[i];
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
         bool32 knowsPsychic = FALSE;
         if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_MEWTWO
          || GetMonData(mon, MON_DATA_LEVEL) != 100

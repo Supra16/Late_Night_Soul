@@ -29,7 +29,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Surya and Nihaal's\n"
             "shared calendar.\n"
-            "Prom night is blocked."),
+            "Prom night blocked."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -43,9 +43,9 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Appt. Slips"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A confirmed meeting\n"
-            "with SURYA. His\n"
-            "calendar is empty."),
+            "Meeting with SURYA.\n"
+            "His calendar's\n"
+            "empty."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,

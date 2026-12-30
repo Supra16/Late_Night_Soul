@@ -487,6 +487,7 @@ static inline bool32 IsMoveSheerForceBoosted(enum Move move)
         case MOVE_POWER_UP_PUNCH:
         case MOVE_PSYBEAM:
         case MOVE_PSYCHIC:
+        case MOVE_PEG:        // Late Night Soul custom move: 100% Speed drop secondary effect
         case MOVE_RAZOR_SHELL:
         case MOVE_ROCK_CLIMB:
         case MOVE_ROCK_SLIDE:

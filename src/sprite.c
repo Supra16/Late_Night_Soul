@@ -392,7 +392,7 @@ void BuildOamBuffer(void)
         struct Sprite *sprite = &gSprites[spritePriorities[i] & 0xFF];
         struct OamData draw;
         u8 matrixId;
-        if (wideMatrixCount < ELECTIVIRE_BACK_MAX_COPIES
+        if (gMain.inBattle && wideMatrixCount < ELECTIVIRE_BACK_MAX_COPIES
          && ElectivireBack_TryBuildRenderOam(sprite, matrices | wideMatrixMask,
             &matrixId, &draw, &wideMatrices[wideMatrixCount]))
         {
